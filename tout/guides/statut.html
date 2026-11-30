@@ -78,8 +78,6 @@ table.scopes td.app{color:var(--ink);font-weight:700;font-family:Sora,system-ui,
 table.scopes td:last-child,table.scopes th:last-child{width:44%}
 .contact{margin-top:18px;border:1px dashed var(--line);border-radius:14px;padding:18px 20px;background:var(--paper2)}
 .contact .tag{font-family:Sora,system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--neg)}
-/* Bloc renseigne : trait plein, plus l'encadre en pointilles d'une mention
-   manquante. */
 .contact.is-set{border-style:solid}
 .contact .who{margin:0;font-family:Sora,system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:.01em}
 .contact .what{margin:4px 0 0;color:var(--ink2);font-size:14px}
@@ -133,8 +131,6 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
 
 <script>
 (function(){
-  /* Route publique LEDGE (lecture seule, cache de six heures côté serveur, jamais d'exception). Le JSON porte
-     `ok` et `generatedAt` (AAAA-MM-JJ). Rien n'est écrit dans le navigateur. */
   var ROUTE="https://script.google.com/macros/s/AKfycbxnezcY4X7YzwfLy9UcwrSB2-Va2al945lpRVlotqMqfz_64vL2crtqCkf3z4oJlx9M/exec?route=dividends";
   var boite=document.getElementById("statut");
   var texte=boite.querySelector(".txt");

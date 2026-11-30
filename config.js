@@ -1,5 +1,3 @@
-/* STONE PWA — registre des univers · RACINE DU DOMAINE (stoneinvest.ci), Invest seul
-   GÉNÉRÉ par site-build.mjs depuis config.beta.js — ne pas éditer. */
 window.STONE_PWA_INSTANCE = "racine";
 window.STONE_PWA_UNIVERSES = [
   {

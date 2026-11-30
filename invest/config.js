@@ -1,6 +1,3 @@
-/* STONE PWA — registre des univers · COQUE INVEST SEUL.
-   GÉNÉRÉ par site-build.mjs depuis config.beta.js — ne pas éditer.
-   Un seul univers : Invest. */
 window.STONE_PWA_INSTANCE = "invest";
 window.STONE_PWA_UNIVERSES = [
   {

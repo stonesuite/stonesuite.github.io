@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1119">
 <link rel="icon" href="../icons/stone-192.png" type="image/png">
-<!-- Sans manifeste, Chrome ne declenche jamais `beforeinstallprompt` sur cette page : le bouton
-     « Installer STONE » ne pouvait rien installer sur Android (constate au banc navigateur du
-     19/09/2026). Le manifeste de la coque publique couvre /installer/ (portee « / »). -->
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/stone-maskable-192.png">
 <meta name="apple-mobile-web-app-title" content="STONE">
@@ -22,8 +19,6 @@
       onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap"></noscript>
 <style>
-/* Palette et typographie reprises des guides : la page d'arrivee doit
-   appartenir a la meme famille que tout ce que le visiteur verra ensuite. */
 :root{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
   --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
@@ -43,7 +38,6 @@
   --cta-ink:#fffdf7;}
 
 *{margin:0;padding:0;box-sizing:border-box}
-/* Focus clavier visible partout (19/09/2026, audit Q34) : liens, boutons, pied de page. */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -59,7 +53,6 @@ body{
 }
 main{width:100%;max-width:540px;display:grid;gap:clamp(30px,6vw,44px);justify-items:center;text-align:center}
 
-/* ---- Entete ---- */
 .marque{display:flex;align-items:center;gap:12px}
 .marque svg{width:30px;height:30px;color:var(--accent)}
 .marque b{font-family:Sora,system-ui,sans-serif;font-size:19px;font-weight:800;letter-spacing:.2em}
@@ -70,14 +63,12 @@ h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-w
 .lede{margin-top:13px;color:var(--ink2);font-size:clamp(15px,3.9vw,17px);max-width:30ch;
   margin-inline:auto;text-wrap:pretty}
 
-/* ---- La pyramide : elle explique le produit sans une phrase ---- */
 .pyr{width:min(268px,72vw);height:auto;display:block}
 .pyr text{font-family:Sora,system-ui,sans-serif;font-weight:800;letter-spacing:.13em;
   fill:#141008;pointer-events:none}
 .pyr .detail{stroke:rgba(18,13,4,.45);stroke-width:1.4;fill:none;stroke-linecap:round}
 .pyr-plinth{stroke:var(--accent);stroke-opacity:.5;stroke-width:1.6;stroke-linecap:round;fill:none}
 
-/* ---- L'action : centre de gravite de la page ---- */
 .agir{width:100%;display:grid;gap:12px;justify-items:center}
 .cta{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
@@ -98,7 +89,6 @@ h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-w
 .quiet:hover{color:var(--ink);border-bottom-color:var(--line)}
 .note{color:var(--ink2);font-size:12.5px;max-width:32ch}
 
-/* ---- Marche a suivre iPhone, revele seulement quand il sert ---- */
 .pas{width:100%;max-width:400px;display:none;gap:12px;padding:20px 22px;text-align:left;
   border:1px solid var(--line);border-radius:18px;background:var(--card)}
 .pas.is-on{display:grid}
@@ -111,7 +101,6 @@ h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-w
   font-family:Sora,system-ui,sans-serif;font-size:11px;font-weight:800}
 .pas b{color:var(--ink)}
 
-/* ---- Ce que contient la suite ---- */
 .etages{width:100%;display:grid;gap:2px;border:1px solid var(--line);border-radius:18px;
   background:var(--line);overflow:hidden;text-align:left}
 .etage{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:14px;
@@ -129,7 +118,6 @@ footer a{color:var(--ink2);font-size:12.5px;text-decoration:none;min-height:44px
   display:inline-flex;align-items:center}
 footer a:hover{color:var(--accent)}
 
-/* ---- Une seule entree en scene, jamais rejouee ---- */
 @keyframes monte{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main>*{animation:monte .62s cubic-bezier(.22,1,.36,1) both}
 main>*:nth-child(1){animation-delay:.02s}
@@ -228,7 +216,6 @@ main>*:nth-child(7){animation-delay:.50s}
   var dejaInstallee = window.matchMedia("(display-mode: standalone)").matches
     || window.navigator.standalone === true;
 
-  /* Deja installee : proposer d'installer une seconde fois n'aurait aucun sens. */
   if (dejaInstallee) {
     texte.textContent = "Ouvrir STONE";
     note.textContent = "STONE est déjà installée sur cet appareil.";
@@ -236,8 +223,6 @@ main>*:nth-child(7){animation-delay:.50s}
     return;
   }
 
-  /* Chrome et Edge donnent une vraie invite d'installation. On la capture au
-     lieu de la laisser s'afficher toute seule, pour qu'elle parte du bouton. */
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     invite = e;
@@ -250,9 +235,6 @@ main>*:nth-child(7){animation-delay:.50s}
     invite = null;
   });
 
-  /* iOS ne propose aucune invite : le marche a suivre est la seule reponse
-     honnete, et il vaut mieux le montrer d'emblee que le cacher derriere un
-     bouton qui ne ferait rien. */
   if (estIOS) {
     pas.classList.add("is-on");
     texte.textContent = "Ajouter à l’écran d’accueil";
@@ -271,8 +253,6 @@ main>*:nth-child(7){animation-delay:.50s}
       return;
     }
     if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    /* Ni invite ni iPhone : le navigateur ne sait pas installer, ou l'a deja
-       fait. On ouvre l'application plutot que de laisser le bouton inerte. */
     location.href = "https://stonesuite.github.io/";
   });
 })();
