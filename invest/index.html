@@ -358,6 +358,19 @@
 
   var UNIVERSES = Array.isArray(window.STONE_PWA_UNIVERSES) ? window.STONE_PWA_UNIVERSES : [];
 
+  UNIVERSES.forEach(function (u) {
+    var c = u && u.choix;
+    if (!c || !c.param || !c.cle || !c.oui || !c.query) return;
+    var voulu = "", actif = false;
+    try { voulu = String(new URL(window.location.href).searchParams.get(c.param) || ""); } catch (e) {}
+    try {
+      if (voulu === c.oui) localStorage.setItem(c.cle, c.oui);
+      else if (voulu === c.non) localStorage.removeItem(c.cle);
+      actif = localStorage.getItem(c.cle) === c.oui;
+    } catch (e) { actif = voulu === c.oui; }
+    if (actif) u.query = Object.assign({}, u.query, c.query);
+  });
+
   function settingsVisible(search, overrides, universes) {
     var dev = false;
     try { dev = new URLSearchParams(search || "").get("dev") === "1"; } catch (e) { dev = /[?&]dev=1(&|$)/.test(String(search || "")); }

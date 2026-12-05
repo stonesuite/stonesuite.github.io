@@ -18,6 +18,15 @@ window.STONE_PWA_UNIVERSES = [
         "Ta courbe comparée aux indices BRVM"
       ],
       "guide": "/guides/invest.html"
+    },
+    "choix": {
+      "param": "moteur",
+      "cle": "STONE_PWA_MOTEUR",
+      "oui": "nouveau",
+      "non": "ancien",
+      "query": {
+        "ui": "next"
+      }
     }
   }
 ];
