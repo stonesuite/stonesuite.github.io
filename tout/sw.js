@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v28';
-const SHELL_BUILD = '91fb9d93626b';
+const SHELL_VERSION = 'v30';
+const SHELL_BUILD = 'ocikkffiekfe';
 
 function scopeTag(scope) {
   let chemin = '/';
@@ -49,6 +49,33 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+function textesPush() {
+  return fetch(new URL('./push.json', self.location.href), { cache: 'no-store' })
+    .then((reponse) => (reponse.ok ? reponse.json() : Promise.reject(new Error('push.json absent'))))
+    .catch(() => ({ titre: 'STONE', texte: '', univers: '' }));
+}
+
+self.addEventListener('push', (event) => {
+  event.waitUntil(textesPush().then((t) => self.registration.showNotification(t.titre, {
+    body: t.texte,
+    icon: new URL('./icons/stone-192.png', self.location.href).href,
+    badge: new URL('./icons/stone-maskable-192.png', self.location.href).href,
+    tag: 'stone-push',
+    renotify: true,
+    data: { univers: t.univers },
+  })));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const univers = String(event.notification.data?.univers || '').replace(/[^a-z]/g, '');
+  const cible = SHELL_SCOPE + (univers ? '?u=' + univers : '');
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((fenetres) => {
+    const ouverte = fenetres.find((f) => new URL(f.url).href.split('?')[0].replace(/index\.html$/, '') === SHELL_SCOPE);
+    return ouverte ? ouverte.focus() : self.clients.openWindow(cible);
+  }));
 });
 
 self.addEventListener('fetch', (event) => {

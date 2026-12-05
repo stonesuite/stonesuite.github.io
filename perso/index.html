@@ -276,7 +276,13 @@
     .sheet-backdrop.is-open{opacity:1;pointer-events:auto}
     @media(min-width:760px){.settings-sheet{inset:auto 0 0 auto;right:16px;bottom:16px;width:420px;border-radius:18px}}
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  </style>
+      .push-ask{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(0,0,0,.6)}
+    .push-ask>div{width:100%;max-width:420px;max-height:100%;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text)}
+    .push-ask h2{margin:0 0 8px;font-size:18px}
+    .push-ask p{margin:0 0 16px;line-height:1.45}
+    .push-ask button{display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+    .push-ask [data-push-yes]{border-color:var(--gold);background:var(--gold);color:var(--bg)}
+</style>
 </head>
 <body>
 <main class="shell">
@@ -591,6 +597,116 @@
     }
   });
 
+  var CLE_PUSH_RE = /^B[A-Za-z0-9_-]{86}$/;
+  var textesPush = null;
+
+  function lireTextesPush() {
+    if (!textesPush) {
+      textesPush = fetch("push.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }, function () { textesPush = null; return null; });
+    }
+    return textesPush;
+  }
+
+  function installeSurEcran() {
+    return window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  }
+
+  function abonnementCourant() {
+    return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription().then(function (sub) { return { reg: reg, sub: sub }; }); });
+  }
+
+  function etatPush() {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (ios && !installeSurEcran()) return Promise.resolve({ state: "ios_install" });
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return Promise.resolve({ state: "unsupported" });
+    if (Notification.permission === "denied") return Promise.resolve({ state: "denied" });
+    return abonnementCourant().then(function (a) {
+      return a.sub && Notification.permission === "granted" ? { state: "on", endpoint: a.sub.endpoint } : { state: "off" };
+    });
+  }
+
+  function octetsCle(texte) {
+    var brut = atob(texte.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - texte.length % 4) % 4));
+    var o = new Uint8Array(brut.length);
+    for (var i = 0; i < brut.length; i++) o[i] = brut.charCodeAt(i);
+    return o;
+  }
+
+  function fermerDemandePush() {
+    var el = document.querySelector("[data-push-ask]");
+    if (el) el.remove();
+  }
+
+  function demanderPush(textes, cle, repondre) {
+    fermerDemandePush();
+    var fond = document.createElement("div");
+    fond.className = "push-ask";
+    fond.setAttribute("data-push-ask", "");
+    fond.setAttribute("role", "dialog");
+    fond.setAttribute("aria-modal", "true");
+    fond.setAttribute("aria-labelledby", "pushTitre");
+    var boite = document.createElement("div");
+    var titre = document.createElement("h2");
+    titre.id = "pushTitre";
+    titre.textContent = textes.demandeTitre;
+    var texte = document.createElement("p");
+    texte.textContent = textes.demandeTexte;
+    var oui = document.createElement("button");
+    oui.type = "button";
+    oui.setAttribute("data-push-yes", "");
+    oui.textContent = textes.activer;
+    var non = document.createElement("button");
+    non.type = "button";
+    non.setAttribute("data-push-no", "");
+    non.textContent = textes.annuler;
+    non.addEventListener("click", function () { fermerDemandePush(); repondre({ state: "off", reason: "cancelled" }); });
+    oui.addEventListener("click", function () {
+      oui.disabled = true;
+      Notification.requestPermission().then(function (reponse) {
+        if (reponse !== "granted") { fermerDemandePush(); repondre({ state: reponse === "denied" ? "denied" : "off" }); return null; }
+        return abonnementCourant().then(function (a) {
+          var avant = a.sub ? a.sub.unsubscribe() : Promise.resolve();
+          return avant.then(function () { return a.reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octetsCle(cle) }); });
+        }).then(function (sub) { fermerDemandePush(); repondre({ state: "on", endpoint: sub.endpoint }); });
+      }).catch(function () { fermerDemandePush(); repondre({ state: "error" }); });
+    });
+    boite.appendChild(titre);
+    boite.appendChild(texte);
+    boite.appendChild(oui);
+    boite.appendChild(non);
+    fond.appendChild(boite);
+    document.body.appendChild(fond);
+    oui.focus();
+  }
+
+  function traiterPush(key, state, data) {
+    var source = state.trustedSource, origine = state.trustedOrigin, nonce = state.nonce;
+    var type = state.universe.msgPrefix + "_PUSH_STATE", op = String(data.op || "");
+    function repondre(extra) {
+      if (state.nonce !== nonce) return;
+      var m = { type: type, nonce: nonce, op: op };
+      for (var k in extra) m[k] = extra[k];
+      source.postMessage(m, origine);
+    }
+    lireTextesPush().then(function (textes) {
+      if (!textes || textes.univers !== key) { repondre({ state: "unavailable" }); return null; }
+      if (op === "status") return etatPush().then(repondre);
+      if (op === "disable") {
+        return abonnementCourant().then(function (a) {
+          if (!a.sub) { repondre({ state: "off" }); return null; }
+          var adresse = a.sub.endpoint;
+          return a.sub.unsubscribe().then(function () { repondre({ state: "off", removed: adresse }); });
+        });
+      }
+      if (op !== "enable" || !CLE_PUSH_RE.test(String(data.key || ""))) { repondre({ state: "unavailable" }); return null; }
+      return etatPush().then(function (e) {
+        if (e.state !== "off" && e.state !== "on") { repondre(e); return; }
+        if (activeKey !== key) { repondre(e); return; }
+        demanderPush(textes, String(data.key), repondre);
+      });
+    }).catch(function () { repondre({ state: "error" }); });
+  }
+
   window.addEventListener("message", function (event) {
     if (!ENGINE_ORIGIN_RE.test(event.origin)) return;
     var data = event.data || {};
@@ -616,6 +732,11 @@
         document.documentElement.dataset.shellLoadMs = String(Math.round(performance.now() - state.startedAt));
         syncVisibility();
         requestWealth(state);
+        return;
+      }
+      if (data.type === prefix + "_PUSH") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        traiterPush(key, state, data);
         return;
       }
       if (data.type === prefix + "_WEALTH") {
@@ -664,6 +785,16 @@
     return t.slice(0, i) + '<small class="rv-unit"> ' + t.slice(i + 1) + "</small>";
   }
 
+  function montantAdmis(key, s) {
+    if (!s || s.ok !== true || s.amountXOF == null || !isFinite(Number(s.amountXOF))) return false;
+    if (key !== "invest") return s.state !== "UNAVAILABLE" && s.state !== "EMPTY" && s.state !== "PRIVACY";
+    var jour = /^\d{4}-\d{2}-\d{2}$/;
+    return s.scope === "ONE_PORTFOLIO" && s.state === "READY" && typeof s.portfolioName === "string" && s.portfolioName.trim() !== "" &&
+      jour.test(s.asOf) && (!s.oldestDate || jour.test(s.oldestDate));
+  }
+
+  function jourCourt(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+
   var HERO_LABELS = { invest: "Valeur de ton portefeuille", money: "Soldes de tes comptes", estate: "Estimation de tes biens" };
   function refreshHero() {
     if (!homeEl) return;
@@ -674,8 +805,7 @@
       var s = wealth[u.key];
       if (!s || s.ok !== true) return;
       if (s.state === "PRIVACY") { masque = true; return; }
-      if (!pick && s.state !== "UNAVAILABLE" && s.state !== "EMPTY" && s.amountXOF != null &&
-          isFinite(Number(s.amountXOF))) pick = { u: u, s: s };
+      if (!pick && montantAdmis(u.key, s)) pick = { u: u, s: s };
     });
     Array.prototype.forEach.call(homeEl.querySelectorAll(".home-row.in-hero"), function (r) { r.classList.remove("in-hero"); });
     if (!pick || masque) { fig.hidden = true; return; }
@@ -754,10 +884,25 @@
       return;
     }
 
+    if (key === "invest" && etat === "NO_SELECTION") {
+      row.classList.add("has-value");
+      valueEl.className = "r-value is-empty";
+      valueEl.textContent = "";
+      if (noteEl) noteEl.textContent = "Choisis un portefeuille dans Invest";
+      return;
+    }
+
     if (etat === "EMPTY" || snapshot.amountXOF == null) {
       row.classList.add("has-value");
       valueEl.className = "r-value is-empty";
       valueEl.textContent = "Non renseigné";
+      restoreNote(noteEl, u);
+      return;
+    }
+
+    if (!montantAdmis(key, snapshot)) {
+      row.classList.remove("has-value");
+      valueEl.textContent = "";
       restoreNote(noteEl, u);
       return;
     }
@@ -773,8 +918,12 @@
   function wealthNote(key, snapshot, partiel) {
     var quand = wealthFreshness(snapshot.asOf);
     if (key === "invest") {
-      if (partiel) return "Valorisation partielle · " + snapshot.pricedPositionCount + "/" + snapshot.positionCount + " titres cotés";
-      return "Clôture BRVM" + (quand ? " · " + quand : "");
+      var note = snapshot.portfolioName + " · Clôture BRVM · séance du " + jourCourt(snapshot.asOf);
+      var anciens = Number(snapshot.olderCount || 0);
+      if (anciens > 0) note += " · " + anciens + " cours plus ancien" + (anciens > 1 ? "s" : "") +
+        (snapshot.oldestDate ? " (depuis le " + jourCourt(snapshot.oldestDate) + ")" : "");
+      if (partiel) note += " · " + snapshot.pricedPositionCount + "/" + snapshot.positionCount + " titres cotés";
+      return note;
     }
     if (key === "money") {
       var base = "Soldes saisis" + (quand ? " · dernier mouvement " + quand : "");
