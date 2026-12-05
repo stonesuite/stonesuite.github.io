@@ -9,6 +9,9 @@ window.STONE_PWA_UNIVERSES = [
     "accent": "#c9a567",
     "url": "https://script.google.com/macros/s/AKfycbzDRyB_5J65k1xOF9M_OuCUBNoIhCyRsClauSxfoiZliD4LLjcXKJZj09Tzk5erdOBESA/exec",
     "msgPrefix": "STONE_STARTER_PWA",
+    "query": {
+      "ui": "next"
+    },
     "enabled": true,
     "preview": {
       "shot": "/guides/capture-invest.png",

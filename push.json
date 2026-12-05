@@ -1,0 +1,10 @@
+{
+  "univers": "invest",
+  "titre": "STONE Invest",
+  "texte": "Du nouveau dans STONE Invest. Ouvre l’application pour le voir.",
+  "demandeTitre": "Notifications sur ce téléphone",
+  "demandeTexte": "STONE pourra te prévenir ici, même application fermée. La notification ne contient aucun montant. Tu peux la couper à tout moment.",
+  "activer": "Activer les notifications",
+  "annuler": "Pas maintenant",
+  "refusTexte": "Les notifications sont bloquées pour ce site dans les réglages du téléphone."
+}
