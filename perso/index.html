@@ -337,6 +337,9 @@
   var FRAME_READY_TIMEOUT_MS = 150000;
   var FRAME_WAIT_HINT_MS = 20000;
   var FRAME_WAIT_HINT = "Premier démarrage : jusqu’à deux minutes, ensuite c’est beaucoup plus rapide. Si Google te demande une autorisation, c’est normal la première fois sur cet appareil : accepte-la pour continuer.";
+  var INTRO_KEY = "STONE_PWA_INTRO_GOOGLE::" + String(window.STONE_PWA_INSTANCE || "default");
+  function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
+  function introRemember() { try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {} }
   var ENGINE_ORIGIN_RE = /^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/i;
   var ENGINE_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/;
 
@@ -448,6 +451,15 @@
         '<button class="primary-button" type="button" data-authorize="' + u.key + '">Autoriser dans le navigateur</button>' +
         '<div style="height:10px"></div>' +
         '<button class="quiet-button" type="button" data-retry="' + u.key + '">Réessayer ici</button></section>';
+    } else if (kind === "intro") {
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<p class="eyebrow">Avant de commencer</p>' +
+        "<h1>Avant d’ouvrir STONE " + u.label + "</h1>" +
+        "<p>Google va t’afficher un écran d’avertissement. C’est normal : STONE est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
+        '<p class="warn-hint"><b>Ce que STONE demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « STONE Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
+        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à STONE ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
+        '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir STONE ' + u.label + "</button></section>";
     } else if (kind === "disabled") {
       var apercu = u.preview || {};
       var puces = (apercu.points || []).map(function (point) {
@@ -486,7 +498,7 @@
     return el;
   }
 
-  var PANELS = ["loadingPanel", "errorPanel", "disabledPanel", "offlinePanel"];
+  var PANELS = ["loadingPanel", "errorPanel", "disabledPanel", "offlinePanel", "introPanel"];
   function setPanelVisible(state, kind) {
     PANELS.forEach(function (name) {
       if (state[name]) state[name].classList.toggle("is-visible", name === kind);
@@ -508,7 +520,9 @@
       loadingPanel: panel(u, "loading"),
       errorPanel: panel(u, "error"),
       disabledPanel: null,
-      offlinePanel: null
+      offlinePanel: null,
+      introPanel: null,
+      intro: false
     };
     frames[u.key] = state;
     startFrame(state);
@@ -521,6 +535,14 @@
     if (state.hintId) { clearTimeout(state.hintId); state.hintId = null; }
     if (state.iframe) { stage.removeChild(state.iframe); state.iframe = null; }
     state.loaded = false;
+    if (u.key === "invest" && !introSeen()) {
+      if (!state.introPanel) state.introPanel = panel(u, "intro");
+      state.intro = true;
+      setPanelVisible(state, "introPanel");
+      syncVisibility();
+      return;
+    }
+    state.intro = false;
     if (navigator.onLine === false) {
       state.offline = true;
       if (!state.offlinePanel) state.offlinePanel = panel(u, "offline");
@@ -758,6 +780,7 @@
       });
       if (isActive && !state.loaded) {
         if (state.disabledPanel) setPanelVisible(state, "disabledPanel");
+        else if (state.intro && state.introPanel) setPanelVisible(state, "introPanel");
         else if (state.offline && state.offlinePanel) setPanelVisible(state, "offlinePanel");
         else if (state.errorPanel && state.errorPanel.dataset.shown === "1") setPanelVisible(state, "errorPanel");
         else if (state.loadingPanel) setPanelVisible(state, "loadingPanel");
@@ -1280,6 +1303,8 @@
       }
       return;
     }
+    var introOk = event.target.closest && event.target.closest("[data-intro-ok]");
+    if (introOk) { introRemember(); var si = frames[introOk.dataset.introOk]; if (si) { si.intro = false; startFrame(si); } return; }
     var retry = event.target.closest && event.target.closest("[data-retry]");
     if (!retry) return;
     if (retry.dataset.retry === "__reload__") { window.location.reload(); return; }
