@@ -1355,7 +1355,7 @@
   function syncOnline() {
     var online = navigator.onLine;
     pill.classList.toggle("is-online", online);
-    pillLabel.textContent = online ? "Connecté" : "Hors connexion";
+    pillLabel.textContent = online ? "En ligne" : "Hors connexion";
   }
   window.addEventListener("online", syncOnline);
   window.addEventListener("offline", syncOnline);
@@ -1403,13 +1403,41 @@
   var updateNotice = document.getElementById("updateNotice");
   var updateButton = document.getElementById("updateButton");
   var waitingWorker = null;
-  function offerUpdate(worker) { waitingWorker = worker; updateNotice.hidden = false; }
+  var MAJ_CLE = "stone-maj-auto";
+  var MAJ_FENETRE_MS = 120000;
+  var MAJ_SECOURS_MS = 15000;
+  var aInteragi = false;
+  var majDemandeeParBouton = false;
+  ["pointerdown", "keydown", "touchstart", "input"].forEach(function (nom) {
+    document.addEventListener(nom, function () { aInteragi = true; }, { capture: true, passive: true });
+  });
+  function majDejaTentee() {
+    try {
+      var t = Number(window.sessionStorage.getItem(MAJ_CLE) || 0);
+      return t > 0 && Date.now() - t < MAJ_FENETRE_MS;
+    } catch (e) { return true; }
+  }
+  function noterMaj() { try { window.sessionStorage.setItem(MAJ_CLE, String(Date.now())); } catch (e) {  } }
+  function afficherSecours() { updateNotice.hidden = false; }
+  function appliquerMaj() {
+    if (!waitingWorker) return;
+    if (majDejaTentee()) { afficherSecours(); return; }
+    noterMaj();
+    waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    window.setTimeout(function () { if (!rechargeEnCours) afficherSecours(); }, MAJ_SECOURS_MS);
+  }
+  function offerUpdate(worker) {
+    waitingWorker = worker;
+    if (!aInteragi || document.hidden) appliquerMaj();
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden && waitingWorker) appliquerMaj(); });
   updateButton.addEventListener("click", function () {
+    majDemandeeParBouton = true;
     if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
   });
+  var rechargeEnCours = false;
   if ("serviceWorker" in navigator) {
     var avaitControleur = !!navigator.serviceWorker.controller;
-    var rechargeEnCours = false;
     navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (registration) {
       if (registration.waiting) offerUpdate(registration.waiting);
       registration.addEventListener("updatefound", function () {
@@ -1421,6 +1449,7 @@
       });
       navigator.serviceWorker.addEventListener("controllerchange", function () {
         if (!avaitControleur || rechargeEnCours) return;
+        if (aInteragi && !document.hidden && !majDemandeeParBouton) return;
         rechargeEnCours = true;
         window.location.reload();
       });
