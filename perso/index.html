@@ -360,6 +360,17 @@
     return ENGINE_URL_RE.test(url) ? url : "";
   }
 
+  var OWNER_KEYS_KEY = "STONE_PWA_OWNER_KEYS::" + INSTANCE;
+  function readOwnerKeys() {
+    try { return JSON.parse(localStorage.getItem(OWNER_KEYS_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function ownerKeyFor(u) {
+    if (!u || u.ownerKey !== true) return "";
+    var k = String(readOwnerKeys()[u.key] || "").trim();
+    return /^[\x21-\x7e]{8,200}$/.test(k) ? k : "";
+  }
+
   var UNIVERSES = Array.isArray(window.STONE_PWA_UNIVERSES) ? window.STONE_PWA_UNIVERSES : [];
 
   function settingsVisible(search, overrides, universes) {
@@ -409,6 +420,8 @@
     url.searchParams.set("pwa", "1");
     url.searchParams.set("pwa_origin", window.location.origin);
     url.searchParams.set("pwa_nonce", nonce);
+    var cleProprietaire = ownerKeyFor(u);
+    if (cleProprietaire) url.searchParams.set("key", cleProprietaire);
     return url.toString();
   }
 
@@ -1336,6 +1349,34 @@
       field.appendChild(label);
       field.appendChild(input);
       settingsFields.appendChild(field);
+      if (u.ownerKey === true) {
+        var dejaCle = !!ownerKeyFor(u);
+        var keyField = document.createElement("div");
+        keyField.className = "settings-field";
+        var keyLabel = document.createElement("label");
+        keyLabel.textContent = "Clé propriétaire " + u.label + (dejaCle ? " (enregistrée sur cet appareil)" : " (à coller une fois)");
+        keyLabel.htmlFor = "setting-key-" + u.key;
+        var keyInput = document.createElement("input");
+        keyInput.type = "password";
+        keyInput.id = "setting-key-" + u.key;
+        keyInput.dataset.ownerKey = u.key;
+        keyInput.placeholder = dejaCle ? "Laisser vide pour la garder" : "Ta clé privée";
+        keyInput.value = "";
+        keyInput.setAttribute("autocomplete", "off");
+        keyInput.setAttribute("spellcheck", "false");
+        keyField.appendChild(keyLabel);
+        keyField.appendChild(keyInput);
+        if (dejaCle) {
+          var forget = document.createElement("label");
+          var forgetBox = document.createElement("input");
+          forgetBox.type = "checkbox";
+          forgetBox.dataset.forgetKey = u.key;
+          forget.appendChild(forgetBox);
+          forget.appendChild(document.createTextNode(" Oublier la clé sur cet appareil"));
+          keyField.appendChild(forget);
+        }
+        settingsFields.appendChild(keyField);
+      }
     });
     settingsSheet.classList.add("is-open");
     sheetBackdrop.classList.add("is-open");
@@ -1372,6 +1413,16 @@
       }
     });
     try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(overrides)); } catch (e) {}
+    var keys = readOwnerKeys();
+    Array.prototype.forEach.call(settingsFields.querySelectorAll("input[data-owner-key]"), function (input) {
+      var cle = String(input.value || "").trim();
+      input.value = "";
+      if (/^[\x21-\x7e]{8,200}$/.test(cle)) keys[input.dataset.ownerKey] = cle;
+    });
+    Array.prototype.forEach.call(settingsFields.querySelectorAll("input[data-forget-key]"), function (box) {
+      if (box.checked) delete keys[box.dataset.forgetKey];
+    });
+    try { localStorage.setItem(OWNER_KEYS_KEY, JSON.stringify(keys)); } catch (e) {}
     closeSettings();
     remountAll();
   });

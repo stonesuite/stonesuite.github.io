@@ -8,6 +8,7 @@ window.STONE_PWA_UNIVERSES = [
     accent: "#1fc7a5",
     url: "",
     msgPrefix: "STONE_LEDGE_PWA",
+    ownerKey: true,
     enabled: true
   },
   {
