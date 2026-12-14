@@ -12,7 +12,7 @@
 <meta name="description" content="Ton argent, tes placements, tes biens. Trois applications dans une seule, installables depuis le navigateur.">
 <meta property="og:title" content="Installer STONE">
 <meta property="og:description" content="Ton argent, tes placements, tes biens. Rien à télécharger sur un store.">
-<meta property="og:image" content="https://stonesuite.github.io/guides/qr-stone.png">
+<meta property="og:image" content="https://stoneinvest.ci/guides/qr-stone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap"
@@ -166,7 +166,7 @@ main>*:nth-child(7){animation-delay:.50s}
       <span id="ctaTexte">Installer STONE</span>
     </button>
     <p class="note" id="ctaNote">Aucun store, aucun compte à créer. Ton compte Google suffit.</p>
-    <a class="quiet" href="https://stonesuite.github.io/">Ouvrir sans installer</a>
+    <a class="quiet" href="https://stoneinvest.ci/">Ouvrir sans installer</a>
   </div>
 
   <div class="pas" id="pasIphone">
@@ -219,7 +219,7 @@ main>*:nth-child(7){animation-delay:.50s}
   if (dejaInstallee) {
     texte.textContent = "Ouvrir STONE";
     note.textContent = "STONE est déjà installée sur cet appareil.";
-    bouton.addEventListener("click", function () { location.href = "https://stonesuite.github.io/"; });
+    bouton.addEventListener("click", function () { location.href = "https://stoneinvest.ci/"; });
     return;
   }
 
@@ -253,7 +253,7 @@ main>*:nth-child(7){animation-delay:.50s}
       return;
     }
     if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    location.href = "https://stonesuite.github.io/";
+    location.href = "https://stoneinvest.ci/";
   });
 })();
 </script>
