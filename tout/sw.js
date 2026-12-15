@@ -71,11 +71,16 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const univers = String(event.notification.data?.univers || '').replace(/[^a-z]/g, '');
-  const cible = SHELL_SCOPE + (univers ? '?u=' + univers : '');
+  const cible = SHELL_SCOPE + '?' + (univers ? 'u=' + univers + '&' : '') + 'go=notifs';
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((fenetres) => {
     const ouverte = fenetres.find((f) => new URL(f.url).href.split('?')[0].replace(/index\.html$/, '') === SHELL_SCOPE);
-    return ouverte ? ouverte.focus() : self.clients.openWindow(cible);
-  }));
+    if (!ouverte) return self.clients.openWindow(cible);
+    const devant = typeof ouverte.focus === 'function' ? Promise.resolve(ouverte.focus()).catch(() => ouverte) : Promise.resolve(ouverte);
+    return devant.then((f) => {
+      const fenetre = f && typeof f.postMessage === 'function' ? f : ouverte;
+      if (typeof fenetre.postMessage === 'function') fenetre.postMessage({ type: 'STONE_OUVRIR', go: 'notifs' });
+    });
+  }).catch(() => self.clients.openWindow(cible)));
 });
 
 self.addEventListener('fetch', (event) => {
