@@ -24,3 +24,35 @@ window.STONE_PWA_UNIVERSES = [
     }
   }
 ];
+
+(function (w) {
+  "use strict";
+  var loc = w.location;
+  if (!loc || !w.document || !w.document.documentElement) return;
+  if (loc.pathname !== "/" && loc.pathname !== "/index.html") return;
+  if (w.navigator && w.navigator.onLine === false) return;
+  var GARDE = "STONE_PWA_RACINE_VERS_INVEST";
+  try {
+    var dernier = Number(w.sessionStorage.getItem(GARDE) || 0);
+    if (dernier && Date.now() - dernier < 10000) return;
+    w.sessionStorage.setItem(GARDE, String(Date.now()));
+  } catch (e) {  }
+  try {
+    var ls = w.localStorage;
+    if (ls.getItem("STONE_PWA_MIGRATION_RACINE") !== "1") {
+      var cles = [];
+      for (var i = 0; i < ls.length; i++) cles.push(ls.key(i));
+      cles.forEach(function (cle) {
+        if (!/^STONE_PWA_[A-Z_]+::racine$/.test(cle)) return;
+        var cible = cle.replace(/::racine$/, "::invest");
+        if (ls.getItem(cible) === null) ls.setItem(cible, ls.getItem(cle));
+      });
+      ls.setItem("STONE_PWA_MIGRATION_RACINE", "1");
+    }
+  } catch (e) {  }
+  var cible = "/invest/" + loc.search + loc.hash;
+  w.STONE_PWA_REDIRECTION = true;
+  w.document.documentElement.style.visibility = "hidden";
+  loc.replace(cible);
+  w.setTimeout(function () { loc.assign(cible); }, 5000);
+})(window);

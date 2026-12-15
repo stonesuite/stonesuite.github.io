@@ -166,7 +166,7 @@ main>*:nth-child(7){animation-delay:.50s}
       <span id="ctaTexte">Installer STONE</span>
     </button>
     <p class="note" id="ctaNote">Aucun store, aucun compte à créer. Ton compte Google suffit.</p>
-    <a class="quiet" href="https://stoneinvest.ci/">Ouvrir sans installer</a>
+    <a class="quiet" href="https://stoneinvest.ci/invest/">Ouvrir sans installer</a>
   </div>
 
   <div class="pas" id="pasIphone">
@@ -219,7 +219,7 @@ main>*:nth-child(7){animation-delay:.50s}
   if (dejaInstallee) {
     texte.textContent = "Ouvrir STONE";
     note.textContent = "STONE est déjà installée sur cet appareil.";
-    bouton.addEventListener("click", function () { location.href = "https://stoneinvest.ci/"; });
+    bouton.addEventListener("click", function () { location.href = "https://stoneinvest.ci/invest/"; });
     return;
   }
 
@@ -253,7 +253,7 @@ main>*:nth-child(7){animation-delay:.50s}
       return;
     }
     if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    location.href = "https://stoneinvest.ci/";
+    location.href = "https://stoneinvest.ci/invest/";
   });
 })();
 </script>
