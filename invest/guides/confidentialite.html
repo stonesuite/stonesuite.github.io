@@ -78,6 +78,8 @@ table.scopes td.app{color:var(--ink);font-weight:700;font-family:Sora,system-ui,
 table.scopes td:last-child,table.scopes th:last-child{width:44%}
 .contact{margin-top:18px;border:1px dashed var(--line);border-radius:14px;padding:18px 20px;background:var(--paper2)}
 .contact .tag{font-family:Sora,system-ui,sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--neg)}
+/* Bloc renseigne : trait plein, plus l'encadre en pointilles d'une mention
+   manquante. */
 .contact.is-set{border-style:solid}
 .contact .who{margin:0;font-family:Sora,system-ui,sans-serif;font-size:17px;font-weight:700;letter-spacing:.01em}
 .contact .what{margin:4px 0 0;color:var(--ink2);font-size:14px}
@@ -95,7 +97,7 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
   <header class="hero">
     <p class="eyebrow">Confidentialité · Invest</p>
     <h1>Tes placements restent chez toi.</h1>
-    <p class="updated">Dernière mise à jour : 21 septembre 2026. Cette page décrit STONE Invest seulement. Chaque phrase a été relue contre le code de l'application.</p>
+    <p class="updated">Dernière mise à jour : 21 septembre 2026. Cette page décrit STONE Invest seulement. Chaque phrase a été relue contre le code de l'application. Les sections « Notifications » et « Mesure d'usage » ont été mises à jour le 15 décembre 2026.</p>
   </header>
 
   <main>
@@ -199,18 +201,42 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
     <section id="notifications">
       <h2>Notifications sur le téléphone</h2>
       <p>Les notifications sont facultatives : elles ne partent que si tu les actives sur un appareil.</p>
-    
+
+      <h3>Ce que tu peux recevoir, et ton choix</h3>
+      <p>Trois sortes de notifications existent. Dans chacune, la notification est vide : elle te dit seulement d'ouvrir l'application, où se lit le détail.</p>
+      <ul class="plain">
+        <li><strong>Une annonce importante de STONE :</strong> quand le propriétaire publie une annonce et choisit de prévenir aussi sur les téléphones, tous les appareils où les notifications sont actives la reçoivent.</li>
+        <li><strong>Les nouvelles vidéos et annonces :</strong> seulement sur un appareil où tu as coché « Me prévenir des nouvelles vidéos et annonces ». Tu peux décocher quand tu veux.</li>
+        <li><strong>Le résumé du soir des publications des sociétés :</strong> seulement sur un appareil où tu as coché « Me prévenir des publications des sociétés ». Il regroupe les documents, les dividendes et les fractionnements publiés par les sociétés cotées. Il part au plus une fois par jour, et seulement s'il y a du nouveau.</li>
+      </ul>
+      <p>Chaque case ne concerne que l'appareil sur lequel tu la touches. Les envois aux membres restent éteints tant que le propriétaire ne les allume pas.</p>
+
+      <h3>La cloche dans l'application</h3>
+      <p>L'application a aussi une cloche. Elle liste les messages du propriétaire (annonces, vidéos, défis), les publications des sociétés cotées (documents, dividendes, fractionnements) et tes alertes de cours, et tu choisis ce que tu veux y voir. Ce que tu as lu et tes choix sont rangés dans les réglages de ton compte Google pour l'application, pour toi seul, avec les 200 derniers repères de lecture au plus. Pour trouver ce qui te concerne, l'application envoie les codes de tes titres : ils servent à la lecture, puis sont oubliés, et la liste de tes titres n'est pas gardée. Aucun texte libre d'un membre n'y est publié.</p>
+
       <h3>Ce qui est gardé, et où</h3>
-      <p>Si tu actives les notifications, l'application garde, dans les réglages privés de STONE Invest, l'adresse d'abonnement de ton appareil que te remet ton navigateur, pour trois appareils au plus. Cette adresse est rangée sous une empreinte technique de ton espace, jamais sous ton adresse e-mail.</p>
-    
+      <p>Si tu actives les notifications, l'application garde, dans les réglages privés de STONE Invest, l'adresse d'abonnement de ton appareil que te remet ton navigateur, pour trois appareils au plus. Cette adresse est rangée sous une empreinte technique de ton espace, jamais sous ton adresse e-mail. Sont gardés avec elle la date de l'abonnement et tes deux choix (vidéos et annonces, résumé du soir).</p>
+
       <h3>Ce qui est envoyé</h3>
       <p>Le message envoyé est vide : il ne contient ni texte ni montant. Le texte que tu vois est publié avec l'application installée sur ton appareil. Les alertes de cours par e-mail ne passent pas par les notifications du téléphone.</p>
-    
+
       <h3>Qui voit quoi</h3>
       <p>L'administrateur de STONE Invest peut voir ces adresses d'abonnement, sans pouvoir en lire un texte ou un montant. Le service de notification de ton navigateur (Google, Mozilla, Apple ou Microsoft selon ton appareil) reçoit un signal vide à destination de ton appareil.</p>
-    
+
       <h3>Comment effacer</h3>
-      <p>Touche « Couper sur cet appareil » dans les notifications de l'application : l'adresse d'abonnement de cet appareil est effacée. Quand tu supprimes ton espace dans l'application, l'abonnement de tes appareils est effacé aussi. Une adresse que le service de notification refuse est aussi retirée automatiquement.</p>
+      <p>Touche « Couper sur cet appareil » dans les notifications de l'application : l'adresse d'abonnement de cet appareil est effacée. Quand tu supprimes ton espace dans l'application, l'abonnement de tes appareils est effacé aussi, ainsi que ta cloche (repères de lecture et choix). Une adresse que le service de notification refuse est aussi retirée automatiquement.</p>
+    </section>
+
+    <section id="mesure-usage">
+      <h2>Mesure d'usage, sobre et sans nom</h2>
+      <p>STONE peut compter, de façon sobre, comment l'application est utilisée. Cette mesure est <strong>éteinte par défaut</strong> : elle ne fonctionne que si le propriétaire de STONE l'allume. Quand elle est allumée :</p>
+      <ul class="plain">
+        <li><strong>Ce qui est compté :</strong> combien de membres différents sont venus chaque jour, combien ont ouvert l'application installée sur leur téléphone, combien l'ont installée, et quels grands écrans ont été ouverts (Portefeuille, Marché, À suivre, Analyse, Moi). Sont comptés aussi, pour l'annonce et la carte des alertes par e-mail : leur vue, la fermeture de l'annonce, et la case cochée ou décochée.</li>
+        <li><strong>Ce qui n'est jamais compté :</strong> un montant, un titre que tu détiens, un nom, une adresse e-mail, un texte que tu saisis, une durée d'utilisation, ton appareil ou ton adresse IP.</li>
+        <li><strong>Comment :</strong> chaque évènement est noté sous une petite empreinte de 8 caractères, calculée à partir d'une preuve de ton compte qui n'est jamais ton adresse e-mail. Elle est illisible : elle ne contient ni ton nom ni ton adresse. Les empreintes d'ouverture (de l'application, et de l'application installée) restent les mêmes d'un jour à l'autre : c'est ce qui permet de compter combien de membres reviennent sur 7 et 14 jours, sans savoir qui. Celle de tout autre évènement change chaque jour et pour chaque évènement : on ne peut pas relier un écran à un membre, ni un jour à l'autre.</li>
+        <li><strong>Où et combien de temps :</strong> les empreintes sont rangées dans les réglages privés du projet STONE Invest, et gardées 14 jours, puis effacées automatiquement, même si la mesure a été éteinte entre-temps. Quand tu supprimes ton espace, STONE retire aussi tes empreintes ; si ce retrait échoue, elles disparaissent d'elles-mêmes au bout de 14 jours.</li>
+        <li><strong>Qui voit quoi :</strong> le propriétaire voit seulement des totaux, jamais une empreinte ni un nom, et il n'est jamais compté lui-même. Les visiteurs sans compte ne sont comptés nulle part. Aucun service de mesure extérieur n'est utilisé : rien n'est envoyé à un tiers pour cela.</li>
+      </ul>
     </section>
 
     <section>
@@ -227,7 +253,7 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
       <h2>Ce que STONE ne fait pas</h2>
       <ul class="plain">
         <li>Aucune publicité, aucun tiers publicitaire, aucun revendeur de données.</li>
-        <li>Aucun cookie de suivi, aucun traceur et aucune mesure d'audience de la part de STONE (voir plus haut pour les polices et l'hébergement).</li>
+        <li>Aucun cookie de suivi, aucun traceur et aucun service de mesure d'audience extérieur. La seule mesure possible est la mesure d'usage sobre et sans nom décrite plus haut, éteinte tant que le propriétaire ne l'allume pas (voir plus haut pour les polices et l'hébergement).</li>
         <li>Aucun conseil en investissement : les écrans affichent des faits (cours, historique, calculs) et quelques repères de lecture, comme « À observer », qui ne sont pas des conseils. Décide toujours par toi-même.</li>
         <li>Aucun mouvement d'argent : STONE ne déplace jamais de fonds et ne se connecte à aucun compte bancaire ou de titres.</li>
         <li>Les cours affichés sont des cotations de la BRVM relayées par un fournisseur de données de marché ; ils peuvent avoir du retard et n'ont pas de valeur contractuelle. L'écran indique la date de la dernière séance connue ; une valeur sans cours du jour est comptée à sa dernière clôture connue et signalée.</li>
@@ -238,6 +264,9 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
       <h2>Combien de temps</h2>
       <ul class="plain">
         <li>Ton classeur, sa feuille Audit et les feuilles de sauvegarde : tant que tu ne les supprimes pas.</li>
+        <li>Une adresse d'abonnement de notification : jusqu'à ce que tu coupes l'appareil, que tu supprimes ton espace, ou que le service de notification la refuse. Effacement automatique selon l'âge : aucun. Une adresse que le service de notification déclare disparue est retirée dès l'envoi suivant, et chaque membre garde trois appareils au plus (le plus récent remplace le plus ancien).</li>
+        <li>Les repères de lecture et les choix de ta cloche : les 200 derniers repères au plus, effacés quand tu supprimes ton espace. Effacement automatique selon l'âge : aucun, car cette liste ne grossit pas au-delà de ces 200 repères.</li>
+        <li>La mesure d'usage, quand elle est allumée : 14 jours, puis tout est effacé automatiquement.</li>
         <li>Une lecture assistée réaffichée : gardée en mémoire temporaire par Google 6 heures au plus, puis effacée seule.</li>
         <li>Le texte d'une lecture assistée : non conservé par défaut. Les instantanés chiffrés : les derniers de chaque portefeuille, effacés si tu refuses ou retires l'autorisation.</li>
         <li>Un relevé importé par photo ou PDF : lu, transcrit, montré en aperçu, puis oublié ; STONE n'en garde ni le fichier ni le texte une fois l'import terminé ou abandonné.</li>
