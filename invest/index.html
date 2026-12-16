@@ -150,33 +150,69 @@
       animation:stone-row .5s ease both;animation-delay:1.89s}
     .home-guides a:hover,.home-guides a:focus-visible{border-color:var(--gold);color:var(--gold)}
     .home-trust{margin-top:14px;color:var(--muted);font-size:10.5px;letter-spacing:.02em}
-    .vit-lead{max-width:330px;margin:12px auto 0;color:var(--text);font-size:19px;font-weight:700;line-height:1.35}
-    .home-v2 .home-row.is-cta{min-height:76px;border-color:var(--gold);
-      background:linear-gradient(120deg,rgba(201,165,103,.34),rgba(201,165,103,.08) 70%),var(--panel2);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.34)}
-    .home-v2 .home-row.is-cta .r-name{font-size:19px}
-    .home-v2 .home-row.is-cta .r-sub{white-space:normal}
-    .home-v2 .home-row.is-cta .r-go{color:var(--gold);font-size:20px;font-weight:800}
-    .home-v2 .home-row.is-cta .r-state{display:none}
-    .vit-points{display:grid;gap:8px;max-width:340px;margin:18px auto 0;padding:0;list-style:none;text-align:left}
-    .vit-points li{position:relative;padding-left:22px;color:var(--text);font-size:13.5px;line-height:1.45}
-    .vit-points li::before{content:"";position:absolute;left:3px;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-    .vit-marche{max-width:380px;margin:26px auto 0;text-align:left}
-    .vit-marche h2{margin:0 0 4px;color:var(--text);font-size:15px;font-weight:800}
-    .vit-tag{display:inline-block;margin-left:8px;padding:2px 9px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;vertical-align:2px}
-    .home-v2 .vit-marche p.vit-total{margin:8px 0 6px;color:var(--text);font-size:26px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
-    .home-v2 .vit-marche p.vit-gain{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.5}
+    .home-panel.is-vitrine.is-visible{display:flex;flex-direction:column;padding:0;
+      background:radial-gradient(90% 46% at 50% 30%,rgba(201,165,103,.13),transparent 70%),var(--bg)}
+    .vit{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+    .vit-accueil,.vit-demo{flex:1 0 auto;display:flex;flex-direction:column;width:100%;max-width:420px;margin:0 auto;
+      padding:28px 24px calc(16px + env(safe-area-inset-bottom,0px))}
+    .vit[data-vue="accueil"] .vit-demo,.vit[data-vue="demo"] .vit-accueil{display:none}
+    .vit-coeur{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 0 28px}
+    .home-panel.is-vitrine .mark{font-size:46px;width:84px;height:84px;display:grid;place-items:center;border-radius:24px;
+      border:1px solid rgba(201,165,103,.28);background:linear-gradient(160deg,rgba(201,165,103,.16),rgba(201,165,103,.03));
+      box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .home-panel.is-vitrine .eyebrow{margin-top:22px;font-size:11px;letter-spacing:.2em}
+    .home-panel.is-vitrine .vit-titre{max-width:320px;margin:12px auto 0;color:var(--text);font-size:27px;font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+    .home-panel.is-vitrine .vit-lead{max-width:300px;margin:12px auto 0;color:var(--muted);font-size:15px;line-height:1.45;text-wrap:balance}
+    .vit-actions{display:grid;gap:12px;width:100%;max-width:340px;margin:34px auto 0}
+    .vit-cta,.vit-compte{display:block;width:100%;min-height:54px;padding:0 18px;border-radius:16px;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
+    .vit-cta{border:1px solid var(--gold);background:var(--gold);color:#08090c;box-shadow:0 12px 28px rgba(201,165,103,.22)}
+    .vit-compte{border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
+    .vit-cta:hover,.vit-cta:focus-visible{filter:brightness(1.08)}
+    .vit-compte:hover,.vit-compte:focus-visible{background:rgba(201,165,103,.1)}
+    .vit-icone{display:block;width:88px;height:88px;margin:0 auto 18px;border-radius:22%;box-shadow:0 0 0 1px rgba(200,165,100,.28),0 10px 30px rgba(0,0,0,.45)}
+    .vit-apprendre{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin-top:4px;
+      color:var(--text);font-size:14px;font-weight:700;text-decoration:none}
+    .vit-apprendre:hover,.vit-apprendre:focus-visible{color:var(--gold)}
+    .vit-play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(201,165,103,.16);color:var(--gold);font-size:12px}
+    .vit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .vit-pied{text-align:center}
+    .home-v2 .vit-liens{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin:0}
+    .home-v2 .vit-liens a,.vit-installer{display:inline-block;min-height:32px;padding:7px 0;border:0;border-radius:0;background:none;
+      color:var(--muted);font:inherit;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;animation:none}
+    .home-v2 .vit-liens a:hover,.home-v2 .vit-liens a:focus-visible,.vit-installer:hover,.vit-installer:focus-visible{color:var(--gold)}
+    .vit-pied .home-trust{margin:4px 0 0;font-size:11px}
+    .vit-demo{padding-top:14px}
+    .vit-demo-barre{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+    .vit-retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 0;border:0;background:none;color:var(--gold);
+      font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+    .vit-retour span{font-size:24px;line-height:1}
+    .vit-tag{display:inline-block;padding:3px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .vit-marche{margin:18px 0 0;text-align:left}
+    .vit-marche h2{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+    .home-v2 .vit-marche p.vit-total{margin:6px 0 6px;color:var(--text);font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .home-v2 .vit-marche p.vit-gain{margin:0 0 18px;color:var(--muted);font-size:13px;line-height:1.55}
     .vit-gain b{color:var(--green)}
     .vit-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     .vit-table th{padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.04em;text-align:right}
     .vit-table th:first-child,.vit-table td:first-child{text-align:left;padding-left:0}
-    .vit-table td{padding:10px 4px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right;white-space:nowrap}
+    .vit-table th:last-child,.vit-table td:last-child{padding-right:0}
+    .vit-table td{padding:12px 4px;border-bottom:1px solid var(--line);font-size:13.5px;text-align:right;white-space:nowrap}
     .vit-table td:first-child{white-space:normal;font-weight:700}
     .vit-table .vit-hausse{color:var(--green)}
-    .vit-cta2{display:block;width:100%;max-width:380px;min-height:52px;margin:20px auto 0;padding:0 18px;border:1px solid var(--gold);
-      border-radius:16px;background:var(--gold);color:#08090c;font:inherit;font-size:16px;font-weight:800;cursor:pointer}
-    .vit-cta2:hover,.vit-cta2:focus-visible{filter:brightness(1.08)}
-    .home-v2 .vit-guides{margin-top:22px}
+    .home-v2 .vit-marche p.vit-note{margin:12px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+    .vit-actions-demo{margin-top:auto;padding-top:28px;text-align:center}
+    .home-panel.is-vitrine .vit-google{margin:-4px 0 0;color:var(--muted);font-size:12px}
+    @media(max-width:350px){.vit-accueil,.vit-demo{padding-left:18px;padding-right:18px}.home-panel.is-vitrine .vit-titre{font-size:24px}
+      .vit-table th,.vit-table td{padding-left:2px;padding-right:2px}.vit-table td{font-size:12.5px}.vit-table th{font-size:9.5px;letter-spacing:0}}
+    @media(min-width:900px){.home-panel.is-vitrine .vit-titre{max-width:440px;font-size:34px}.home-panel.is-vitrine .vit-lead{max-width:400px;font-size:16px}.vit-accueil,.vit-demo{max-width:460px}}
+    @keyframes vit-monte{from{opacity:0;transform:translateY(12px)}}
+    .vit-coeur>*,.vit-demo>*{animation:vit-monte .5s cubic-bezier(.22,1,.36,1)}
+    .vit-coeur .eyebrow,.vit-coeur .vit-titre{animation-delay:.06s}
+    .vit-coeur .vit-lead{animation-delay:.12s}
+    .vit-coeur .vit-actions{animation-delay:.18s}
+    @media(prefers-reduced-motion:reduce){.vit-coeur>*,.vit-demo>*{animation:none}}
+    .shell:has(.home-panel.is-vitrine.is-visible) .connection-pill.is-online,
+    .shell:has(.home-panel.is-vitrine.is-visible) #installButton{display:none}
     .tour-spot{position:fixed;z-index:60;border-radius:16px;border:2px solid var(--gold);
       box-shadow:0 0 0 9999px rgba(4,6,11,.74),0 0 26px rgba(201,165,103,.35);
       pointer-events:none;transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}
@@ -1060,30 +1096,65 @@
 
   function vitTexte(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var VIT_EXEMPLE = [["Société A", "560 000", "+12,00 %", "30 000"], ["Société B", "420 000", "+5,00 %", "24 000"], ["Société C", "270 000", "+20,00 %", "9 000"]];
+  function vitApprendre(u) {
+    var a = u.preview.apprendre || {};
+    var externe = /^https:\/\//.test(String(a.url || ""));
+    var lien = externe ? a.url : "guides/" + u.key + ".html";
+    return '<a class="vit-apprendre" href="' + vitTexte(lien) + '"' + (externe ? ' target="_blank" rel="noopener"' : "") + ">" +
+      '<span class="vit-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+      "<span>" + vitTexte(a.label || "Apprendre la Bourse") + "</span>" +
+      (externe ? '<span class="vit-sr"> (nouvel onglet)</span>' : "") + "</a>";
+  }
   function soloVitrine(u) {
-    var porte = homeRow(u, true).replace('class="home-row"', 'class="home-row is-cta"')
-      .replace('<span class="r-name">' + u.label + "</span>", '<span class="r-name">Commencer</span>')
-      .replace("<span class=\"r-sub\">" + u.tagline + "</span>", '<span class="r-sub">Connexion avec ton compte Google</span>');
-    var points = (u.preview.points || []).map(function (p) { return "<li>" + vitTexte(p) + "</li>"; }).join("");
     var lignes = VIT_EXEMPLE.map(function (x) {
       return "<tr><td>" + x[0] + "</td><td>" + x[1] + '</td><td class="vit-hausse">' + x[2] + "</td><td>" + x[3] + "</td></tr>";
     }).join("");
-    return '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
-      '<p class="eyebrow">La suite STONE</p>' +
-      "<h1>STONE " + u.label + "</h1>" +
-      '<p class="vit-lead">' + vitTexte(u.preview.lead) + "</p>" +
-      '<div class="home-rows">' + porte + "</div>" +
-      '<ul class="vit-points">' + points + "</ul>" +
-      '<div class="vit-marche"><h2>Ton portefeuille<span class="vit-tag">Exemple</span></h2>' +
-      '<p class="vit-total">1 250 000 FCFA</p>' +
-      '<p class="vit-gain"><b>+125 000 FCFA (+11,11 %)</b> depuis tes achats<br>Dividendes reçus : 63 000 FCFA</p>' +
-      '<table class="vit-table"><thead><tr><th scope="col">Ligne</th><th scope="col">Valeur</th><th scope="col">Évolution</th><th scope="col">Dividendes</th></tr></thead><tbody>' + lignes + "</tbody></table></div>" +
-      '<button class="vit-cta2" type="button" data-go="' + u.key + '">Commencer avec ' + u.label + "</button>" +
-      '<p class="home-guides vit-guides"><a href="guides/' + u.key + '.html">Le guide ' + u.label + "</a> " +
-      '<a href="guides/confidentialite.html">Confidentialité</a> ' +
-      '<a href="guides/conditions-' + u.key + '.html">Conditions</a></p>' +
-      '<p class="home-trust">Tes chiffres restent dans ton espace privé. STONE ne les conserve jamais.</p>' +
-      "</section>";
+    var pied = '<footer class="vit-pied">' +
+      '<p class="home-guides vit-liens"><a href="guides/' + u.key + '.html">Guide</a>' +
+      '<a href="guides/confidentialite.html">Confidentialité</a>' +
+      '<a href="guides/conditions-' + u.key + '.html">Conditions</a>' +
+      '<button class="vit-installer" type="button" data-vit-install hidden>Installer</button></p>' +
+      '<p class="home-trust">Tes chiffres restent dans ton espace privé. STONE ne les conserve jamais.</p></footer>';
+    return '<section class="vit" data-vue="accueil">' +
+      '<div class="vit-accueil">' +
+        '<div class="vit-coeur">' +
+          '<img class="vit-icone" src="icons/stone-192.png" width="88" height="88" alt="" aria-hidden="true">' +
+          '<p class="eyebrow">STONE ' + u.label + "</p>" +
+          '<h1 class="vit-titre">' + vitTexte(u.preview.titre || u.preview.lead) + "</h1>" +
+          (u.preview.titre ? '<p class="vit-lead">' + vitTexte(u.preview.lead) + "</p>" : "") +
+          '<div class="vit-actions">' +
+            '<button class="vit-cta" type="button" data-demo-open>Découvrir sans compte</button>' +
+            '<button class="vit-compte" type="button" data-go="' + u.key + '">J’ai déjà un compte</button>' +
+            vitApprendre(u) +
+          "</div>" +
+        "</div>" + pied +
+      "</div>" +
+      '<div class="vit-demo" role="region" aria-label="Portefeuille d’exemple">' +
+        '<div class="vit-demo-barre"><button class="vit-retour" type="button" data-demo-close>' +
+          '<span aria-hidden="true">‹</span> Retour</button><span class="vit-tag">Exemple</span></div>' +
+        '<div class="vit-marche"><h2>Ton portefeuille</h2>' +
+        '<p class="vit-total">1 250 000 FCFA</p>' +
+        '<p class="vit-gain"><b>+125 000 FCFA (+11,11 %)</b> depuis tes achats<br>Dividendes reçus : 63 000 FCFA</p>' +
+        '<table class="vit-table"><thead><tr><th scope="col">Ligne</th><th scope="col">Valeur</th><th scope="col">Évolution</th><th scope="col">Dividendes</th></tr></thead><tbody>' + lignes + "</tbody></table>" +
+        '<p class="vit-note">Montants inventés pour l’exemple. Avec ton compte, ce sont tes vraies lignes.</p></div>' +
+        '<div class="vit-actions vit-actions-demo">' +
+          '<button class="vit-cta" type="button" data-go="' + u.key + '">Créer mon portefeuille</button>' +
+          '<p class="vit-google">Connexion avec ton compte Google</p>' +
+          vitApprendre(u) +
+        "</div>" +
+      "</div></section>";
+  }
+  function vitVue(vue) {
+    var s = homeEl && homeEl.querySelector(".vit");
+    if (!s) return;
+    s.dataset.vue = vue;
+    homeEl.scrollTop = 0;
+    var cible = s.querySelector(vue === "demo" ? "[data-demo-close]" : "[data-demo-open]");
+    if (cible) try { cible.focus({ preventScroll: true }); } catch (e) { cible.focus(); }
+  }
+  function syncVitInstall() {
+    var b = document.getElementById("installButton");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vit-install]"), function (l) { l.hidden = !b || b.hidden; });
   }
 
   function listHome(universes) {
@@ -1150,10 +1221,18 @@
             }).join(" ") + "</p>"
           : "") +
         "</section>";
+      if (homeEl.querySelector(".vit")) homeEl.classList.add("is-vitrine");
       stage.appendChild(homeEl);
       homeEl.addEventListener("click", function (event) {
+        var t = event.target.closest ? event.target : null;
+        if (t && t.closest("[data-demo-open]")) { vitVue("demo"); return; }
+        if (t && t.closest("[data-demo-close]")) { vitVue("accueil"); return; }
+        if (t && t.closest("[data-vit-install]")) { var ib = document.getElementById("installButton"); if (ib) ib.click(); return; }
         var go = event.target.closest && event.target.closest("[data-go]");
         if (go) activate(go.dataset.go, true);
+      });
+      homeEl.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && homeEl.querySelector('.vit[data-vue="demo"]')) vitVue("accueil");
       });
       homeEl.addEventListener("keydown", function (event) {
         if (event.key !== "Enter" && event.key !== " ") return;
@@ -1177,6 +1256,7 @@
       if (tranche) tranche.classList.add("is-soon");
     });
     homeEl.classList.add("is-visible");
+    syncVitInstall();
     markSoonUniverses();
     refreshHero();
     if (window.requestAnimationFrame) requestAnimationFrame(ensureWealthFrames);
@@ -1523,6 +1603,8 @@
     appleNotice.hidden = true;
   });
   if (isAppleMobile() && !isStandalone() && !isInAppBrowser()) installButton.hidden = false;
+  if (window.MutationObserver) new MutationObserver(syncVitInstall).observe(installButton, { attributes: true, attributeFilter: ["hidden"] });
+  syncVitInstall();
   installButton.addEventListener("click", function () {
     if (deferredPrompt) {
       deferredPrompt.prompt();

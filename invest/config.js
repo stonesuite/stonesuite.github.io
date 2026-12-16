@@ -14,6 +14,11 @@ window.STONE_PWA_UNIVERSES = [
     "enabled": true,
     "preview": {
       "shot": "/guides/capture-invest.png",
+      "titre": "La Bourse, pierre après pierre.",
+      "apprendre": {
+        "label": "Apprendre la Bourse en vidéo",
+        "url": "https://www.youtube.com/playlist?list=PLPTgJ2U4rGHY"
+      },
       "lead": "Suivre tes actions BRVM et ta performance réelle.",
       "points": [
         "Ce que tu as investi, ce que ça vaut aujourd’hui",
