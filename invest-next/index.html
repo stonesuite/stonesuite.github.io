@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script> if(/Android/i.test(navigator.userAgent)){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width, initial-scale=1")}</script>
+  <script> (function(){function h(){document.documentElement.style.setProperty("--app-h",window.innerHeight+"px")}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
   <meta name="theme-color" content="#08090c">
   <title>STONE</title>
   <meta name="description" content="La suite STONE : tes univers patrimoniaux dans une seule application installable.">
@@ -32,7 +32,7 @@
     :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
     html,body{height:100%}
     body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;overscroll-behavior:none}
-    .shell{display:flex;flex-direction:column;height:100vh;height:100dvh}
+    .shell{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh)}
     .shell-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px);border-bottom:1px solid var(--line);background:var(--panel)}
     .brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
     .home-panel{padding-block:18px}

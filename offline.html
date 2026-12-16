@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <script> if(/Android/i.test(navigator.userAgent)){var m=document.querySelector('meta[name="viewport"]');if(m)m.setAttribute("content","width=device-width, initial-scale=1")}</script>
+  <script> (function(){function h(){document.documentElement.style.setProperty("--app-h",window.innerHeight+"px")}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
   <meta name="theme-color" content="#08090c">
   <meta name="color-scheme" content="dark">
   <title>STONE · Hors connexion</title>
@@ -14,7 +14,7 @@
       onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap"></noscript>
   <style>
-    body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#08090c;color:#eef0f4;font-family:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;text-align:center}
+    body{margin:0;min-height:100vh;min-height:100dvh;min-height:var(--app-h,100dvh);display:grid;place-items:center;padding:24px;background:#08090c;color:#eef0f4;font-family:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;text-align:center}
     .mark{display:flex;justify-content:center;color:#c9a567;font-size:42px;line-height:1}
     h1{margin:14px 0 0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
     p{max-width:420px;margin:10px auto 0;color:#888d9a;font-size:14px;line-height:1.6}
