@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
 const SHELL_VERSION = 'v37';
-const SHELL_BUILD = 'addnbfchhkcb';
+const SHELL_BUILD = 'ddglekaglbje';
 
 function scopeTag(scope) {
   let chemin = '/';
@@ -23,6 +23,7 @@ const SHELL_FILES = [
   './icons/stone-512.png',
   './icons/stone-maskable-192.png',
   './icons/stone-maskable-512.png',
+  './icons/stone-badge-96.png',
 ];
 const OWN_URLS = SHELL_FILES.map((file) => new URL(file, self.location.href).href);
 
@@ -61,7 +62,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(textesPush().then((t) => self.registration.showNotification(t.titre, {
     body: t.texte,
     icon: new URL('./icons/stone-192.png', self.location.href).href,
-    badge: new URL('./icons/stone-maskable-192.png', self.location.href).href,
+    badge: new URL('./icons/stone-badge-96.png', self.location.href).href,
     tag: 'stone-push',
     renotify: true,
     data: { univers: t.univers },

@@ -9,6 +9,14 @@
   <meta name="description" content="La suite STONE : tes univers patrimoniaux dans une seule application installable.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/stone-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="STONE">
+  <meta property="og:title" content="STONE">
+  <meta property="og:description" content="La suite STONE : tes univers patrimoniaux dans une seule application installable.">
+  <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -183,6 +191,13 @@
       color:var(--muted);font:inherit;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;animation:none}
     .home-v2 .vit-liens a:hover,.home-v2 .vit-liens a:focus-visible,.vit-installer:hover,.vit-installer:focus-visible{color:var(--gold)}
     .vit-pied .home-trust{margin:4px 0 0;font-size:11px}
+    @media (max-height:720px){
+      .vit-accueil{padding-top:12px}
+      .vit-coeur{padding:0 0 8px}
+      .vit-icone{width:64px;height:64px;margin-bottom:8px}
+      .home-panel.is-vitrine .eyebrow{margin-top:8px}
+      .vit-actions{gap:8px;margin-top:16px}
+    }
     .vit-demo{padding-top:14px}
     .vit-demo-barre{display:flex;align-items:center;justify-content:space-between;min-height:44px}
     .vit-retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 0;border:0;background:none;color:var(--gold);
@@ -450,6 +465,8 @@
     });
   }
 
+  var PYRAMIDE_MARQUE = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg>';
+  function marqueEtat(u) { return MODE_ACCUEIL === "solo" ? PYRAMIDE_MARQUE : u.glyph; }
   function homeMode(universes) {
     var etages = ["money", "invest", "estate"].filter(function (key) {
       return universes.some(function (u) { return u.key === key; });
@@ -511,14 +528,14 @@
     } else if (kind === "offline") {
       el.setAttribute("role", "status");
       el.innerHTML =
-        '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         "<h1>Connexion indisponible</h1>" +
         "<p>STONE " + u.label + " a besoin d’une connexion pour afficher tes données. Aucune donnée financière n’est servie depuis le cache : dès que le réseau revient, " + u.label + " s’ouvre tout seul.</p>" +
         '<button class="primary-button" type="button" data-retry="' + u.key + '">Réessayer</button></section>';
     } else if (kind === "error") {
       el.setAttribute("role", "alert");
       el.innerHTML =
-        '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<h1 data-err-title>STONE ' + u.label + ' n’a pas pu s’ouvrir</h1>' +
         '<p data-err-text>Première visite ? Google demande une autorisation qui ne peut pas s’afficher ici : ' +
         "ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens réessayer.</p>" +
@@ -531,7 +548,7 @@
         '<button class="quiet-button" type="button" data-retry="' + u.key + '">Réessayer ici</button></section>';
     } else if (kind === "intro") {
       el.innerHTML =
-        '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Avant de commencer</p>' +
         "<h1>Avant d’ouvrir STONE " + u.label + "</h1>" +
         "<p>Google va t’afficher un écran d’avertissement. C’est normal : STONE est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
@@ -544,7 +561,7 @@
         return '<li>' + point + "</li>";
       }).join("");
       el.innerHTML =
-        '<section class="soon"><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<section class="soon"><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Bientôt</p>' +
         "<h1>STONE " + u.label + "</h1>" +
         "<p class=\"soon-lead\">" + (apercu.lead || "Cet univers arrive bientôt dans STONE.") + "</p>" +
@@ -559,7 +576,7 @@
         "</section>";
     } else if (kind === "configure") {
       el.innerHTML =
-        '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Configuration requise</p>' +
         "<h1>STONE " + u.label + "</h1>" +
         "<p>Renseigne l’adresse du moteur " + u.label + " dans les réglages. Elle restera uniquement sur cet appareil.</p>" +
@@ -1064,7 +1081,7 @@
   function homeRow(u, rich) {
     if (!u) return "";
     return '<button class="home-row" type="button" data-go="' + u.key + '" style="--u-accent:' + u.accent + '">' +
-      '<span class="r-mark" aria-hidden="true">' + u.glyph + "</span>" +
+      '<span class="r-mark" aria-hidden="true">' + marqueEtat(u) + "</span>" +
       '<span class="r-copy"><span class="r-name">' + u.label + '</span>' +
       (rich ? '<span class="r-sub">' : '<span class="r-sub" data-wealth-note="' + u.key + '">') + u.tagline + "</span></span>" +
       (rich ? '<span class="r-state">' + (u.enabled ? "Ouvert" : "Bientôt") + "</span>" : "") +
@@ -1085,7 +1102,7 @@
 
   function soloHome(u) {
     if (window.STONE_PWA_VITRINE === true && u.preview && u.preview.lead) return soloVitrine(u);
-    return '<section><div class="mark" aria-hidden="true">' + u.glyph + "</div>" +
+    return '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
       '<p class="eyebrow">La suite STONE</p>' +
       "<h1>STONE " + u.label + "</h1>" +
       '<div class="home-rows">' + homeRow(u, true) + "</div>" +

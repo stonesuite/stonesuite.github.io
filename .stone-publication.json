@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "commitSource": "6da32e29c88203c55b692218e3bec7b3e647bb4c",
+  "commitSite": "1a90601eb09145c9401b3f2f0ed61adbf30d1bad",
+  "date": "2026-12-16T03:13:46.377Z",
+  "derogations": [
+    "--premiere-publication : aucune publication précédente enregistrée (.stone-publication.json absent du site), base de la source non comparée"
+  ]
+}
