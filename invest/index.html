@@ -445,6 +445,64 @@
 .home-panel .vb2 .barre-l.pres i::after{background:var(--warn)}
 .home-panel .vb2 .alerte-regle,.home-panel .vb2 .alerte-regle{color:var(--warn)}
 .home-panel .vb2 .choix>span.on{border-color:var(--gold)}
+.home-panel .vit-demo{max-width:560px}
+.vd-onglets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.vd-onglets button{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.vd-onglets button[aria-selected="true"]{border-color:var(--gold);background:transparent;color:var(--gold)}
+.vd-onglets button:focus-visible,.vd-periode button:focus-visible,.vd-champ input:focus-visible,.vd-r2 input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(min-width:400px){.vd-onglets{grid-template-columns:repeat(4,1fr)}}
+.vd-panneau[hidden]{display:none}
+.vd-panneau h2{margin:14px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+.vd-lead{margin:6px 0 10px;color:var(--text);font-size:14px;line-height:1.45}
+.vd-courbe{margin:4px 0 16px}
+.vd-courbe img{display:block;width:100%;height:auto;border-radius:14px;background:#fffdf8}
+.vd-courbe figcaption{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:12.5px}
+.vd-cle{display:inline-block;width:22px;height:0;margin-left:10px;border-top:3px solid var(--green)}
+.vd-cle:first-child{margin-left:0}
+.vd-cle-p{border-top:3px dashed var(--muted)}
+.vd-etiq{display:block;margin:10px 0 6px;color:var(--text);font-size:14px;font-weight:700}
+.vd-champ{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:0 14px}
+.vd-champ:focus-within{border-color:var(--gold)}
+.vd-champ input{flex:1;min-width:0;min-height:48px;border:0;background:transparent;color:var(--text);font:inherit;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;outline-offset:6px}
+.vd-champ span{color:var(--muted);font-size:16px;font-weight:700}
+.vd-facons{display:grid;gap:10px;margin-top:12px}
+.vd-msg{margin:12px 0 0;color:var(--warn,#f2af57);font-size:14px;line-height:1.45}
+.vd-carte{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.vd-carte h3{margin:0 0 6px;color:var(--text);font-size:14.5px;font-weight:800}
+.vd-carte ul{margin:0;padding:0;list-style:none}
+.vd-carte li,.vd-bilan{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.vd-carte li{padding:3px 0;color:var(--muted)}
+.vd-carte li b,.vd-bilan b{color:var(--text);font-weight:700;white-space:nowrap}
+.vd-bilan{margin:0;padding:5px 0 0;color:var(--muted)}
+.vd-carte ul+.vd-bilan{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.vd-bilan:last-child b{color:var(--gold)}
+.vd-note{margin:12px 0 0;color:var(--muted);font-size:12.5px;line-height:1.5}
+.vd-regle{padding:12px 0;border-bottom:1px solid var(--line)}
+.vd-r1,.vd-r2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vd-r1 b{font-size:14.5px}
+.vd-poids{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.vd-barre{position:relative;height:8px;margin:8px 0 6px;border-radius:99px;background:var(--panel2)}
+.vd-barre i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--muted)}
+.vd-barre u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--text);text-decoration:none}
+.vd-alerte .vd-barre i{background:var(--warn,#f2af57)}
+.vd-r2 label{color:var(--muted);font-size:13px}
+.vd-r2 input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold)}
+.vd-r2 output{min-width:3.2em;text-align:right;font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.vd-etat{min-height:1.4em;margin:2px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+.vd-alerte .vd-etat{color:var(--warn,#f2af57)}
+.vd-resume{margin:12px 0 0;color:var(--warn,#f2af57);font-size:13.5px;font-weight:700;line-height:1.45}
+.vd-periode{display:flex;gap:6px;margin:0 0 12px}
+.vd-periode button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.vd-periode button[aria-pressed="true"]{border-color:var(--gold);background:transparent;color:var(--gold)}
+#vd-compare svg{display:block;width:100%;height:auto;margin-bottom:6px;overflow:visible}
+#vd-compare path{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.vd-l-c{stroke:#6f9ee8}.vd-l-a{stroke:var(--muted);stroke-dasharray:6 3}.vd-l-b{stroke:var(--text)}.vd-l-d{stroke:#f2af57;stroke-dasharray:2 3}
+.vd-ref{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.vd-t{fill:var(--text);font-size:11px;font-weight:700}
+.vd-table th[scope="row"]{padding-left:0;text-align:left;font-weight:700;color:var(--text);border-bottom:1px solid var(--line);font-size:13.5px}
+.vd-table th[scope="col"]:first-child{text-align:left}
+@media(prefers-reduced-motion:reduce){.vd-panneau{animation:none}}
+.home-panel .vit-demo p.vd-bilan,.home-panel .vit-demo p.vd-note,.home-panel .vit-demo p.vd-lead,.home-panel .vit-demo p.vd-msg,.home-panel .vit-demo p.vd-etat,.home-panel .vit-demo p.vd-resume{max-width:none;margin-left:0;margin-right:0}
     .tour-spot{position:fixed;z-index:60;border-radius:16px;border:2px solid var(--gold);
       box-shadow:0 0 0 9999px rgba(4,6,11,.74),0 0 26px rgba(201,165,103,.35);
       pointer-events:none;transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}
@@ -1358,7 +1416,7 @@
   function vitAccueilB2(u) {
     return "\n<header class=\"hero\"><div><p class=\"eyebrow\">La Bourse, pierre après pierre</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Suis tes actions à la BRVM, dividendes et frais compris. Gratuit pendant la bêta.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-ligne\" type=\"button\" data-go=\"" +
       u.key +
-      "\">Me connecter avec Google</button></div></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Exemple : écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><section class=\"bref\" aria-label=\"En bref\"><div class=\"q\"><h3>C’est pour qui ?</h3><p>Pour toi si tu as des actions à la BRVM, ou si tu veux commencer.</p></div><div class=\"q\"><h3>C’est gratuit ?</h3><p>Oui, pendant la bêta, la phase de test. L’exemple s’ouvre sans compte.</p></div><div class=\"q\"><h3>Et mes chiffres ?</h3><p>Ils restent à toi, dans ton espace privé.</p></div><div class=\"q\"><h3>Comment commencer ?</h3><p>Regarde l’exemple, connecte-toi, puis ajoute tes achats.</p></div></section><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Exemple : écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Exemple : mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+187<span class=\"e\"> </span>976<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+175<span class=\"e\"> </span>766<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747<span class=\"e\"> </span>400<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+81<span class=\"e\"> </span>420<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼<span class=\"e\"> </span>−78<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲<span class=\"e\"> </span>+367<span class=\"e\"> </span>162<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼<span class=\"e\"> </span>−6<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲<span class=\"e\"> </span>+361<span class=\"e\"> </span>162<span class=\"e\"> </span>F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"300\" loading=\"lazy\" alt=\"Exemple : courbe de la valeur du portefeuille face à ce qui a été versé.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><div class=\"relance\"><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button></div></div><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"Exemple : 100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲<span class=\"e\"> </span>+36<span class=\"e\"> </span>900<span class=\"e\"> </span>F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> → <span class=\"m\">186<span class=\"e\"> </span>900<span class=\"e\"> </span>F</span></span><span class=\"pos\"><span class=\"m\">+24,6<span class=\"e\"> </span>%</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼<span class=\"e\"> </span>−16<span class=\"e\"> </span>950<span class=\"e\"> </span>F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> → <span class=\"m\">133<span class=\"e\"> </span>050<span class=\"e\"> </span>F</span></span><span class=\"neg\"><span class=\"m\">−11,3<span class=\"e\"> </span>%</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">3<span class=\"e\"> </span>841<span class=\"e\"> </span>F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">3<span class=\"e\"> </span>917<span class=\"e\"> </span>F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3<span class=\"e\"> </span>715<span class=\"e\"> </span>F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30<span class=\"e\"> </span>%</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9<span class=\"e\"> </span>%</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
+      "\">Me connecter avec Google</button></div></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Exemple : écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><section class=\"bref\" aria-label=\"En bref\"><div class=\"q\"><h3>C’est pour qui ?</h3><p>Pour toi si tu as des actions à la BRVM, ou si tu veux commencer.</p></div><div class=\"q\"><h3>C’est gratuit ?</h3><p>Oui, pendant la bêta, la phase de test. L’exemple s’ouvre sans compte.</p></div><div class=\"q\"><h3>Et mes chiffres ?</h3><p>Ils restent à toi, dans ton espace privé.</p></div><div class=\"q\"><h3>Comment commencer ?</h3><p>Regarde l’exemple, connecte-toi, puis ajoute tes achats.</p></div></section><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Exemple : écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Exemple : mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+187<span class=\"e\"> </span>976<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+175<span class=\"e\"> </span>766<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747<span class=\"e\"> </span>400<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲<span class=\"e\"> </span>+81<span class=\"e\"> </span>420<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼<span class=\"e\"> </span>−78<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4<span class=\"e\"> </span>%</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲<span class=\"e\"> </span>+367<span class=\"e\"> </span>162<span class=\"e\"> </span>F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼<span class=\"e\"> </span>−6<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲<span class=\"e\"> </span>+361<span class=\"e\"> </span>162<span class=\"e\"> </span>F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"300\" loading=\"lazy\" alt=\"Exemple : courbe de la valeur du portefeuille face à ce qui a été versé.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><div class=\"relance\"><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button></div></div><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"Exemple : 100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲<span class=\"e\"> </span>+36<span class=\"e\"> </span>900<span class=\"e\"> </span>F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> → <span class=\"m\">186<span class=\"e\"> </span>900<span class=\"e\"> </span>F</span></span><span class=\"pos\"><span class=\"m\">+24,6<span class=\"e\"> </span>%</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼<span class=\"e\"> </span>−16<span class=\"e\"> </span>950<span class=\"e\"> </span>F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">150<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span> → <span class=\"m\">133<span class=\"e\"> </span>050<span class=\"e\"> </span>F</span></span><span class=\"neg\"><span class=\"m\">−11,3<span class=\"e\"> </span>%</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">2<span class=\"e\"> </span>572<span class=\"e\"> </span>F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">4<span class=\"e\"> </span>000<span class=\"e\"> </span>F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3<span class=\"e\"> </span>734<span class=\"e\"> </span>F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30<span class=\"e\"> </span>%</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9<span class=\"e\"> </span>%</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9<span class=\"e\"> </span>%</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
       vitApprendre(u) +
       "</section><section class=\"fin\"><h2>Pose ta première pierre.</h2><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-ligne\" type=\"button\" data-go=\"" +
       u.key +
@@ -1368,26 +1426,189 @@
       u.key +
       ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">STONE Invest · stoneinvest.ci</p></footer>";
   }
-  function soloVitrine(u) {
+  var DEMO = {"titres":[{"nom":"Société C","valeur":583000,"gain":"+37,3 %","dividendes":29726},{"nom":"Société A","valeur":747400,"gain":"+21,0 %","dividendes":45866},{"nom":"Société B","valeur":604000,"gain":"+9,3 %","dividendes":29920},{"nom":"Société D","valeur":370000,"gain":"−17,4 %","dividendes":0}],"liquidites":356762,"verse":2300000,"fraisCompte":6000,"total":2661162,"dividendes":105512,"bareme":{"fictif":true,"taux":0.0085,"minimum":1000,"pas":100},"cible":300000,"regle":{"min":10,"max":40,"defaut":30,"alerte":0.9},"mise":100000,"mois3":33,"series":[{"nom":"Société C","p":[100000,101992,102939,103890,105724,105321,104431,106895,106690,108589,110117,112975,113847,115116,114426,113320,110006,110194,108111,105930,107235,105784,105645,103947,103327,102854,103397,102707,101962,101489,103419,107623,107753,110638,112115,113365,115244,115507,114881,115581,117178,116284,116994,113771,113342,115121,113389,116534,116514,119193,122077,124977,126026,125942,126452,126075,125862,127009,127526,126250,127253,125395,127874,127345,126894,124600]},{"nom":"Société A","p":[100000,100068,101014,100503,100549,100503,101099,99440,99553,98993,99454,98989,98960,99759,98101,99273,98542,99125,98623,98676,99476,99263,98929,97415,97647,97163,96644,98137,98935,99263,97610,98377,98010,99651,99540,99791,99365,99340,100073,99252,97344,98207,98824,98922,100619,100213,102544,101924,100592,101544,101727,101442,101074,100777,102577,102679,102120,102218,103050,102718,101428,101081,101102,100060,100708,100800]},{"nom":"Société B","p":[100000,99561,99778,99715,99775,98605,98023,97303,95519,95577,94058,96159,95764,96485,95430,93864,93925,94416,91902,93715,92734,89774,90572,90663,90416,90441,91665,91267,91640,91792,89589,89899,87584,86750,87179,84973,84920,85353,85675,85191,87965,87629,88732,87014,87800,86006,86695,87171,86754,86760,87672,86040,85858,87002,88213,86059,86609,88515,89415,89018,88908,90183,91061,90912,88026,88700]},{"nom":"Société D","p":[100000,99493,99640,100701,98588,99888,100015,99641,100168,100991,103337,101564,100288,102731,104049,103868,97114,96885,95909,96663,95038,96201,91505,90045,94562,91996,89411,92773,92577,96974,98310,94737,94844,93094,94507,92514,93229,93770,93423,93698,93909,91443,91899,91235,95108,95757,92528,94205,93965,94667,94082,90636,88958,91589,90009,91526,90915,90028,91002,91510,93452,88905,88521,86446,90881,91100]}]};
+  var vdEtat = { onglet: "portefeuille", periode: 6, limites: [], montant: DEMO.cible };
+  DEMO.titres.forEach(function () { vdEtat.limites.push(DEMO.regle.defaut); });
+  function vdN(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"); }
+  function vdF(n) { return vdN(n) + "\u00a0F"; }
+  function vdPct(x, signe) { return (signe && x >= 0 ? "+" : x < 0 ? "\u2212" : "") + Math.abs(x).toFixed(1).replace(".", ",") + "\u00a0%"; }
+  function vdFrais(g) { return g > 0 ? Math.max(DEMO.bareme.minimum, Math.floor(g * DEMO.bareme.taux + 0.5)) : 0; }
+  function vdNet(ventes) { var s = 0; ventes.forEach(function (g) { if (g > 0) s += g - vdFrais(g); }); return s; }
+  function vdPas(t) { return parseFloat(t.gain.replace("\u2212", "-").replace(",", ".")); }
+  function vdVendre(cible) {
+    var tit = DEMO.titres, pas = DEMO.bareme.pas, tot = 0, i, g, k, t, v, facons = [];
+    tit.forEach(function (x) { tot += x.valeur; });
+    if (vdNet(tit.map(function (x) { return x.valeur; })) < cible) return null;
+    var ordre = tit.slice().sort(function (a, b) { return vdPas(b) - vdPas(a); }), une = null;
+    for (i = 0; i < ordre.length && !une; i++) {
+      if (vdNet([ordre[i].valeur]) >= cible) { g = cible; while (vdNet([g]) < cible) g += pas; une = {}; une[ordre[i].nom] = g; }
+    }
+    if (une) facons.push(["Une seule action", une]);
+    var chaque = null;
+    for (t = cible; t <= tot && !chaque; t += 500) {
+      v = tit.map(function (x) { return Math.min(x.valeur, Math.round(t * x.valeur / tot / pas) * pas); });
+      if (vdNet(v) >= cible) { chaque = {}; tit.forEach(function (x, j) { if (v[j] > 0) chaque[x.nom] = v[j]; }); }
+    }
+    if (chaque) facons.push(["Un peu de chaque action", chaque]);
+    var reste = tit.map(function (x) { return x.valeur; }), vendu = tit.map(function () { return 0; });
+    while (vdNet(vendu) < cible) {
+      k = 0; reste.forEach(function (r, j) { if (r > reste[k]) k = j; });
+      g = Math.min(1000, reste[k]); reste[k] -= g; vendu[k] += g;
+    }
+    var gros = {}; tit.forEach(function (x, j) { if (vendu[j] > 0) gros[x.nom] = vendu[j]; });
+    facons.push(["D'abord les plus grosses", gros]);
+    return facons.map(function (f) {
+      var lignes = [], frais = 0, vs = [];
+      Object.keys(f[1]).forEach(function (n) { lignes.push([n, f[1][n]]); frais += vdFrais(f[1][n]); vs.push(f[1][n]); });
+      return { nom: f[0], lignes: lignes, frais: frais, net: vdNet(vs) };
+    });
+  }
+  function vdVendreHtml(texte) {
+    var n = parseInt(String(texte).replace(/\D/g, ""), 10) || 0, f = n >= 10000 ? vdVendre(n) : null, h = "";
+    if (n < 10000) return '<p class="vd-msg">Entre un montant d\u2019au moins 10\u202f000\u00a0F.</p>';
+    if (!f) return '<p class="vd-msg">Ce montant dépasse la valeur des actions du portefeuille.</p>';
+    f.forEach(function (x) {
+      h += '<article class="vd-carte"><h3>' + x.nom + "</h3><ul>" + x.lignes.map(function (l) {
+        return "<li><span>" + l[0] + "</span><b>" + vdF(l[1]) + "</b></li>"; }).join("") +
+        '</ul><p class="vd-bilan"><span>Frais</span><b>' + vdF(x.frais) + '</b></p><p class="vd-bilan"><span>Tu encaisses</span><b>' + vdF(x.net) + "</b></p></article>";
+    });
+    return h;
+  }
+  function vdPoids(x) { return x.valeur / DEMO.total * 100; }
+  function vdEtatRegle(i) {
+    var p = vdPoids(DEMO.titres[i]), l = vdEtat.limites[i];
+    return p > l ? 2 : p >= l * DEMO.regle.alerte ? 1 : 0;
+  }
+  var VD_ETATS = ["", "Tout près de ta limite", "Dépasse ta limite"];
+  function vdReglesHtml() {
+    return DEMO.titres.map(function (x, i) {
+      var p = vdPoids(x), l = vdEtat.limites[i], e = vdEtatRegle(i);
+      return '<div class="vd-regle' + (e ? " vd-alerte" : "") + '" data-i="' + i + '"><div class="vd-r1"><b>' + x.nom + '</b><span class="vd-poids">' + vdPct(p) + "</span></div>" +
+        '<div class="vd-barre" aria-hidden="true"><i style="width:' + (p * 2).toFixed(1) + '%"></i><u style="left:' + (l * 2) + '%"></u></div>' +
+        '<div class="vd-r2"><label for="vd-lim' + i + '">Limite</label><input type="range" id="vd-lim' + i + '" data-demo-limite="' + i + '" min="' + DEMO.regle.min + '" max="' + DEMO.regle.max +
+        '" step="1" value="' + l + '" aria-valuetext="' + l + ' pour cent"><output for="vd-lim' + i + '">' + l + "\u00a0%</output></div>" +
+        '<p class="vd-etat">' + (e ? (e === 2 ? "\u25B2 " : "\u25CF ") + VD_ETATS[e] : "") + "</p></div>";
+    }).join("");
+  }
+  function vdResume() {
+    var noms = [];
+    DEMO.titres.forEach(function (x, i) { var e = vdEtatRegle(i); if (e) noms.push(x.nom + (e === 2 ? " dépasse" : " est tout près de") + " ta limite."); });
+    return noms.join(" ");
+  }
+  function vdComparaison() {
+    var debut = vdEtat.periode === 3 ? DEMO.mois3 : 0;
+    return DEMO.series.map(function (s) {
+      var pts = s.p.slice(debut), b = pts[0];
+      return { nom: s.nom, pts: pts.map(function (v) { return DEMO.mise * v / b; }) };
+    });
+  }
+  var VD_TRAIT = ["vd-l-c", "vd-l-a", "vd-l-b", "vd-l-d"];
+  function vdComparerHtml() {
+    var c = vdComparaison(), lo = 1e9, hi = 0, W = 270, H = 130, h = "", n = c[0].pts.length;
+    c.forEach(function (s) { s.pts.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); });
+    var X = function (i) { return (W * i / (n - 1)).toFixed(1); }, Y = function (v) { return (8 + (H - 16) * (1 - (v - lo) / (hi - lo))).toFixed(1); };
+    var svg = '<svg viewBox="0 0 300 ' + H + '" role="img" aria-label="Évolution de 100\u202f000\u00a0F placés sur chaque titre, sur ' + vdEtat.periode + ' mois"><line class="vd-ref" x1="0" x2="' + W + '" y1="' + Y(DEMO.mise) + '" y2="' + Y(DEMO.mise) + '"/>';
+    var bouts = [];
+    c.forEach(function (s, k) {
+      svg += '<path class="' + VD_TRAIT[k] + '" d="M' + s.pts.map(function (v, i) { return X(i) + " " + Y(v); }).join("L") + '"/>';
+      bouts.push([+Y(s.pts[n - 1]) + 4, s.nom.slice(-1)]);
+    });
+    bouts.sort(function (a, b) { return a[0] - b[0]; });
+    bouts.forEach(function (b, i) { if (i && b[0] < bouts[i - 1][0] + 13) b[0] = bouts[i - 1][0] + 13; });
+    bouts.forEach(function (b) { svg += '<text class="vd-t" x="' + (W + 6) + '" y="' + b[0].toFixed(1) + '">' + b[1] + "</text>"; });
+    svg += "</svg>";
+    c.forEach(function (s) {
+      var fin = s.pts[n - 1], g = (fin / DEMO.mise - 1) * 100;
+      h += "<tr><th scope=\"row\">" + s.nom + "</th><td>" + vdF(fin) + '</td><td class="' + (g >= 0 ? "vit-hausse" : "vit-baisse") + '">' + vdPct(g, true) + "</td></tr>";
+    });
+    return svg + '<table class="vit-table vd-table"><thead><tr><th scope="col">Titre</th><th scope="col">Valeur aujourd\u2019hui</th><th scope="col">Résultat</th></tr></thead><tbody>' + h + "</tbody></table>";
+  }
+  var VD_ONGLETS = [["portefeuille", "Portefeuille"], ["vendre", "Vendre"], ["regles", "Mes règles"], ["comparer", "Comparer"]];
+  function vdOngletsHtml() {
+    return '<div class="vd-onglets" role="tablist" aria-label="Rubriques">' + VD_ONGLETS.map(function (o, i) {
+      return '<button type="button" role="tab" id="vd-tab-' + o[0] + '" aria-controls="vd-p-' + o[0] + '" data-demo-tab="' + o[0] + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + o[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function vdPanneau(id, contenu) {
+    return '<div class="vit-marche vd-panneau" role="tabpanel" id="vd-p-' + id + '" aria-labelledby="vd-tab-' + id + '"' + (id === "portefeuille" ? "" : " hidden") + ">" + contenu + "</div>";
+  }
+  function vitDemoEnrichie(u) {
     var lignes = VIT_EXEMPLE.map(function (x) {
       return "<tr><td>" + x[0] + "</td><td>" + x[1] + '</td><td class="' + (x[2].charAt(0) === "+" ? "vit-hausse" : "vit-baisse") + '">' + x[2] + "</td><td>" + x[3] + "</td></tr>";
     }).join("") + "<tr><td>Liquidités</td><td>" + VIT_EXEMPLE_COMPTE.liquidites + "</td><td></td><td></td></tr>";
+    var portefeuille = "<h2>Ton portefeuille</h2>" +
+      '<p class="vit-total">2 661 162 F</p>' +
+      '<p class="vit-gain"><b>+361 162 F</b> de gain, pour ' + VIT_EXEMPLE_COMPTE.verse + ' F versés<br>Dividendes reçus : 105 512 F<br>Frais de compte : \u2212' + VIT_EXEMPLE_COMPTE.frais + " F</p>" +
+      '<figure class="vd-courbe"><img src="icons/accueil-courbe.svg" width="600" height="300" loading="lazy" alt="Courbe de la valeur du portefeuille face à ce qui a été versé.">' +
+      '<figcaption><span class="vd-cle vd-cle-v" aria-hidden="true"></span>Valeur <span class="vd-cle vd-cle-p" aria-hidden="true"></span>Versé</figcaption></figure>' +
+      '<table class="vit-table"><thead><tr><th scope="col">Ligne</th><th scope="col">Valeur</th><th scope="col">Gain</th><th scope="col">Dividendes</th></tr></thead><tbody>' + lignes + "</tbody></table>";
+    var vendre = "<h2>Vendre</h2>" +
+      '<label class="vd-etiq" for="vd-montant">Montant à encaisser</label><div class="vd-champ"><input id="vd-montant" type="text" inputmode="numeric" autocomplete="off" data-demo-montant value="' + vdN(DEMO.cible) + '"><span aria-hidden="true">F</span></div>' +
+      '<div id="vd-facons" class="vd-facons" aria-live="polite">' + vdVendreHtml(DEMO.cible) + "</div>" +
+      '<p class="vd-note">Frais : ' + String(Math.round(DEMO.bareme.taux * 10000) / 100).replace(".", ",") + "\u00a0% du montant de chaque ordre, " + vdN(DEMO.bareme.minimum) + "\u00a0F au minimum.</p>";
+    var regles = "<h2>Mes règles</h2><p class=\"vd-lead\">Ma règle : aucune action au-dessus de la limite.</p>" +
+      '<div id="vd-regles">' + vdReglesHtml() + '</div><p id="vd-resume" class="vd-resume" aria-live="polite">' + vdResume() + "</p>";
+    var comparer = "<h2>Comparer</h2>" +
+      '<p class="vd-lead">100\u202f000\u00a0F placés sur chaque titre, il y a&nbsp;:</p>' +
+      '<div class="vd-periode" role="group" aria-label="Période"><button type="button" data-demo-periode="3" aria-pressed="false">3 mois</button><button type="button" data-demo-periode="6" aria-pressed="true">6 mois</button></div>' +
+      '<div id="vd-compare">' + vdComparerHtml() + "</div>";
+    return '<div class="vit-demo" role="region" aria-label="Portefeuille d\u2019exemple">' +
+      '<div class="vit-demo-barre"><button class="vit-retour" type="button" data-demo-close><span aria-hidden="true">\u2039</span> Retour</button></div>' +
+      vdOngletsHtml() + vdPanneau("portefeuille", portefeuille) + vdPanneau("vendre", vendre) + vdPanneau("regles", regles) + vdPanneau("comparer", comparer) +
+      '<div class="vit-actions vit-actions-demo"><button class="vit-cta" type="button" data-go="' + u.key + '">Créer mon portefeuille</button>' +
+      '<p class="vit-google">Connexion avec ton compte Google</p>' + vitApprendre(u) + "</div></div>";
+  }
+  function vdOnglet(id, focus) {
+    var racine = homeEl && homeEl.querySelector(".vit-demo");
+    if (!racine) return;
+    vdEtat.onglet = id;
+    VD_ONGLETS.forEach(function (o) {
+      var b = racine.querySelector("#vd-tab-" + o[0]), p = racine.querySelector("#vd-p-" + o[0]), actif = o[0] === id;
+      b.setAttribute("aria-selected", actif); b.tabIndex = actif ? 0 : -1; p.hidden = !actif;
+      if (actif && focus) b.focus();
+    });
+  }
+  function vitDemoBranche(racine) {
+    racine.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-demo-tab],[data-demo-periode]") : null;
+      if (!t) return;
+      if (t.dataset.demoTab) { vdOnglet(t.dataset.demoTab, false); return; }
+      vdEtat.periode = +t.dataset.demoPeriode;
+      Array.prototype.forEach.call(racine.querySelectorAll("[data-demo-periode]"), function (b) { b.setAttribute("aria-pressed", +b.dataset.demoPeriode === vdEtat.periode); });
+      racine.querySelector("#vd-compare").innerHTML = vdComparerHtml();
+    });
+    racine.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.matches && t.matches("[data-demo-montant]")) { racine.querySelector("#vd-facons").innerHTML = vdVendreHtml(t.value); return; }
+      if (t.matches && t.matches("[data-demo-limite]")) {
+        var i = +t.dataset.demoLimite, ligne = t.closest(".vd-regle"), e2;
+        vdEtat.limites[i] = +t.value;
+        e2 = vdEtatRegle(i);
+        ligne.classList.toggle("vd-alerte", e2 > 0);
+        ligne.querySelector("output").textContent = t.value + "\u00a0%";
+        ligne.querySelector(".vd-barre u").style.left = (t.value * 2) + "%";
+        ligne.querySelector(".vd-etat").textContent = e2 ? (e2 === 2 ? "\u25B2 " : "\u25CF ") + VD_ETATS[e2] : "";
+        t.setAttribute("aria-valuetext", t.value + " pour cent");
+        racine.querySelector("#vd-resume").textContent = vdResume();
+      }
+    });
+    racine.addEventListener("focusout", function (e) {
+      var t = e.target;
+      if (t.matches && t.matches("[data-demo-montant]")) { var n = parseInt(t.value.replace(/\D/g, ""), 10); if (n) t.value = vdN(n); }
+    });
+    racine.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!(t.matches && t.matches("[data-demo-tab]"))) return;
+      var i = VD_ONGLETS.map(function (o) { return o[0]; }).indexOf(t.dataset.demoTab), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Home") i = 0; else if (e.key === "End") i = VD_ONGLETS.length - 1; else if (k) i = (i + k + VD_ONGLETS.length) % VD_ONGLETS.length; else return;
+      e.preventDefault(); vdOnglet(VD_ONGLETS[i][0], true);
+    });
+  }
+  function soloVitrine(u) {
     return '<section class="vit" data-vue="accueil">' +
       '<div class="vit-accueil vb2">' + vitAccueilB2(u) + "</div>" +
-      '<div class="vit-demo" role="region" aria-label="Portefeuille d’exemple">' +
-        '<div class="vit-demo-barre"><button class="vit-retour" type="button" data-demo-close>' +
-          '<span aria-hidden="true">‹</span> Retour</button></div>' +
-        '<div class="vit-marche"><h2>Ton portefeuille</h2>' +
-        '<p class="vit-total">2 661 162 F</p>' +
-        '<p class="vit-gain"><b>+361 162 F</b> de gain, pour ' + VIT_EXEMPLE_COMPTE.verse + ' F versés<br>Dividendes reçus : 105 512 F<br>Frais de compte : −' + VIT_EXEMPLE_COMPTE.frais + ' F</p>' +
-        '<table class="vit-table"><thead><tr><th scope="col">Ligne</th><th scope="col">Valeur</th><th scope="col">Gain</th><th scope="col">Dividendes</th></tr></thead><tbody>' + lignes + "</tbody></table>" +
-        "</div>" +
-        '<div class="vit-actions vit-actions-demo">' +
-          '<button class="vit-cta" type="button" data-go="' + u.key + '">Créer mon portefeuille</button>' +
-          '<p class="vit-google">Connexion avec ton compte Google</p>' +
-          vitApprendre(u) +
-        "</div>" +
-      "</div></section>";
+      vitDemoEnrichie(u) +
+      "</section>";
   }
   var vitOuvreur = null;
   function vitVue(vue, depuis) {
@@ -1481,6 +1702,7 @@
         var go = event.target.closest && event.target.closest("[data-go]");
         if (go) activate(go.dataset.go, true);
       });
+      if (homeEl.querySelector(".vit")) vitDemoBranche(homeEl);
       homeEl.addEventListener("keydown", function (event) {
         if (event.key === "Escape" && homeEl.querySelector('.vit[data-vue="demo"]')) vitVue("accueil");
       });
