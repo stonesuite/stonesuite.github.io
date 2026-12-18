@@ -153,45 +153,65 @@
       for (var j = 0; j < p.length; j++) p[j].hidden = p[j].getAttribute('data-panneau') !== quoi;
     };
     for (var i = 0; i < boutons.length; i++) boutons[i].addEventListener('click', function () { montrer(this.getAttribute('data-format')); });
+    var zones = document.querySelectorAll('[data-video]');
+    for (var z = 0; z < zones.length; z++) (function (zone) {
+      var b = zone.querySelector('[data-video-lancer]');
+      if (!b) return;
+      b.addEventListener('click', function () {
+        var id = zone.getAttribute('data-video');
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+        f.title = 'Vidéo : ' + (zone.getAttribute('data-titre') || '');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.setAttribute('allowfullscreen', '');
+        f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        zone.innerHTML = '';
+        zone.appendChild(f);
+      });
+    })(zones[z]);
     montrer('lire');
     barre.hidden = false;
-    voix();
+    podcast();
   }
 
-  function voix() {
-    var lire = document.querySelector('[data-voix="lire"]');
-    if (!lire) return;
-    var etat = document.querySelector('[data-voix="etat"]'), pause = document.querySelector('[data-voix="pause"]'), stop = document.querySelector('[data-voix="stop"]');
-    var synth = window.speechSynthesis;
-    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') { lire.hidden = true; etat.textContent = 'Ton navigateur ne propose pas la lecture à voix haute. La version podcast arrive.'; return; }
-    var morceaux = function () {
-      var t = [], h1 = document.querySelector('article h1'), corps = document.querySelector('[data-corps]');
-      if (h1) t.push(h1.textContent);
-      var n = corps ? corps.children : [];
-      for (var i = 0; i < n.length; i++) {
-        var e = n[i], nom = e.tagName.toLowerCase();
-        if (nom === 'h2' && /^sources$/i.test(e.textContent.trim())) break;
-        if (nom === 'p' || nom === 'h2' || nom === 'ul' || nom === 'ol') { var x = e.textContent.replace(/\s+/g, ' ').trim(); if (x) t.push(x); }
-        if (nom === 'aside') { var a = e.querySelector('p'); if (a) t.push(a.textContent.replace(/\s+/g, ' ').trim()); }
-        if (nom === 'figure') { var d = e.querySelector('desc'); if (d) t.push(d.textContent); }
-      }
-      return t;
+  function podcast() {
+    var zone = document.querySelector('[data-podcast]');
+    var a = zone && zone.querySelector('audio');
+    if (!a) return;
+    a.removeAttribute('controls');
+    var t = function (s) { s = isFinite(s) ? Math.max(0, Math.floor(s)) : 0; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+    var ctrl = document.createElement('div');
+    ctrl.className = 'pc-ctrl';
+    ctrl.innerHTML = '<button type="button" class="pc-jouer" aria-label="Lecture">▶</button><button type="button" class="pc-retour" aria-label="Reculer de 15 secondes">−15 s</button><button type="button" class="pc-vitesse" aria-label="Vitesse de lecture">1×</button><div class="pc-barre"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position dans l’épisode"><div class="pc-temps"><span class="pc-ecoule">0:00</span><span class="pc-total">0:00</span></div></div>';
+    zone.appendChild(ctrl);
+    var jouer = ctrl.querySelector('.pc-jouer'), retour = ctrl.querySelector('.pc-retour'), vit = ctrl.querySelector('.pc-vitesse'), barre = ctrl.querySelector('input'), ec = ctrl.querySelector('.pc-ecoule'), tot = ctrl.querySelector('.pc-total');
+    var mini = document.createElement('div');
+    mini.className = 'pc-mini'; mini.hidden = true;
+    mini.innerHTML = '<span></span><button type="button" aria-label="Pause">❚❚</button>';
+    mini.querySelector('span').textContent = zone.getAttribute('data-titre') || 'Épisode audio';
+    document.body.appendChild(mini);
+    var minib = mini.querySelector('button'), glisse = false, visible = true;
+    var vitesses = [1, 1.25, 1.5], vi = 0;
+    var maj = function () {
+      var d = a.duration;
+      ec.textContent = t(a.currentTime); tot.textContent = t(d);
+      if (!glisse && isFinite(d) && d > 0) barre.value = Math.round(a.currentTime / d * 1000);
+      barre.setAttribute('aria-valuetext', t(a.currentTime) + ' sur ' + t(d));
+      var joue = !a.paused;
+      jouer.textContent = joue ? '❚❚' : '▶'; jouer.setAttribute('aria-label', joue ? 'Pause' : 'Lecture');
+      minib.textContent = joue ? '❚❚' : '▶'; minib.setAttribute('aria-label', joue ? 'Pause' : 'Lecture');
+      mini.hidden = !(joue && !visible);
     };
-    var file = [], rang = 0, enPause = false;
-    var fin = function () { lire.hidden = false; pause.hidden = true; stop.hidden = true; pause.textContent = 'Pause'; enPause = false; };
-    var suivant = function () {
-      if (rang >= file.length) { fin(); etat.textContent = 'Lecture terminée.'; return; }
-      var u = new window.SpeechSynthesisUtterance(file[rang]);
-      u.lang = 'fr-FR'; u.rate = 1;
-      u.onend = function () { rang++; suivant(); };
-      u.onerror = function () { fin(); };
-      etat.textContent = 'Lecture en cours : passage ' + (rang + 1) + ' sur ' + file.length + '.';
-      synth.speak(u);
-    };
-    lire.addEventListener('click', function () { synth.cancel(); file = morceaux(); rang = 0; lire.hidden = true; pause.hidden = false; stop.hidden = false; suivant(); });
-    pause.addEventListener('click', function () { if (enPause) { synth.resume(); pause.textContent = 'Pause'; } else { synth.pause(); pause.textContent = 'Reprendre'; } enPause = !enPause; });
-    stop.addEventListener('click', function () { rang = file.length; synth.cancel(); fin(); etat.textContent = ''; });
-    window.addEventListener('pagehide', function () { synth.cancel(); });
+    var bascule = function () { if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
+    jouer.addEventListener('click', bascule); minib.addEventListener('click', bascule);
+    retour.addEventListener('click', function () { a.currentTime = Math.max(0, a.currentTime - 15); maj(); });
+    vit.addEventListener('click', function () { vi = (vi + 1) % vitesses.length; a.playbackRate = vitesses[vi]; vit.textContent = String(vitesses[vi]).replace('.', ',') + '×'; });
+    barre.addEventListener('input', function () { glisse = true; if (isFinite(a.duration)) { a.currentTime = a.duration * barre.value / 1000; } maj(); });
+    barre.addEventListener('change', function () { glisse = false; });
+    ['timeupdate', 'loadedmetadata', 'durationchange', 'play', 'pause', 'ended'].forEach(function (e) { a.addEventListener(e, maj); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting && !zone.closest('[hidden]'); maj(); }).observe(zone);
+    maj();
   }
 
   function quiz() {
