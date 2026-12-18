@@ -1,0 +1,264 @@
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
+  var nf1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+  var fcfa = function (n) { return nf.format(Math.round(n)) + ' FCFA'; };
+  var PRES = { 'trait-doux': { stroke: '#dad2c0', 'stroke-width': 2 }, 'trait-moyen': { stroke: '#8a6526', 'stroke-width': 2, 'stroke-dasharray': '6 5' },
+    courbe: { fill: 'none', stroke: '#13161d', 'stroke-width': 3 }, point: { fill: '#8a6526' }, tx: { fill: '#13161d', 'font-size': 14 },
+    'tx-doux': { fill: '#525a68', 'font-size': 14 }, 'tx-or': { fill: '#8a6526', 'font-size': 14 } };
+  function el(nom, attrs, texte) {
+    var e = document.createElementNS(NS, nom), s = PRES[attrs['class']], k;
+    if (s) for (k in s) e.setAttribute(k, s[k]);
+    for (k in attrs) e.setAttribute(k, attrs[k]);
+    if (texte != null) e.textContent = texte;
+    return e;
+  }
+  function sortie(racine, nom, texte) {
+    var o = racine.querySelector('[data-out="' + nom + '"]');
+    if (o) o.textContent = texte;
+  }
+  function entree(racine, nom) {
+    var i = racine.querySelector('[data-in="' + nom + '"]');
+    var v = i ? Number(i.value) : NaN;
+    return isFinite(v) ? v : 0;
+  }
+  function brancher(racine, calcul) {
+    var champs = racine.querySelectorAll('input');
+    for (var i = 0; i < champs.length; i++) champs[i].addEventListener('input', calcul);
+    calcul();
+    racine.hidden = false;
+  }
+
+  function dividende(racine) {
+    brancher(racine, function () {
+      var cours = entree(racine, 'cours'), div = entree(racine, 'dividende'), n = entree(racine, 'actions');
+      sortie(racine, 'v-cours', fcfa(cours));
+      sortie(racine, 'v-dividende', fcfa(div));
+      sortie(racine, 'v-actions', nf.format(n));
+      var rend = cours > 0 ? (div / cours) * 100 : 0;
+      sortie(racine, 'rendement', nf1.format(rend) + ' %');
+      sortie(racine, 'brut', fcfa(div * n));
+      sortie(racine, 'apres', fcfa(Math.max(cours - div, 0)));
+      sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. Le jour du détachement, elle repartirait autour de ' + fcfa(Math.max(cours - div, 0)) + ', et tu aurais ' + fcfa(div) + ' de dividende brut à recevoir par action.');
+    });
+  }
+
+  var SCENARIOS = { baisse_hausse: [1000, 750, 1200], hausse: [1000, 1100, 1200], baisse: [1000, 900, 800] };
+  function courbe(svg, prix, moyen) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var W = 360, H = 190, g = 44, d = 36, h = 30, b = 44;
+    var min = Math.min.apply(null, prix.concat([moyen])), max = Math.max.apply(null, prix);
+    var bas = min - (max - min) * 0.25 - 1, haut = max + (max - min) * 0.2 + 1;
+    var X = function (i) { return g + (i * (W - g - d)) / 2; };
+    var Y = function (p) { return h + ((haut - p) * (H - h - b)) / (haut - bas); };
+    svg.appendChild(el('line', { x1: g - 12, y1: H - b, x2: W - d + 12, y2: H - b, class: 'trait-doux' }));
+    svg.appendChild(el('line', { x1: g, y1: Y(moyen), x2: W - d, y2: Y(moyen), class: 'trait-moyen' }));
+    var pts = prix.map(function (p, i) { return [X(i), Y(p)]; });
+    svg.appendChild(el('polyline', { points: pts.map(function (q) { return q[0] + ',' + q[1]; }).join(' '), class: 'courbe' }));
+    var ym = Y(moyen), segs = [];
+    for (var k = 0; k < pts.length - 1; k++) segs.push([pts[k], pts[k + 1]]);
+    segs.push([[g, ym], [W - d, ym]]);
+    var prises = pts.map(function (q) { return [q[0] - 9, q[1] - 9, q[0] + 9, q[1] + 9]; });
+    var libre = function (bx) {
+      if (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 || bx[3] > H - b - 3) return false;
+      for (var a = 0; a < prises.length; a++) { var f = prises[a]; if (bx[0] < f[2] && bx[2] > f[0] && bx[1] < f[3] && bx[3] > f[1]) return false; }
+      for (var n = 0; n < segs.length; n++) {
+        var s0 = segs[n][0], s1 = segs[n][1];
+        for (var u = 0; u <= 1; u += 0.01) {
+          var px = s0[0] + (s1[0] - s0[0]) * u, py = s0[1] + (s1[1] - s0[1]) * u;
+          if (px > bx[0] - 3 && px < bx[2] + 3 && py > bx[1] - 3 && py < bx[3] + 3) return false;
+        }
+      }
+      return true;
+    };
+    var boiteTexte = function (x, y, larg, ancre) { var x0 = ancre === 'middle' ? x - larg / 2 : ancre === 'end' ? x - larg : x; return [x0 - 3, y - 13, x0 + larg + 3, y + 4]; };
+    var etiquettesPoints = prix.map(function (p, i) {
+      var q = pts[i], t = nf.format(p), lp = t.length * 8.2;
+      var essais = [[q[0], q[1] - 13, 'middle'], [q[0], q[1] + 25, 'middle'], [q[0] + 13, q[1] + 5, 'start'], [q[0] - 13, q[1] + 5, 'end']];
+      for (var dy = 21; dy <= 77; dy += 8) { essais.push([q[0], q[1] - dy, 'middle']); essais.push([q[0], q[1] + dy + 12, 'middle']); }
+      var pris = essais[0];
+      for (var e = 0; e < essais.length; e++) { if (libre(boiteTexte(essais[e][0], essais[e][1], lp, essais[e][2]))) { pris = essais[e]; break; } }
+      prises.push(boiteTexte(pris[0], pris[1], lp, pris[2]));
+      return { t: t, x: pris[0], y: pris[1], ancre: pris[2] };
+    });
+    var txt = 'prix moyen ' + nf.format(Math.round(moyen)), lw = txt.length * 8.2, choix = null;
+    var decal = [-9, 19, -25, 35, -41, 51, -57, 67];
+    for (var e2 = 0; e2 < decal.length && !choix; e2++) {
+      for (var x = W - d - lw; x >= 6; x -= 6) {
+        var bt = boiteTexte(x, ym + decal[e2], lw, 'start');
+        if (libre(bt)) { choix = { x: x, y: ym + decal[e2], b: bt }; break; }
+      }
+    }
+    if (!choix) choix = { x: 6, y: H - b + 40, b: boiteTexte(6, H - b + 40, lw, 'start') };
+    prises.push(choix.b);
+    svg.appendChild(el('rect', { x: choix.b[0], y: choix.b[1], width: choix.b[2] - choix.b[0], height: choix.b[3] - choix.b[1], rx: 4, fill: '#fffdf7', 'fill-opacity': 0.92, class: 'fond-etiq', 'data-etiquette': 'fond' }));
+    svg.appendChild(el('text', { x: choix.x, y: choix.y, 'text-anchor': 'start', class: 'tx-or', 'data-etiquette': 'texte' }, txt));
+    prix.forEach(function (p, i) {
+      svg.appendChild(el('circle', { cx: pts[i][0], cy: pts[i][1], r: 6, class: 'point' }));
+      var ep = etiquettesPoints[i];
+      svg.appendChild(el('text', { x: ep.x, y: ep.y, 'text-anchor': ep.ancre, class: 'tx' }, ep.t));
+      svg.appendChild(el('text', { x: pts[i][0], y: H - b + 22, 'text-anchor': 'middle', class: 'tx-doux' }, 'Mois ' + (i + 1)));
+    });
+  }
+  function lissage(racine) {
+    var svg = racine.querySelector('svg');
+    brancher(racine, function () {
+      var m = entree(racine, 'montant');
+      var choisi = racine.querySelector('input[name="scenario"]:checked');
+      var prix = SCENARIOS[choisi ? choisi.value : 'baisse_hausse'];
+      sortie(racine, 'v-montant', fcfa(m));
+      var tit = 0, depense = 0;
+      prix.forEach(function (p) { var t = Math.floor(m / p); tit += t; depense += t * p; });
+      var moyen = tit > 0 ? depense / tit : prix[0];
+      var coup = Math.floor((3 * m) / prix[0]);
+      sortie(racine, 'petit', tit + ' titres');
+      sortie(racine, 'moyen', tit > 0 ? fcfa(moyen) : 'aucun titre');
+      sortie(racine, 'coup', coup + ' titres');
+      sortie(racine, 'phrase', 'Avec ' + fcfa(m) + ' par mois pendant trois mois, achetés au prix du mois, tu obtiens ' + tit + ' titres. En investissant ' + fcfa(3 * m) + ' d’un coup au mois 1, tu en obtiens ' + coup + '. Seuls des titres entiers s’achètent : un peu d’argent peut rester.');
+      courbe(svg, prix, moyen);
+    });
+  }
+
+  function frais(racine) {
+    brancher(racine, function () {
+      var montant = entree(racine, 'montant'), f = entree(racine, 'frais');
+      sortie(racine, 'v-montant', fcfa(montant));
+      sortie(racine, 'v-frais', fcfa(f));
+      var pc = montant > 0 ? (f / montant) * 100 : 0;
+      sortie(racine, 'un', nf1.format(pc) + ' % du montant');
+      sortie(racine, 'trois', nf1.format(montant > 0 ? ((3 * f) / (montant * 3)) * 100 : 0) + ' % (' + fcfa(3 * f) + ' en tout)');
+      sortie(racine, 'phrase', 'Si ta SGI prend ' + fcfa(f) + ' par ordre, un achat de ' + fcfa(montant) + ' te coûte ' + nf1.format(pc) + ' % en frais. Trois achats de ce montant te coûteraient trois fois ces frais.');
+    });
+  }
+
+  function taille(racine) {
+    brancher(racine, function () {
+      var cours = entree(racine, 'cours'), titres = entree(racine, 'titres'), capi = cours * titres;
+      var lis = function (n) { return n >= 1e9 ? nf1.format(n / 1e9) + ' milliards de FCFA' : nf.format(Math.round(n / 1e6)) + ' millions de FCFA'; };
+      sortie(racine, 'v-cours', fcfa(cours));
+      sortie(racine, 'v-titres', titres >= 1e6 ? nf1.format(titres / 1e6) + ' millions' : nf.format(titres));
+      sortie(racine, 'capi', lis(capi));
+      sortie(racine, 'phrase', 'Si une action cote ' + fcfa(cours) + ' et que la société compte ' + nf.format(titres) + ' actions, le marché valorise toute la société à ' + lis(capi) + '.');
+    });
+  }
+
+  function formats() {
+    var barre = document.querySelector('[data-formats]');
+    if (!barre) return;
+    var boutons = barre.querySelectorAll('button');
+    var montrer = function (quoi) {
+      for (var i = 0; i < boutons.length; i++) boutons[i].setAttribute('aria-pressed', boutons[i].getAttribute('data-format') === quoi ? 'true' : 'false');
+      var p = document.querySelectorAll('[data-panneau]');
+      for (var j = 0; j < p.length; j++) p[j].hidden = p[j].getAttribute('data-panneau') !== quoi;
+    };
+    for (var i = 0; i < boutons.length; i++) boutons[i].addEventListener('click', function () { montrer(this.getAttribute('data-format')); });
+    montrer('lire');
+    barre.hidden = false;
+    voix();
+  }
+
+  function voix() {
+    var lire = document.querySelector('[data-voix="lire"]');
+    if (!lire) return;
+    var etat = document.querySelector('[data-voix="etat"]'), pause = document.querySelector('[data-voix="pause"]'), stop = document.querySelector('[data-voix="stop"]');
+    var synth = window.speechSynthesis;
+    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') { lire.hidden = true; etat.textContent = 'Ton navigateur ne propose pas la lecture à voix haute. La version podcast arrive.'; return; }
+    var morceaux = function () {
+      var t = [], h1 = document.querySelector('article h1'), corps = document.querySelector('[data-corps]');
+      if (h1) t.push(h1.textContent);
+      var n = corps ? corps.children : [];
+      for (var i = 0; i < n.length; i++) {
+        var e = n[i], nom = e.tagName.toLowerCase();
+        if (nom === 'h2' && /^sources$/i.test(e.textContent.trim())) break;
+        if (nom === 'p' || nom === 'h2' || nom === 'ul' || nom === 'ol') { var x = e.textContent.replace(/\s+/g, ' ').trim(); if (x) t.push(x); }
+        if (nom === 'aside') { var a = e.querySelector('p'); if (a) t.push(a.textContent.replace(/\s+/g, ' ').trim()); }
+        if (nom === 'figure') { var d = e.querySelector('desc'); if (d) t.push(d.textContent); }
+      }
+      return t;
+    };
+    var file = [], rang = 0, enPause = false;
+    var fin = function () { lire.hidden = false; pause.hidden = true; stop.hidden = true; pause.textContent = 'Pause'; enPause = false; };
+    var suivant = function () {
+      if (rang >= file.length) { fin(); etat.textContent = 'Lecture terminée.'; return; }
+      var u = new window.SpeechSynthesisUtterance(file[rang]);
+      u.lang = 'fr-FR'; u.rate = 1;
+      u.onend = function () { rang++; suivant(); };
+      u.onerror = function () { fin(); };
+      etat.textContent = 'Lecture en cours : passage ' + (rang + 1) + ' sur ' + file.length + '.';
+      synth.speak(u);
+    };
+    lire.addEventListener('click', function () { synth.cancel(); file = morceaux(); rang = 0; lire.hidden = true; pause.hidden = false; stop.hidden = false; suivant(); });
+    pause.addEventListener('click', function () { if (enPause) { synth.resume(); pause.textContent = 'Pause'; } else { synth.pause(); pause.textContent = 'Reprendre'; } enPause = !enPause; });
+    stop.addEventListener('click', function () { rang = file.length; synth.cancel(); fin(); etat.textContent = ''; });
+    window.addEventListener('pagehide', function () { synth.cancel(); });
+  }
+
+  function quiz() {
+    var q = document.querySelectorAll('[data-quiz]');
+    for (var i = 0; i < q.length; i++) (function (bloc) {
+      var b = bloc.querySelectorAll('button'), rep = bloc.querySelector('.reponse');
+      for (var j = 0; j < b.length; j++) b[j].addEventListener('click', function () {
+        for (var k = 0; k < b.length; k++) { b[k].disabled = true; if (b[k].hasAttribute('data-bon')) b[k].className = 'bon'; }
+        if (!this.hasAttribute('data-bon')) this.className = 'faux';
+        rep.textContent = (this.hasAttribute('data-bon') ? 'Bien vu. ' : 'Pas tout à fait. ') + rep.textContent;
+        rep.hidden = false;
+      });
+      bloc.hidden = false;
+    })(q[i]);
+  }
+
+  function lexique() {
+    var bulle = null;
+    var fermer = function () { if (bulle) { bulle.parentNode.removeChild(bulle); bulle = null; } };
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a.mot') : null;
+      if (!a) { if (bulle && !bulle.contains(ev.target)) fermer(); return; }
+      ev.preventDefault(); fermer();
+      bulle = document.createElement('div'); bulle.className = 'bulle'; bulle.setAttribute('role', 'dialog'); bulle.setAttribute('aria-label', 'Définition');
+      var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Fermer'); x.addEventListener('click', fermer);
+      var t = document.createElement('b'); t.textContent = a.getAttribute('data-terme');
+      var d = document.createElement('span'); d.textContent = a.getAttribute('data-def') + ' ';
+      var l = document.createElement('a'); l.href = a.href; l.textContent = 'Tout le lexique';
+      bulle.appendChild(x); bulle.appendChild(t); bulle.appendChild(d); bulle.appendChild(l);
+      document.body.appendChild(bulle); x.focus();
+    });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(); });
+  }
+
+  function progression() {
+    var CLE = 'stoneBlogLus', lus = [];
+    try { lus = JSON.parse(window.localStorage.getItem(CLE) || '[]'); if (!Array.isArray(lus)) lus = []; } catch (e) { lus = []; }
+    var art = document.querySelector('[data-article]'), finArt = document.querySelector('[data-fin]');
+    if (art && finArt && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        var s = art.getAttribute('data-article');
+        if (lus.indexOf(s) < 0) { lus.push(s); try { window.localStorage.setItem(CLE, JSON.stringify(lus)); } catch (e) {  } }
+        io.disconnect();
+      });
+      io.observe(finArt);
+    }
+    var pas = document.querySelectorAll('.parcours [data-slug]'), faits = 0;
+    for (var i = 0; i < pas.length; i++) if (lus.indexOf(pas[i].getAttribute('data-slug')) >= 0) { pas[i].className += ' lu'; faits++; }
+    var barre = document.querySelector('[data-avance]'), texte = document.querySelector('[data-avance-texte]');
+    if (barre && pas.length && faits > 0) {
+      barre.firstChild.style.width = Math.round((faits / pas.length) * 100) + '%'; barre.hidden = false;
+      texte.textContent = faits >= pas.length ? 'Parcours terminé. Bravo, tu as posé les premières pierres.' : faits + ' étape' + (faits > 1 ? 's' : '') + ' sur ' + pas.length + ' déjà lue' + (faits > 1 ? 's' : '') + '.';
+      texte.hidden = false;
+    }
+  }
+
+  var blocs = document.querySelectorAll('[data-calc]');
+  for (var i = 0; i < blocs.length; i++) {
+    var type = blocs[i].getAttribute('data-calc');
+    if (type === 'dividende') dividende(blocs[i]);
+    else if (type === 'lissage') lissage(blocs[i]);
+    else if (type === 'frais') frais(blocs[i]);
+    else if (type === 'taille') taille(blocs[i]);
+  }
+  var modules = [formats, quiz, lexique, progression];
+  for (var m = 0; m < modules.length; m++) {
+    try { modules[m](); } catch (e) {  }
+  }
+})();

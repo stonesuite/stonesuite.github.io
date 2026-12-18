@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Le blog STONE Invest</title>
+<link>https://stoneinvest.ci/blog/</link>
+<atom:link href="https://stoneinvest.ci/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<description>La Bourse régionale expliquée simplement, à lire ou à écouter, avec la Pierre.</description>
+<language>fr</language>
+<lastBuildDate>Fri, 18 Dec 2026 08:00:00 +0000</lastBuildDate>
+<item>
+<title>Le dividende : ce que tu touches, et pourquoi le cours baisse le jour du détachement</title>
+<link>https://stoneinvest.ci/blog/dividende-detachement/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/dividende-detachement/</guid>
+<pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+<description>Ce qu’est un dividende, les dates à connaître, et pourquoi le cours de l’action baisse le jour du détachement.</description>
+</item>
+<item>
+<title>Investir petit à petit ou d’un coup : comprendre le lissage</title>
+<link>https://stoneinvest.ci/blog/petit-a-petit-ou-dun-coup/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/petit-a-petit-ou-dun-coup/</guid>
+<pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+<description>Acheter en une fois ou en plusieurs fois : ce que change le lissage du prix d’achat, ses limites, et le rôle des frais.</description>
+</item>
+<item>
+<title>Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité</title>
+<link>https://stoneinvest.ci/blog/premier-ordre-brvm/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/premier-ordre-brvm/</guid>
+<pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
+<description>Comment acheter ta première action sur la Bourse régionale : le rôle de la SGI, l’ouverture du compte-titres, les frais à demander et les deux types d’ordres à connaître.</description>
+</item>
+</channel>
+</rss>
