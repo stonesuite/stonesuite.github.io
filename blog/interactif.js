@@ -185,9 +185,9 @@
     var t = function (s) { s = isFinite(s) ? Math.max(0, Math.floor(s)) : 0; return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
     var ctrl = document.createElement('div');
     ctrl.className = 'pc-ctrl';
-    ctrl.innerHTML = '<button type="button" class="pc-jouer" aria-label="Lecture">▶</button><button type="button" class="pc-retour" aria-label="Reculer de 15 secondes">−15 s</button><button type="button" class="pc-vitesse" aria-label="Vitesse de lecture">1×</button><div class="pc-barre"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position dans l’épisode"><div class="pc-temps"><span class="pc-ecoule">0:00</span><span class="pc-total">0:00</span></div></div>';
+    ctrl.innerHTML = '<button type="button" class="pc-retour" aria-label="Reculer de 15 secondes">−15 s</button><button type="button" class="pc-jouer" aria-label="Lecture">▶</button><button type="button" class="pc-avance" aria-label="Avancer de 30 secondes">+30 s</button><div class="pc-barre"><input type="range" min="0" max="1000" value="0" step="1" aria-label="Position dans l’épisode"><div class="pc-temps"><span class="pc-ecoule">0:00</span><span class="pc-total">0:00</span></div></div><button type="button" class="pc-vitesse" aria-label="Vitesse de lecture">Vitesse 1×</button>';
     zone.appendChild(ctrl);
-    var jouer = ctrl.querySelector('.pc-jouer'), retour = ctrl.querySelector('.pc-retour'), vit = ctrl.querySelector('.pc-vitesse'), barre = ctrl.querySelector('input'), ec = ctrl.querySelector('.pc-ecoule'), tot = ctrl.querySelector('.pc-total');
+    var jouer = ctrl.querySelector('.pc-jouer'), retour = ctrl.querySelector('.pc-retour'), vit = ctrl.querySelector('.pc-vitesse'), avance = ctrl.querySelector('.pc-avance'), barre = ctrl.querySelector('input'), ec = ctrl.querySelector('.pc-ecoule'), tot = ctrl.querySelector('.pc-total');
     var mini = document.createElement('div');
     mini.className = 'pc-mini'; mini.hidden = true;
     mini.innerHTML = '<span></span><button type="button" aria-label="Pause">❚❚</button>';
@@ -208,7 +208,8 @@
     var bascule = function () { if (a.paused) { var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); };
     jouer.addEventListener('click', bascule); minib.addEventListener('click', bascule);
     retour.addEventListener('click', function () { a.currentTime = Math.max(0, a.currentTime - 15); maj(); });
-    vit.addEventListener('click', function () { vi = (vi + 1) % vitesses.length; a.playbackRate = vitesses[vi]; vit.textContent = String(vitesses[vi]).replace('.', ',') + '×'; });
+    avance.addEventListener('click', function () { a.currentTime = Math.min(isFinite(a.duration) ? a.duration : a.currentTime + 30, a.currentTime + 30); maj(); });
+    vit.addEventListener('click', function () { vi = (vi + 1) % vitesses.length; a.playbackRate = vitesses[vi]; vit.textContent = 'Vitesse ' + String(vitesses[vi]).replace('.', ',') + '×'; });
     barre.addEventListener('input', function () { glisse = true; if (isFinite(a.duration)) { a.currentTime = a.duration * barre.value / 1000; } maj(); });
     barre.addEventListener('change', function () { glisse = false; });
     ['timeupdate', 'loadedmetadata', 'durationchange', 'play', 'pause', 'ended'].forEach(function (e) { a.addEventListener(e, maj); });
