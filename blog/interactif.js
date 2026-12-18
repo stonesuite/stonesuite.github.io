@@ -153,6 +153,11 @@
       for (var j = 0; j < p.length; j++) p[j].hidden = p[j].getAttribute('data-panneau') !== quoi;
     };
     for (var i = 0; i < boutons.length; i++) boutons[i].addEventListener('click', function () { montrer(this.getAttribute('data-format')); });
+    montrer('lire');
+    barre.hidden = false;
+  }
+
+  function video() {
     var zones = document.querySelectorAll('[data-video]');
     for (var z = 0; z < zones.length; z++) (function (zone) {
       var b = zone.querySelector('[data-video-lancer]');
@@ -161,7 +166,7 @@
         var id = zone.getAttribute('data-video');
         if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3';
         f.title = 'Vidéo : ' + (zone.getAttribute('data-titre') || '');
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.setAttribute('allowfullscreen', '');
@@ -170,9 +175,6 @@
         zone.appendChild(f);
       });
     })(zones[z]);
-    montrer('lire');
-    barre.hidden = false;
-    podcast();
   }
 
   function podcast() {
@@ -277,7 +279,7 @@
     else if (type === 'frais') frais(blocs[i]);
     else if (type === 'taille') taille(blocs[i]);
   }
-  var modules = [formats, quiz, lexique, progression];
+  var modules = [formats, video, podcast, quiz, lexique, progression];
   for (var m = 0; m < modules.length; m++) {
     try { modules[m](); } catch (e) {  }
   }
