@@ -289,7 +289,27 @@
       } catch (x) {  }
     });
   }
-  var modules = [formats, video, podcast, quiz, lexique, progression, retour];
+  function partage() {
+    var zones = document.querySelectorAll('[data-partage-zone]');
+    for (var i = 0; i < zones.length; i++) (function (z) {
+      var b = z.querySelector('[data-partage]'), c = z.querySelector('[data-copier]'), info = z.querySelector('[data-partage-info]');
+      if (!b) return;
+      var lien = b.getAttribute('data-lien'), titre = b.getAttribute('data-titre');
+      function dire(t) { if (info) { info.textContent = t; setTimeout(function () { info.textContent = ''; }, 4000); } }
+      if (navigator.share) {
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          navigator.share({ title: titre, text: titre, url: lien }).catch(function (x) { if (x && x.name !== 'AbortError') window.open(b.href, '_blank', 'noopener'); });
+        });
+      } else if (c) { c.hidden = false; }
+      if (c) c.addEventListener('click', function () {
+        function ok() { dire('Lien copié.'); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lien).then(ok, function () { dire(lien); });
+        else { try { var t = document.createElement('textarea'); t.value = lien; document.body.appendChild(t); t.select(); document.execCommand('copy'); document.body.removeChild(t); ok(); } catch (x) { dire(lien); } }
+      });
+    })(zones[i]);
+  }
+  var modules = [formats, video, podcast, quiz, lexique, progression, retour, partage];
   for (var m = 0; m < modules.length; m++) {
     try { modules[m](); } catch (e) {  }
   }

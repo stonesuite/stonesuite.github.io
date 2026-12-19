@@ -35,6 +35,9 @@ th{color:var(--doux);font-weight:600}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--bouton);color:var(--surbouton);font-weight:700;font-size:16px;text-decoration:none}
 .btn.second{background:transparent;color:var(--encre);border:1px solid var(--ligne)}
 .btn.second:hover{border-color:var(--or)}
+.partage-haut{margin:14px 0}
+.btn.partage{border:0;cursor:pointer;font-family:inherit}
+.partage-info{margin:6px 0 0;font-size:14px;color:var(--doux)}
 .pied{max-width:var(--largeur);margin:0 auto;padding:0 20px 40px;color:var(--doux);font-size:14px}
 .pied a{margin-right:14px;color:var(--doux)}
 small{color:var(--doux)}
