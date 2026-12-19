@@ -9,6 +9,20 @@
    "url": "https://stoneinvest.ci/blog/podcasts/mois-brvm-2026-11/"
   },
   {
+   "id": "pod:mois-brvm-2026-10",
+   "type": "podcast",
+   "titre": "Le mois à la BRVM : octobre 2026",
+   "date": "2026-12-19",
+   "url": "https://stoneinvest.ci/blog/podcasts/mois-brvm-2026-10/"
+  },
+  {
+   "id": "pod:mois-brvm-2026-09",
+   "type": "podcast",
+   "titre": "Le mois à la BRVM : septembre 2026",
+   "date": "2026-12-19",
+   "url": "https://stoneinvest.ci/blog/podcasts/mois-brvm-2026-09/"
+  },
+  {
    "id": "pod:semaine-brvm-2026-12-18",
    "type": "podcast",
    "titre": "Pierre par pierre : la BRVM du 14 au 18 décembre 2026",
