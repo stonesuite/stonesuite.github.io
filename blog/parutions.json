@@ -1,0 +1,61 @@
+{
+ "v": 1,
+ "parutions": [
+  {
+   "id": "pod:semaine-brvm-2026-12-18",
+   "type": "podcast",
+   "titre": "Pierre par pierre : la BRVM du 14 au 18 décembre 2026",
+   "date": "2026-12-19",
+   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-18/"
+  },
+  {
+   "id": "pod:dividende-detachement",
+   "type": "podcast",
+   "titre": "Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/dividende-detachement/"
+  },
+  {
+   "id": "pod:petit-a-petit-ou-dun-coup",
+   "type": "podcast",
+   "titre": "Investir petit à petit ou d’un coup : comprendre le lissage",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/petit-a-petit-ou-dun-coup/"
+  },
+  {
+   "id": "art:premier-ordre-brvm",
+   "type": "article",
+   "titre": "Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/premier-ordre-brvm/"
+  },
+  {
+   "id": "pod:attendre-ou-investir",
+   "type": "podcast",
+   "titre": "Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/attendre-ou-investir/"
+  },
+  {
+   "id": "pod:mois-extremes-vrai-ou-faux",
+   "type": "podcast",
+   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/mois-extremes-vrai-ou-faux/"
+  },
+  {
+   "id": "pod:fcp-ou-direct-les-frais",
+   "type": "podcast",
+   "titre": "FCP ou achat en direct : ce que coûtent vraiment les frais",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/fcp-ou-direct-les-frais/"
+  },
+  {
+   "id": "pod:semaine-brvm-2026-12-11",
+   "type": "podcast",
+   "titre": "Pierre par pierre : la BRVM du 7 au 11 décembre 2026",
+   "date": "2026-12-12",
+   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-11/"
+  }
+ ]
+}
