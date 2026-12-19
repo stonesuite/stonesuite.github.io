@@ -280,7 +280,16 @@
     else if (type === 'frais') frais(blocs[i]);
     else if (type === 'taille') taille(blocs[i]);
   }
-  var modules = [formats, video, podcast, quiz, lexique, progression];
+  function retour() {
+    var liens = document.querySelectorAll('[data-retour]');
+    for (var i = 0; i < liens.length; i++) liens[i].addEventListener('click', function (e) {
+      try {
+        var ref = document.referrer ? new URL(document.referrer) : null;
+        if (ref && ref.origin === location.origin && /^\/invest(\/|$)/.test(ref.pathname) && window.history.length > 1) { e.preventDefault(); window.history.back(); }
+      } catch (x) {  }
+    });
+  }
+  var modules = [formats, video, podcast, quiz, lexique, progression, retour];
   for (var m = 0; m < modules.length; m++) {
     try { modules[m](); } catch (e) {  }
   }

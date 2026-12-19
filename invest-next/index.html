@@ -1123,6 +1123,11 @@
     }).catch(function () { repondre({ state: "error" }); });
   }
 
+  function membreRetenir(u) {
+    if (window.STONE_PWA_VITRINE !== true || !u || u.key !== "invest") return;
+    try { localStorage.setItem("STONE_PWA_MEMBRE", "1"); } catch (e) {}
+  }
+  function membreConnu() { try { return localStorage.getItem("STONE_PWA_MEMBRE") === "1"; } catch (e) { return false; } }
   window.addEventListener("message", function (event) {
     if (!ENGINE_ORIGIN_RE.test(event.origin)) return;
     var data = event.data || {};
@@ -1142,6 +1147,7 @@
         if (state.timeoutId) { clearTimeout(state.timeoutId); state.timeoutId = null; }
         if (state.hintId) { clearTimeout(state.hintId); state.hintId = null; }
         state.loaded = true;
+        if (activeKey === state.universe.key) membreRetenir(state.universe);
         setPanelVisible(state, "");
         if (state.iframe) state.iframe.classList.add("is-visible");
         document.documentElement.dataset.shellReady = "true";
@@ -1873,6 +1879,7 @@
       else mountConfigure(u);
     }
     syncVisibility();
+    if (frames[key] && frames[key].loaded) membreRetenir(u);
     if (fromUser) {
       try {
         var qs = new URL(window.location.href);
@@ -2174,6 +2181,7 @@
   var requested = bootTarget(window.location.href);
   var GO_TARGET = bootGo(window.location.href);
   if (GO_TARGET && !requested && MODE_ACCUEIL === "solo") requested = UNIVERSES[0].key;
+  if (!requested && MODE_ACCUEIL === "solo" && window.STONE_PWA_VITRINE === true && membreConnu() && !/(?:^|[?&])accueil=1(?:&|$)/.test(window.location.search)) requested = UNIVERSES[0].key;
   var GO_UNIVERSE = universe(requested) ? requested : "";
   if (universe(requested)) activate(requested, false);
   else showHome();
