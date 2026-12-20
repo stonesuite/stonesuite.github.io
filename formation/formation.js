@@ -94,6 +94,8 @@
       nouveau: !(s.niveau || IDS.some(function (n) { return nbFaits(s, n) > 0; })),
       fini: !!suite(s, '').fin, tousSceaux: ouverts.length > 0 && scel.length === ouverts.length, auMoinsUnSceau: scel.length > 0,
       nbSceaux: scel.length, manquants: listeNoms(ouverts.filter(function (n) { return !sceau(s, n); })),
+      resteDetail: (function (l) { var t = l.map(function (n) { return nomNiveau(n) + ' ' + Math.min(nbFaits(s, n), D.totaux[n] || 0) + '/' + (D.totaux[n] || 0); }); return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : (t[0] || ''); })(ouverts.filter(function (n) { return !sceau(s, n); })),
+      dernierScelle: scel.length ? nomNiveau(scel[scel.length - 1]) : '',
       joursAbsence: s.dernier ? joursDepuis(s.dernier.date) : 0, atelierOuvert: !!(D.reglages && D.reglages.atelier && D.reglages.atelier.lien),
       nbRevisions: aConsolider(s).length, revisionsDues: pluriel(aConsolider(s).length, 'question'), aRelire: Object.keys(s.relire || {}).length,
       premierRetour: rg().premierRetour
@@ -204,7 +206,7 @@
   }
 
   function medaille(niv, gagne) {
-    var m = svg((D.sceaux && D.sceaux[niv]) || D.sceauSvg || '', 'fo-sceau' + (gagne ? ' gagne' : '')), mt = metal(niv);
+    var m = svg((D.sceaux && D.sceaux[niv]) || '', 'fo-sceau' + (gagne ? ' gagne' : '')), mt = metal(niv);
     m.style.setProperty('--fo-metal', mt.milieu); m.setAttribute('data-metal', mt.metal || '');
     m.setAttribute('role', 'img'); m.setAttribute('aria-label', (gagne ? 'Sceau obtenu : ' : 'Sceau à gagner : ') + nomNiveau(niv));
     m.appendChild(h('small', '', [nomNiveau(niv)]));
