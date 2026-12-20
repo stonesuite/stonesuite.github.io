@@ -79,6 +79,13 @@
    "url": "https://stoneinvest.ci/blog/podcasts/attendre-ou-investir/"
   },
   {
+   "id": "pod:huit-pour-cent-par-an",
+   "type": "podcast",
+   "titre": "Le 8 % par an tient-il à la BRVM ? Intérêts composés et petits versements",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/podcasts/huit-pour-cent-par-an/"
+  },
+  {
    "id": "pod:mois-extremes-vrai-ou-faux",
    "type": "podcast",
    "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
