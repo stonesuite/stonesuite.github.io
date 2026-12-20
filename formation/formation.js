@@ -10,7 +10,12 @@
 
   function lire() { try { var v = JSON.parse(localStorage.getItem(CLE) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {  } }
-  function etat() { var s = lire(); s.faits = s.faits || {}; s.sceaux = s.sceaux || {}; return s; }
+  function etat() {
+    var s = lire(); s.faits = s.faits || {}; s.sceaux = s.sceaux || {};
+    if (s.regle !== 2) { var a = {}; for (var n in s.sceaux) if (IDS.indexOf(n) !== -1 && Number(s.sceaux[n]) >= 4) a[n] = true; s.acquis = a; s.regle = 2; ecrire(s); }
+    s.acquis = s.acquis || {};
+    return s;
+  }
   function repere(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].repere || ''; return ''; }
   function nomNiveau(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].nom; return ''; }
   function nbFaits(s, niv) { var f = s.faits[niv] || {}, o = (D.ouverts && D.ouverts[niv]) || [], n = 0; for (var i = 0; i < o.length; i++) if (f[o[i]]) n++; return n; }
@@ -34,16 +39,17 @@
 
   function quizOk(s, niv) { return (s.sceaux[niv] || 0) >= 4; }
   function reste(s, niv) { var t = D.totaux[niv] || 0; return Math.max(0, Math.ceil(t / 2) - nbFaits(s, niv)); }
-  function sceau(s, niv) { return quizOk(s, niv) && reste(s, niv) === 0; }
+  function sceau(s, niv) { return quizOuvert(niv) && ((s.acquis || {})[niv] === true || (quizOk(s, niv) && reste(s, niv) === 0)); }
   function marque(s, niv) {
     if (sceau(s, niv)) return ' · sceau obtenu';
-    if (quizOk(s, niv)) return ' · quiz réussi, encore ' + pluriel(reste(s, niv), 'contenu') + ' pour le sceau';
+    if (quizOk(s, niv) && quizOuvert(niv)) return ' · quiz réussi, encore ' + pluriel(reste(s, niv), 'contenu') + ' pour le sceau';
     return '';
   }
   function debloque(s, niv) {
     var i = IDS.indexOf(niv);
     if (i <= 0) return true;
-    return sceau(s, IDS[i - 1]) || IDS.indexOf(s.niveau) >= i;
+    if (sceau(s, IDS[i - 1]) || IDS.indexOf(s.niveau) >= i) return true;
+    return i < IDS.length - 1 && debloque(s, IDS[i + 1]);
   }
   function quizOuvert(niv) { return (D.totaux[niv] || 0) >= 3; }
   function tousLesSceaux(s) { return IDS.filter(function (n) { return quizOuvert(n); }).every(function (n) { return sceau(s, n); }); }
@@ -73,6 +79,9 @@
       var sx = Number((x.sceaux || {})[niv]) || 0, sy = Number((y.sceaux || {})[niv]) || 0;
       if (sx || sy) o.sceaux[niv] = Math.max(sx, sy);
     });
+    var ac = {};
+    [x.acquis || {}, y.acquis || {}].forEach(function (src) { for (var k in src) if (src[k] === true && IDS.indexOf(k) !== -1) ac[k] = true; });
+    if (x.regle === 2 || y.regle === 2) { o.regle = 2; o.acquis = ac; }
     var dx = x.dernier, dy = y.dernier;
     if (dx || dy) o.dernier = !dx ? dy : !dy ? dx : (String(dy.date) > String(dx.date) ? dy : dx);
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
@@ -448,4 +457,5 @@
       revenu = false; dessiner();
     });
   }
+  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { etat: etat, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion };
 })();
