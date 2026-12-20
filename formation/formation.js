@@ -80,8 +80,11 @@
       if (sx || sy) o.sceaux[niv] = Math.max(sx, sy);
     });
     var ac = {};
-    [x.acquis || {}, y.acquis || {}].forEach(function (src) { for (var k in src) if (src[k] === true && IDS.indexOf(k) !== -1) ac[k] = true; });
-    if (x.regle === 2 || y.regle === 2) { o.regle = 2; o.acquis = ac; }
+    [x, y].forEach(function (v) {
+      if (v.regle === 2) { for (var k in (v.acquis || {})) if (v.acquis[k] === true && IDS.indexOf(k) !== -1) ac[k] = true; }
+      else for (var n in (v.sceaux || {})) if (IDS.indexOf(n) !== -1 && Number(v.sceaux[n]) >= 4) ac[n] = true;
+    });
+    o.regle = 2; o.acquis = ac;
     var dx = x.dernier, dy = y.dernier;
     if (dx || dy) o.dernier = !dx ? dy : !dy ? dx : (String(dy.date) > String(dx.date) ? dy : dx);
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
