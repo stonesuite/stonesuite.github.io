@@ -72,7 +72,8 @@
 .fo-pierre-dessin svg{width:100%;height:100%;display:block}
 .fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:var(--t3);color:var(--encre)}
 .fo-pierre p b{display:block;color:var(--or);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-.fo-pierre-accueil .fo-pierre-dessin{animation:fo-flotte 4s ease-in-out infinite}
+/* La Pierre entre legerement, une fois ; aucune autre animation (fiche LA_PIERRE.md). */
+[data-pierre-bulle]{animation:fo-entre .35s ease-out}
 @keyframes fo-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 .btn.fo-gros{font-size:var(--t3);padding:14px 26px;min-height:52px}
 .fo-cta{margin-top:18px}
@@ -139,7 +140,7 @@
 /* Page introuvable */
 .fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
-@media(prefers-reduced-motion:reduce){.fo-pierre-accueil .fo-pierre-dessin,.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){[data-pierre-bulle],.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
 .fo-voir-video span{margin-right:6px}
 .fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 /* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
@@ -270,3 +271,5 @@
 .fo-contenu.fait .fo-fait .fo-case{width:18px;height:18px;border-radius:50%}
 .fo-contenu.fait .fo-fait::before{content:"";position:absolute;inset:8px 0;border:1px solid var(--or);border-radius:999px;pointer-events:none}
 .fo-contenu.fait > div > b{padding-right:120px;display:block}
+.fo-quiz-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}.fo-quiz-nav .btn{white-space:nowrap;margin-left:auto}.fo-lien-bouton{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--t2);white-space:nowrap}
+.fo-pierre-action{display:inline-block;margin-left:4px;font-weight:600;color:var(--or);min-height:24px}.fo-mb{margin-top:8px;font-size:var(--t2);color:var(--doux)}
