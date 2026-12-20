@@ -1,5 +1,5 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v42';
+const SHELL_VERSION = 'v43';
 const SHELL_BUILD = 'caddjdibggbi';
 
 function scopeTag(scope) {
