@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta name="twitter:card" content="summary">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'clair');h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
+<link rel="stylesheet" href="../../blog/style.css?v=054097c9">
 <script src="../../blog/interactif.js?v=3def1453" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
 <div class="retour-ligne"><a class="retour retour-membre" data-retour href="../../invest/?go=portfolio">← Mon portefeuille</a><a class="retour retour-visiteur" href="../../invest/">Découvrir STONE Invest</a></div>
 </header>
 <main>
+<div class="page-article">
+<div class="colonne">
 <article data-article="dividende-detachement">
 <p class="fil"><a href="../">Blog</a> · Les bases</p>
 <h1>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</h1>
@@ -41,7 +43,7 @@
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre</b> Bonjour, c’est la Pierre. On prend le dividende calmement, une date après l’autre.</p></aside>
 
-<h2>Le dividende, c’est quoi ?</h2>
+<h2 id="s1">Le dividende, c’est quoi ?</h2>
 <p>Quand tu achètes une action, tu deviens propriétaire d’une toute petite part d’une entreprise. Si l’entreprise gagne de l’argent, elle peut en garder une partie pour se développer et en redistribuer une autre partie à ses actionnaires. Cette part redistribuée, c’est le <b>dividende</b>.</p>
 <p>Trois choses à retenir :</p>
 <ul>
@@ -50,12 +52,12 @@
 <li><b>Il se verse en général une fois par an</b> sur la Bourse régionale, après l’approbation des comptes.</li>
 </ul>
 
-<h2>Le rendement : un repère, pas une promesse</h2>
+<h2 id="s2">Le rendement : un repère, pas une promesse</h2>
 <p>On compare souvent le dividende au prix de l’action. C’est le <b><a class="mot" href="../../blog/lexique/#rendement" data-terme="Rendement du dividende" data-def="Le dividende par action divisé par le cours. Un repère qui regarde en arrière, pas une promesse.">rendement</a> du dividende</b> : dividende par action divisé par le cours.</p>
 <p>Si une action cote 2 000 FCFA et verse 100 FCFA, le rendement est de 100 ÷ 2 000 = 5 %.</p>
 <p>Attention : ce chiffre regarde en arrière. Il utilise le dernier dividende connu. Rien ne dit que le prochain sera identique. Et un rendement très élevé peut simplement signaler que le cours a beaucoup baissé.</p>
 
-<h2>Les dates qui comptent</h2>
+<h2 id="s3">Les dates qui comptent</h2>
 <p>Pour toucher un dividende, il ne suffit pas de « posséder l’action quelque part dans l’année ». Il y a des dates précises, publiées par la société et par la Bourse :</p>
 <ul>
 <li><b>La date de <a class="mot" href="../../blog/lexique/#detachement" data-terme="Détachement" data-def="Le jour à partir duquel l’action s’achète sans droit au dividende. En principe, le cours est ajusté du montant du dividende à partir de ce jour-là.">détachement</a></b> : à partir de ce jour, l’action se négocie « dividende détaché ». Si tu l’achètes ce jour-là ou après, tu n’as plus droit à ce dividende. Pour y avoir droit, tu dois la détenir avant.</li>
@@ -77,7 +79,7 @@
 </figure>
 <p>Ces dates sont parfois ajustées. La Bourse régionale publie chaque année un calendrier de paiement des dividendes : c’est la référence à consulter, plutôt qu’un message transféré.</p>
 
-<h2>Pourquoi le cours baisse au détachement</h2>
+<h2 id="s4">Pourquoi le cours baisse au détachement</h2>
 <p>C’est la question qui surprend le plus les débutants. En principe, le cours de l’action est <b>ajusté à la baisse du montant du dividende</b> à partir du détachement.</p>
 <p>L’idée est simple : avant le détachement, le prix de l’action « contient » le dividende à venir. Le jour où ce droit est détaché, il sort de l’action et part vers les actionnaires. Le cours doit donc baisser d’environ ce montant.</p>
 <p>Si une action cote 2 000 FCFA la veille du détachement et que le dividende est de 100 FCFA, elle repartira en théorie autour de 1 900 FCFA. Tu n’as rien perdu : tu as 1 900 FCFA de valeur d’action, plus 100 FCFA de dividende à recevoir. Le total est resté le même.</p>
@@ -99,10 +101,10 @@
 </figure>
 <p><b>Dans les faits, à la <a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>, l’ajustement ne se fait pas toujours en un seul jour.</b> Sur les détachements observés depuis 2020, la baisse du jour du détachement n’a souvent été que d’environ la moitié du dividende. Le reste est arrivé dans les semaines suivantes : la plus grande partie en une semaine environ, la totalité en trois à quatre semaines. Ce sont des <a class="mot" href="../../blog/lexique/#ordre" data-terme="Ordre" data-def="L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.">ordres</a> de grandeur, observés en moyenne sur une période courte : chaque société et chaque année peuvent différer. Ensuite, le cours vit sa vie : il peut remonter ou baisser, comme n’importe quel autre jour.</p>
 
-<h2>Un piège classique : acheter juste avant « pour toucher le dividende »</h2>
+<h2 id="s5">Un piège classique : acheter juste avant « pour toucher le dividende »</h2>
 <p>On entend parfois qu’il suffit d’acheter la veille du détachement pour empocher le dividende. Mais le cours finit par être ajusté du même montant, même si c’est parfois en plusieurs temps : tu reçois d’un côté ce que tu perds de l’autre. Tu paies en plus des frais d’achat et, souvent, de l’impôt sur le dividende. Ce n’est donc pas une astuce, et le gain n’est pas automatique : sur dix ans de détachements à la BRVM, aucun avantage n’a été prouvé à acheter juste avant le dividende.</p>
 
-<h2>Net, brut : de quel montant parle-t-on ?</h2>
+<h2 id="s6">Net, brut : de quel montant parle-t-on ?</h2>
 <p>Le dividende annoncé est <b>brut</b>. Ce que tu reçois est <b>net</b> : un impôt est généralement prélevé à la source avant le versement. Son taux dépend du pays de la société et de ta situation. Quand tu compares deux sociétés, compare toujours des montants de même nature, tous bruts ou tous nets.</p>
 
 <section class="calc" data-calc="dividende" hidden aria-labelledby="c1">
@@ -118,7 +120,7 @@
 </div>
 <p class="phrase" data-out="phrase"></p>
 </section>
-<h2>À retenir</h2>
+<h2 id="s7">À retenir</h2>
 <ul>
 <li>Le dividende est une part des bénéfices, jamais une promesse.</li>
 <li>Il faut détenir l’action avant la date de détachement pour y avoir droit.</li>
@@ -128,7 +130,7 @@
 </ul>
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : une question</b> Sais-tu ce que tes actions t’ont versé l’an dernier, société par société ? Le noter une fois par an, c’est déjà une bonne habitude.</p></aside>
 
-<h2>Sources</h2>
+<h2 id="s8">Sources</h2>
 <ul>
 <li>Bourse Régionale des Valeurs Mobilières (BRVM), calendriers de paiement des dividendes : <a href="https://www.brvm.org/sites/default/files/20240916_-_calendrier_de_paiement_des_dividendes_-_exercice_2023.pdf" rel="noopener">exemple de calendrier publié (exercice 2023)</a>.</li>
 <li>FluxBourse, <a href="https://fluxbourse.com/articles/calendrier-dividendes-brvm-2026" rel="noopener">Calendrier des dividendes BRVM 2026</a> : définition de la date de détachement et ajustement du cours du montant du dividende.</li>
@@ -139,17 +141,23 @@
 </div>
 <span data-fin></span>
 </article>
-<a class="suite" href="../petit-a-petit-ou-dun-coup/"><small>La suite du parcours</small><b>Investir petit à petit ou d’un coup : comprendre le lissage</b></a>
 <section class="bloc" aria-label="Partager">
 <h2>Cet article t’a servi ?</h2>
 <p>Envoie-le à quelqu’un qui se pose la même question.</p>
 <div class="actions partage-zone " data-partage-zone><a class="btn partage" href="https://wa.me/?text=Le%20dividende%20%3A%20ce%20que%20tu%20touches%2C%20et%20pourquoi%20le%20cours%20baisse%20au%20d%C3%A9tachement%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fdividende-detachement%2F" rel="noopener" target="_blank" data-partage data-titre="Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement" data-lien="https://stoneinvest.ci/blog/dividende-detachement/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/dividende-detachement/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <div class="actions"><a class="btn second" href="../../invest/">Ouvrir STONE Invest</a></div>
 </section>
+</div>
+<aside class="cote" aria-label="Autour de l’article">
+<nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Le dividende, c’est quoi ?</a></li><li><a href="#s2">Le rendement : un repère, pas une promesse</a></li><li><a href="#s3">Les dates qui comptent</a></li><li><a href="#s4">Pourquoi le cours baisse au détachement</a></li><li><a href="#s5">Un piège classique : acheter juste avant « pour toucher le dividende »</a></li><li><a href="#s6">Net, brut : de quel montant parle-t-on ?</a></li><li><a href="#s7">À retenir</a></li><li><a href="#s8">Sources</a></li></ol></nav>
+<a class="suite" href="../petit-a-petit-ou-dun-coup/"><small>La suite du parcours</small><b>Investir petit à petit ou d’un coup : comprendre le lissage</b></a>
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
 <li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
 <li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
+</aside>
+</div>
+<div class="duo">
 <section class="bloc" aria-labelledby="lecteurs">
 <h2 id="lecteurs">Dis-nous ce que tu veux lire</h2>
 <p>Ce blog s’écrit avec toi. Quel sujet te manque ? Quel mot de la Bourse te bloque encore ? Quelques réponses suffisent pour choisir les prochains articles.</p>
@@ -160,6 +168,7 @@
 <p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
 <div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
 </section>
+</div>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../invest/">Application</a><a href="../../blog/lexique/">Lexique</a><a href="../../blog/a-propos/">Qui écrit ce blog</a><a href="../../blog/feed.xml">Flux RSS</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>

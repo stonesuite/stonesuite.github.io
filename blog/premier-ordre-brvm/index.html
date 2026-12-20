@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta name="twitter:card" content="summary">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'clair');h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
+<link rel="stylesheet" href="../../blog/style.css?v=054097c9">
 <script src="../../blog/interactif.js?v=3def1453" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
 <div class="retour-ligne"><a class="retour retour-membre" data-retour href="../../invest/?go=portfolio">← Mon portefeuille</a><a class="retour retour-visiteur" href="../../invest/">Découvrir STONE Invest</a></div>
 </header>
 <main>
+<div class="page-article">
+<div class="colonne">
 <article data-article="premier-ordre-brvm">
 <p class="fil"><a href="../">Blog</a> · Les bases</p>
 <h1>Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité</h1>
@@ -41,10 +43,10 @@
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre</b> Bonjour, c’est la Pierre. La première pierre est la plus intimidante : je te montre le chemin, étape par étape.</p></aside>
 
-<h2>La Bourse régionale en deux mots</h2>
+<h2 id="s1">La Bourse régionale en deux mots</h2>
 <p>La Bourse Régionale des Valeurs Mobilières (<a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>) est la Bourse commune aux huit pays de l’UEMOA : Bénin, Burkina Faso, Côte d’Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo. Son siège est à Abidjan. On y négocie des actions et des obligations, sur deux compartiments distincts.</p>
 
-<h2>Tu ne peux pas acheter seul : il faut une SGI</h2>
+<h2 id="s2">Tu ne peux pas acheter seul : il faut une SGI</h2>
 <p>Sur la BRVM, les achats et ventes de titres cotés passent par un intermédiaire agréé : la <b><a class="mot" href="../../blog/lexique/#sgi" data-terme="SGI" data-def="Société de gestion et d’intermédiation : l’intermédiaire agréé qui tient ton compte-titres et transmet tes ordres au marché.">SGI</a></b>, société de gestion et d’intermédiation. Tu ne vas pas sur la place de marché toi-même. C’est ta SGI qui :</p>
 <ul>
 <li>ouvre et tient ton <b><a class="mot" href="../../blog/lexique/#compte-titres" data-terme="Compte-titres" data-def="Le compte, tenu par ta SGI, où sont enregistrés les titres que tu possèdes.">compte-titres</a></b>, où sont enregistrées les actions que tu possèdes ;</li>
@@ -65,7 +67,7 @@
 </svg>
 <figcaption>Tu ne passes pas sur le marché toi-même : tout achat de titres cotés passe par une SGI.</figcaption>
 </figure>
-<h2>Ouvrir un compte-titres</h2>
+<h2 id="s3">Ouvrir un compte-titres</h2>
 <p>En général, il faut :</p>
 <ul>
 <li>une pièce d’identité et un justificatif de domicile ;</li>
@@ -74,7 +76,7 @@
 </ul>
 <p>L’ouverture du compte est souvent gratuite. Le délai d’activation se compte en jours ouvrables, parfois plus d’une semaine. Compte avec ça avant de te dire que tu veux acheter « demain ».</p>
 
-<h2>Les frais, à demander avant de signer</h2>
+<h2 id="s4">Les frais, à demander avant de signer</h2>
 <p>Pose ces questions par écrit ou de vive voix, et garde les réponses :</p>
 <ul>
 <li>Quels frais par ordre d’achat et par ordre de vente ? Y a-t-il un minimum par ordre ?</li>
@@ -94,7 +96,7 @@
 <p class="phrase" data-out="phrase"></p>
 </section>
 
-<h2>Passer ton premier ordre</h2>
+<h2 id="s5">Passer ton premier ordre</h2>
 <p>Un <b>ordre</b>, c’est l’instruction que tu donnes à ta SGI. Elle comporte au minimum :</p>
 <ul>
 <li>le titre que tu veux acheter ou vendre ;</li>
@@ -122,7 +124,7 @@
 </svg>
 <figcaption>Ordre d’achat à cours limité : à ton prix ou moins cher, si une offre existe. Au-dessus, rien ne se passe.</figcaption>
 </figure>
-<h2>Ce que tu peux faire avant le premier achat</h2>
+<h2 id="s6">Ce que tu peux faire avant le premier achat</h2>
 <ul>
 <li>Fixe-toi un montant que tu peux laisser investi plusieurs années, sans en avoir besoin.</li>
 <li>Écris pourquoi tu achètes ce titre, en une phrase.</li>
@@ -130,7 +132,7 @@
 <li>Fais un premier achat modeste. Voir un ordre s’exécuter et un titre apparaître sur ton compte vaut toutes les explications.</li>
 </ul>
 
-<h2>À retenir</h2>
+<h2 id="s7">À retenir</h2>
 <ul>
 <li>On n’achète pas seul à la BRVM : tout passe par une SGI.</li>
 <li>Compare les SGI sur les frais et les minimums avant d’ouvrir.</li>
@@ -139,7 +141,7 @@
 </ul>
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : à retenir</b> Garde une trace de chaque achat : la date, le prix, la quantité, les frais. Dans un an, tu pourras tout relire d’un coup d’œil.</p></aside>
 
-<h2>Sources</h2>
+<h2 id="s8">Sources</h2>
 <ul>
 <li>BRVM, <a href="https://www.brvm.org/fr/intervenants/sgi/tous" rel="noopener">liste des SGI</a> : les cessions sur titres cotés passent par une SGI.</li>
 <li>Économie ivoirienne, <a href="https://economie-ivoirienne.ci/banques-et-finances/presentation-de-la-bourse-regionale-des-valeurs-mobilieres.html" rel="noopener">présentation de la BRVM</a> : huit pays de l’UEMOA, siège à Abidjan, compartiments actions et obligations.</li>
@@ -152,17 +154,23 @@
 </div>
 <span data-fin></span>
 </article>
-<a class="suite" href="../dividende-detachement/"><small>La suite du parcours</small><b>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</b></a>
 <section class="bloc" aria-label="Partager">
 <h2>Cet article t’a servi ?</h2>
 <p>Envoie-le à quelqu’un qui se pose la même question.</p>
 <div class="actions partage-zone " data-partage-zone><a class="btn partage" href="https://wa.me/?text=Ton%20premier%20ordre%20%C3%A0%20la%20BRVM%20%3A%20SGI%2C%20compte-titres%20et%20ordre%20%C3%A0%20cours%20limit%C3%A9%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fpremier-ordre-brvm%2F" rel="noopener" target="_blank" data-partage data-titre="Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité" data-lien="https://stoneinvest.ci/blog/premier-ordre-brvm/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/premier-ordre-brvm/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <div class="actions"><a class="btn second" href="../../invest/">Ouvrir STONE Invest</a></div>
 </section>
+</div>
+<aside class="cote" aria-label="Autour de l’article">
+<nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">La Bourse régionale en deux mots</a></li><li><a href="#s2">Tu ne peux pas acheter seul : il faut une SGI</a></li><li><a href="#s3">Ouvrir un compte-titres</a></li><li><a href="#s4">Les frais, à demander avant de signer</a></li><li><a href="#s5">Passer ton premier ordre</a></li><li><a href="#s6">Ce que tu peux faire avant le premier achat</a></li><li><a href="#s7">À retenir</a></li><li><a href="#s8">Sources</a></li></ol></nav>
+<a class="suite" href="../dividende-detachement/"><small>La suite du parcours</small><b>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</b></a>
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
 <li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
 <li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
+</aside>
+</div>
+<div class="duo">
 <section class="bloc" aria-labelledby="lecteurs">
 <h2 id="lecteurs">Dis-nous ce que tu veux lire</h2>
 <p>Ce blog s’écrit avec toi. Quel sujet te manque ? Quel mot de la Bourse te bloque encore ? Quelques réponses suffisent pour choisir les prochains articles.</p>
@@ -173,6 +181,7 @@
 <p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
 <div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
 </section>
+</div>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../invest/">Application</a><a href="../../blog/lexique/">Lexique</a><a href="../../blog/a-propos/">Qui écrit ce blog</a><a href="../../blog/feed.xml">Flux RSS</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>

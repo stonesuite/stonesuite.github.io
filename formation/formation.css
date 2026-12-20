@@ -120,10 +120,10 @@
 .btn:disabled{opacity:.5;cursor:not-allowed}
 /* Le sceau : pierre gravee, qui apparait en tournant quand on la gagne */
 .fo-sceau{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:104px;margin:6px 8px 6px 0;text-align:center}
-.fo-sceau svg{width:88px;height:88px;filter:grayscale(1) brightness(.55);opacity:.7}
-.fo-sceau.gagne svg{filter:drop-shadow(0 0 14px rgba(216,178,115,.45));opacity:1}
+.fo-sceau svg{width:88px;height:88px;filter:saturate(.7) brightness(.85);opacity:.5}
+.fo-sceau.gagne svg{filter:drop-shadow(0 0 12px var(--fo-metal,#d8b273));opacity:1}
 .fo-sceau small{color:var(--doux);font-size:14px}
-.fo-sceau.gagne small{color:var(--or);font-weight:700}
+.fo-sceau.gagne small{color:var(--fo-metal,var(--or));font-weight:700}
 .fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
 .fo-celebre{text-align:center;padding:6px 0 10px}
 .fo-celebre .fo-sceau{width:auto}
@@ -142,3 +142,60 @@
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
 @media(prefers-reduced-motion:reduce){.fo-pierre-accueil .fo-pierre-dessin,.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
 .fo-voir-video span{margin-right:6px}
+.fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+/* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
+@media(min-width:1024px){
+.fo-p .haut,.fo-p main,.fo-p .pied{max-width:1200px;padding-left:32px;padding-right:32px}
+.fo-p h1{font-size:40px}
+.fo-hero{grid-template-columns:1.25fr 1fr;gap:48px;margin:18px 0 24px}
+.fo-hero-cote .fo-pierre{margin-top:0}
+.fo-deux{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:56px;align-items:start}
+.fo-col-chemin{position:sticky;top:16px}
+.fo-col-niveaux .fo-niveaux{grid-template-columns:repeat(3,1fr)}
+.fo-niv{display:flex;flex-direction:column}
+.fo-niv .fo-duree{margin-top:auto;padding-top:10px}
+/* Niveau : contenus en grille a gauche, progression et verrou a droite, qui suivent le defilement */
+.fo-niv-page{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.fo-niv-cote{grid-column:2;grid-row:1;position:sticky;top:16px}
+.fo-niv-principal{grid-column:1;grid-row:1;min-width:0}
+.fo-contenus{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fo-contenu{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);padding:16px 18px}
+.fo-contenu.fait{border-color:rgba(216,178,115,.5)}
+.fo-contenu:has(.fo-lecteur){grid-column:1/-1}
+.fo-quiz,.fo-score,#fo-quiz-zone>p{max-width:760px}
+.fo-quiz label{min-height:40px}
+/* Test : la question au centre, les choix sur deux colonnes */
+.fo-p-test main>h1,.fo-p-test .fil,.fo-p-test .fo-note{max-width:900px;margin-left:auto;margin-right:auto}
+.fo-test{max-width:900px;margin:0 auto}
+.fo-choix-liste{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.fo-choix-liste .fo-choix{margin:0}
+/* Mon espace : cartes sur deux colonnes */
+#fo-espace{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+#fo-espace>*{margin:0}
+.fo-esp-col>h2:first-child{margin-top:0}
+#fo-espace>.fo-plein{grid-column:1/-1}
+.fo-p-espace #fo-compte{max-width:none}
+.fo-bas{margin-left:0;margin-right:0;border-radius:12px 12px 0 0}
+.fo-404{max-width:960px;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:center;padding-top:80px}
+.fo-404 .fo-pierre{grid-row:1/3}
+.fo-404 .fo-pierre-dessin{flex-basis:160px;width:160px;height:168px}
+}
+@media(min-width:1440px){.fo-p h1{font-size:44px}}
+/* Rapport du testeur Chrome sur Mon espace (20/12/2026) */
+.fo-regle{display:block;max-width:150px;color:var(--doux);font-size:13px;line-height:1.35;margin-top:2px}
+.fo-medailles-regle .fo-sceau{width:150px;vertical-align:top}
+.fo-sceau.gagne .fo-regle{color:var(--fo-metal,var(--or))}
+.fo-effacer-zone{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--ligne)}
+.fo-effacer{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;color:#c97a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fo-effacer:hover{color:var(--baisse)}
+/* Zones a toucher de 44 px : fil d'Ariane et logo de l'en-tete */
+.fo-p .fil a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
+.fo-p .haut .marque{min-height:44px}
+.fo-p .haut .marque img{width:44px;height:44px;border-radius:11px}
+/* Lien d'evitement et focus visible partout */
+.fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:700;text-decoration:none}
+.fo-evite:focus{top:12px}
+#contenu:focus{outline:none}
+.fo-p a:focus-visible,.fo-p button:focus-visible,.fo-p input:focus-visible,.fo-p summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.fo-p .fo-quiz label:focus-within{outline:2px solid var(--or);outline-offset:2px;border-radius:8px}
+.fo-p .btn{height:auto;white-space:normal;text-align:center;line-height:1.3;padding:10px 20px}

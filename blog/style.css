@@ -222,6 +222,57 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .podcast audio{width:100%;margin-top:8px}
 @media(max-width:520px){.haut{flex-wrap:wrap;padding:12px 16px 4px}.portes{width:100%;justify-content:space-between}.portes a{flex:1;text-align:center}}
 @media(max-width:430px){.haut{padding:12px 16px 4px}.haut nav a{margin-left:9px;font-size:14px}.marque{gap:8px}}
+/* Grand ecran (decision de Stan, 20/12/2026) : le telephone garde l'affichage ci-dessus ; a partir de 1024 px le blog prend l'ecran (contenu jusqu'a 1200 px, meme regle que /formation/). */
+.sommaire{display:none}
+@media(min-width:1024px){
+:root{--large:1200px}
+.haut,main,.pied{max-width:var(--large);padding-left:32px;padding-right:32px}
+.haut{padding-top:18px;padding-bottom:18px}
+main{padding-top:12px;padding-bottom:72px}
+main.texte{max-width:860px}
+h1{font-size:42px;margin-top:22px}
+h2{font-size:24px}
+.intro{max-width:70ch;font-size:19px}
+.une{margin:18px 0 28px;padding:30px 38px}
+.une b{font-size:32px;max-width:26ch}
+.une span{font-size:17px;max-width:64ch}
+.une .chiffres i{font-size:14px}
+.titre-section{font-size:28px;margin:44px 0 10px}
+.lignes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:32px}
+.lignes li{margin:0}
+.ligne{height:100%;padding:18px;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);align-items:start}
+.ligne:hover{border-color:var(--or)}
+.ligne.vid{grid-template-columns:128px 1fr}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.duo .bloc{margin:34px 0 0}
+.page-article{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;align-items:start}
+.page-article>.colonne{min-width:0}
+.corps p,.corps ul,.corps ol,.corps h2,.corps h3,.corps .trente,.date,.partage-haut{max-width:70ch}
+.corps .fig,.corps .calc,.corps table,.corps .pierre,.corps figure{max-width:none}
+.corps{font-size:calc(18px + 1px)}
+.quiz{max-width:760px}
+.cote{position:sticky;top:20px;padding-top:12px}
+.cote>section,.cote>nav,.cote>a{margin:0 0 28px}
+.cote h2{margin:0 0 10px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:var(--or);font-family:var(--police-texte)}
+.cote ul,.cote ol{list-style:none;padding:0;margin:0}
+.cote li{margin:0 0 9px;line-height:1.4}
+.cote li a{color:var(--encre);text-decoration:none;font-size:15px}
+.cote li a:hover{color:var(--or)}
+.sommaire{display:block}
+.sommaire ol{counter-reset:som}
+.sommaire li{counter-increment:som;display:grid;grid-template-columns:22px 1fr}
+.sommaire li::before{content:counter(som);color:var(--or);font-weight:800;font-size:14px}
+.cote .suite{margin:0 0 28px}
+main.fiche{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);column-gap:56px;align-items:start;align-content:start}
+main.fiche>*{grid-column:2}
+main.fiche>.fil{grid-column:1/-1}
+main.fiche>.episode,main.fiche>.lecteur-video{grid-column:1;grid-row:2/span 8;justify-content:flex-start;margin-top:12px}
+main.fiche h1,main.fiche .episode+h1{text-align:left;margin-top:12px}
+main.fiche .lecteur-video .video iframe{height:560px}
+main.fiche .video-fichier video{max-height:min(78vh,720px)}
+.bloc{max-width:none}
+}
+@media(min-width:1400px){.lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .retour-ligne{flex:1 1 100%;order:3;display:flex;margin:2px 0 0}
 .retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--or);color:var(--or);font-weight:700;font-size:16px;text-decoration:none;background:transparent}

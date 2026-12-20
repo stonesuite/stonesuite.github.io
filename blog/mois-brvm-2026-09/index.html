@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta name="twitter:card" content="summary">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'clair');h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
+<link rel="stylesheet" href="../../blog/style.css?v=054097c9">
 <script src="../../blog/interactif.js?v=3def1453" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
 <div class="retour-ligne"><a class="retour retour-membre" data-retour href="../../invest/?go=portfolio">← Mon portefeuille</a><a class="retour retour-visiteur" href="../../invest/">Découvrir STONE Invest</a></div>
 </header>
 <main>
+<div class="page-article">
+<div class="colonne">
 <article data-article="mois-brvm-2026-09">
 <p class="fil"><a href="../">Blog</a> · Le mois à la BRVM</p>
 <h1>Le mois à la BRVM : septembre 2026</h1>
@@ -41,7 +43,7 @@
 
 <p>Ce numéro couvre les 22 <a class="mot" href="../../blog/lexique/#seance" data-terme="Séance" data-def="Une journée de cotation à la Bourse. La BRVM cote du lundi au vendredi, hors jours fériés.">séances</a> de septembre 2026, du 1er septembre au 30 septembre 2026.</p>
 
-<h2>L’indice du mois</h2>
+<h2 id="s1">L’indice du mois</h2>
 <p>Le <a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a> Composite, qui suit l’ensemble des <a class="mot" href="../../blog/lexique/#action" data-terme="Action" data-def="Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.">actions</a> cotées, progresse de 3,29 % sur le mois : de 530,92 à 548,38 points. Il a reculé 7 fois et progressé 15 fois en 22 séances. Pire séance : 23 septembre 2026 (-3,66 %). Meilleure séance : 24 septembre 2026 (+2,97 %).</p>
 <figure class="fig">
 <svg viewBox="0 0 360 150" role="img" aria-labelledby="ind-t ind-d">
@@ -78,10 +80,10 @@
 </figure>
 <p>Sur 45 titres suivis, <b>10 montent</b> et <b>28 baissent</b>, 1 ne bougent pas. En tout, environ 68 milliards de FCFA ont changé de mains.</p>
 
-<h2>Le fait du mois</h2>
+<h2 id="s2">Le fait du mois</h2>
 <p><b>BRIDGE BANK GROUP est entrée à la cote</b> le 24 septembre 2026, première cotation à 7 255 FCFA.</p>
 
-<h2>Ce qui a le plus monté</h2>
+<h2 id="s3">Ce qui a le plus monté</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 178" role="img" aria-labelledby="ha-t ha-d">
 <title id="ha-t">Les plus fortes hausses du mois</title><desc id="ha-d">SONATEL +22,95 %, BICI +9,05 %, AFRICA GLOBAL LOGISTICS +7,68 %, SOCIETE GENERALE COTE D'IVOIRE +2,61 %, ORANGE COTE D'IVOIRE +2,36 %.</desc>
@@ -101,7 +103,7 @@
 <tr><td>ORANGE COTE D'IVOIRE</td><td>21 005</td><td>21 500</td><td>+2,36 %</td></tr>
 </tbody></table></details>
 
-<h2>Ce qui a le plus baissé</h2>
+<h2 id="s4">Ce qui a le plus baissé</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 178" role="img" aria-labelledby="ba-t ba-d">
 <title id="ba-t">Les plus fortes baisses du mois</title><desc id="ba-d">SAFCA -22,12 %, SUCRIVOIRE -21,79 %, BERNABE -18,3 %, SETAO -16,06 %, SAPH -15,84 %.</desc>
@@ -122,7 +124,7 @@
 </tbody></table></details>
 <p>Une forte baisse n’est pas toujours une mauvaise nouvelle, et ce point ne dit pas pourquoi un titre bouge. Avant d’en tirer une idée, cherche l’information de la société elle-même, et regarde si le titre s’est beaucoup échangé : un petit titre peu échangé peut bouger fortement avec très peu d’argent.</p>
 
-<h2>Là où l’argent a circulé</h2>
+<h2 id="s5">Là où l’argent a circulé</h2>
 <p>Les titres les plus échangés du mois, en valeur :</p>
 <table><thead><tr><th scope="col">Titre</th><th scope="col">Échangé (millions de FCFA)</th><th scope="col">Variation</th></tr></thead><tbody>
 <tr><td>SONATEL</td><td>20 974</td><td>+22,95 %</td></tr>
@@ -133,7 +135,7 @@
 </tbody></table>
 <p>SONATEL concentre à lui seul 31 % des échanges du mois.</p>
 
-<h2>Les dividendes</h2>
+<h2 id="s6">Les dividendes</h2>
 <p><a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">Dividendes</a> détachés en septembre :</p>
 <ul>
 <li>NESTLE CI : <a class="mot" href="../../blog/lexique/#detachement" data-terme="Détachement" data-def="Le jour à partir duquel l’action s’achète sans droit au dividende. En principe, le cours est ajusté du montant du dividende à partir de ce jour-là.">détachement</a> le 4 septembre 2026, paiement le 7 septembre 2026.</li>
@@ -145,19 +147,19 @@
 </ul>
 <p>Les bulletins n’annoncent aucun détachement pour le mois suivant.</p>
 
-<h2>Et le mois d’avant ?</h2>
+<h2 id="s7">Et le mois d’avant ?</h2>
 <p>En août, le BRVM Composite avait gagné 10 % (de 482,65 à 530,92 points), pour 47 milliards de FCFA échangés.</p>
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : une question</b> Un mois ne fait pas une tendance. Regarde si les échanges ont suivi les <a class="mot" href="../../blog/lexique/#cours" data-terme="Cours" data-def="Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.">cours</a>, et depuis combien de mois le mouvement dure. Ce point raconte ce qui s’est passé, il ne dit pas quoi acheter ni quoi vendre.</p></aside>
 
-<h2>Comment lire ces chiffres</h2>
+<h2 id="s8">Comment lire ces chiffres</h2>
 <ul>
 <li>La variation compare la dernière clôture du mois à la dernière clôture du mois précédent (31 août).</li>
 <li>Un titre dont la référence a été ajustée en cours de mois (dividende détaché, opération sur le capital) n’est pas classé : sa variation brute serait trompeuse.</li>
 <li>Les échanges d’un titre sont comparés à sa moyenne des six mois d’avant, en valeur, pour ne pas être trompé par un fractionnement.</li>
 </ul>
 
-<h2>À retenir</h2>
+<h2 id="s9">À retenir</h2>
 <ul>
 <li>Le BRVM Composite progresse de 3,29 % en septembre et finit à 548,38 points.</li>
 <li>28 titres baissent, 10 montent.</li>
@@ -165,7 +167,7 @@
 <li>68 milliards de FCFA échangés, contre 47 le mois d’avant.</li>
 </ul>
 
-<h2>Sources</h2>
+<h2 id="s10">Sources</h2>
 <ul>
 <li>BRVM, bulletins officiels de la cote des séances du mois : <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260901.pdf" rel="noopener">1er septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260902.pdf" rel="noopener">2 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260903.pdf" rel="noopener">3 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260904.pdf" rel="noopener">4 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260907.pdf" rel="noopener">7 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260908.pdf" rel="noopener">8 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260909.pdf" rel="noopener">9 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260910.pdf" rel="noopener">10 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260911.pdf" rel="noopener">11 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260914.pdf" rel="noopener">14 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260915.pdf" rel="noopener">15 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260916.pdf" rel="noopener">16 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260917.pdf" rel="noopener">17 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260918.pdf" rel="noopener">18 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260921.pdf" rel="noopener">21 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260922.pdf" rel="noopener">22 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260923.pdf" rel="noopener">23 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260924.pdf" rel="noopener">24 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260925.pdf" rel="noopener">25 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260928.pdf" rel="noopener">28 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260929.pdf" rel="noopener">29 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260930.pdf" rel="noopener">30 septembre</a>.</li>
 <li>Clôtures de départ : bulletin officiel du <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260831.pdf" rel="noopener">31 août</a>.</li>
@@ -175,17 +177,23 @@
 </div>
 <span data-fin></span>
 </article>
-
 <section class="bloc" aria-label="Partager">
 <h2>Cet article t’a servi ?</h2>
 <p>Envoie-le à quelqu’un qui se pose la même question.</p>
 <div class="actions partage-zone " data-partage-zone><a class="btn partage" href="https://wa.me/?text=Le%20mois%20%C3%A0%20la%20BRVM%C2%A0%3A%20septembre%202026%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fmois-brvm-2026-09%2F" rel="noopener" target="_blank" data-partage data-titre="Le mois à la BRVM : septembre 2026" data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-09/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-09/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <div class="actions"><a class="btn second" href="../../invest/">Ouvrir STONE Invest</a></div>
 </section>
+</div>
+<aside class="cote" aria-label="Autour de l’article">
+<nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">L’indice du mois</a></li><li><a href="#s2">Le fait du mois</a></li><li><a href="#s3">Ce qui a le plus monté</a></li><li><a href="#s4">Ce qui a le plus baissé</a></li><li><a href="#s5">Là où l’argent a circulé</a></li><li><a href="#s6">Les dividendes</a></li><li><a href="#s7">Et le mois d’avant ?</a></li><li><a href="#s8">Comment lire ces chiffres</a></li><li><a href="#s9">À retenir</a></li><li><a href="#s10">Sources</a></li></ol></nav>
+
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
 <li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li>
 <li><a href="../mois-brvm-2026-07/">Le mois à la BRVM : juillet 2026</a></li></ul></section>
+</aside>
+</div>
+<div class="duo">
 <section class="bloc" aria-labelledby="lecteurs">
 <h2 id="lecteurs">Dis-nous ce que tu veux lire</h2>
 <p>Ce blog s’écrit avec toi. Quel sujet te manque ? Quel mot de la Bourse te bloque encore ? Quelques réponses suffisent pour choisir les prochains articles.</p>
@@ -196,6 +204,7 @@
 <p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
 <div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
 </section>
+</div>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../invest/">Application</a><a href="../../blog/lexique/">Lexique</a><a href="../../blog/a-propos/">Qui écrit ce blog</a><a href="../../blog/feed.xml">Flux RSS</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>

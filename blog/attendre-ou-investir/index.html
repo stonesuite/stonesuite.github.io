@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta name="twitter:card" content="summary">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'clair');h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
+<link rel="stylesheet" href="../../blog/style.css?v=054097c9">
 <script src="../../blog/interactif.js?v=3def1453" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
 <div class="retour-ligne"><a class="retour retour-membre" data-retour href="../../invest/?go=portfolio">← Mon portefeuille</a><a class="retour retour-visiteur" href="../../invest/">Découvrir STONE Invest</a></div>
 </header>
 <main>
+<div class="page-article">
+<div class="colonne">
 <article data-article="attendre-ou-investir">
 <p class="fil"><a href="../">Blog</a> · Nos études</p>
 <h1>Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM</h1>
@@ -41,21 +43,21 @@
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre</b> Bonjour, c’est la Pierre. Attendre la bonne occasion, c’est comme guetter un bus : parfois il passe, parfois on reste sur le trottoir. Voyons les chiffres.</p></aside>
 
-<h2>Le test</h2>
+<h2 id="s1">Le test</h2>
 <p>On compare deux personnes avec la même somme, qui partent le même jour, de janvier 2015 à novembre 2023, et que l’on suit pendant 3 ans.</p>
 <ul>
 <li><b>La première investit tout de suite.</b></li>
 <li><b>La seconde attend que le marché baisse de 10 %</b>, puis achète. En attendant, son argent dort à 0 %. Les frais d’achat (1,2 %) et les <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividendes</a> nets sont comptés pour les deux.</li>
 </ul>
 
-<h2>Ce que l’on trouve</h2>
+<h2 id="s2">Ce que l’on trouve</h2>
 <ul>
 <li>Dans <b>59 départs sur 100</b>, attendre a fini devant, le plus souvent de quelques points.</li>
 <li>Dans <b>37 départs sur 100</b>, la baisse de 10 % n’est jamais venue. L’argent resté de côté a fini très loin derrière : environ <b>48 % de moins</b> dans le cas du milieu.</li>
 <li>Sur l’ensemble des départs, attendre a laissé en moyenne <b>15 % de moins</b> : les rares gros ratés pèsent plus que les petits gains.</li>
 </ul>
 
-<h2>Tout dépend de l’année de départ</h2>
+<h2 id="s3">Tout dépend de l’année de départ</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 170" role="img" aria-labelledby="at-t at-d">
 <title id="at-t">Part des départs où attendre une baisse de 10 % a fait mieux, selon l’année</title><desc id="at-d">2015 : 71 %. 2016 à 2019 : 100 %. 2020 : 36 %. 2021 : 0 %. 2022 : 24 %. 2023 : 0 %.</desc>
@@ -76,12 +78,12 @@
 </figure>
 <p>De 2016 à 2019, le marché baissait : attendre a toujours fait mieux. En 2021 et en 2023, le marché montait : attendre n’a jamais fait mieux, et celui qui attendait a vu le train partir. Selon la période retenue, la part des départs où attendre gagne va de <b>15 % à 84 %</b>.</p>
 
-<h2>Et si on achète en plusieurs fois ?</h2>
+<h2 id="s4">Et si on achète en plusieurs fois ?</h2>
 <p>Acheter en 4 fois (tous les 3 mois) a donné un résultat moyen à peine plus bas que d’acheter tout de suite (écart moyen -0,7 %), avec un pire cas moins sévère (-21 % contre -68 % pour celui qui attend en vain). C’est une façon de ne pas dépendre d’un seul jour, pas un moyen de gagner plus.</p>
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : une question</b> Si ta baisse de 10 % ne venait pas pendant trois ans, aurais-tu la patience de rester de côté ?</p></aside>
 
-<h2>À retenir</h2>
+<h2 id="s5">À retenir</h2>
 <ul>
 <li>Attendre une baisse a souvent gagné un peu, mais perdu beaucoup quand la baisse n’est pas venue.</li>
 <li>Le résultat dépend surtout de la période : marché en baisse, attendre paie ; marché en hausse, attendre coûte cher.</li>
@@ -89,10 +91,10 @@
 </ul>
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : à retenir</b> Le temps passé sur le marché compte souvent plus que le moment exact où l’on y entre.</p></aside>
 
-<h2>Sur quoi cela repose</h2>
+<h2 id="s6">Sur quoi cela repose</h2>
 <p>Étude STONE « Investir tout de suite ou attendre une baisse ? » (ET-0308), données au 04/12/2026, 2 220 départs qui se chevauchent (il n’y a qu’environ trois périodes de 3 ans qui ne se recouvrent pas). Contrôlée par un relecteur indépendant avec réserves. Limites : une seule histoire de marché, dividendes partiels avant 2018, sociétés radiées peu présentes, exécution à la clôture supposée. Information sur le passé, jamais un conseil.</p>
 
-<h2>Sources</h2>
+<h2 id="s7">Sources</h2>
 <ul>
 <li>STONE Invest, étude interne ET-0308 (<a class="mot" href="../../blog/lexique/#cours" data-terme="Cours" data-def="Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.">cours</a> officiels des bulletins de la BRVM, dividendes publiés), 04/12/2026.</li>
 <li>BRVM, <a href="https://www.brvm.org" rel="noopener">bulletins officiels de la cote</a>.</li>
@@ -101,17 +103,23 @@
 </div>
 <span data-fin></span>
 </article>
-
 <section class="bloc" aria-label="Partager">
 <h2>Cet article t’a servi ?</h2>
 <p>Envoie-le à quelqu’un qui se pose la même question.</p>
 <div class="actions partage-zone " data-partage-zone><a class="btn partage" href="https://wa.me/?text=Investir%20tout%20de%20suite%20ou%20attendre%20une%20baisse%20%3F%20Ce%20que%20dit%20le%20pass%C3%A9%20de%20la%20BRVM%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fattendre-ou-investir%2F" rel="noopener" target="_blank" data-partage data-titre="Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM" data-lien="https://stoneinvest.ci/blog/attendre-ou-investir/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/attendre-ou-investir/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <div class="actions"><a class="btn second" href="../../invest/">Ouvrir STONE Invest</a></div>
 </section>
+</div>
+<aside class="cote" aria-label="Autour de l’article">
+<nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Le test</a></li><li><a href="#s2">Ce que l’on trouve</a></li><li><a href="#s3">Tout dépend de l’année de départ</a></li><li><a href="#s4">Et si on achète en plusieurs fois ?</a></li><li><a href="#s5">À retenir</a></li><li><a href="#s6">Sur quoi cela repose</a></li><li><a href="#s7">Sources</a></li></ol></nav>
+
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
 <li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
 <li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
+</aside>
+</div>
+<div class="duo">
 <section class="bloc" aria-labelledby="lecteurs">
 <h2 id="lecteurs">Dis-nous ce que tu veux lire</h2>
 <p>Ce blog s’écrit avec toi. Quel sujet te manque ? Quel mot de la Bourse te bloque encore ? Quelques réponses suffisent pour choisir les prochains articles.</p>
@@ -122,6 +130,7 @@
 <p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
 <div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
 </section>
+</div>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../invest/">Application</a><a href="../../blog/lexique/">Lexique</a><a href="../../blog/a-propos/">Qui écrit ce blog</a><a href="../../blog/feed.xml">Flux RSS</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>

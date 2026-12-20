@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta name="twitter:card" content="summary">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||((window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'nuit':'clair');h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
+<link rel="stylesheet" href="../../blog/style.css?v=054097c9">
 <script src="../../blog/interactif.js?v=3def1453" defer></script>
 </head>
 <body>
@@ -28,6 +28,8 @@
 <div class="retour-ligne"><a class="retour retour-membre" data-retour href="../../invest/?go=portfolio">← Mon portefeuille</a><a class="retour retour-visiteur" href="../../invest/">Découvrir STONE Invest</a></div>
 </header>
 <main>
+<div class="page-article">
+<div class="colonne">
 <article data-article="fcp-ou-direct-les-frais">
 <p class="fil"><a href="../">Blog</a> · Nos études</p>
 <h1>FCP ou achat en direct : ce que coûtent vraiment les frais</h1>
@@ -41,14 +43,14 @@
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre</b> Bonjour, c’est la Pierre. Les frais sont comme un petit trou dans un sac : on ne les sent pas un jour, mais au bout de cinq ans le sac est plus léger.</p></aside>
 
-<h2>Deux façons de payer</h2>
+<h2 id="s1">Deux façons de payer</h2>
 <ul>
 <li><b>Le FCP</b> : tu paies à l’entrée, à la sortie, et chaque année des frais de gestion, déjà retirés de la valeur de ta part. Dans l’étude : 1 % à l’entrée, 1 % à la sortie et 1,5 % de gestion par an.</li>
 <li><b>Le direct</b> : tu paies à chaque <a class="mot" href="../../blog/lexique/#ordre" data-terme="Ordre" data-def="L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.">ordre</a> (courtage, Bourse, dépositaire), plus la garde et la tenue de compte, parfois avec un montant minimum, quelle que soit ta somme.</li>
 </ul>
 <p>Pour comparer, l’étude suppose le même rendement brut de 10 % par an dans les deux cas : c’est une hypothèse neutre, pas une prévision. Le résultat est la part de la valeur finale « mangée » par les frais.</p>
 
-<h2>Petite somme : les minimums pèsent lourd</h2>
+<h2 id="s2">Petite somme : les minimums pèsent lourd</h2>
 <p>Avec 25 000 FCFA placés d’un coup, le FCP coûte environ <b>3,5 %</b> de la valeur finale au bout d’un an et <b>9,1 %</b> au bout de cinq ans. En direct, la garde minimale de la plupart des SGI étudiées absorbe presque toute la somme : deux des quatre SGI prennent déjà 45 % à 75 % de la valeur dès la première année, et trois des quatre la totalité au bout de cinq ans.</p>
 
 <figure class="fig">
@@ -66,20 +68,20 @@
 <figcaption>Placement unique de 25 000 FCFA, 5 ans. Direct : garde minimale publiée par trois des quatre SGI étudiées. La quatrième SGI ne prélevait pas la garde et coûte moins.</figcaption>
 </figure>
 
-<h2>À partir de quelle somme le direct devient moins cher ?</h2>
+<h2 id="s3">À partir de quelle somme le direct devient moins cher ?</h2>
 <p>Pour un placement unique gardé 5 ans, le direct devient moins cher qu’un FCP à 1,5 % de gestion au-dessus d’environ <b>600 000 FCFA à 1,2 million</b> selon la SGI (barèmes publiés, lus le 15/11/2026). Sur 10 ans, le seuil baisse (environ 470 000 à 940 000 FCFA) ; sur 1 an, il monte (environ 870 000 FCFA à 2,75 millions).</p>
 <p>Pour des versements chaque mois : à 100 000 FCFA par mois, le direct coûte 4,2 % à 4,4 % de la valeur finale sur 5 ans et le FCP 5,9 %. À 25 000 FCFA par mois, c’est l’inverse : le FCP coûte 5,9 % contre jusqu’à 9,0 % en direct.</p>
 
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : une question</b> Connais-tu les frais exacts de ta SGI : minimum par ordre, garde, tenue de compte ?</p></aside>
 
-<h2>Ce que l’étude ne dit pas</h2>
+<h2 id="s4">Ce que l’étude ne dit pas</h2>
 <ul>
 <li>Les frais de gestion ne sont documentés que pour 3 fonds sur 145 : le cas central de 1,5 % est une hypothèse, avec 1,1 % les seuils montent, avec 1,95 % ils baissent.</li>
 <li>Le coût n’est pas tout : le FCP te donne une diversification et une gestion, le direct te laisse choisir. L’étude compare des frais, pas la qualité.</li>
 <li>Les frais changent. Vérifie le barème à jour auprès de ta SGI ou de la société de gestion.</li>
 </ul>
 
-<h2>À retenir</h2>
+<h2 id="s5">À retenir</h2>
 <ul>
 <li>Le coût d’un FCP, c’est surtout la gestion chaque année.</li>
 <li>Le coût du direct, c’est les minimums : ils écrasent les petites sommes.</li>
@@ -87,10 +89,10 @@
 </ul>
 <aside class="pierre"><svg viewBox="40 30 560 590" aria-hidden="true" focusable="false"><path d="M242 520L225 587M358 520L375 587" fill="none" stroke="#a88347" stroke-width="25" stroke-linecap="round"/><path d="M300 50L364 185H236Z" fill="#a88347"/><path d="M228 202H372L453 373H147Z" fill="#c9a567"/><path d="M139 390H461L525 525H75Z" fill="#e0c18a"/><circle cx="275" cy="275" r="27" fill="#fffdf7"/><circle cx="281" cy="281" r="11" fill="#13161d"/><circle cx="375" cy="275" r="27" fill="#fffdf7"/><circle cx="381" cy="281" r="11" fill="#13161d"/><path d="M267 333Q325 377 392 329" fill="none" stroke="#13161d" stroke-width="10" stroke-linecap="round"/><path d="M450 383L540 268" fill="none" stroke="#c9a567" stroke-width="28" stroke-linecap="round"/><circle cx="540" cy="268" r="29" fill="#c9a567"/></svg><p><b>La Pierre : à retenir</b> Un petit pourcentage répété chaque année finit par peser autant qu’un grand pourcentage payé une fois.</p></aside>
 
-<h2>Sur quoi cela repose</h2>
+<h2 id="s6">Sur quoi cela repose</h2>
 <p>Étude STONE « FCP ou achat en direct : coût réel et classement des fonds » (ET-0116), version du 22/11/2026, barèmes publiés des SGI et des sociétés de gestion lus entre le 15 et le 22/11/2026, contrôlée par un relecteur indépendant. Information, jamais un conseil, aucune souscription proposée.</p>
 
-<h2>Sources</h2>
+<h2 id="s7">Sources</h2>
 <ul>
 <li>STONE Invest, étude interne ET-0116, 22/11/2026.</li>
 <li>Barèmes de frais publiés par les SGI et prospectus des fonds .</li>
@@ -99,17 +101,23 @@
 </div>
 <span data-fin></span>
 </article>
-
 <section class="bloc" aria-label="Partager">
 <h2>Cet article t’a servi ?</h2>
 <p>Envoie-le à quelqu’un qui se pose la même question.</p>
 <div class="actions partage-zone " data-partage-zone><a class="btn partage" href="https://wa.me/?text=FCP%20ou%20achat%20en%20direct%20%3A%20ce%20que%20co%C3%BBtent%20vraiment%20les%20frais%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Ffcp-ou-direct-les-frais%2F" rel="noopener" target="_blank" data-partage data-titre="FCP ou achat en direct : ce que coûtent vraiment les frais" data-lien="https://stoneinvest.ci/blog/fcp-ou-direct-les-frais/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/fcp-ou-direct-les-frais/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <div class="actions"><a class="btn second" href="../../invest/">Ouvrir STONE Invest</a></div>
 </section>
+</div>
+<aside class="cote" aria-label="Autour de l’article">
+<nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Deux façons de payer</a></li><li><a href="#s2">Petite somme : les minimums pèsent lourd</a></li><li><a href="#s3">À partir de quelle somme le direct devient moins cher ?</a></li><li><a href="#s4">Ce que l’étude ne dit pas</a></li><li><a href="#s5">À retenir</a></li><li><a href="#s6">Sur quoi cela repose</a></li><li><a href="#s7">Sources</a></li></ol></nav>
+
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
 <li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
 <li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
+</aside>
+</div>
+<div class="duo">
 <section class="bloc" aria-labelledby="lecteurs">
 <h2 id="lecteurs">Dis-nous ce que tu veux lire</h2>
 <p>Ce blog s’écrit avec toi. Quel sujet te manque ? Quel mot de la Bourse te bloque encore ? Quelques réponses suffisent pour choisir les prochains articles.</p>
@@ -120,6 +128,7 @@
 <p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
 <div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
 </section>
+</div>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../invest/">Application</a><a href="../../blog/lexique/">Lexique</a><a href="../../blog/a-propos/">Qui écrit ce blog</a><a href="../../blog/feed.xml">Flux RSS</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>
