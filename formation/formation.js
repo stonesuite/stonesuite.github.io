@@ -31,6 +31,7 @@
   function svg(chaine, cls) { var d = h('span', cls || ''); d.innerHTML = chaine; return d; }
   function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
   function fait(n) { return n + ' fait' + (n > 1 ? 's' : ''); }
+  function sur(total, niv) { var v = (D.aVenir || {})[niv] || 0; return ' sur ' + total + (v ? (total > 1 ? ' disponibles' : ' disponible') + ' · ' + v + ' à venir' : ''); }
 
   function minutes(niv, s) {
     var d = (D.durees && D.durees[niv]) || {}, f = (s && s.faits[niv]) || {}, m = 0;
@@ -192,7 +193,7 @@
         bloc.appendChild(h('small', '', ['Ton parcours · niveau ' + nomNiveau(su.niveau)]));
         bloc.appendChild(h('b', '', [su.fin ? su.texte : su.bouton + ' : ' + su.texte]));
         var mr = minutes(su.niveau, s);
-        bloc.appendChild(h('span', '', [fait(faits) + ' sur ' + total + marque(s, su.niveau) + (mr ? ' · ' + duree(mr) + ' restantes' : '')]));
+        bloc.appendChild(h('span', '', [fait(faits) + sur(total, su.niveau) + marque(s, su.niveau) + (mr ? ' · ' + duree(mr) + ' restantes' : '')]));
         var br = h('span', 'fo-barre'), ri = h('i'); ri.style.width = (total ? Math.round(faits / total * 100) : 0) + '%'; br.appendChild(ri); bloc.appendChild(br);
         var p = h('p', 'fo-actions'); p.appendChild(lien(su.href, 'btn fo-gros', su.bouton)); bloc.appendChild(p);
         if (mot) mot.textContent = su.fin ? su.texte : 'Ta prochaine pierre : ' + su.texte + '.';
@@ -213,7 +214,7 @@
       if (!debloque(s, niv)) { marques[i].textContent = 'Se débloque avec le sceau ' + nomNiveau(IDS[IDS.indexOf(niv) - 1]); marques[i].className = 'fo-avance fo-cadenas'; marques[i].hidden = false; if (carte) carte.classList.add('ferme'); }
       else if (f || s.sceaux[niv]) {
         var mn = minutes(niv, s);
-        marques[i].textContent = fait(f) + ' sur ' + t + marque(s, niv) + (mn ? ' · ' + duree(mn) + ' restantes' : ''); marques[i].hidden = false;
+        marques[i].textContent = fait(f) + sur(t, niv) + marque(s, niv) + (mn ? ' · ' + duree(mn) + ' restantes' : ''); marques[i].hidden = false;
         var b2 = carte && carte.querySelector('.fo-barre'); if (b2) { b2.hidden = false; b2.firstChild.style.width = (t ? Math.round(f / t * 100) : 0) + '%'; }
         if (carte && sceau(s, niv)) carte.classList.add('scelle');
       }
@@ -261,7 +262,7 @@
       var t = h('h2', 'fo-resultat', ['Ton point de départ : ' + nomNiveau(niv)]); t.tabIndex = -1; zone.appendChild(t);
       if (D.pour && D.pour[niv]) zone.appendChild(h('p', '', [h('b', '', ['Pour qui : ']), D.pour[niv]]));
       zone.appendChild(h('p', '', [h('b', '', ['À la fin, tu sauras : ']), D.descriptions[niv] || '']));
-      var m = minutes(niv, s); if (m) zone.appendChild(h('p', 'fo-note', ['Niveau ' + repere(niv) + ', ' + duree(m) + '.']));
+      var m = minutes(niv, s); if (m) zone.appendChild(h('p', 'fo-note', [nomNiveau(niv) + (repere(niv) ? ', ' + repere(niv) : '') + ' : ' + duree(m) + '.']));
       var R = D.rythmes[rythme];
       zone.appendChild(h('div', 'carte fo-carte', [h('small', '', ['Ton rythme']), h('b', '', [R.nom]), h('span', '', [R.texte])]));
       if (court && D.messages && D.messages.horizonCourt) zone.appendChild(h('p', 'fo-chantier', [D.messages.horizonCourt]));
@@ -302,7 +303,7 @@
       var pr = ouvertIci ? prochain(s) : null;
       if (pr) bb.appendChild(lien('#c-' + pr.id, 'fo-bas-suite', 'Suivant : ' + pr.titre + ' ›'));
       else if (ouvertIci && quizOuvert(N) && !quizOk(s, N)) bb.appendChild(lien('#quiz', 'fo-bas-suite', 'Passer le quiz ›'));
-      else if (D.suivant) bb.appendChild(lien('../' + D.suivant + '/', 'fo-bas-suite', 'Niveau ' + nomNiveau(D.suivant) + ' ›'));
+      else if (D.suivant && sceau(s, N)) bb.appendChild(lien('../' + D.suivant + '/', 'fo-bas-suite', 'Niveau ' + nomNiveau(D.suivant) + ' ›'));
       bb.hidden = false;
     };
     var celebrer = function () {
@@ -324,7 +325,7 @@
       var s = etat(), total = D.totaux[N] || 0, f = Math.min(nbFaits(s, N), total);
       var tx = document.getElementById('fo-prog-texte'), br = document.getElementById('fo-prog-barre');
       var m = minutes(N, s);
-      if (tx) tx.textContent = ouvertIci ? fait(f) + ' sur ' + total + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '') : 'Quiz verrouillé';
+      if (tx) tx.textContent = ouvertIci ? fait(f) + sur(total, N) + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '') : 'Quiz verrouillé';
       if (br) br.style.width = (total && ouvertIci ? Math.round(f / total * 100) : 0) + '%';
       var bs = document.querySelectorAll('[data-fait]');
       for (var i = 0; i < bs.length; i++) {
@@ -334,6 +335,7 @@
         var li = bs[i].closest ? bs[i].closest('.fo-contenu') : null; if (li) li.classList.toggle('fait', on);
       }
       barreBas(s);
+      var sv = document.getElementById('fo-suivant'); if (sv) sv.hidden = !sceau(s, N);
       if (!scelleAvant && sceau(s, N)) { scelleAvant = true; celebrer(); }
     };
     var marquer = function (id, valeur) {
@@ -419,15 +421,17 @@
         if (gagne) s.sceaux[N] = Math.max(s.sceaux[N] || 0, bon);
         ecrire(s);
         sc.appendChild(h('p', 'fo-score-chiffre', [bon + ' sur ' + D.quiz.length]));
-        if (!gagne) sc.appendChild(h('p', '', ['Il en faut 4. Relis les explications, puis réessaie.']));
+        if (!gagne) { sc.appendChild(h('p', '', ['Il en faut 4. Relis les explications, puis réessaie.'])); sc.appendChild(bulle(bon >= 3 ? 'Presque. Une pierre se taille en plusieurs coups.' : 'Pas encore. Relis tranquillement, la pierre attend.')); }
         else if (!sceau(s, N)) sc.appendChild(h('p', '', ['Quiz réussi. Encore ' + pluriel(reste(s, N), 'contenu') + ' et le sceau est à toi.']));
-        var refaire = h('button', 'btn second', ['Refaire le quiz']); refaire.type = 'button';
+        var refaire = h('button', gagne ? 'btn second' : 'btn', [gagne ? 'Refaire le quiz' : 'Réessayer']); refaire.type = 'button';
         refaire.addEventListener('click', function () {
           form.reset(); for (var k = 0; k < qs.length; k++) { qs[k].classList.remove('juste', 'faux'); qs[k].querySelector('.fo-expl').hidden = true; }
           sc.hidden = true; q0 = 0; if (pasAPas) { form.classList.add('pas-a-pas'); pied.hidden = false; montrer(); }
           form.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
         });
-        var pr2 = h('p', 'fo-actions'); pr2.appendChild(refaire); sc.appendChild(pr2);
+        var pr2 = h('p', 'fo-actions');
+        if (!gagne) { pr2.appendChild(lien('#fo-contenus', 'btn second', 'Relire les contenus')); pr2.appendChild(txt(' ')); }
+        pr2.appendChild(refaire); sc.appendChild(pr2);
         sc.hidden = false;
         progression();
         if (gagne && sceau(s, N)) { scelleAvant = true; celebrer(); }
@@ -486,7 +490,7 @@
         var total = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), total), a = lien('../' + niv + '/', 'fo-esp-niv', '');
         a.appendChild(h('b', '', [nomNiveau(niv)]));
         var m = minutes(niv, s), ouvre = debloque(s, niv);
-        var etatNiv = !ouvre ? 'Verrouillé : il faut le sceau ' + nomNiveau(IDS[k - 1]) : fait(f) + ' sur ' + total + (sceau(s, niv) ? ' · sceau obtenu (' + s.sceaux[niv] + ' sur 5)' : (marque(s, niv) || (quizOuvert(niv) ? ' · sceau à gagner' : ' · en construction'))) + (m ? ' · ' + duree(m) + ' restantes' : '');
+        var etatNiv = !ouvre ? 'Verrouillé : il faut le sceau ' + nomNiveau(IDS[k - 1]) : fait(f) + sur(total, niv) + (sceau(s, niv) ? ' · sceau obtenu (' + s.sceaux[niv] + ' sur 5)' : (marque(s, niv) || (quizOuvert(niv) ? ' · sceau à gagner' : ' · en construction'))) + (m ? ' · ' + duree(m) + ' restantes' : '');
         a.appendChild(h('span', sceau(s, niv) ? 'fo-ok' : '', [etatNiv]));
         var b = h('span', 'fo-barre'), ri = h('i'); ri.style.width = (total && ouvre ? Math.round(f / total * 100) : 0) + '%'; b.appendChild(ri); a.appendChild(b);
         liste.appendChild(a);
