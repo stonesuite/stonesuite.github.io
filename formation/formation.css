@@ -37,8 +37,6 @@
 .fo-avenir{font-size:14px!important;color:var(--doux)}
 .fo-liens{display:flex;flex-wrap:wrap;gap:8px}
 .fo-liens .btn{font-size:15px}
-.fo-fait{min-height:44px;margin-top:6px;padding:0 16px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:15px;cursor:pointer}
-.fo-fait[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:700}
 .fo-quiz fieldset{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);margin:12px 0;padding:12px 16px}
 .fo-quiz legend{font-weight:700;padding:0 4px;font-size:17px}
 .fo-quiz label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
@@ -64,3 +62,83 @@
 .fo-esp-niv .fo-barre{margin:8px 0 0}
 .fo-ok{color:var(--or);font-weight:700}
 .fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:15px}
+/* Zones a toucher d'au moins 44 px sur mobile (audit du 20/12/2026) */
+.fo-nav a,.pied p:first-child a{display:inline-block;min-height:44px;line-height:44px}
+/* ---------- Refonte du 20/12/2026 : accueil vivant, chemin de pierres, sceau, video dans la page, quiz pas a pas ---------- */
+.fo-hero{display:grid;gap:14px;align-items:center;margin:6px 0 8px}
+@media(min-width:760px){.fo-hero{grid-template-columns:1.6fr 1fr}}
+.fo-pierre{display:flex;gap:12px;align-items:flex-end;margin:12px 0}
+.fo-pierre-dessin{flex:0 0 64px;width:64px;height:68px;display:block}
+.fo-pierre-dessin svg{width:100%;height:100%;display:block}
+.fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:16px;color:var(--encre)}
+.fo-pierre p b{display:block;color:var(--or);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.fo-pierre-accueil .fo-pierre-dessin{animation:fo-flotte 4s ease-in-out infinite}
+@keyframes fo-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.btn.fo-gros{font-size:18px;padding:14px 26px;min-height:52px}
+.fo-cta{margin-top:18px}
+.fo-total{color:var(--or);font-size:15px;margin:10px 0}
+.fo-pays{color:var(--doux);font-size:15px;margin:16px 0}
+.fo-suite b{display:block;font-size:19px;margin:2px 0 4px}
+.fo-suite>span{display:block;color:var(--doux);font-size:15px}
+/* Le chemin de pierres : une piste de galets reliee, chaque etape franchie s'allume en or. */
+.fo-chemin{list-style:none;padding:0;margin:8px 0 0;position:relative}
+.fo-chemin li{display:flex;gap:16px;align-items:flex-start;padding:10px 0 18px;position:relative;color:var(--doux);font-size:16px}
+.fo-chemin li b{display:block;color:var(--encre);font-size:17px}
+.fo-chemin li:not(:last-child)::before{content:"";position:absolute;left:23px;top:52px;bottom:-6px;border-left:3px dotted var(--ligne)}
+.fo-chemin li.allume:not(:last-child)::before{border-left-style:solid;border-color:var(--or)}
+.fo-galet{flex:none;width:48px;height:42px;display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--doux);background:var(--carte2);border:2px solid var(--ligne);border-radius:52% 48% 44% 56%/58% 52% 48% 42%;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.fo-chemin li:nth-child(even) .fo-galet{border-radius:46% 54% 58% 42%/48% 58% 42% 52%}
+.fo-chemin li.allume .fo-galet{background:linear-gradient(145deg,#f1d9a6,#d8b273 55%,#a88347);border-color:#f1d9a6;color:#14110a;box-shadow:0 0 18px rgba(216,178,115,.35)}
+.fo-chemin li.ici .fo-galet{border-color:var(--or);color:var(--or);animation:fo-bat 2.2s ease-in-out infinite}
+.fo-chemin li.bientot .fo-galet{background:transparent;border-style:dashed}
+@keyframes fo-bat{0%,100%{box-shadow:0 0 0 0 rgba(216,178,115,.45)}50%{box-shadow:0 0 0 9px rgba(216,178,115,0)}}
+/* Cartes de niveau */
+.fo-niv{position:relative;transition:transform .2s,border-color .2s}
+.fo-niv:hover{transform:translateY(-2px);border-color:var(--or)}
+.fo-niv.ferme{opacity:.78}
+.fo-niv.ferme small::after{content:" 🔒"}
+.fo-niv.scelle{border-color:var(--or)}
+.fo-niv.scelle small::after{content:" · sceau ✓"}
+.fo-duree{display:block;color:var(--doux);font-size:14px;margin-top:8px}
+.fo-niv .fo-barre{margin:8px 0 0}
+.fo-tag{border-style:solid;border-color:var(--or);color:var(--or);font-weight:700}
+/* Contenus : case a cocher, contenu fait, video dans la page */
+.fo-contenu{transition:background .3s}
+.fo-contenu.fait b{color:var(--doux)}
+.fo-fait{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:15px;cursor:pointer}
+.fo-case{width:22px;height:22px;border-radius:7px;border:2px solid var(--doux);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.fo-fait[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:700}
+.fo-fait[aria-pressed=true] .fo-case{background:var(--or);border-color:var(--or)}
+.fo-fait[aria-pressed=true] .fo-case::after{content:"";width:6px;height:11px;border:solid #14110a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);animation:fo-coche .3s ease-out}
+@keyframes fo-coche{from{transform:rotate(45deg) scale(0)}to{transform:rotate(45deg) scale(1)}}
+.fo-lecteur{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:10px 0;border-radius:var(--rayon);overflow:hidden;background:#000;border:1px solid var(--ligne)}
+.fo-lecteur iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Quiz pas a pas */
+.fo-quiz.pas-a-pas .fo-q{animation:fo-entre .3s ease-out}
+@keyframes fo-entre{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.fo-quiz-pas .fo-actions{margin-top:6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* Le sceau : pierre gravee, qui apparait en tournant quand on la gagne */
+.fo-sceau{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:104px;margin:6px 8px 6px 0;text-align:center}
+.fo-sceau svg{width:88px;height:88px;filter:grayscale(1) brightness(.55);opacity:.7}
+.fo-sceau.gagne svg{filter:drop-shadow(0 0 14px rgba(216,178,115,.45));opacity:1}
+.fo-sceau small{color:var(--doux);font-size:14px}
+.fo-sceau.gagne small{color:var(--or);font-weight:700}
+.fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
+.fo-celebre{text-align:center;padding:6px 0 10px}
+.fo-celebre .fo-sceau{width:auto}
+.fo-celebre .fo-sceau svg{width:140px;height:140px;animation:fo-sceau 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fo-sceau{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+.fo-celebre .fo-pierre{justify-content:center;text-align:left}
+.fo-celebre .fo-actions{justify-content:center}
+.fo-score-titre{font-size:21px;font-weight:800;color:var(--encre)}
+.fo-test .fo-sceau{width:auto}
+/* Barre du bas, collante : retour au Parcours et suite */
+.fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(11,18,32,.94);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
+.fo-bas a{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:15px}
+.fo-bas .fo-bas-suite{color:var(--or);font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+/* Page introuvable */
+.fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
+.fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
+@media(prefers-reduced-motion:reduce){.fo-pierre-accueil .fo-pierre-dessin,.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
+.fo-voir-video span{margin-right:6px}

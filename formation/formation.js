@@ -6,10 +6,12 @@
   var D;
   try { D = JSON.parse(el.textContent); } catch (e) { return; }
   var IDS = D.niveaux.map(function (n) { return n.id; });
+  var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function lire() { try { var v = JSON.parse(localStorage.getItem(CLE) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {  } }
   function etat() { var s = lire(); s.faits = s.faits || {}; s.sceaux = s.sceaux || {}; return s; }
+  function repere(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].repere || ''; return ''; }
   function nomNiveau(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].nom; return ''; }
   function nbFaits(s, niv) { var f = s.faits[niv] || {}, o = (D.ouverts && D.ouverts[niv]) || [], n = 0; for (var i = 0; i < o.length; i++) if (f[o[i]]) n++; return n; }
   function txt(t) { return document.createTextNode(t); }
@@ -19,22 +21,42 @@
     return e;
   }
   function lien(href, cls, t) { var a = h('a', cls, [t]); a.href = href; return a; }
+  function svg(chaine, cls) { var d = h('span', cls || ''); d.innerHTML = chaine; return d; }
+  function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
+  function fait(n) { return n + ' fait' + (n > 1 ? 's' : ''); }
 
-  function sceau(s, niv) { return (s.sceaux[niv] || 0) >= 4; }
+  function minutes(niv, s) {
+    var d = (D.durees && D.durees[niv]) || {}, f = (s && s.faits[niv]) || {}, m = 0;
+    for (var id in d) if (!f[id]) m += d[id];
+    return m;
+  }
+  function duree(m) { return m < 60 ? 'environ ' + m + ' min' : 'environ ' + Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60 < 10 ? '0' : '') + (m % 60) : ''); }
+
+  function quizOk(s, niv) { return (s.sceaux[niv] || 0) >= 4; }
+  function reste(s, niv) { var t = D.totaux[niv] || 0; return Math.max(0, Math.ceil(t / 2) - nbFaits(s, niv)); }
+  function sceau(s, niv) { return quizOk(s, niv) && reste(s, niv) === 0; }
+  function marque(s, niv) {
+    if (sceau(s, niv)) return ' · sceau obtenu';
+    if (quizOk(s, niv)) return ' · quiz réussi, encore ' + pluriel(reste(s, niv), 'contenu') + ' pour le sceau';
+    return '';
+  }
   function debloque(s, niv) {
     var i = IDS.indexOf(niv);
     if (i <= 0) return true;
     return sceau(s, IDS[i - 1]) || IDS.indexOf(s.niveau) >= i;
   }
+  function quizOuvert(niv) { return (D.totaux[niv] || 0) >= 3; }
+  function tousLesSceaux(s) { return IDS.filter(function (n) { return quizOuvert(n); }).every(function (n) { return sceau(s, n); }); }
 
   function suite(s, r) {
     var courant = s.niveau && debloque(s, s.niveau) ? s.niveau : IDS[0];
     var i = IDS.indexOf(courant);
-    while (sceau(s, IDS[i]) && i < IDS.length - 1 && debloque(s, IDS[i + 1])) i++;
+    while ((sceau(s, IDS[i]) || (!quizOuvert(IDS[i]) && nbFaits(s, IDS[i]) >= (D.totaux[IDS[i]] || 0))) && i < IDS.length - 1 && debloque(s, IDS[i + 1])) i++;
     var niv = IDS[i], liste = (D.contenus && D.contenus[niv]) || [], faits = s.faits[niv] || {};
-    for (var k = 0; k < liste.length; k++) if (!faits[liste[k].id]) return { niveau: niv, texte: liste[k].titre, href: r + niv + '/#c-' + liste[k].id, bouton: 'Reprendre' };
-    if (!sceau(s, niv)) return { niveau: niv, texte: 'Le quiz du niveau ' + nomNiveau(niv), href: r + niv + '/#quiz', bouton: 'Passer le quiz' };
-    return { niveau: niv, texte: 'Tu as fini les niveaux ouverts. De nouveaux contenus arrivent.', href: r + niv + '/', bouton: 'Revoir le niveau ' + nomNiveau(niv) };
+    var deja = nbFaits(s, niv) || s.dernier;
+    for (var k = 0; k < liste.length; k++) if (!faits[liste[k].id]) return { niveau: niv, texte: liste[k].titre, href: r + niv + '/#c-' + liste[k].id, bouton: deja ? 'Reprendre' : 'Commencer' };
+    if (quizOuvert(niv) && !quizOk(s, niv)) return { niveau: niv, texte: 'Le quiz du niveau ' + nomNiveau(niv), href: r + niv + '/#quiz', bouton: 'Passer le quiz' };
+    return { niveau: niv, fin: true, texte: 'Tu as posé toutes les pierres ouvertes. D\'autres arrivent bientôt.', href: r + niv + '/', bouton: 'Revoir le niveau ' + nomNiveau(niv) };
   }
 
   function decode(t) {
@@ -63,32 +85,103 @@
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {  }
   }
 
+  function medaille(niv, gagne) {
+    var m = svg(D.sceauSvg || '', 'fo-sceau' + (gagne ? ' gagne' : ''));
+    m.setAttribute('role', 'img'); m.setAttribute('aria-label', (gagne ? 'Sceau obtenu : ' : 'Sceau à gagner : ') + nomNiveau(niv));
+    m.appendChild(h('small', '', [nomNiveau(niv)]));
+    return m;
+  }
+  function imageSceau(niv) {
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
+    var x = c.getContext && c.getContext('2d'); if (!x) return null;
+    x.fillStyle = '#0b1220'; x.fillRect(0, 0, 1080, 1080);
+    var g = x.createRadialGradient(540, 430, 40, 540, 430, 260); g.addColorStop(0, '#f1d9a6'); g.addColorStop(1, '#a88347');
+    x.fillStyle = g; x.beginPath(); x.arc(540, 430, 250, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#0b1220';
+    [[540, 260, 600, 370, 480, 370], [470, 390, 610, 390, 680, 520, 400, 520], [390, 540, 690, 540, 750, 640, 330, 640]].forEach(function (p) {
+      x.beginPath(); x.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.closePath(); x.fill();
+    });
+    x.textAlign = 'center'; x.fillStyle = '#d8b273'; x.font = 'bold 40px Georgia, serif';
+    x.fillText('LE PARCOURS STONE', 540, 770);
+    x.fillStyle = '#eef1f7'; x.font = 'bold 72px Georgia, serif';
+    x.fillText('Sceau ' + nomNiveau(niv), 540, 860);
+    x.fillStyle = '#b3bdd0'; x.font = '36px Georgia, serif';
+    x.fillText('Apprendre la bourse, pierre après pierre', 540, 930);
+    x.fillText((D.domaine || '').replace(/^https?:\/\//, '') + '/formation/', 540, 990);
+    return c;
+  }
+  function boutonPartage(niv) {
+    var b = h('button', 'btn second fo-partage', ['Partager mon sceau']); b.type = 'button';
+    b.addEventListener('click', function () {
+      var texte = 'J\'ai obtenu le sceau ' + nomNiveau(niv) + ' du Parcours STONE. Apprends la bourse pas à pas : ' + (D.domaine || '') + '/formation/';
+      function lienWa() { window.open('https://wa.me/?text=' + encodeURIComponent(texte), '_blank', 'noopener'); }
+      var c = imageSceau(niv);
+      if (!c || !c.toBlob || !navigator.canShare || !window.File) return lienWa();
+      c.toBlob(function (blob) {
+        var f = blob && new File([blob], 'sceau-' + niv + '.png', { type: 'image/png' });
+        if (f && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: texte }).catch(function () {  });
+        else lienWa();
+      }, 'image/png');
+    });
+    return b;
+  }
+  function bulle(texte) { var a = h('aside', 'fo-pierre'); a.appendChild(svg(D.pierreSvg || '', 'fo-pierre-dessin')); a.appendChild(h('p', '', [h('b', '', ['La Pierre']), ' ' + texte])); return a; }
+
   if (D.page === 'accueil') {
     var s = etat();
+    var mot = document.getElementById('fo-bulle');
+    var su = suite(s, '');
     if (s.niveau) {
       var bloc = document.getElementById('fo-suite');
-      var su = suite(s, '');
       var total = D.totaux[su.niveau] || 0, faits = Math.min(nbFaits(s, su.niveau), total);
-      bloc.appendChild(h('small', '', ['Ton parcours']));
-      bloc.appendChild(h('b', '', ['Niveau ' + nomNiveau(su.niveau)]));
-      bloc.appendChild(h('span', '', [faits + ' sur ' + total + ' fait' + (faits > 1 ? 's' : '') + (sceau(s, su.niveau) ? ' · sceau obtenu' : '') + '. Ensuite : ' + su.texte]));
-      var p = h('p', 'fo-actions'); p.appendChild(lien(su.href, 'btn', su.bouton)); p.appendChild(txt(' ')); p.appendChild(lien('espace/', 'btn second', 'Mon espace'));
-      bloc.appendChild(p);
+      if (su.fin && tousLesSceaux(s)) {
+        bloc.appendChild(h('small', '', ['Ton parcours']));
+        bloc.appendChild(h('b', '', ['Toutes les pierres ouvertes sont posées']));
+        var ms = h('div', 'fo-medailles'); IDS.forEach(function (n) { if (quizOuvert(n)) ms.appendChild(medaille(n, sceau(s, n))); }); bloc.appendChild(ms);
+        bloc.appendChild(h('span', '', [su.texte]));
+        var pf = h('p', 'fo-actions'); pf.appendChild(lien(su.href, 'btn', 'Revoir un niveau')); pf.appendChild(txt(' ')); pf.appendChild(boutonPartage(IDS.filter(quizOuvert).slice(-1)[0])); bloc.appendChild(pf);
+        if (mot) mot.textContent = 'Toutes les pierres ouvertes sont posées. La suite arrive.';
+      } else {
+        bloc.appendChild(h('small', '', ['Ton parcours · niveau ' + nomNiveau(su.niveau)]));
+        bloc.appendChild(h('b', '', [su.fin ? su.texte : su.bouton + ' : ' + su.texte]));
+        var mr = minutes(su.niveau, s);
+        bloc.appendChild(h('span', '', [fait(faits) + ' sur ' + total + marque(s, su.niveau) + (mr ? ' · ' + duree(mr) + ' restantes' : '')]));
+        var br = h('span', 'fo-barre'), ri = h('i'); ri.style.width = (total ? Math.round(faits / total * 100) : 0) + '%'; br.appendChild(ri); bloc.appendChild(br);
+        var p = h('p', 'fo-actions'); p.appendChild(lien(su.href, 'btn fo-gros', su.bouton)); bloc.appendChild(p);
+        if (mot) mot.textContent = su.fin ? su.texte : 'Ta prochaine pierre : ' + su.texte + '.';
+      }
       bloc.hidden = false;
       var st = document.querySelectorAll('[data-sans-test]'); for (var k = 0; k < st.length; k++) st[k].hidden = true;
     }
+    var commence = IDS.some(function (n) { return nbFaits(s, n) > 0; });
+    var allume = [!!s.niveau, !!s.livre || commence, commence, IDS.some(function (n) { return sceau(s, n); }), tousLesSceaux(s)];
+    var pas = document.querySelectorAll('.fo-chemin li'), ici = false;
+    for (var e = 0; e < pas.length; e++) {
+      if (allume[e]) pas[e].classList.add('allume');
+      else if (!ici && !pas[e].classList.contains('bientot')) { pas[e].classList.add('ici'); ici = true; }
+    }
     var marques = document.querySelectorAll('.fo-avance');
     for (var i = 0; i < marques.length; i++) {
-      var niv = marques[i].getAttribute('data-niveau'), t = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), t);
-      if (!debloque(s, niv)) { marques[i].textContent = 'Se débloque avec le sceau du niveau ' + nomNiveau(IDS[IDS.indexOf(niv) - 1]); marques[i].className = 'fo-avance fo-cadenas'; marques[i].hidden = false; }
-      else if (f || s.sceaux[niv]) { marques[i].textContent = f + ' sur ' + t + ' fait' + (f > 1 ? 's' : '') + (sceau(s, niv) ? ' · sceau obtenu' : ''); marques[i].hidden = false; }
+      var niv = marques[i].getAttribute('data-niveau'), t = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), t), carte = marques[i].closest ? marques[i].closest('.fo-niv') : null;
+      if (!debloque(s, niv)) { marques[i].textContent = 'Se débloque avec le sceau ' + nomNiveau(IDS[IDS.indexOf(niv) - 1]); marques[i].className = 'fo-avance fo-cadenas'; marques[i].hidden = false; if (carte) carte.classList.add('ferme'); }
+      else if (f || s.sceaux[niv]) {
+        var mn = minutes(niv, s);
+        marques[i].textContent = fait(f) + ' sur ' + t + marque(s, niv) + (mn ? ' · ' + duree(mn) + ' restantes' : ''); marques[i].hidden = false;
+        var b2 = carte && carte.querySelector('.fo-barre'); if (b2) { b2.hidden = false; b2.firstChild.style.width = (t ? Math.round(f / t * 100) : 0) + '%'; }
+        if (carte && sceau(s, niv)) carte.classList.add('scelle');
+      }
     }
   }
 
   if (D.page === 'test') {
     var zone = document.getElementById('fo-test');
+    var EN_COURS = 'stone_parcours_test';
     var rep = [], i0 = 0;
-    function question() {
+    try { var ec = JSON.parse(sessionStorage.getItem(EN_COURS) || 'null'); if (ec && ec.rep && ec.rep.length === ec.i && ec.i < D.test.length) { rep = ec.rep; i0 = ec.i; } } catch (e) {  }
+    var garder = function () { try { sessionStorage.setItem(EN_COURS, JSON.stringify({ rep: rep.slice(0, i0), i: i0 })); } catch (e) {  } };
+    var val = function (k, champ) { var q = D.test[k]; return q && q[champ] ? q[champ][rep[k]] || 0 : 0; };
+    var question = function () {
+      garder();
       zone.innerHTML = '';
       var q = D.test[i0];
       zone.appendChild(h('p', 'fo-note', ['Question ' + (i0 + 1) + ' sur ' + D.test.length]));
@@ -101,114 +194,204 @@
       });
       if (i0 > 0) { var r = h('button', 'btn second fo-retour', ['Question précédente']); r.type = 'button'; r.addEventListener('click', function () { i0--; question(); }); zone.appendChild(r); }
       titre.focus();
-    }
-    function val(k, champ) { var q = D.test[k]; return q && q[champ] ? q[champ][rep[k]] || 0 : 0; }
-    function resultat() {
+    };
+    var resultat = function () {
       var pts = val(0, 'points') + val(1, 'points');
       var niv = pts <= 2 ? D.niveaux[0].id : (pts <= 4 ? D.niveaux[1].id : D.niveaux[2].id);
-      var calme = 1, temps = 0, mot = '', court = false;
+      var calmeT = 1, temps = 0, motT = '', court = false;
       D.test.forEach(function (q, k) {
-        if (q.calme) calme = q.calme[rep[k]];
+        if (q.calme) calmeT = q.calme[rep[k]];
         if (q.temps) temps = q.temps[rep[k]];
-        if (q.mots) mot = q.mots[rep[k]];
+        if (q.mots) motT = q.mots[rep[k]];
         if (k === 2 && rep[k] === 0) court = true;
       });
-      var rythme = calme && temps ? 'fond' : 'pas';
+      var rythme = calmeT && temps ? 'fond' : 'pas';
+      try { sessionStorage.removeItem(EN_COURS); } catch (e) {  }
       var s = etat(); s.niveau = niv; s.rythme = rythme; s.date = new Date().toISOString().slice(0, 10); ecrire(s);
       zone.innerHTML = '';
-      var t = h('h2', 'fo-resultat', ['Niveau ' + nomNiveau(niv)]); t.tabIndex = -1; zone.appendChild(t);
-      zone.appendChild(h('p', '', [D.descriptions[niv] || '']));
+      zone.appendChild(medaille(niv, false));
+      var t = h('h2', 'fo-resultat', ['Ton point de départ : ' + nomNiveau(niv)]); t.tabIndex = -1; zone.appendChild(t);
+      if (D.pour && D.pour[niv]) zone.appendChild(h('p', '', [h('b', '', ['Pour qui : ']), D.pour[niv]]));
+      zone.appendChild(h('p', '', [h('b', '', ['À la fin, tu sauras : ']), D.descriptions[niv] || '']));
+      var m = minutes(niv, s); if (m) zone.appendChild(h('p', 'fo-note', ['Niveau ' + repere(niv) + ', ' + duree(m) + '.']));
       var R = D.rythmes[rythme];
-      zone.appendChild(h('div', 'carte fo-carte', [h('b', '', [R.nom]), h('span', '', [R.texte])]));
+      zone.appendChild(h('div', 'carte fo-carte', [h('small', '', ['Ton rythme']), h('b', '', [R.nom]), h('span', '', [R.texte])]));
       if (court && D.messages && D.messages.horizonCourt) zone.appendChild(h('p', 'fo-chantier', [D.messages.horizonCourt]));
-      if (mot && D.definitions[mot]) zone.appendChild(h('div', 'carte fo-carte', [h('small', '', ['Le mot que tu voulais comprendre']), h('b', '', [D.definitions[mot].terme]), h('span', '', [D.definitions[mot].definition])]));
-      var p = h('p', 'fo-actions'); p.appendChild(lien('../' + niv + '/', 'btn', 'Commencer le niveau ' + nomNiveau(niv)));
+      if (motT && D.definitions[motT]) zone.appendChild(h('div', 'carte fo-carte', [h('small', '', ['Le mot que tu voulais comprendre']), h('b', '', [D.definitions[motT].terme]), h('span', '', [D.definitions[motT].definition])]));
+      var p = h('p', 'fo-actions'); p.appendChild(lien('../' + niv + '/', 'btn fo-gros', 'Commencer le niveau ' + nomNiveau(niv)));
       zone.appendChild(p);
       var p2 = h('p', 'fo-actions'); var again = h('button', 'btn second', ['Refaire le test']); again.type = 'button';
       again.addEventListener('click', function () { rep = []; i0 = 0; question(); }); p2.appendChild(again); p2.appendChild(txt(' ')); p2.appendChild(lien('../espace/', 'btn second', 'Mon espace'));
       zone.appendChild(p2);
       t.focus();
-    }
+    };
     question();
   }
 
   if (D.page === 'niveau') {
     var N = D.niveau;
     var ouvertIci = debloque(etat(), N);
+    var scelleAvant = sceau(etat(), N);
     if (!ouvertIci) {
       var prec = IDS[IDS.indexOf(N) - 1], v = document.getElementById('fo-verrou');
-      v.appendChild(h('b', '', ['Ce niveau se débloque bientôt pour toi']));
-      v.appendChild(h('p', '', ['Il s\'ouvre quand tu obtiens le sceau du niveau ' + nomNiveau(prec) + ' (quatre bonnes réponses sur cinq), ou si le test de départ t\'y place. Tu peux déjà lire ses contenus.']));
-      var pv = h('p', 'fo-actions'); pv.appendChild(lien('../' + prec + '/', 'btn', 'Aller au niveau ' + nomNiveau(prec))); pv.appendChild(txt(' ')); pv.appendChild(lien('../test/', 'btn second', 'Passer le test'));
+      v.appendChild(h('b', '', ['Quiz verrouillé']));
+      v.appendChild(h('p', '', ['Il s\'ouvre avec le sceau ' + nomNiveau(prec) + ', ou si le test t\'y place. Tu peux déjà lire.']));
+      var pv = h('p', 'fo-actions'); pv.appendChild(lien('../' + prec + '/', 'btn', 'Aller au niveau ' + nomNiveau(prec))); pv.appendChild(txt(' ')); pv.appendChild(lien('../test/', 'btn second', 'Je connais déjà : passer le test'));
       v.appendChild(pv);
       v.hidden = false;
-      var zq = document.getElementById('fo-quiz-zone'); if (zq) zq.hidden = true;
       var lc = document.querySelector('.fo-contenus'); if (lc) lc.classList.add('fo-ferme');
     }
-    function progression() {
+    var zq = document.getElementById('fo-quiz-zone');
+    if (!ouvertIci || !quizOuvert(N)) {
+      if (zq) zq.hidden = true;
+      if (ouvertIci) { var qa = document.getElementById('fo-quiz-attente'); if (qa) qa.hidden = false; }
+    }
+    var prochain = function (s) { var l = (D.contenus[N] || []), f = s.faits[N] || {}; for (var k = 0; k < l.length; k++) if (!f[l[k].id]) return l[k]; return null; };
+    var barreBas = function (s) {
+      var bb = document.getElementById('fo-bas'); if (!bb) return;
+      bb.innerHTML = '';
+      bb.appendChild(lien('../', 'fo-bas-retour', '‹ Le Parcours'));
+      var pr = ouvertIci ? prochain(s) : null;
+      if (pr) bb.appendChild(lien('#c-' + pr.id, 'fo-bas-suite', 'Suivant : ' + pr.titre + ' ›'));
+      else if (ouvertIci && quizOuvert(N) && !quizOk(s, N)) bb.appendChild(lien('#quiz', 'fo-bas-suite', 'Passer le quiz ›'));
+      else if (D.suivant) bb.appendChild(lien('../' + D.suivant + '/', 'fo-bas-suite', 'Niveau ' + nomNiveau(D.suivant) + ' ›'));
+      bb.hidden = false;
+    };
+    var celebrer = function () {
+      var sc = document.getElementById('fo-score'); if (!sc || sc.querySelector('.fo-celebre')) return;
+      var z = h('div', 'fo-celebre');
+      z.appendChild(medaille(N, true));
+      z.appendChild(h('p', 'fo-score-titre', ['Tu obtiens le sceau ' + nomNiveau(N) + '.']));
+      z.appendChild(bulle('Une pierre de plus. Elle porte la suivante.'));
+      var i = IDS.indexOf(N), ps = h('p', 'fo-actions');
+      if (i < IDS.length - 1) ps.appendChild(lien('../' + IDS[i + 1] + '/', 'btn', nomNiveau(IDS[i + 1]) + ' est débloqué'));
+      ps.appendChild(boutonPartage(N));
+      z.appendChild(ps);
+      sc.insertBefore(z, sc.firstChild);
+      sc.hidden = false;
+      if (zq) zq.hidden = false;
+    };
+    var progression = function () {
       var s = etat(), total = D.totaux[N] || 0, f = Math.min(nbFaits(s, N), total);
       var tx = document.getElementById('fo-prog-texte'), br = document.getElementById('fo-prog-barre');
-      if (tx) tx.textContent = ouvertIci ? f + ' sur ' + total + ' fait' + (f > 1 ? 's' : '') + (sceau(s, N) ? ' · sceau obtenu' : '') : 'Niveau verrouillé';
+      var m = minutes(N, s);
+      if (tx) tx.textContent = ouvertIci ? fait(f) + ' sur ' + total + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '') : 'Quiz verrouillé';
       if (br) br.style.width = (total && ouvertIci ? Math.round(f / total * 100) : 0) + '%';
       var bs = document.querySelectorAll('[data-fait]');
       for (var i = 0; i < bs.length; i++) {
         var on = !!(s.faits[N] && s.faits[N][bs[i].getAttribute('data-fait')]);
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-        bs[i].textContent = on ? 'Fait ✓' : 'Marquer comme fait';
+        var mot2 = bs[i].querySelector('.fo-fait-mot'); if (mot2) mot2.textContent = on ? 'Fait' : 'Je l\'ai fait';
+        var li = bs[i].closest ? bs[i].closest('.fo-contenu') : null; if (li) li.classList.toggle('fait', on);
       }
-    }
+      barreBas(s);
+      if (!scelleAvant && sceau(s, N)) { scelleAvant = true; celebrer(); }
+    };
+    var marquer = function (id, valeur) {
+      var s = etat(); s.faits[N] = s.faits[N] || {};
+      s.faits[N][id] = valeur === undefined ? !s.faits[N][id] : valeur;
+      s.dernier = { niveau: N, id: id, date: new Date().toISOString().slice(0, 16) };
+      ecrire(s); progression();
+      return s.faits[N][id];
+    };
+    var idVideo = function (url) { var m = /(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{6,20})/.exec(url || ''); return m ? m[1] : ''; };
     document.addEventListener('click', function (e) {
-      var cible = e.target.closest ? e.target : null;
+      var cible = e.target && e.target.closest ? e.target : null;
       if (!cible) return;
       var b = cible.closest('[data-fait]');
       if (b && ouvertIci) {
-        var s = etat(); s.faits[N] = s.faits[N] || {};
-        var id = b.getAttribute('data-fait'); s.faits[N][id] = !s.faits[N][id];
-        ecrire(s); progression();
+        var on = marquer(b.getAttribute('data-fait'));
+        if (on) { var pr = prochain(etat()); if (pr) { var vers = document.getElementById('c-' + pr.id); if (vers) setTimeout(function () { vers.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }); }, 350); } }
+        return;
+      }
+      var vb = cible.closest('[data-video]');
+      if (vb) {
+        var id = idVideo(vb.getAttribute('data-video')), cadre = vb.closest('.fo-contenu');
+        if (!id) return;
+        e.preventDefault();
+        var lecteur = h('div', 'fo-lecteur'), fr = document.createElement('iframe');
+        fr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+        fr.title = vb.getAttribute('data-titre') || 'Vidéo'; fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true;
+        lecteur.appendChild(fr);
+        var liens = vb.closest('.fo-liens');
+        liens.parentNode.insertBefore(lecteur, liens);
+        vb.hidden = true;
+        if (ouvertIci && cadre) marquer(cadre.getAttribute('data-id'), true);
         return;
       }
       var a = cible.closest('.fo-liens a'), li = a ? a.closest('[data-id]') : null;
-      if (li) { var s2 = etat(); s2.dernier = { niveau: N, id: li.getAttribute('data-id'), date: new Date().toISOString().slice(0, 16) }; ecrire(s2); }
+      if (li && ouvertIci && /\/blog\//.test(a.getAttribute('href') || '')) marquer(li.getAttribute('data-id'), true);
     });
     progression();
+
     var form = document.getElementById('fo-quiz');
-    if (form) form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var bon = 0, vides = 0;
-      D.quiz.forEach(function (q, i) {
-        var fs = form.querySelector('[data-q="' + i + '"]'), coche = fs.querySelector('input:checked');
-        var ex = fs.querySelector('.fo-expl');
-        fs.classList.remove('juste', 'faux');
-        if (!coche) { vides++; ex.hidden = true; return; }
-        var ok = Number(coche.value) === q.bonne; if (ok) bon++;
-        fs.classList.add(ok ? 'juste' : 'faux');
-        ex.textContent = (ok ? 'Juste. ' : 'Pas tout à fait. ') + q.explication;
-        if (q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien('../../blog/' + q.article + '/', '', 'Relire l’article')); }
-        ex.hidden = false;
+    if (form) {
+      var qs = form.querySelectorAll('.fo-q'), q0 = 0, pied = document.getElementById('fo-quiz-pas'), voir = document.getElementById('fo-voir');
+      var montrer = function () {
+        for (var k = 0; k < qs.length; k++) qs[k].hidden = k !== q0;
+        pied.innerHTML = '';
+        pied.appendChild(h('p', 'fo-note', ['Question ' + (q0 + 1) + ' sur ' + qs.length]));
+        var barre = h('span', 'fo-barre'), rempli = h('i'); rempli.style.width = Math.round((q0 + 1) / qs.length * 100) + '%'; barre.appendChild(rempli); pied.appendChild(barre);
+        var act = h('p', 'fo-actions');
+        if (q0 > 0) { var r = h('button', 'btn second', ['Question précédente']); r.type = 'button'; r.addEventListener('click', function () { q0--; montrer(); }); act.appendChild(r); }
+        if (q0 < qs.length - 1) {
+          var sv = h('button', 'btn', ['Question suivante']); sv.type = 'button';
+          sv.disabled = !qs[q0].querySelector('input:checked');
+          sv.addEventListener('click', function () { q0++; montrer(); var l = qs[q0].querySelector('legend'); if (l) { l.tabIndex = -1; l.focus(); } });
+          act.appendChild(sv);
+        }
+        pied.appendChild(act);
+        if (voir) voir.hidden = q0 < qs.length - 1;
+      };
+      var pasAPas = !!(pied && qs.length);
+      if (pasAPas) { form.classList.add('pas-a-pas'); montrer(); form.addEventListener('change', function () { if (form.classList.contains('pas-a-pas')) montrer(); }); }
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var bon = 0, vides = 0;
+        D.quiz.forEach(function (q, i) {
+          var fs = form.querySelector('[data-q="' + i + '"]'), coche = fs.querySelector('input:checked');
+          var ex = fs.querySelector('.fo-expl');
+          fs.classList.remove('juste', 'faux');
+          if (!coche) { vides++; ex.hidden = true; return; }
+          var ok = Number(coche.value) === q.bonne; if (ok) bon++;
+          fs.classList.add(ok ? 'juste' : 'faux');
+          ex.textContent = (ok ? 'Juste. ' : 'Pas tout à fait. ') + q.explication;
+          if (q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien('../../blog/' + q.article + '/', '', 'Relire l’article')); }
+          ex.hidden = false;
+        });
+        var sc = document.getElementById('fo-score');
+        sc.innerHTML = '';
+        if (vides) { sc.appendChild(h('p', '', ['Réponds aux ' + D.quiz.length + ' questions pour voir ton résultat (' + vides + ' sans réponse).'])); sc.hidden = false; return; }
+        for (var k = 0; k < qs.length; k++) qs[k].hidden = false;
+        form.classList.remove('pas-a-pas'); if (pied) pied.hidden = true; if (voir) voir.hidden = true;
+        var s = etat();
+        var gagne = bon >= 4;
+        if (gagne) s.sceaux[N] = Math.max(s.sceaux[N] || 0, bon);
+        ecrire(s);
+        sc.appendChild(h('p', 'fo-score-chiffre', [bon + ' sur ' + D.quiz.length]));
+        if (!gagne) sc.appendChild(h('p', '', ['Il en faut 4. Relis les explications, puis réessaie.']));
+        else if (!sceau(s, N)) sc.appendChild(h('p', '', ['Quiz réussi. Encore ' + pluriel(reste(s, N), 'contenu') + ' et le sceau est à toi.']));
+        var refaire = h('button', 'btn second', ['Refaire le quiz']); refaire.type = 'button';
+        refaire.addEventListener('click', function () {
+          form.reset(); for (var k = 0; k < qs.length; k++) { qs[k].classList.remove('juste', 'faux'); qs[k].querySelector('.fo-expl').hidden = true; }
+          sc.hidden = true; q0 = 0; if (pasAPas) { form.classList.add('pas-a-pas'); pied.hidden = false; montrer(); }
+          form.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });
+        });
+        var pr2 = h('p', 'fo-actions'); pr2.appendChild(refaire); sc.appendChild(pr2);
+        sc.hidden = false;
+        progression();
+        if (gagne && sceau(s, N)) { scelleAvant = true; celebrer(); }
+        sc.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
       });
-      var sc = document.getElementById('fo-score');
-      sc.innerHTML = '';
-      if (vides) { sc.appendChild(h('p', '', ['Réponds aux ' + D.quiz.length + ' questions pour voir ton résultat (' + vides + ' sans réponse).'])); sc.hidden = false; return; }
-      var s = etat();
-      var gagne = bon >= 4;
-      if (gagne) s.sceaux[N] = Math.max(s.sceaux[N] || 0, bon);
-      ecrire(s);
-      sc.appendChild(h('p', 'fo-score-chiffre', [bon + ' sur ' + D.quiz.length]));
-      sc.appendChild(h('p', '', [gagne ? 'Bravo : tu obtiens le sceau du niveau ' + nomNiveau(N) + '.' : 'Relis les contenus marqués d’une explication, puis réessaie quand tu veux.']));
-      var i = IDS.indexOf(N);
-      if (gagne && i < IDS.length - 1) { var ps = h('p', 'fo-actions'); ps.appendChild(lien('../' + IDS[i + 1] + '/', 'btn', 'Le niveau ' + nomNiveau(IDS[i + 1]) + ' est débloqué')); sc.appendChild(ps); }
-      sc.hidden = false;
-      progression();
-      sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
+    }
   }
 
   if (D.page === 'espace') {
     var z = document.getElementById('fo-espace');
-    function dessiner() {
+    var dessiner = function () {
       var s = etat();
       z.innerHTML = '';
-      if (revenu) z.appendChild(h('p', 'fo-info', ['Ta progression est revenue de ton compte et s\'ajoute à celle de ce téléphone.']));
+      if (revenu) z.appendChild(h('p', 'fo-info', ['Ta progression est revenue de ton compte et s\'ajoute à celle de cet appareil.']));
       var profil = h('div', 'carte fo-carte');
       profil.appendChild(h('small', '', ['Ton point de départ']));
       if (s.niveau) {
@@ -232,30 +415,35 @@
       var pr = h('p', 'fo-actions'); pr.appendChild(lien(su.href, 'btn', su.bouton)); rep2.appendChild(pr);
       z.appendChild(rep2);
 
+      z.appendChild(h('h2', '', ['Tes sceaux']));
+      var med = h('div', 'fo-medailles'); IDS.forEach(function (n) { if (quizOuvert(n)) med.appendChild(medaille(n, sceau(s, n))); }); z.appendChild(med);
+      var scelles = IDS.filter(function (n) { return sceau(s, n); });
+      z.appendChild(h('p', 'fo-note', [scelles.length ? pluriel(scelles.length, 'sceau').replace('sceaus', 'sceaux') + ' sur ' + IDS.filter(quizOuvert).length + '.' : 'Ton premier sceau t\'attend : ' + nomNiveau(IDS[0]) + '.']));
+      if (scelles.length) { var pa = h('p', 'fo-actions'); pa.appendChild(boutonPartage(scelles[scelles.length - 1])); z.appendChild(pa); }
+
       z.appendChild(h('h2', '', ['Tes niveaux']));
       var liste = h('div', 'carte');
       IDS.forEach(function (niv, k) {
         var total = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), total), a = lien('../' + niv + '/', 'fo-esp-niv', '');
         a.appendChild(h('b', '', [nomNiveau(niv)]));
-        var etatNiv = !debloque(s, niv) ? 'Verrouillé : se débloque avec le sceau du niveau ' + nomNiveau(IDS[k - 1]) : f + ' sur ' + total + ' fait' + (f > 1 ? 's' : '') + (sceau(s, niv) ? ' · sceau obtenu (' + s.sceaux[niv] + ' sur 5)' : ' · sceau à gagner');
+        var m = minutes(niv, s), ouvre = debloque(s, niv);
+        var etatNiv = !ouvre ? 'Verrouillé : il faut le sceau ' + nomNiveau(IDS[k - 1]) : fait(f) + ' sur ' + total + (sceau(s, niv) ? ' · sceau obtenu (' + s.sceaux[niv] + ' sur 5)' : (marque(s, niv) || (quizOuvert(niv) ? ' · sceau à gagner' : ' · en construction'))) + (m ? ' · ' + duree(m) + ' restantes' : '');
         a.appendChild(h('span', sceau(s, niv) ? 'fo-ok' : '', [etatNiv]));
-        var b = h('span', 'fo-barre'), ri = h('i'); ri.style.width = (total && debloque(s, niv) ? Math.round(f / total * 100) : 0) + '%'; b.appendChild(ri); a.appendChild(b);
+        var b = h('span', 'fo-barre'), ri = h('i'); ri.style.width = (total && ouvre ? Math.round(f / total * 100) : 0) + '%'; b.appendChild(ri); a.appendChild(b);
         liste.appendChild(a);
       });
       z.appendChild(liste);
-      var nbS = IDS.filter(function (n) { return sceau(s, n); }).length;
-      z.appendChild(h('p', 'fo-note', [nbS ? 'Tu as ' + nbS + (nbS > 1 ? ' sceaux' : ' sceau') + ' sur ' + IDS.length + '.' : 'Ton premier sceau t\'attend au quiz du niveau ' + nomNiveau(IDS[0]) + '.']));
 
       var cx = document.getElementById('fo-connexion');
       if (cx) {
         if (D.espace) { cx.href = D.espace + '?app=parcours&p=' + encode(s); document.getElementById('fo-compte').hidden = false; }
         else document.getElementById('fo-compte').hidden = true;
       }
-    }
+    };
     dessiner();
     var eff = document.getElementById('fo-effacer');
     if (eff) eff.addEventListener('click', function () {
-      if (!window.confirm('Effacer ta progression sur ce téléphone ? Celle gardée dans ton compte ne change pas.')) return;
+      if (!window.confirm('Effacer ta progression sur cet appareil ? Celle gardée dans ton compte ne change pas.')) return;
       try { localStorage.removeItem(CLE); } catch (e) {  }
       revenu = false; dessiner();
     });
