@@ -199,3 +199,14 @@
 .fo-p a:focus-visible,.fo-p button:focus-visible,.fo-p input:focus-visible,.fo-p summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
 .fo-p .fo-quiz label:focus-within{outline:2px solid var(--or);outline-offset:2px;border-radius:8px}
 .fo-p .btn{height:auto;white-space:normal;text-align:center;line-height:1.3;padding:10px 20px}
+/* Question du jour et pierres a resserrer */
+.fo-jour{margin-top:16px}
+.fo-jour small,.fo-carte small{display:block}
+.fo-qj-texte{font-weight:700;font-size:18px;margin:8px 0 2px}
+.fo-choix.juste{border-color:var(--hausse);box-shadow:inset 0 0 0 1px var(--hausse)}
+.fo-choix.faux{border-color:var(--baisse);box-shadow:inset 0 0 0 1px var(--baisse)}
+.fo-choix:disabled{cursor:default;opacity:1}
+.fo-choix:disabled:not(.juste):not(.faux){opacity:.6}
+.fo-jour .fo-pierre,#resserrer .fo-pierre{margin:12px 0}
+/* Place du contenu dans son niveau (« 3 sur 8 ») : une etiquette, pas une pastille */
+.fo-p .fo-contenu small.fo-num{display:block;width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);line-height:1.4}

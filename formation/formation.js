@@ -90,8 +90,54 @@
     o.regle = 2; o.acquis = ac;
     var dx = x.dernier, dy = y.dernier;
     if (dx || dy) o.dernier = !dx ? dy : !dy ? dx : (String(dy.date) > String(dx.date) ? dy : dx);
+    var rv = {};
+    [x, y].forEach(function (v) { for (var k in (v.rev || {})) { var r = v.rev[k]; if (/^[a-z]+:\d{1,2}$/.test(k) && r && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && r[1] >= 0 && r[1] <= 2 && (!rv[k] || r[0] < rv[k][0])) rv[k] = [r[0], Number(r[1])]; } });
+    o.rev = rv;
+    var qx = x.qj, qy = y.qj; if (qx || qy) o.qj = !qx ? qy : !qy ? qx : (String(qy.d) > String(qx.d) ? qy : qx);
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
     return o;
+  }
+  var PALIERS = [2, 7, 30];
+  function jour(dans) { var d = new Date(); d.setDate(d.getDate() + (dans || 0)); return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
+  function questionDe(k) { var m = /^([a-z]+):(\d{1,2})$/.exec(k || ''), l = m && D.revision && D.revision[m[1]]; return l && l[Number(m[2])] ? { niv: m[1], i: Number(m[2]), q: l[Number(m[2])] } : null; }
+  function revue(s, k, ok) {
+    s.rev = s.rev || {};
+    if (!ok) { s.rev[k] = [jour(PALIERS[0]), 0]; return; }
+    var r = s.rev[k]; if (!r || r[0] > jour(0)) return;
+    var p = r[1] + 1; if (p >= PALIERS.length) delete s.rev[k]; else s.rev[k] = [jour(PALIERS[p]), p];
+  }
+  function aResserrer(s) { var aj = jour(0), l = []; for (var k in (s.rev || {})) if (questionDe(k) && s.rev[k][0] <= aj) l.push(k); return l.sort(function (a, b) { return s.rev[a][0] < s.rev[b][0] ? -1 : 1; }); }
+  function prochaineRevision(s) { var d = ''; for (var k in (s.rev || {})) if (questionDe(k) && (!d || s.rev[k][0] < d)) d = s.rev[k][0]; return d; }
+  function dateFr(d) { return d.split('-').reverse().slice(0, 2).join('/'); }
+  function questionDuJour(s) {
+    var aj = jour(0);
+    if (s.qj && s.qj.d === aj && questionDe(s.qj.k)) return s.qj.k;
+    var dues = aResserrer(s); if (dues.length) return dues[0];
+    var pool = [];
+    IDS.forEach(function (niv) { if (nbFaits(s, niv) > 0 || s.niveau === niv || sceau(s, niv)) (D.revision[niv] || []).forEach(function (q, i) { pool.push(niv + ':' + i); }); });
+    if (!pool.length) (D.revision[IDS[0]] || []).forEach(function (q, i) { pool.push(IDS[0] + ':' + i); });
+    var n = 0; for (var c = 0; c < aj.length; c++) n = (n * 31 + aj.charCodeAt(c)) % 9973;
+    return pool.length ? pool[n % pool.length] : '';
+  }
+  function carteQuestion(k, rel, fini) {
+    var x = questionDe(k), box = h('div', 'fo-qj-q'); if (!x) return box;
+    box.appendChild(h('p', 'fo-qj-texte', [x.q.question]));
+    box.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(x.niv)]));
+    var l = h('div', 'fo-choix-liste'), ex = h('p', 'fo-expl'); ex.hidden = true;
+    x.q.choix.forEach(function (c, j) {
+      var b = h('button', 'fo-choix', [c]); b.type = 'button';
+      b.addEventListener('click', function () {
+        var ok = j === x.q.bonne, bs = l.querySelectorAll('button');
+        for (var t = 0; t < bs.length; t++) { bs[t].disabled = true; if (t === x.q.bonne) bs[t].classList.add('juste'); }
+        if (!ok) b.classList.add('faux');
+        ex.textContent = (ok ? 'Juste. ' : 'Pas tout à fait. ') + x.q.explication;
+        if (x.q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien(rel + 'blog/' + x.q.article + '/', '', 'Relire l’article')); }
+        ex.hidden = false; fini(ok);
+      });
+      l.appendChild(b);
+    });
+    box.appendChild(l); box.appendChild(ex);
+    return box;
   }
   var revenu = false;
   if (/^#p=[A-Za-z0-9_-]{1,3000}$/.test(location.hash)) {
@@ -200,6 +246,34 @@
       }
       bloc.hidden = false;
       var st = document.querySelectorAll('[data-sans-test]'); for (var k = 0; k < st.length; k++) st[k].hidden = true;
+    }
+    var zj = document.getElementById('fo-jour');
+    if (zj && D.revision) {
+      var dessinerJour = function () {
+        var s2 = etat(), k = questionDuJour(s2), aj = jour(0), fait1 = s2.qj && s2.qj.d === aj;
+        zj.innerHTML = ''; if (!k) { zj.hidden = true; return; }
+        zj.appendChild(h('small', '', ['Question du jour · 30 secondes']));
+        var reste1 = function (s3) {
+          var n = aResserrer(s3).length, pz = h('p', 'fo-note');
+          if (n) { pz.appendChild(txt(pluriel(n, 'pierre') + ' à resserrer : ')); pz.appendChild(lien('espace/#resserrer', '', 'les revoir dans Mon espace')); pz.appendChild(txt('.')); }
+          else pz.appendChild(txt('Prochaine question demain.'));
+          return pz;
+        };
+        if (fait1) {
+          var x = questionDe(s2.qj.k);
+          zj.appendChild(h('b', '', [s2.qj.ok ? 'Faite et juste.' : 'Faite. Elle reviendra dans 2 jours.']));
+          if (x) zj.appendChild(h('span', '', [x.q.question]));
+          zj.appendChild(reste1(s2));
+        } else {
+          zj.appendChild(carteQuestion(k, '../', function (ok) {
+            var s3 = etat(); revue(s3, k, ok); s3.qj = { d: aj, k: k, ok: ok }; ecrire(s3);
+            zj.appendChild(bulle(ok ? 'Juste. Une pierre bien posée tient longtemps.' : 'Pas grave : elle reviendra dans 2 jours, et tu la sauras.'));
+            zj.appendChild(reste1(s3));
+          }));
+        }
+        zj.hidden = false;
+      };
+      dessinerJour();
     }
     var commence = IDS.some(function (n) { return nbFaits(s, n) > 0; });
     var allume = [!!s.niveau, !!s.livre || commence, commence, IDS.some(function (n) { return sceau(s, n); }), tousLesSceaux(s)];
@@ -325,13 +399,14 @@
       var s = etat(), total = D.totaux[N] || 0, f = Math.min(nbFaits(s, N), total);
       var tx = document.getElementById('fo-prog-texte'), br = document.getElementById('fo-prog-barre');
       var m = minutes(N, s);
-      if (tx) tx.textContent = ouvertIci ? fait(f) + sur(total, N) + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '') : 'Quiz verrouillé';
+      if (tx) tx.textContent = ouvertIci ? fait(f) + sur(total, N) + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '') : '';
+      var pg0 = tx && tx.parentNode; if (pg0 && pg0.classList && pg0.classList.contains('fo-prog')) pg0.hidden = !ouvertIci;
       if (br) br.style.width = (total && ouvertIci ? Math.round(f / total * 100) : 0) + '%';
       var bs = document.querySelectorAll('[data-fait]');
       for (var i = 0; i < bs.length; i++) {
         var on = !!(s.faits[N] && s.faits[N][bs[i].getAttribute('data-fait')]);
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-        var mot2 = bs[i].querySelector('.fo-fait-mot'); if (mot2) mot2.textContent = on ? 'Fait' : 'Je l\'ai fait';
+        var mot2 = bs[i].querySelector('.fo-fait-mot'); if (mot2) mot2.textContent = on ? 'Pierre posée' : 'Poser la pierre';
         var li = bs[i].closest ? bs[i].closest('.fo-contenu') : null; if (li) li.classList.toggle('fait', on);
       }
       barreBas(s);
@@ -417,6 +492,7 @@
         for (var k = 0; k < qs.length; k++) qs[k].hidden = false;
         form.classList.remove('pas-a-pas'); if (pied) pied.hidden = true; if (voir) voir.hidden = true;
         var s = etat();
+        D.quiz.forEach(function (q, i) { var c2 = form.querySelector('[data-q="' + i + '"] input:checked'); if (c2) revue(s, N + ':' + i, Number(c2.value) === q.bonne); });
         var gagne = bon >= 4;
         if (gagne) s.sceaux[N] = Math.max(s.sceaux[N] || 0, bon);
         ecrire(s);
@@ -472,14 +548,44 @@
       var pr = h('p', 'fo-actions'); pr.appendChild(lien(su.href, 'btn', su.bouton)); rep2.appendChild(pr);
       z.appendChild(rep2);
 
+      var rz = h('div', 'carte fo-carte'); rz.id = 'resserrer';
+      rz.appendChild(h('small', '', ['Pierres à resserrer']));
+      var dues = aResserrer(s), proche = prochaineRevision(s);
+      if (dues.length) {
+        rz.appendChild(h('b', '', [pluriel(dues.length, 'question') + ' à revoir aujourd’hui']));
+        rz.appendChild(h('span', '', ['Une question ratée revient 2, 7 puis 30 jours après. Juste trois fois, elle est resserrée.']));
+        var go = h('button', 'btn', ['Resserrer']); go.type = 'button'; var pg = h('p', 'fo-actions'); pg.appendChild(go); rz.appendChild(pg);
+        go.addEventListener('click', function () {
+          var file = aResserrer(etat()), pos = 0, bons = 0;
+          var suivante = function () {
+            rz.innerHTML = ''; rz.appendChild(h('small', '', ['Pierres à resserrer · ' + (pos + 1) + ' sur ' + file.length]));
+            rz.appendChild(carteQuestion(file[pos], '../', function (ok) {
+              var s4 = etat(); revue(s4, file[pos], ok); ecrire(s4); if (ok) bons++;
+              var pn = h('p', 'fo-actions'), nx = h('button', 'btn', [pos + 1 < file.length ? 'Question suivante' : 'Terminer']); nx.type = 'button';
+              nx.addEventListener('click', function () { pos++; if (pos < file.length) suivante(); else { dessiner(); var r2 = document.getElementById('resserrer'); if (r2) { r2.insertBefore(bulle(bons === file.length ? 'Tout est resserré. Ça tient.' : bons + ' sur ' + file.length + (file.length - bons > 1 ? ' : les autres reviennent dans 2 jours.' : ' : l’autre revient dans 2 jours.')), r2.children[1] || null); r2.scrollIntoView({ block: 'center' }); } } });
+              pn.appendChild(nx); rz.appendChild(pn);
+            }));
+          };
+          suivante();
+        });
+      } else if (proche) {
+        rz.appendChild(h('b', '', ['Rien à revoir aujourd’hui']));
+        rz.appendChild(h('span', '', ['Prochaine révision le ' + dateFr(proche) + '. Une question ratée revient 2, 7 puis 30 jours après.']));
+      } else {
+        rz.appendChild(h('b', '', ['Rien à revoir pour l’instant']));
+        rz.appendChild(h('span', '', ['Une question ratée au quiz ou à la question du jour revient ici 2, 7 puis 30 jours après, jusqu’à ce qu’elle tienne.']));
+      }
+      z.appendChild(rz);
+
       z = colB;
       z.appendChild(h('h2', '', ['Tes sceaux']));
       var med = h('div', 'fo-medailles fo-medailles-regle'); IDS.forEach(function (n) {
         if (!quizOuvert(n)) return;
         var g = sceau(s, n), m = medaille(n, g);
-        m.appendChild(h('span', 'fo-regle', [g ? 'Obtenu' : (quizOk(s, n) ? 'Quiz réussi, encore ' + pluriel(reste(s, n), 'contenu') : '4 bonnes réponses sur 5 au quiz et la moitié des contenus faits')]));
+        m.appendChild(h('span', 'fo-regle', [g ? 'Obtenu' : (quizOk(s, n) ? 'Quiz réussi, encore ' + pluriel(reste(s, n), 'contenu') : 'À gagner')]));
         med.appendChild(m);
       }); z.appendChild(med);
+      z.appendChild(h('p', 'fo-regle-une', ['Un sceau : 4 bonnes réponses sur 5 au quiz de son niveau, et la moitié de ses contenus faits.']));
       var scelles = IDS.filter(function (n) { return sceau(s, n); });
       z.appendChild(h('p', 'fo-note', [scelles.length ? pluriel(scelles.length, 'sceau').replace('sceaus', 'sceaux') + ' sur ' + IDS.filter(quizOuvert).length + '.' : 'Ton premier sceau t\'attend : ' + nomNiveau(IDS[0]) + '.']));
       if (scelles.length) { var pa = h('p', 'fo-actions'); pa.appendChild(boutonPartage(scelles[scelles.length - 1])); z.appendChild(pa); }
@@ -512,5 +618,5 @@
       revenu = false; dessiner();
     });
   }
-  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { etat: etat, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion };
+  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { etat: etat, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aResserrer: aResserrer, questionDuJour: questionDuJour, jour: jour };
 })();
