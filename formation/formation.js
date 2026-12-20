@@ -119,6 +119,7 @@
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
     return o;
   }
+  function PI(k, reste) { var t = (D.reglages && D.reglages.pierre && D.reglages.pierre[k]) || ''; return t.replace('{reste}', reste || ''); }
   function L(k) { return (D.reglages && D.reglages.libelles && D.reglages.libelles[k]) || k; }
   function rythmeEnClair() { var R = rg(); return 'Une question ratée revient ' + R.premierRetour + ' jours après, puis ' + (R.ensuite === 7 ? 'chaque semaine' : 'tous les ' + R.ensuite + ' jours') + ', jusqu’à ' + R.bonnesPourSortir + ' bonnes réponses de suite. Au bout de ' + R.limite + ' jours, elle passe dans « ' + L('aRelire') + ' ».'; }
   function rg() { return (D.reglages && D.reglages.revision) || { premierRetour: 2, ensuite: 7, bonnesPourSortir: 2, limite: 30 }; }
@@ -392,8 +393,6 @@
     if (lcBox) { lcBox.checked = enchaine(); lcBox.addEventListener('change', function () { var s0 = etat(); s0.lc = lcBox.checked; ecrire(s0); }); }
     var prochain = function (s) { return prochainDe(s, N); };
     var etapeApres = function (vb) {
-      if (vb) { var li0 = vb.closest('.fo-contenu'), vs = li0 ? li0.querySelectorAll('[data-video]') : [], k = Array.prototype.indexOf.call(vs, vb);
-        if (k >= 0 && k < vs.length - 1) return { video: vs[k + 1], titre: vs[k + 1].getAttribute('data-titre') || '' }; }
       var s1 = etat(), pc = prochain(s1);
       if (pc) return { contenu: pc, titre: pc.titre };
       if (quizOuvert(N) && !quizOk(s1, N)) return { quiz: true, titre: L('quiz') + ' ' + nomNiveau(N) };
@@ -422,25 +421,40 @@
       b.addEventListener('click', function () { aller(etapeApres(b.__vb || null)); });
       return b;
     };
-    var actif = null, positions = {};
+    var actif = null, positions = {}, rate = false;
     var idVideo = function (url) { var m = /(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{6,20})/.exec(url || ''); return m ? m[1] : ''; };
-    var jouer = function (vb) {
-      var id = idVideo(vb.getAttribute('data-video')), cadre = vb.closest('.fo-contenu');
+    var partiesDe = function (vb) { var l = []; try { l = JSON.parse(vb.getAttribute('data-parties') || '[]'); } catch (e) { l = []; } return l.length ? l : [{ y: vb.getAttribute('data-video'), t: '' }]; };
+    var srcVideo = function (id) { return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (positions[id] ? '&start=' + positions[id] : '') + '&origin=' + encodeURIComponent(location.origin); };
+    var jouer = function (vb, k) {
+      var parties = partiesDe(vb), cadre = vb.closest('.fo-contenu'); k = k || 0;
+      var id = idVideo(parties[k] && parties[k].y);
       if (!id) return;
-      var lecteur = h('div', 'fo-lecteur'), fr = document.createElement('iframe'), dep = positions[id] ? '&start=' + positions[id] : '';
-      fr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + dep + '&origin=' + encodeURIComponent(location.origin);
+      var lecteur = h('div', 'fo-lecteur'), fr = document.createElement('iframe');
+      fr.src = srcVideo(id);
       fr.setAttribute('data-yt', id);
       fr.title = vb.getAttribute('data-titre') || 'Vidéo'; fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true;
-      fr.addEventListener('load', function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: id, channel: 'widget' }), '*'); } catch (e) {  } });
+      fr.addEventListener('load', function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {  } });
       lecteur.appendChild(fr);
+      var puces = null;
+      var choisir = function (n) {
+        var idn = idVideo(parties[n].y); if (!idn) return;
+        fr.setAttribute('data-yt', idn); fr.src = srcVideo(idn);
+        if (actif && actif.fr === fr) actif.partie = n;
+        if (puces) for (var q = 0; q < puces.children.length; q++) puces.children[q].setAttribute('aria-current', q === n ? 'true' : 'false');
+      };
+      if (parties.length > 1) {
+        puces = h('p', 'fo-parties');
+        parties.forEach(function (pt, n) { var bp = h('button', 'fo-partie', [L('partie').replace('{n}', n + 1) + (pt.t ? ' · ' + pt.t : '')]); bp.type = 'button'; bp.setAttribute('aria-current', n === k ? 'true' : 'false'); bp.addEventListener('click', function () { choisir(n); }); puces.appendChild(bp); });
+      }
       var liens = vb.closest('.fo-liens');
       liens.parentNode.insertBefore(lecteur, liens);
+      if (puces) lecteur.parentNode.insertBefore(puces, lecteur.nextSibling);
       vb.hidden = true;
       if (cadre) marquer(cadre.getAttribute('data-id'), true);
       var ap = h('p', 'fo-actions fo-apres'), bs2 = boutonSuivant(etapeApres(vb));
-      if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lecteur.parentNode.insertBefore(ap, lecteur.nextSibling); }
-      actif = { fr: fr, vb: vb, bouton: bs2 };
-      var replier = function () { var ap0 = lecteur.nextSibling; lecteur.remove(); if (ap0 && ap0.classList && ap0.classList.contains('fo-apres')) ap0.remove(); vb.hidden = false; if (actif && actif.fr === fr) actif = null; };
+      if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lecteur.parentNode.insertBefore(ap, (puces || lecteur).nextSibling); }
+      actif = { fr: fr, vb: vb, bouton: bs2, partie: k, parties: parties, choisir: choisir };
+      var replier = function () { if (puces) puces.remove(); var ap0 = lecteur.nextSibling; lecteur.remove(); if (ap0 && ap0.classList && ap0.classList.contains('fo-apres')) ap0.remove(); vb.hidden = false; if (actif && actif.fr === fr) actif = null; };
       if (window.UnSeulLecteur && window.UnSeulLecteur.ouvrir) window.UnSeulLecteur.ouvrir(lecteur, replier);
       lecteur.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
     };
@@ -452,6 +466,7 @@
       var fin = d && ((d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 0));
       if (!fin) return;
       delete positions[actif.fr.getAttribute('data-yt')];
+      if (actif.partie < actif.parties.length - 1) { actif.choisir(actif.partie + 1); return; }
       var et = etapeApres(actif.vb), a0 = actif; actif = null;
       if (enchaine() && et && (et.video || (et.contenu && document.querySelector('#c-' + et.contenu.id + ' [data-video]')))) aller(et);
       else if (a0.bouton) a0.bouton.focus();
@@ -461,7 +476,7 @@
       bb.innerHTML = '';
       bb.appendChild(lien('../', 'fo-bas-retour', '‹ Le Parcours'));
       var et = etapeApres(null);
-      if (et && !(et.quiz && !quizPret(s, N))) { var bt = h('button', 'fo-bas-suite', [(et.quiz || et.niveau ? '' : L('suivant') + ' : ') + et.titre + ' ›']); bt.type = 'button'; bt.addEventListener('click', function () { aller(etapeApres(null)); }); bb.appendChild(bt); }
+      if (et && !(et.quiz && !quizPret(s, N))) { var bt = h('button', 'fo-bas-suite', [et.quiz && rate ? L('reessayerQuiz') + ' ›' : (et.quiz || et.niveau ? '' : L('suivant') + ' : ') + et.titre + ' ›']); bt.type = 'button'; bt.addEventListener('click', function () { aller(etapeApres(null)); }); bb.appendChild(bt); }
       bb.hidden = false;
     };
     var celebrer = function () {
@@ -469,8 +484,10 @@
       var z = h('div', 'fo-celebre');
       z.appendChild(medaille(N, true));
       z.appendChild(h('p', 'fo-score-titre', ['Tu obtiens le sceau ' + nomNiveau(N) + '.']));
-      z.appendChild(bulle('Une pierre de plus. Elle porte la suivante.'));
+      var AT = (D.reglages && D.reglages.atelier) || {};
+      z.appendChild(bulle(D.suivant ? PI('sceau') : (AT.lien ? PI('finParcours') : PI('finParcoursBientot'))));
       var ps = h('p', 'fo-actions');
+      if (!D.suivant) ps.appendChild(AT.lien ? lien(AT.lien, 'btn fo-gros', AT.bouton) : h('span', 'fo-tag', [AT.bientot]));
       if (D.suivant) { var pn = prochainDe(etat(), D.suivant); ps.appendChild(lien(pn ? hrefContenu('../', D.suivant, pn.id) : '../' + adresseNiveau(D.suivant) + '/', 'btn fo-gros', L('niveauSuivant') + ' : ' + nomNiveau(D.suivant))); }
       ps.appendChild(boutonPartage(N));
       z.appendChild(ps);
@@ -506,9 +523,13 @@
         var on = !!(s.faits[N] && s.faits[N][bs[i].getAttribute('data-fait')]);
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
         var mot2 = bs[i].querySelector('.fo-fait-mot'); if (mot2) mot2.textContent = on ? L('posee') : L('poser');
+        if (on) bs[i].setAttribute('aria-label', L('posee') + ' : ' + (bs[i].getAttribute('data-retirer') || '')); else bs[i].removeAttribute('aria-label');
         var li = bs[i].closest ? bs[i].closest('.fo-contenu') : null; if (li) li.classList.toggle('fait', on);
       }
       guider(s);
+      var bmi = document.querySelector('.fo-pierre-mi'), resteN = Math.max(0, total - f);
+      if (bmi) { var tp = bmi.querySelector('p'); tp.lastChild.nodeValue = ' ' + (resteN ? PI('miChemin', pluriel(resteN, 'pierre')) : PI(sceau(s, N) ? 'toutPoseScelle' : 'toutPose')); }
+      var enc = document.querySelector('.fo-encore'); if (enc) { if (sceau(s, N)) enc.remove(); else enc.textContent = PI('encoreSceau', pluriel(reste(s, N), 'contenu')); }
       var pret = quizPret(s, N) || sceau(s, N);
       if (zq) zq.hidden = !pret;
       if (qa) { qa.hidden = pret; qa.textContent = !quizOuvert(N) ? 'Le quiz arrive avec les prochains contenus.' : 'Le quiz s’ouvre à la moitié des contenus : encore ' + pluriel(reste(s, N), 'contenu') + '.'; }
@@ -532,8 +553,8 @@
         if (on) eclats(N, b, 26);
         if (on) { var tot = D.totaux[N] || 0, nf = Math.min(nbFaits(etat(), N), tot), mi = Math.ceil(tot / 2);
           if (tot >= 4 && nf === mi) { var vieille = document.querySelector('.fo-pierre-mi'); if (vieille) vieille.remove();
-            var bm = bulle('À mi-chemin ! Plus que ' + (tot - nf) + (tot - nf > 1 ? ' pierres' : ' pierre') + ' pour finir le niveau. Le quiz est ouvert.'); bm.classList.add('fo-pierre-mi');
-            var lim = b.closest ? b.closest('.fo-contenu') : null; if (lim) lim.appendChild(bm); } }
+            var bm = bulle(''); bm.classList.add('fo-pierre-mi');
+            var lim = b.closest ? b.closest('.fo-contenu') : null; if (lim) { lim.appendChild(bm); progression(); } } }
         if (on) { var lb = b.closest('.fo-contenu'), dj = lb && lb.querySelector('.fo-apres'); if (lb && !dj) { var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(null)); if (bsv) { ap.appendChild(bsv); lb.appendChild(ap); } } }
         return;
       }
@@ -598,9 +619,11 @@
         ecrire(s);
         sc.appendChild(h('p', 'fo-score-chiffre', [bon + ' sur ' + D.quiz.length]));
         if (!gagne) { sc.appendChild(h('p', '', ['Il en faut 4. Relis les explications, puis réessaie.'])); sc.appendChild(bulle(bon >= 3 ? 'Presque. Une pierre se taille en plusieurs coups.' : 'Pas encore. Relis tranquillement, la pierre attend.')); }
-        else if (!sceau(s, N)) sc.appendChild(h('p', '', ['Quiz réussi. Encore ' + pluriel(reste(s, N), 'contenu') + ' et le sceau est à toi.']));
+        else if (!sceau(s, N)) sc.appendChild(h('p', 'fo-encore', [PI('encoreSceau', pluriel(reste(s, N), 'contenu'))]));
+        rate = !gagne;
         var refaire = h('button', gagne ? 'btn second' : 'btn', [gagne ? 'Refaire le quiz' : 'Réessayer']); refaire.type = 'button';
         refaire.addEventListener('click', function () {
+          rate = false; barreBas(etat());
           form.reset(); for (var k = 0; k < qs.length; k++) { qs[k].classList.remove('juste', 'faux'); qs[k].querySelector('.fo-expl').hidden = true; }
           sc.hidden = true; q0 = 0; if (pasAPas) { form.classList.add('pas-a-pas'); pied.hidden = false; montrer(); }
           form.scrollIntoView({ behavior: calme ? 'auto' : 'smooth' });

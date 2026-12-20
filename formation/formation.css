@@ -50,7 +50,7 @@
 .fo-score-chiffre{font-size:var(--t5);font-weight:800;color:var(--or)}
 .pied p:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 @media(max-width:380px){.haut{flex-wrap:wrap;row-gap:4px}.fo-nav{width:100%}.fo-nav a:first-child{margin-left:0}}
-@media(max-width:430px){h1{font-size:var(--t5)}.fo-nav a{margin-left:12px;font-size:var(--t1)}.haut .marque{font-size:var(--t2)}}
+@media(max-width:430px){h1{font-size:var(--t6)}.fo-nav a{margin-left:12px;font-size:var(--t2)}.haut .marque{font-size:var(--t2)}}
 /* Mon espace et deblocage (20/12/2026) */
 .fo-verrou{border-left:3px solid var(--or)}
 .fo-verrou p{margin:6px 0}
@@ -258,3 +258,15 @@
 .fo-profil{margin:10px 0 0;padding-left:18px}
 .fo-profil li{margin:4px 0}
 @media (prefers-reduced-motion: reduce){.fo-contenu.fo-prochain{transform:none}}
+/* Cartes propres (E653) : un seul bouton principal, actions secondaires en liens texte, « Pierre posee » en pastille d'etat. */
+.fo-liens{align-items:center;gap:8px 16px}
+.fo-lien{color:var(--doux);font-size:var(--t2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.fo-lien:hover{color:var(--encre)}
+.fo-parties{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.fo-partie{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
+.fo-partie[aria-current=true]{border-color:var(--or);color:var(--or);font-weight:600}
+.fo-contenu{position:relative}
+.fo-contenu.fait .fo-fait{position:absolute;top:6px;right:6px;margin:0;min-height:44px;padding:0 10px;border:0;font-size:var(--t1);gap:6px}
+.fo-contenu.fait .fo-fait .fo-case{width:18px;height:18px;border-radius:50%}
+.fo-contenu.fait .fo-fait::before{content:"";position:absolute;inset:8px 0;border:1px solid var(--or);border-radius:999px;pointer-events:none}
+.fo-contenu.fait > div > b{padding-right:120px;display:block}

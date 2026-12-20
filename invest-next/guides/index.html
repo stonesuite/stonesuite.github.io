@@ -7,12 +7,9 @@
 <meta name="theme-color" content="#0c1119">
 <link rel="icon" href="../icons/stone-192.png" type="image/png">
 <title>La suite STONE</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=JetBrains+Mono:wght@400;600&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="preload" href="../manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Manrope;src:url(../manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
   --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
@@ -47,20 +44,20 @@
 .theme-choice:hover .ctl-label,.theme-choice:focus-visible .ctl-label{opacity:1}
 @media(prefers-reduced-motion:reduce){.theme-choice svg,.ctl-label{transition:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.68}
-h1,h2,h3{font-family:"Sora",system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.68}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
 p{margin:.6em 0 0;max-width:36em}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 a{color:var(--accent)}
-.num{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-family:"Sora",system-ui,sans-serif;font-weight:700;letter-spacing:.34em;font-size:11px;color:var(--accent);text-transform:uppercase}
+.num{font-family:Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-variant-numeric:tabular-nums}
+.eyebrow{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:.34em;font-size:11px;color:var(--accent);text-transform:uppercase}
 
 .hero{padding:84px 0 44px;text-align:center;background:radial-gradient(900px 520px at 50% -8%,color-mix(in srgb,var(--money) 24%,transparent),transparent 68%)}
 .hero h1{font-size:clamp(40px,7vw,74px);margin-top:18px;letter-spacing:-.025em}
 .hero .promise{font-size:21px;color:var(--ink2);margin:20px auto 0;max-width:27em}
 .pyr{display:block;margin:38px auto 0;max-width:420px;width:100%}
 .pyr [data-go]{cursor:pointer}
-.pyr text{font-family:"Sora",system-ui,sans-serif;font-weight:800;letter-spacing:.14em;fill:#171208}
+.pyr text{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:.14em;fill:#171208}
 .pyr .detail{stroke:rgba(20,15,4,.45);stroke-width:1.5;fill:none;stroke-linecap:round}
 .hero .caption{margin-top:16px;color:var(--ink2);font-size:15px}
 
@@ -78,7 +75,7 @@ a{color:var(--accent)}
 .floor .cap{width:132px;flex:none;align-self:center;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
 .floor .cap img{display:block;width:100%;height:auto}
 .floor h3{font-size:21px}
-.floor .role{font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--u)}
+.floor .role{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--u)}
 .floor p{font-size:16px;color:var(--ink2)}
 .floor .ask{margin-top:14px;font-weight:700;color:var(--ink)}
 .floor .go{display:inline-block;margin-top:16px;font-weight:800;font-size:14.5px;color:var(--u);text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--u) 40%,transparent)}
@@ -86,7 +83,7 @@ a{color:var(--accent)}
 .flow{background:var(--paper2);padding:70px 0;border-top:1px solid var(--line)}
 .chain{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:36px}
 .node{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
-.node .st{font-family:"Sora",system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.node .st{font-family:Manrope,system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .node h3{font-size:17px;margin-top:9px}
 .node p{font-size:15px;color:var(--ink2)}
 .node .arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:18px}
@@ -101,7 +98,7 @@ a{color:var(--accent)}
 
 .steps{display:grid;gap:14px;margin-top:32px;max-width:46em}
 .step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
-.step .n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:"Sora",system-ui,sans-serif;font-weight:700;font-size:14px}
+.step .n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:14px}
 .step h3{font-size:16px}.step p{font-size:15px;color:var(--ink2);margin-top:3px}
 
 .guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
@@ -118,10 +115,10 @@ a{color:var(--accent)}
 .qr{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;
   margin-top:30px;padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
 .qr img{display:block;width:180px;height:180px;border-radius:12px;background:#fffdf7;padding:8px}
-.qr-mots h3{font-family:Sora,system-ui,sans-serif;font-size:17px;font-weight:700;margin:0 0 6px}
+.qr-mots h3{font-family:Manrope,system-ui,sans-serif;font-size:17px;font-weight:700;margin:0 0 6px}
 .qr-mots p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.55}
 .qr-url{margin-top:10px !important}
-.qr-url a{font-family:Sora,system-ui,sans-serif;font-size:14px;font-weight:700;
+.qr-url a{font-family:Manrope,system-ui,sans-serif;font-size:14px;font-weight:700;
   color:var(--accent);text-decoration:none}
 .qr-url a:hover{text-decoration:underline}
 @media(max-width:560px){.qr{grid-template-columns:1fr;justify-items:center;text-align:center}}
@@ -129,7 +126,7 @@ a{color:var(--accent)}
 @media(max-width:700px){.hero{padding:56px 0 30px}.floor{grid-template-columns:auto 1fr;gap:14px}.floor .cap{grid-column:1/-1;width:100%;max-width:220px;margin:6px auto 0}}
 </style>
 </head>
-<body><nav style="background:var(--paper2);border-bottom:1px solid var(--line);font-size:12.5px"><div class="wrap" style="display:flex;gap:18px;align-items:center;padding:11px 24px"><b style="font-family:Sora,system-ui,sans-serif;letter-spacing:.3em;font-size:11px;color:var(--accent)"><span style="display:inline-flex;vertical-align:-1px"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></span> LA SUITE STONE</b><a href="../" style="color:inherit;text-decoration:none;font-weight:800">&#8592; Ouvrir l&#8217;application</a><div class="theme-switch" role="group" aria-label="Apparence"><button type="button" class="theme-choice" data-theme-choice="clair" aria-pressed="false" aria-label="Apparence claire" title="Clair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg><span class="ctl-label" aria-hidden="true">Clair</span></button><button type="button" class="theme-choice" data-theme-choice="nuit" aria-pressed="false" aria-label="Apparence nuit" title="Nuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg><span class="ctl-label" aria-hidden="true">Nuit</span></button><button type="button" class="theme-choice" data-theme-choice="sable" aria-pressed="false" aria-label="Apparence sable" title="Sable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4 20 19H4Z"/><path d="M8.6 13.4h6.8"/></svg><span class="ctl-label" aria-hidden="true">Sable</span></button></div></div></nav>
+<body><nav style="background:var(--paper2);border-bottom:1px solid var(--line);font-size:12.5px"><div class="wrap" style="display:flex;gap:18px;align-items:center;padding:11px 24px"><b style="font-family:Manrope,system-ui,sans-serif;letter-spacing:.3em;font-size:11px;color:var(--accent)"><span style="display:inline-flex;vertical-align:-1px"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></span> LA SUITE STONE</b><a href="../" style="color:inherit;text-decoration:none;font-weight:800">&#8592; Ouvrir l&#8217;application</a><div class="theme-switch" role="group" aria-label="Apparence"><button type="button" class="theme-choice" data-theme-choice="clair" aria-pressed="false" aria-label="Apparence claire" title="Clair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg><span class="ctl-label" aria-hidden="true">Clair</span></button><button type="button" class="theme-choice" data-theme-choice="nuit" aria-pressed="false" aria-label="Apparence nuit" title="Nuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></svg><span class="ctl-label" aria-hidden="true">Nuit</span></button><button type="button" class="theme-choice" data-theme-choice="sable" aria-pressed="false" aria-label="Apparence sable" title="Sable"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4 20 19H4Z"/><path d="M8.6 13.4h6.8"/></svg><span class="ctl-label" aria-hidden="true">Sable</span></button></div></div></nav>
 
 
 <header class="hero"><div class="wrap">
