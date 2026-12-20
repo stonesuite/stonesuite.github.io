@@ -15,27 +15,29 @@
 <meta property="og:url" content="https://stoneinvest.ci/formation/debutant/">
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
-<link rel="stylesheet" href="../../formation/formation.css?v=015738d4">
-<script src="../../formation/formation.js?v=5cd7c1a7" defer></script>
+<link rel="stylesheet" href="../../formation/formation.css?v=a63960f0">
+<script src="../../formation/formation.js?v=ae15ed30" defer></script>
 </head>
 <body>
 <header class="haut">
 <a class="marque" href="../../formation/"><img src="../../icons/stone-192.png" width="32" height="32" alt="">Le Parcours STONE</a>
-<nav class="fo-nav" aria-label="STONE"><a href="../../blog/">Blog</a><a href="../../invest/">Application</a></nav>
+<nav class="fo-nav" aria-label="STONE"><a href="../../formation/espace/">Mon espace</a><a href="../../blog/">Blog</a><a href="../../invest/">Application</a></nav>
 </header>
 <main>
 <p class="fil"><a href="../">‹ Le Parcours STONE</a> · Niveau 1 sur 3</p>
 <h1>Débutant : Avant ta première action</h1>
 <p class="chapo">Tu n'as pas encore de compte-titres, ou tu veux reprendre les bases. Comprendre ce que tu achètes, qui fait quoi, et comment passer ton premier ordre.</p>
+<div class="carte fo-verrou" id="fo-verrou" hidden></div>
 <div class="fo-prog"><span id="fo-prog-texte">Ta progression</span><span class="fo-barre"><i id="fo-prog-barre"></i></span></div>
 <ol class="fo-contenus">
-<li class="fo-contenu bientot" data-id="ouverture"><div><b>Pierre après pierre : l'ouverture</b> <i class="fo-tag">À venir</i><p>Une minute pour savoir ce que la série va t'apprendre, et comment la suivre à ton rythme.</p><p class="fo-avenir">L'ouverture · vidéo à venir</p></div></li>
-<li class="fo-contenu" data-id="mots"><div><b>Les mots de base</b> <p>La bourse, une action, la BRVM, une SGI, un compte-titres : les définitions courtes.</p><p class="fo-avenir">Leçon 1 : La bourse, c'est quoi ? · vidéo à venir<br>Leçon 2 : Une action, c'est quoi ? · vidéo à venir</p><p class="fo-liens"><a class="btn second" href="../../blog/lexique/">Ouvrir le lexique</a></p><button type="button" class="fo-fait" data-fait="mots" aria-pressed="false">Marquer comme fait</button></div></li>
-<li class="fo-contenu bientot" data-id="dividende"><div><b>Le dividende et la plus-value</b> <i class="fo-tag">À venir</i><p>Les deux façons de gagner avec une action, et pourquoi aucune n'est garantie.</p><p class="fo-avenir">Leçon 3 : Le dividende et la plus-value · vidéo à venir</p></div></li>
-<li class="fo-contenu bientot" data-id="prix-bas"><div><b>Un petit prix n'est pas une bonne affaire</b> <i class="fo-tag">À venir</i><p>Pourquoi le cours seul ne dit pas si une action est chère.</p><p class="fo-avenir">Leçon 5 : Un petit prix n'est pas toujours une bonne affaire · vidéo à venir</p></div></li>
-<li class="fo-contenu bientot" data-id="sgi-arnaques"><div><b>Choisir ta SGI et reconnaître les arnaques</b> <i class="fo-tag">Dans l'ebook, bientôt</i><p>Qui fait quoi entre la BRVM, ta SGI et ton compte-titres, et les signes d'une fausse promesse.</p><p class="fo-avenir">Leçon 7 : Qui fait quoi : la BRVM, les SGI, ton compte-titres · vidéo à venir<br>Leçon 8 : Choisir ta SGI et reconnaître les arnaques · vidéo à venir</p></div></li>
-<li class="fo-contenu" data-id="premier-ordre"><div><b>Ton premier ordre</b> <p>L'ouverture du compte-titres, les frais à demander, l'ordre à cours limité.</p><p class="fo-avenir">Leçon 10 : Ton premier ordre · vidéo à venir</p><p class="fo-liens"><a class="btn second" href="../../blog/premier-ordre-brvm/">Lire · 5 min</a></p><button type="button" class="fo-fait" data-fait="premier-ordre" aria-pressed="false">Marquer comme fait</button></div></li>
+<li class="fo-contenu bientot" id="c-ouverture" data-id="ouverture"><div><b>Introduction : investir en bourse, la méthode</b> <i class="fo-tag">À venir</i><p>En une minute : ce que la série t'apprend, dans quel ordre, et comment la suivre à ton rythme.</p><p class="fo-avenir">Introduction à la série · vidéo à venir</p></div></li>
+<li class="fo-contenu" id="c-mots" data-id="mots"><div><b>Les mots de base</b> <p>La bourse, une action, la BRVM, une SGI, un compte-titres : les définitions courtes.</p><p class="fo-avenir">Leçon 1 : La bourse, c'est quoi ? · vidéo à venir<br>Leçon 2 : Une action, c'est quoi ? · vidéo à venir</p><p class="fo-liens"><a class="btn second" href="../../blog/lexique/">Ouvrir le lexique</a></p><button type="button" class="fo-fait" data-fait="mots" aria-pressed="false">Marquer comme fait</button></div></li>
+<li class="fo-contenu bientot" id="c-dividende" data-id="dividende"><div><b>Le dividende et la plus-value</b> <i class="fo-tag">À venir</i><p>Les deux façons de gagner avec une action, et pourquoi aucune n'est garantie.</p><p class="fo-avenir">Leçon 3 : Le dividende et la plus-value · vidéo à venir</p></div></li>
+<li class="fo-contenu bientot" id="c-prix-bas" data-id="prix-bas"><div><b>Un petit prix n'est pas une bonne affaire</b> <i class="fo-tag">À venir</i><p>Pourquoi le cours seul ne dit pas si une action est chère.</p><p class="fo-avenir">Leçon 5 : Un petit prix n'est pas toujours une bonne affaire · vidéo à venir</p></div></li>
+<li class="fo-contenu bientot" id="c-sgi-arnaques" data-id="sgi-arnaques"><div><b>Choisir ta SGI et reconnaître les arnaques</b> <i class="fo-tag">Dans l'ebook, bientôt</i><p>Qui fait quoi entre la BRVM, ta SGI et ton compte-titres, et les signes d'une fausse promesse.</p><p class="fo-avenir">Leçon 7 : Qui fait quoi : la BRVM, les SGI, ton compte-titres · vidéo à venir<br>Leçon 8 : Choisir ta SGI et reconnaître les arnaques · vidéo à venir</p></div></li>
+<li class="fo-contenu" id="c-premier-ordre" data-id="premier-ordre"><div><b>Ton premier ordre</b> <p>L'ouverture du compte-titres, les frais à demander, l'ordre à cours limité.</p><p class="fo-avenir">Leçon 10 : Ton premier ordre · vidéo à venir</p><p class="fo-liens"><a class="btn second" href="../../blog/premier-ordre-brvm/">Lire · 5 min</a></p><button type="button" class="fo-fait" data-fait="premier-ordre" aria-pressed="false">Marquer comme fait</button></div></li>
 </ol>
+<div id="fo-quiz-zone">
 <h2 id="quiz">Vérifier ce que tu as compris</h2>
 <p>Cinq questions. À quatre bonnes réponses, tu obtiens le sceau du niveau Débutant.</p>
 <form class="fo-quiz" id="fo-quiz">
@@ -47,12 +49,13 @@
 <p class="fo-actions"><button type="submit" class="btn">Voir mes réponses</button></p>
 <div id="fo-score" class="fo-score" hidden aria-live="polite"></div>
 </form>
+</div>
 <p class="fo-actions"><a class="btn second" href="../intermediaire/">Niveau suivant : Intermédiaire</a> <a class="btn second" href="../../invest/">Passer à l'action dans STONE Invest</a></p>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../blog/">Blog</a><a href="../../blog/lexique/">Lexique</a><a href="../../invest/">Application</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>
-<p>Ces pages expliquent, elles ne te disent pas quoi acheter ni quoi vendre. Ta progression reste dans ce téléphone.</p>
+<p>Ces pages expliquent, elles ne te disent pas quoi acheter ni quoi vendre. Ta progression reste dans ce téléphone, sauf si tu choisis de la garder dans ton compte.</p>
 </footer>
-<script type="application/json" id="fo-donnees">{"niveaux":[{"id":"debutant","nom":"Débutant","titre":"Avant ta première action"},{"id":"intermediaire","nom":"Intermédiaire","titre":"Choisir et suivre"},{"id":"avance","nom":"Avancé","titre":"Lire les chiffres"}],"totaux":{"debutant":2,"intermediaire":4,"avance":1},"ouverts":{"debutant":["mots","premier-ordre"],"intermediaire":["lissage","attendre","frais","detachement"],"avance":["mois-extremes"]},"page":"niveau","niveau":"debutant","quiz":[{"bonne":1,"explication":"Tout achat ou vente de titres cotés passe par une SGI, une société agréée qui tient ton compte-titres.","article":"premier-ordre-brvm"},{"bonne":1,"explication":"L'ordre à cours limité fixe ton prix maximum à l'achat : au-dessus, l'ordre ne passe pas.","article":"premier-ordre-brvm"},{"bonne":1,"explication":"Le dividende est une part des bénéfices versée aux actionnaires. Il n'est jamais garanti.","article":"dividende-detachement"},{"bonne":0,"explication":"Pour y avoir droit, il faut détenir l'action avant la date de détachement.","article":"dividende-detachement"},{"bonne":1,"explication":"Le dividende sort de l'action pour aller vers les actionnaires : en principe, le cours est ajusté à la baisse d'environ ce montant. À la BRVM, cela se fait souvent en plusieurs temps.","article":"dividende-detachement"}]}</script>
+<script type="application/json" id="fo-donnees">{"niveaux":[{"id":"debutant","nom":"Débutant","titre":"Avant ta première action"},{"id":"intermediaire","nom":"Intermédiaire","titre":"Choisir et suivre"},{"id":"avance","nom":"Avancé","titre":"Lire les chiffres"}],"totaux":{"debutant":2,"intermediaire":4,"avance":1},"ouverts":{"debutant":["mots","premier-ordre"],"intermediaire":["lissage","attendre","frais","detachement"],"avance":["mois-extremes"]},"contenus":{"debutant":[{"id":"mots","titre":"Les mots de base"},{"id":"premier-ordre","titre":"Ton premier ordre"}],"intermediaire":[{"id":"lissage","titre":"Petit à petit ou d'un coup"},{"id":"attendre","titre":"Investir tout de suite ou attendre une baisse ?"},{"id":"frais","titre":"FCP ou achat en direct : les frais"},{"id":"detachement","titre":"Le détachement du dividende"}],"avance":[{"id":"mois-extremes","titre":"Un titre à +200 % en un mois : vrai ou erreur ?"}]},"rythmes":{"pas":{"nom":"Pas à pas","texte":"Une idée à la fois : un contenu par semaine, et le quiz quand tu te sens prêt."},"fond":{"nom":"En profondeur","texte":"Tu as du temps : enchaîne les contenus de ton niveau, puis passe le quiz."}},"espace":"https://script.google.com/macros/s/AKfycbzDRyB_5J65k1xOF9M_OuCUBNoIhCyRsClauSxfoiZliD4LLjcXKJZj09Tzk5erdOBESA/exec","page":"niveau","niveau":"debutant","quiz":[{"bonne":1,"explication":"Tout achat ou vente de titres cotés passe par une SGI, une société agréée qui tient ton compte-titres.","article":"premier-ordre-brvm"},{"bonne":1,"explication":"L'ordre à cours limité fixe ton prix maximum à l'achat : au-dessus, l'ordre ne passe pas.","article":"premier-ordre-brvm"},{"bonne":1,"explication":"Le dividende est une part des bénéfices versée aux actionnaires. Il n'est jamais garanti.","article":"dividende-detachement"},{"bonne":0,"explication":"Pour y avoir droit, il faut détenir l'action avant la date de détachement.","article":"dividende-detachement"},{"bonne":1,"explication":"Le dividende sort de l'action pour aller vers les actionnaires : en principe, le cours est ajusté à la baisse d'environ ce montant. À la BRVM, cela se fait souvent en plusieurs temps.","article":"dividende-detachement"}]}</script>
 </body>
 </html>

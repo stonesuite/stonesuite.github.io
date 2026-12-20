@@ -15,25 +15,27 @@
 <meta property="og:url" content="https://stoneinvest.ci/formation/avance/">
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <link rel="stylesheet" href="../../blog/style.css?v=9ba1e4da">
-<link rel="stylesheet" href="../../formation/formation.css?v=015738d4">
-<script src="../../formation/formation.js?v=5cd7c1a7" defer></script>
+<link rel="stylesheet" href="../../formation/formation.css?v=a63960f0">
+<script src="../../formation/formation.js?v=ae15ed30" defer></script>
 </head>
 <body>
 <header class="haut">
 <a class="marque" href="../../formation/"><img src="../../icons/stone-192.png" width="32" height="32" alt="">Le Parcours STONE</a>
-<nav class="fo-nav" aria-label="STONE"><a href="../../blog/">Blog</a><a href="../../invest/">Application</a></nav>
+<nav class="fo-nav" aria-label="STONE"><a href="../../formation/espace/">Mon espace</a><a href="../../blog/">Blog</a><a href="../../invest/">Application</a></nav>
 </header>
 <main>
 <p class="fil"><a href="../">‹ Le Parcours STONE</a> · Niveau 3 sur 3</p>
 <h1>Avancé : Lire les chiffres</h1>
 <p class="chapo">Tu suis déjà des sociétés et tu veux lire les chiffres sans te faire piéger. Vérifier un chiffre avant d'y croire, comparer des sociétés, lire leurs comptes.</p>
 <p class="fo-chantier">Ce niveau est en construction : de nouveaux contenus arrivent.</p>
+<div class="carte fo-verrou" id="fo-verrou" hidden></div>
 <div class="fo-prog"><span id="fo-prog-texte">Ta progression</span><span class="fo-barre"><i id="fo-prog-barre"></i></span></div>
 <ol class="fo-contenus">
-<li class="fo-contenu" data-id="mois-extremes"><div><b>Un titre à +200 % en un mois : vrai ou erreur ?</b> <p>Les mois les plus extrêmes de la BRVM, vérifiés un par un.</p><p class="fo-liens"><a class="btn second" href="../../blog/mois-extremes-vrai-ou-faux/">Lire · 5 min</a> <a class="btn second" href="../../blog/videos/mois-extremes-vrai-ou-faux/">Regarder · 2:52</a></p><button type="button" class="fo-fait" data-fait="mois-extremes" aria-pressed="false">Marquer comme fait</button></div></li>
-<li class="fo-contenu bientot" data-id="huit-pour-cent"><div><b>Le 8 % par an tient-il à la BRVM ?</b> <i class="fo-tag">À venir</i><p>Toutes les périodes de 5 et 10 ans, dividendes réinvestis et frais compris.</p></div></li>
-<li class="fo-contenu bientot" data-id="comptes"><div><b>Lire les comptes d'une société</b> <i class="fo-tag">À venir</i><p>Chiffre d'affaires, résultat, dividende : où les trouver et comment les lire.</p></div></li>
+<li class="fo-contenu" id="c-mois-extremes" data-id="mois-extremes"><div><b>Un titre à +200 % en un mois : vrai ou erreur ?</b> <p>Les mois les plus extrêmes de la BRVM, vérifiés un par un.</p><p class="fo-liens"><a class="btn second" href="../../blog/mois-extremes-vrai-ou-faux/">Lire · 5 min</a> <a class="btn second" href="../../blog/videos/mois-extremes-vrai-ou-faux/">Regarder · 2:52</a></p><button type="button" class="fo-fait" data-fait="mois-extremes" aria-pressed="false">Marquer comme fait</button></div></li>
+<li class="fo-contenu bientot" id="c-huit-pour-cent" data-id="huit-pour-cent"><div><b>Le 8 % par an tient-il à la BRVM ?</b> <i class="fo-tag">À venir</i><p>Toutes les périodes de 5 et 10 ans, dividendes réinvestis et frais compris.</p></div></li>
+<li class="fo-contenu bientot" id="c-comptes" data-id="comptes"><div><b>Lire les comptes d'une société</b> <i class="fo-tag">À venir</i><p>Chiffre d'affaires, résultat, dividende : où les trouver et comment les lire.</p></div></li>
 </ol>
+<div id="fo-quiz-zone">
 <h2 id="quiz">Vérifier ce que tu as compris</h2>
 <p>Cinq questions. À quatre bonnes réponses, tu obtiens le sceau du niveau Avancé.</p>
 <form class="fo-quiz" id="fo-quiz">
@@ -45,12 +47,13 @@
 <p class="fo-actions"><button type="submit" class="btn">Voir mes réponses</button></p>
 <div id="fo-score" class="fo-score" hidden aria-live="polite"></div>
 </form>
+</div>
 <p class="fo-actions"><a class="btn second" href="../../invest/">Passer à l'action dans STONE Invest</a></p>
 </main>
 <footer class="pied">
 <p><a href="../../formation/">Le Parcours</a><a href="../../blog/">Blog</a><a href="../../blog/lexique/">Lexique</a><a href="../../invest/">Application</a><a href="../../invest/guides/confidentialite.html">Confidentialité</a></p>
-<p>Ces pages expliquent, elles ne te disent pas quoi acheter ni quoi vendre. Ta progression reste dans ce téléphone.</p>
+<p>Ces pages expliquent, elles ne te disent pas quoi acheter ni quoi vendre. Ta progression reste dans ce téléphone, sauf si tu choisis de la garder dans ton compte.</p>
 </footer>
-<script type="application/json" id="fo-donnees">{"niveaux":[{"id":"debutant","nom":"Débutant","titre":"Avant ta première action"},{"id":"intermediaire","nom":"Intermédiaire","titre":"Choisir et suivre"},{"id":"avance","nom":"Avancé","titre":"Lire les chiffres"}],"totaux":{"debutant":2,"intermediaire":4,"avance":1},"ouverts":{"debutant":["mots","premier-ordre"],"intermediaire":["lissage","attendre","frais","detachement"],"avance":["mois-extremes"]},"page":"niveau","niveau":"avance","quiz":[{"bonne":0,"explication":"Deux années exceptionnelles suffisent à faire monter la moyenne alors que la valeur du milieu reste basse.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"Sur les mois extrêmes vérifiés, la plupart sont de vrais mouvements ; quelques-uns sont de fausses cotations ou des détachements de dividende.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"La médiane est la valeur du milieu : la moitié des cas fait mieux, la moitié fait moins bien.","article":""},{"bonne":1,"explication":"Regarde la médiane avant la moyenne, et le nombre d'années avant de croire à un effet de mois.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"Le cours dépend du nombre d'actions qui découpent la société. La capitalisation donne la valeur de toute la société.","article":""}]}</script>
+<script type="application/json" id="fo-donnees">{"niveaux":[{"id":"debutant","nom":"Débutant","titre":"Avant ta première action"},{"id":"intermediaire","nom":"Intermédiaire","titre":"Choisir et suivre"},{"id":"avance","nom":"Avancé","titre":"Lire les chiffres"}],"totaux":{"debutant":2,"intermediaire":4,"avance":1},"ouverts":{"debutant":["mots","premier-ordre"],"intermediaire":["lissage","attendre","frais","detachement"],"avance":["mois-extremes"]},"contenus":{"debutant":[{"id":"mots","titre":"Les mots de base"},{"id":"premier-ordre","titre":"Ton premier ordre"}],"intermediaire":[{"id":"lissage","titre":"Petit à petit ou d'un coup"},{"id":"attendre","titre":"Investir tout de suite ou attendre une baisse ?"},{"id":"frais","titre":"FCP ou achat en direct : les frais"},{"id":"detachement","titre":"Le détachement du dividende"}],"avance":[{"id":"mois-extremes","titre":"Un titre à +200 % en un mois : vrai ou erreur ?"}]},"rythmes":{"pas":{"nom":"Pas à pas","texte":"Une idée à la fois : un contenu par semaine, et le quiz quand tu te sens prêt."},"fond":{"nom":"En profondeur","texte":"Tu as du temps : enchaîne les contenus de ton niveau, puis passe le quiz."}},"espace":"https://script.google.com/macros/s/AKfycbzDRyB_5J65k1xOF9M_OuCUBNoIhCyRsClauSxfoiZliD4LLjcXKJZj09Tzk5erdOBESA/exec","page":"niveau","niveau":"avance","quiz":[{"bonne":0,"explication":"Deux années exceptionnelles suffisent à faire monter la moyenne alors que la valeur du milieu reste basse.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"Sur les mois extrêmes vérifiés, la plupart sont de vrais mouvements ; quelques-uns sont de fausses cotations ou des détachements de dividende.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"La médiane est la valeur du milieu : la moitié des cas fait mieux, la moitié fait moins bien.","article":""},{"bonne":1,"explication":"Regarde la médiane avant la moyenne, et le nombre d'années avant de croire à un effet de mois.","article":"mois-extremes-vrai-ou-faux"},{"bonne":1,"explication":"Le cours dépend du nombre d'actions qui découpent la société. La capitalisation donne la valeur de toute la société.","article":""}]}</script>
 </body>
 </html>
