@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:per-bonne-et-mauvaise-division",
+   "type": "article",
+   "titre": "Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société",
+   "date": "2026-12-20",
+   "url": "https://stoneinvest.ci/blog/per-bonne-et-mauvaise-division/"
+  },
+  {
    "id": "art:lire-les-comptes-dune-societe",
    "type": "article",
    "titre": "Lire les comptes d’une société : cinq lignes, avec la SGBC",
@@ -77,6 +84,13 @@
    "titre": "Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité",
    "date": "2026-12-18",
    "url": "https://stoneinvest.ci/blog/premier-ordre-brvm/"
+  },
+  {
+   "id": "art:prix-bas-nest-pas-bon-marche",
+   "type": "article",
+   "titre": "Erreur n° 1 : croire qu’une action à 500 FCFA est moins chère qu’une action à 5 000",
+   "date": "2026-12-18",
+   "url": "https://stoneinvest.ci/blog/prix-bas-nest-pas-bon-marche/"
   },
   {
    "id": "pod:attendre-ou-investir",

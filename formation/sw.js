@@ -1,14 +1,20 @@
-const VERSION = 'e92553f2';
+const VERSION = 'e70d27ce';
 const PORTEE = new URL('./', self.location.href).pathname;
 const ETIQUETTE = PORTEE.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'racine';
 const CACHE = 'stone-contenu-' + ETIQUETTE + '-' + VERSION;
 const ANCIEN = new RegExp('^stone-contenu-' + ETIQUETTE + '-');
 const PAGE_HORS_LIGNE = new URL('./offline.html', self.location.href).href;
 const MAX_ENTREES = 250;
+const PRECACHE = [["/formation/apprenti/",true],["/icons/stone-192.png",false],["/blog/style.css?v=6396acba",false],["/formation/formation.css?v=282e6a0d",false],["/blog/un-seul-lecteur.js?v=653a676d",false],["/formation/pierre.js?v=6f7ee31a",false],["/formation/formation.js?v=6f7ee31a",false],["/formation/batisseur/",true],["/formation/espace/",true],["/formation/",true],["/formation/sculpteur/",true],["/formation/test/",true],["/blog/manrope-latin.woff2",false],["/hors-ligne.js?v=0872d1ae",false],["/formation/manifest.webmanifest",false]];
+const ORIGINE = self.location.origin;
+const CLE_PRECACHE = (u, page) => (page ? ORIGINE + new URL(u, self.location.href).pathname : new URL(u, self.location.href).href);
+const PROTEGES = new Set(PRECACHE.map(([u, page]) => CLE_PRECACHE(u, page)));
 const AILLEURS = /^\/(invest|invest-next|perso|tout)(\/|$)/;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE_HORS_LIGNE, '/blog/manrope-latin.woff2'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll([PAGE_HORS_LIGNE, '/blog/manrope-latin.woff2'])
+    .then(() => Promise.all(PRECACHE.map(([u, page]) => fetch(new Request(new URL(u, self.location.href).href)).then((rep) => (gardable(rep) ? c.put(new Request(CLE_PRECACHE(u, page)), rep) : null)).catch(() => null)))))
+    .then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => ANCIEN.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -19,7 +25,7 @@ const gardable = (rep) => rep && rep.ok && rep.status === 200 && rep.type === 'b
 const media = (req) => req.headers.has('range') || req.destination === 'audio' || req.destination === 'video' || /\.(mp3|m4a|mp4|wav)$/i.test(new URL(req.url).pathname);
 
 function garder(cle, rep) {
-  return caches.open(CACHE).then((c) => c.put(cle, rep).then(() => c.keys()).then((ks) => Promise.all(ks.slice(0, Math.max(0, ks.length - MAX_ENTREES)).map((k) => c.delete(k)))));
+  return caches.open(CACHE).then((c) => c.put(cle, rep).then(() => c.keys()).then((ks) => { const libres = ks.filter((k) => !PROTEGES.has(k.url)); return Promise.all(libres.slice(0, Math.max(0, ks.length - MAX_ENTREES)).map((k) => c.delete(k))); }));
 }
 
 self.addEventListener('message', (e) => {

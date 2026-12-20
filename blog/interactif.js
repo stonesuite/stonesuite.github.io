@@ -132,6 +132,27 @@
     });
   }
 
+  function chaqueMois(racine) {
+    var cfg; try { cfg = JSON.parse(racine.getAttribute('data-config')); } catch (e) { return; }
+    var pc1 = function (x) { return nf1.format(x * 100) + ' %'; };
+    var rep = function (t, v) { return String(t).replace(/\{([a-z_]+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); };
+    var zone = racine.querySelector('[data-out="resultats"]');
+    brancher(racine, function () {
+      var montant = entree(racine, 'montant'), n = Math.max(1, Math.round(entree(racine, 'lignes'))), ordre = montant / n, v = {}, html = '';
+      sortie(racine, 'v-montant', fcfa(montant));
+      sortie(racine, 'v-lignes', String(n));
+      cfg.baremes.forEach(function (b) {
+        var parOrdre = Math.max(b.courtage * ordre, b.minimum) + ordre * cfg.bourse, mois = parOrdre * n, part = montant > 0 ? mois / montant : 0;
+        v['part_' + b.id] = pc1(part); v['minimum_' + b.id] = fcfa(b.minimum);
+        html += '<div><span>' + b.libelle + '</span><b>' + rep(cfg.texte.mois, { frais: fcfa(mois), part: pc1(part) }) + '</b></div>';
+      });
+      zone.innerHTML = html;
+      v.montant = fcfa(montant); v.ordre = fcfa(ordre);
+      v.lignes = n === 1 ? cfg.texte.lignes_une : rep(cfg.texte.lignes_plusieurs, { n: n });
+      sortie(racine, 'phrase', rep(cfg.texte.phrase, v));
+    });
+  }
+
   function taille(racine) {
     brancher(racine, function () {
       var cours = entree(racine, 'cours'), titres = entree(racine, 'titres'), capi = cours * titres;
@@ -282,6 +303,7 @@
     else if (type === 'lissage') lissage(blocs[i]);
     else if (type === 'frais') frais(blocs[i]);
     else if (type === 'taille') taille(blocs[i]);
+    else if (type === 'chaque-mois') chaqueMois(blocs[i]);
   }
   function retour() {
     var liens = document.querySelectorAll('[data-retour]');
