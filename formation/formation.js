@@ -428,6 +428,10 @@
       if (b && ouvertIci) {
         var on = marquer(b.getAttribute('data-fait'));
         if (on) eclats(N, b, 26);
+        if (on) { var tot = D.totaux[N] || 0, nf = Math.min(nbFaits(etat(), N), tot), mi = Math.ceil(tot / 2);
+          if (tot >= 4 && nf === mi) { var vieille = document.querySelector('.fo-pierre-mi'); if (vieille) vieille.remove();
+            var bm = bulle('À mi-chemin ! Plus que ' + (tot - nf) + (tot - nf > 1 ? ' pierres' : ' pierre') + ' pour finir le niveau.'); bm.classList.add('fo-pierre-mi');
+            var lim = b.closest ? b.closest('.fo-contenu') : null; if (lim) lim.appendChild(bm); } }
         if (on) { var pr = prochain(etat()); if (pr) { var vers = document.getElementById('c-' + pr.id); if (vers) setTimeout(function () { vers.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' }); }, 350); } }
         return;
       }

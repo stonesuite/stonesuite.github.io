@@ -1,16 +1,16 @@
 /* Le Parcours STONE : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
 [hidden]{display:none!important}
-.fo-nav a{margin-left:16px;color:var(--doux);text-decoration:none;font-size:15px}
+.fo-nav a{margin-left:16px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
 .fo-nav a:hover{color:var(--encre)}
-.fo-devise{color:var(--or);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
-.chapo{font-size:19px;color:var(--doux);margin:0 0 14px}
+.fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
+.chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
 .fo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.fo-note{color:var(--doux);font-size:15px;margin:4px 0 12px}
-.fo-tag{display:inline-block;font-style:normal;font-size:13px;line-height:1.4;padding:1px 9px;border:1px dashed var(--ligne);border-radius:999px;color:var(--doux);margin-left:4px;vertical-align:1px}
+.fo-note{color:var(--doux);font-size:var(--t2);margin:4px 0 12px}
+.fo-tag{display:inline-block;font-style:normal;font-size:var(--t1);line-height:1.4;padding:1px 9px;border:1px dashed var(--ligne);border-radius:999px;color:var(--doux);margin-left:4px;vertical-align:1px}
 .fo-etapes{list-style:none;padding:0;margin:0}
-.fo-etapes li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ligne);color:var(--doux);font-size:16px}
+.fo-etapes li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ligne);color:var(--doux);font-size:var(--t3)}
 .fo-etapes li b{display:block;color:var(--encre)}
-.fo-num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--carte2);color:var(--or)}
+.fo-num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--carte2);color:var(--or)}
 .fo-etapes li.bientot .fo-num{background:transparent;border:1px dashed var(--ligne)}
 .fo-niveaux{display:grid;gap:12px}
 @media(min-width:700px){.fo-niveaux{grid-template-columns:repeat(3,1fr)}}
@@ -19,49 +19,49 @@
 .fo-suite{margin:16px 0}
 .fo-suite small,.fo-carte small{display:block;color:var(--or);margin:0 0 4px}
 .fo-carte{margin:12px 0}
-.fo-carte b{font-size:17px}
+.fo-carte b{font-size:var(--t3)}
 .fo-barre{display:block;height:8px;border-radius:999px;background:var(--carte2);overflow:hidden;margin:8px 0 14px}
 .fo-barre i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
-.fo-question{font-size:22px;margin:10px 0 12px;outline:none}
-.fo-resultat{font-size:28px;margin:4px 0 8px;outline:none}
-.fo-choix{display:block;width:100%;text-align:left;min-height:52px;padding:12px 16px;margin:10px 0;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);color:var(--encre);font:inherit;font-size:17px;cursor:pointer}
+.fo-question{font-size:var(--t4);margin:10px 0 12px;outline:none}
+.fo-resultat{font-size:var(--t5);margin:4px 0 8px;outline:none}
+.fo-choix{display:block;width:100%;text-align:left;min-height:52px;padding:12px 16px;margin:10px 0;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);color:var(--encre);font:inherit;font-size:var(--t3);cursor:pointer}
 .fo-choix:hover,.fo-choix:focus-visible{border-color:var(--or)}
 .fo-retour{margin-top:8px;border:1px solid var(--ligne);cursor:pointer;font-family:inherit}
-.fo-chantier{padding:12px 14px;border-left:3px solid var(--or);background:var(--carte);border-radius:8px;color:var(--encre);font-size:16px}
-.fo-prog{margin:14px 0 4px;color:var(--doux);font-size:15px}
+.fo-chantier{padding:12px 14px;border-left:3px solid var(--or);background:var(--carte);border-radius:8px;color:var(--encre);font-size:var(--t3)}
+.fo-prog{margin:14px 0 4px;color:var(--doux);font-size:var(--t2)}
 .fo-contenus{list-style:none;padding:0;margin:0}
 .fo-contenu{padding:16px 0;border-bottom:1px solid var(--ligne)}
-.fo-contenu b{font-size:18px}
-.fo-contenu p{margin:6px 0;color:var(--doux);font-size:16px}
+.fo-contenu b{font-size:var(--t3)}
+.fo-contenu p{margin:6px 0;color:var(--doux);font-size:var(--t3)}
 .fo-contenu.bientot b{color:var(--doux)}
-.fo-avenir{font-size:14px!important;color:var(--doux)}
+.fo-avenir{font-size:var(--t1)!important;color:var(--doux)}
 .fo-liens{display:flex;flex-wrap:wrap;gap:8px}
-.fo-liens .btn{font-size:15px}
+.fo-liens .btn{font-size:var(--t2)}
 .fo-quiz fieldset{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);margin:12px 0;padding:12px 16px}
-.fo-quiz legend{font-weight:700;padding:0 4px;font-size:17px}
-.fo-quiz label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+.fo-quiz legend{font-weight:800;padding:0 4px;font-size:var(--t3)}
+.fo-quiz label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:var(--t3);cursor:pointer}
 .fo-quiz input{width:20px;height:20px;accent-color:var(--or);flex:none}
 .fo-quiz fieldset.juste{border-color:var(--hausse)}
 .fo-quiz fieldset.faux{border-color:var(--baisse)}
-.fo-expl{margin:8px 0 0;font-size:15px;color:var(--doux)}
+.fo-expl{margin:8px 0 0;font-size:var(--t2);color:var(--doux)}
 .fo-expl a{color:var(--or)}
 .fo-score{padding:14px 16px;border:1px solid var(--or);border-radius:var(--rayon);background:var(--carte)}
 .fo-score p{margin:0 0 6px}
-.fo-score-chiffre{font-size:28px;font-weight:800;color:var(--or)}
+.fo-score-chiffre{font-size:var(--t5);font-weight:800;color:var(--or)}
 .pied p:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
 @media(max-width:380px){.haut{flex-wrap:wrap;row-gap:4px}.fo-nav{width:100%}.fo-nav a:first-child{margin-left:0}}
-@media(max-width:430px){h1{font-size:27px}.fo-nav a{margin-left:12px;font-size:14px}.haut .marque{font-size:15px}}
+@media(max-width:430px){h1{font-size:var(--t5)}.fo-nav a{margin-left:12px;font-size:var(--t1)}.haut .marque{font-size:var(--t2)}}
 /* Mon espace et deblocage (20/12/2026) */
 .fo-verrou{border-left:3px solid var(--or)}
 .fo-verrou p{margin:6px 0}
 .fo-ferme .fo-fait{display:none}
-.fo-cadenas{display:block;color:var(--doux)!important;font-size:14px;margin-top:8px}
+.fo-cadenas{display:block;color:var(--doux)!important;font-size:var(--t1);margin-top:8px}
 .fo-esp-niv{display:block;padding:12px 0;border-bottom:1px solid var(--ligne);color:var(--encre);text-decoration:none}
 .fo-esp-niv:last-child{border-bottom:0}
-.fo-esp-niv span{display:block;color:var(--doux);font-size:15px}
+.fo-esp-niv span{display:block;color:var(--doux);font-size:var(--t2)}
 .fo-esp-niv .fo-barre{margin:8px 0 0}
-.fo-ok{color:var(--or);font-weight:700}
-.fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:15px}
+.fo-ok{color:var(--or);font-weight:800}
+.fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:var(--t2)}
 /* Zones a toucher d'au moins 44 px sur mobile (audit du 20/12/2026) */
 .fo-nav a,.pied p:first-child a{display:inline-block;min-height:44px;line-height:44px}
 /* ---------- Refonte du 20/12/2026 : accueil vivant, chemin de pierres, sceau, video dans la page, quiz pas a pas ---------- */
@@ -70,23 +70,23 @@
 .fo-pierre{display:flex;gap:12px;align-items:flex-end;margin:12px 0}
 .fo-pierre-dessin{flex:0 0 64px;width:64px;height:68px;display:block}
 .fo-pierre-dessin svg{width:100%;height:100%;display:block}
-.fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:16px;color:var(--encre)}
-.fo-pierre p b{display:block;color:var(--or);font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:var(--t3);color:var(--encre)}
+.fo-pierre p b{display:block;color:var(--or);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .fo-pierre-accueil .fo-pierre-dessin{animation:fo-flotte 4s ease-in-out infinite}
 @keyframes fo-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.btn.fo-gros{font-size:18px;padding:14px 26px;min-height:52px}
+.btn.fo-gros{font-size:var(--t3);padding:14px 26px;min-height:52px}
 .fo-cta{margin-top:18px}
-.fo-total{color:var(--or);font-size:15px;margin:10px 0}
-.fo-pays{color:var(--doux);font-size:15px;margin:16px 0}
-.fo-suite b{display:block;font-size:19px;margin:2px 0 4px}
-.fo-suite>span{display:block;color:var(--doux);font-size:15px}
+.fo-total{color:var(--or);font-size:var(--t2);margin:10px 0}
+.fo-pays{color:var(--doux);font-size:var(--t2);margin:16px 0}
+.fo-suite b{display:block;font-size:var(--t4);margin:2px 0 4px}
+.fo-suite>span{display:block;color:var(--doux);font-size:var(--t2)}
 /* Le chemin de pierres : une piste de galets reliee, chaque etape franchie s'allume en or. */
 .fo-chemin{list-style:none;padding:0;margin:8px 0 0;position:relative}
-.fo-chemin li{display:flex;gap:16px;align-items:flex-start;padding:10px 0 18px;position:relative;color:var(--doux);font-size:16px}
-.fo-chemin li b{display:block;color:var(--encre);font-size:17px}
+.fo-chemin li{display:flex;gap:16px;align-items:flex-start;padding:10px 0 18px;position:relative;color:var(--doux);font-size:var(--t3)}
+.fo-chemin li b{display:block;color:var(--encre);font-size:var(--t3)}
 .fo-chemin li:not(:last-child)::before{content:"";position:absolute;left:23px;top:52px;bottom:-6px;border-left:3px dotted var(--ligne)}
 .fo-chemin li.allume:not(:last-child)::before{border-left-style:solid;border-color:var(--or)}
-.fo-galet{flex:none;width:48px;height:42px;display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--doux);background:var(--carte2);border:2px solid var(--ligne);border-radius:52% 48% 44% 56%/58% 52% 48% 42%;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.fo-galet{flex:none;width:48px;height:42px;display:grid;place-items:center;font-weight:800;font-size:var(--t3);color:var(--doux);background:var(--carte2);border:2px solid var(--ligne);border-radius:52% 48% 44% 56%/58% 52% 48% 42%;transition:background .4s,border-color .4s,color .4s,transform .4s}
 .fo-chemin li:nth-child(even) .fo-galet{border-radius:46% 54% 58% 42%/48% 58% 42% 52%}
 .fo-chemin li.allume .fo-galet{background:linear-gradient(145deg,#f1d9a6,#d8b273 55%,#a88347);border-color:#f1d9a6;color:#14110a;box-shadow:0 0 18px rgba(216,178,115,.35)}
 .fo-chemin li.ici .fo-galet{border-color:var(--or);color:var(--or);animation:fo-bat 2.2s ease-in-out infinite}
@@ -99,15 +99,15 @@
 .fo-niv.ferme small::after{content:" 🔒"}
 .fo-niv.scelle{border-color:var(--or)}
 .fo-niv.scelle small::after{content:" · sceau ✓"}
-.fo-duree{display:block;color:var(--doux);font-size:14px;margin-top:8px}
+.fo-duree{display:block;color:var(--doux);font-size:var(--t1);margin-top:8px}
 .fo-niv .fo-barre{margin:8px 0 0}
-.fo-tag{border-style:solid;border-color:var(--or);color:var(--or);font-weight:700}
+.fo-tag{border-style:solid;border-color:var(--or);color:var(--or);font-weight:800}
 /* Contenus : case a cocher, contenu fait, video dans la page */
 .fo-contenu{transition:background .3s}
 .fo-contenu.fait b{color:var(--doux)}
-.fo-fait{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:15px;cursor:pointer}
+.fo-fait{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
 .fo-case{width:22px;height:22px;border-radius:7px;border:2px solid var(--doux);display:grid;place-items:center;transition:background .25s,border-color .25s}
-.fo-fait[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:700}
+.fo-fait[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:800}
 .fo-fait[aria-pressed=true] .fo-case{background:var(--or);border-color:var(--or)}
 .fo-fait[aria-pressed=true] .fo-case::after{content:"";width:6px;height:11px;border:solid #14110a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);animation:fo-coche .3s ease-out}
 @keyframes fo-coche{from{transform:rotate(45deg) scale(0)}to{transform:rotate(45deg) scale(1)}}
@@ -122,8 +122,8 @@
 .fo-sceau{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:104px;margin:6px 8px 6px 0;text-align:center}
 .fo-sceau svg{width:88px;height:88px;filter:saturate(.7) brightness(.85);opacity:.5}
 .fo-sceau.gagne svg{filter:drop-shadow(0 0 12px var(--fo-metal,#d8b273));opacity:1}
-.fo-sceau small{color:var(--doux);font-size:14px}
-.fo-sceau.gagne small{color:var(--fo-metal,var(--or));font-weight:700}
+.fo-sceau small{color:var(--doux);font-size:var(--t1)}
+.fo-sceau.gagne small{color:var(--fo-metal,var(--or));font-weight:800}
 .fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
 .fo-celebre{text-align:center;padding:6px 0 10px}
 .fo-celebre .fo-sceau{width:auto}
@@ -131,12 +131,12 @@
 @keyframes fo-sceau{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
 .fo-celebre .fo-pierre{justify-content:center;text-align:left}
 .fo-celebre .fo-actions{justify-content:center}
-.fo-score-titre{font-size:21px;font-weight:800;color:var(--encre)}
+.fo-score-titre{font-size:var(--t4);font-weight:800;color:var(--encre)}
 .fo-test .fo-sceau{width:auto}
 /* Barre du bas, collante : retour au Parcours et suite */
 .fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(11,18,32,.94);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
-.fo-bas a{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:15px}
-.fo-bas .fo-bas-suite{color:var(--or);font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.fo-bas a{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
+.fo-bas .fo-bas-suite{color:var(--or);font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
 /* Page introuvable */
 .fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
@@ -146,7 +146,7 @@
 /* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
 @media(min-width:1024px){
 .fo-p .haut,.fo-p main,.fo-p .pied{max-width:1200px;padding-left:32px;padding-right:32px}
-.fo-p h1{font-size:40px}
+.fo-p h1{font-size:var(--t6)}
 .fo-hero{grid-template-columns:1.25fr 1fr;gap:48px;margin:18px 0 24px}
 .fo-hero-cote .fo-pierre{margin-top:0}
 .fo-deux{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:56px;align-items:start}
@@ -180,20 +180,20 @@
 .fo-404 .fo-pierre{grid-row:1/3}
 .fo-404 .fo-pierre-dessin{flex-basis:160px;width:160px;height:168px}
 }
-@media(min-width:1440px){.fo-p h1{font-size:44px}}
+@media(min-width:1440px){.fo-p h1{font-size:var(--t6)}}
 /* Rapport du testeur Chrome sur Mon espace (20/12/2026) */
-.fo-regle{display:block;max-width:150px;color:var(--doux);font-size:13px;line-height:1.35;margin-top:2px}
+.fo-regle{display:block;max-width:150px;color:var(--doux);font-size:var(--t1);line-height:1.35;margin-top:2px}
 .fo-medailles-regle .fo-sceau{width:150px;vertical-align:top}
 .fo-sceau.gagne .fo-regle{color:var(--fo-metal,var(--or))}
 .fo-effacer-zone{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--ligne)}
-.fo-effacer{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:14px;color:#c97a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fo-effacer{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:var(--t1);color:#c97a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fo-effacer:hover{color:var(--baisse)}
 /* Zones a toucher de 44 px : fil d'Ariane et logo de l'en-tete */
 .fo-p .fil a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
 .fo-p .haut .marque{min-height:44px}
 .fo-p .haut .marque img{width:44px;height:44px;border-radius:11px}
 /* Lien d'evitement et focus visible partout */
-.fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:700;text-decoration:none}
+.fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}
 .fo-evite:focus{top:12px}
 #contenu:focus{outline:none}
 .fo-p a:focus-visible,.fo-p button:focus-visible,.fo-p input:focus-visible,.fo-p summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
@@ -202,11 +202,29 @@
 /* Question du jour et pierres a resserrer */
 .fo-jour{margin-top:16px}
 .fo-jour small,.fo-carte small{display:block}
-.fo-qj-texte{font-weight:700;font-size:18px;margin:8px 0 2px}
+.fo-qj-texte{font-weight:800;font-size:var(--t3);margin:8px 0 2px}
 .fo-choix.juste{border-color:var(--hausse);box-shadow:inset 0 0 0 1px var(--hausse)}
 .fo-choix.faux{border-color:var(--baisse);box-shadow:inset 0 0 0 1px var(--baisse)}
 .fo-choix:disabled{cursor:default;opacity:1}
 .fo-choix:disabled:not(.juste):not(.faux){opacity:.6}
 .fo-jour .fo-pierre,#resserrer .fo-pierre{margin:12px 0}
 /* Place du contenu dans son niveau (« 3 sur 8 ») : une etiquette, pas une pastille */
-.fo-p .fo-contenu small.fo-num{display:block;width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);line-height:1.4}
+.fo-p .fo-contenu small.fo-num{display:block;width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 4px;font-size:var(--t1);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);line-height:1.4}
+/* Lignes lisibles : 70 caracteres au plus pour l'introduction et le texte courant (rapport testeur v04).
+   En Manrope, 1ch (largeur du chiffre 0) vaut 1,17 lettre moyenne : 60ch donne environ 70 caracteres, mesure a 1280 px. */
+.fo-p .chapo,.fo-p main>p:not(.fil):not(.fo-actions),.fo-p .fo-note,.fo-contenu p,.fo-carte span,.fo-p .fo-qj-texte{max-width:60ch}
+/* Illustration du niveau : pierre brute, pierre taillee, edifice (parcours.json, niveaux[].illustration) */
+.fo-illu{display:block;width:64px;height:48px;margin:0 0 8px;color:var(--or);fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fo-illu .fo-illu-trait{fill:none;stroke-opacity:.6;stroke-width:1.5}
+.fo-niv-cote .fo-illu{width:80px;height:60px}
+.fo-pierre-mi{margin-top:12px}
+/* Motif des marges (demande de Stan, accord de la mere) : pierres taillees et petites pyramides, tres pale, seulement dans les
+   marges laissees libres par le contenu (1200 px) et seulement des 1024 px. Rien derriere le texte, rien sur telephone. Aucune image chargee. */
+@media(min-width:1024px){
+.fo-p::before,.fo-p::after{content:"";position:fixed;top:0;bottom:0;z-index:-1;pointer-events:none;width:max(0px,calc((100vw - 1200px) / 2 - 12px));
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23d8b273' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M20 52 40 20l20 32Z M28 40h24'/%3E%3Cpath d='M92 30l22-9 22 9-22 9Z M92 30v18l22 9V39 M136 30v18l-22 9'/%3E%3Cpath d='M30 118l16-7 16 7-16 7Z M30 118v12l16 7v-12 M62 118v12l-16 7'/%3E%3Cpath d='M104 140l16-26 16 26Z'/%3E%3C/svg%3E");
+  background-size:160px 160px;opacity:.07}
+.fo-p::before{left:0;background-position:right 0 top 24px}
+.fo-p::after{right:0;background-position:left 80px top 104px}
+}
+@media(min-width:1024px) and (prefers-reduced-transparency:reduce){.fo-p::before,.fo-p::after{display:none}}
