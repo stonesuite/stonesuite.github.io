@@ -158,8 +158,7 @@
   }
 
   function video() {
-    var zones = document.querySelectorAll('[data-video]');
-    for (var z = 0; z < zones.length; z++) (function (zone) {
+    var lier = function (zone) {
       var b = zone.querySelector('[data-video-lancer]');
       if (!b) return;
       b.addEventListener('click', function () {
@@ -171,10 +170,14 @@
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.setAttribute('allowfullscreen', '');
         f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        var avant = zone.innerHTML;
         zone.innerHTML = '';
         zone.appendChild(f);
+        if (window.UnSeulLecteur) window.UnSeulLecteur.ouvrir(zone, function () { zone.innerHTML = avant; lier(zone); });
       });
-    })(zones[z]);
+    };
+    var zones = document.querySelectorAll('[data-video]');
+    for (var z = 0; z < zones.length; z++) lier(zones[z]);
   }
 
   function podcast() {

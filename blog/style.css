@@ -44,6 +44,7 @@ th{color:var(--doux);font-weight:600}
 .btn.second:hover{border-color:var(--or)}
 .partage-haut{margin:14px 0}
 .btn.partage{border:0;cursor:pointer;font-family:inherit}
+.btn.partage.second{border:1px solid var(--ligne)}
 .partage-info{margin:6px 0 0;font-size:var(--t1);color:var(--doux)}
 .pied{max-width:var(--largeur);margin:0 auto;padding:0 20px 40px;color:var(--doux);font-size:var(--t1)}
 .pied a{margin-right:14px;color:var(--doux)}

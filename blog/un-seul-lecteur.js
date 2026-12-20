@@ -1,7 +1,21 @@
 (function () {
   if (window.UnSeulLecteur) return;
   var ORIGINE_YT = /^https:\/\/www\.youtube(-nocookie)?\.com$/;
+  var ouverts = [];
   var api = {
+    ouvrir: function (zone, replier) {
+      api.replier(zone);
+      ouverts = ouverts.filter(function (o) { return o.zone !== zone; });
+      ouverts.push({ zone: zone, replier: replier });
+    },
+    replier: function (sauf) {
+      var restes = [];
+      for (var i = 0; i < ouverts.length; i++) {
+        if (ouverts[i].zone === sauf) { restes.push(ouverts[i]); continue; }
+        try { ouverts[i].replier(); } catch (e) {}
+      }
+      ouverts = restes;
+    },
     _poster: function (f, m) { try { f.contentWindow.postMessage(m, '*'); } catch (e) {} },
     iframes: function () { return document.querySelectorAll('iframe[src*="youtube"]'); },
     pauser: function (sauf) {

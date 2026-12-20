@@ -95,8 +95,6 @@
 /* Cartes de niveau */
 .fo-niv{position:relative;transition:transform .2s,border-color .2s}
 .fo-niv:hover{transform:translateY(-2px);border-color:var(--or)}
-.fo-niv.ferme{opacity:.78}
-.fo-niv.ferme small::after{content:" 🔒"}
 .fo-niv.scelle{border-color:var(--or)}
 .fo-niv.scelle small::after{content:" · sceau ✓"}
 .fo-duree{display:block;color:var(--doux);font-size:var(--t1);margin-top:8px}
@@ -135,8 +133,9 @@
 .fo-test .fo-sceau{width:auto}
 /* Barre du bas, collante : retour au Parcours et suite */
 .fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(11,18,32,.94);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
-.fo-bas a{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
+.fo-bas a,.fo-bas button{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
 .fo-bas .fo-bas-suite{color:var(--or);font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.fo-bas button{background:none;border:0;padding:0;font:inherit;font-size:var(--t2);cursor:pointer;display:inline-block;line-height:44px}
 /* Page introuvable */
 .fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
@@ -207,7 +206,7 @@
 .fo-choix.faux{border-color:var(--baisse);box-shadow:inset 0 0 0 1px var(--baisse)}
 .fo-choix:disabled{cursor:default;opacity:1}
 .fo-choix:disabled:not(.juste):not(.faux){opacity:.6}
-.fo-jour .fo-pierre,#resserrer .fo-pierre{margin:12px 0}
+.fo-jour .fo-pierre,#consolider .fo-pierre,#relire .fo-pierre{margin:12px 0}
 /* Place du contenu dans son niveau (« 3 sur 8 ») : une etiquette, pas une pastille */
 .fo-p .fo-contenu small.fo-num{display:block;width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 4px;font-size:var(--t1);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);line-height:1.4}
 /* Lignes lisibles : 70 caracteres au plus pour l'introduction et le texte courant (rapport testeur v04).
@@ -228,3 +227,34 @@
 .fo-p::after{right:0;background-position:left 80px top 104px}
 }
 @media(min-width:1024px) and (prefers-reduced-transparency:reduce){.fo-p::before,.fo-p::after{display:none}}
+
+/* ---------- Lot premier ecran et utilisateur paresseux (20/12/2026) ---------- */
+/* Etapes du chemin cliquables (rapport v06) */
+.fo-etape{display:flex;gap:12px;color:inherit;text-decoration:none;border-radius:12px}
+.fo-etape:hover b,.fo-etape:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.fo-bonus{color:var(--doux);font-size:var(--t2);margin:10px 0 0}
+/* Niveau conseille, sans verrou */
+.fo-niv.conseille{border-color:var(--or)}
+.fo-conseille{margin-left:6px}
+/* Ordre guide sans blocage : le prochain ressort, les suivants s'effacent un peu mais restent ouverts */
+.fo-contenu.fo-prochain{border-color:var(--or);box-shadow:0 8px 24px rgba(0,0,0,.28);transform:translateY(-2px)}
+.fo-contenu.fo-ensuite{opacity:.72}
+.fo-contenu.fo-ensuite:hover,.fo-contenu.fo-ensuite:focus-within{opacity:1}
+.fo-guide{margin-right:8px}
+.fo-prochain .fo-guide{background:var(--or);color:#141414}
+.fo-mot,.fo-objectif{display:inline-block;margin:8px 8px 0 0}
+/* Suivant : un gros bouton, juste sous ce qu'on vient de faire */
+.fo-apres{margin:12px 0 0}
+.fo-suivant-gros{width:100%;max-width:520px;text-align:left}
+/* Lecture continue */
+.fo-lc{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:var(--t2);cursor:pointer}
+.fo-lc input{width:20px;height:20px;accent-color:var(--or)}
+.fo-lc small{color:var(--doux)}
+/* Resultat du test : profil et effets */
+.fo-effets p{margin:6px 0}
+.fo-ailleurs{margin:8px 0 18px}
+.fo-ailleurs summary{cursor:pointer;color:var(--doux);font-size:var(--t2)}
+.fo-ailleurs .fo-niveaux{margin-top:12px}
+.fo-profil{margin:10px 0 0;padding-left:18px}
+.fo-profil li{margin:4px 0}
+@media (prefers-reduced-motion: reduce){.fo-contenu.fo-prochain{transform:none}}

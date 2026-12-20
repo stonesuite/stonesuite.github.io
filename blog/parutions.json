@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:lire-les-comptes-dune-societe",
+   "type": "article",
+   "titre": "Lire les comptes d’une société : cinq lignes, avec la SGBC",
+   "date": "2026-12-20",
+   "url": "https://stoneinvest.ci/blog/lire-les-comptes-dune-societe/"
+  },
+  {
    "id": "pod:mois-brvm-2026-11",
    "type": "podcast",
    "titre": "Le mois à la BRVM : novembre 2026",
