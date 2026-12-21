@@ -417,6 +417,58 @@
     dessinerJour();
   }
 
+  function RL() { return (D.reglages && D.reglages.lecture) || { modes: [] }; }
+  function modeLecture(s) { var m = s.lecture; return RL().modes.some(function (x) { return x.id === m; }) ? m : RL().defaut; }
+  function lecteursCartes() {
+    var Ls = [].slice.call(document.querySelectorAll('.fo-liseuse')); if (!Ls.length) return;
+    var appliquer = function () {
+      var s = etat(), m = modeLecture(s), choisi = !!s.lecture && m === s.lecture;
+      document.documentElement.setAttribute('data-lecture', m);
+      Ls.forEach(function (L) {
+        L.setAttribute('data-mode', m); L.removeAttribute('data-deplie');
+        var q = L.querySelector('.fo-mode-q'); if (q) q.hidden = choisi;
+        [].forEach.call(L.querySelectorAll('[data-mode][role="radio"]'), function (b) { var oui = b.getAttribute('data-mode') === m; b.setAttribute('aria-checked', oui ? 'true' : 'false'); b.tabIndex = oui ? 0 : -1; });
+        var pl = L.querySelector('[data-plus]'); if (pl) { pl.hidden = m === 'lente' || !L.querySelector('.fo-carte-l'); pl.textContent = RL().enSavoirPlus; }
+        aller(L, 0);
+      });
+    };
+    var visibles = function (L) { return [].filter.call(L.querySelectorAll('.fo-carte'), function (c) { return c.offsetParent !== null || getComputedStyle(c).display !== 'none'; }).sort(function (a, b) { return (Number(getComputedStyle(a).order) || 0) - (Number(getComputedStyle(b).order) || 0); }); };
+    var compter = function (L) {
+      var v = visibles(L), ol = L.querySelector('.fo-cartes'), i = 0, best = 1e9;
+      v.forEach(function (c, k) { var d = Math.abs(c.getBoundingClientRect().left - ol.getBoundingClientRect().left); if (d < best) { best = d; i = k; } });
+      L._i = i; if (v[i]) { ol.style.height = (v[i].offsetHeight + 4) + 'px'; }
+      var n = L.querySelector('.fo-carte-n'); if (n) n.textContent = String(RL().carteN).replace('{i}', i + 1).replace('{n}', v.length);
+      var bs = L.querySelectorAll('[data-carte]'); if (bs.length === 2) { bs[0].disabled = i <= 0; bs[1].disabled = i >= v.length - 1; }
+      return v;
+    };
+    var aller = function (L, i) { var v = visibles(L), ol = L.querySelector('.fo-cartes'); i = Math.max(0, Math.min(v.length - 1, i)); if (v[i]) ol.scrollTo({ left: ol.scrollLeft + v[i].getBoundingClientRect().left - ol.getBoundingClientRect().left, behavior: 'auto' }); L._i = i; compter(L); };
+    Ls.forEach(function (L) {
+      var ol = L.querySelector('.fo-cartes'), t = null;
+      ol.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { compter(L); }, 80); });
+      ol.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); aller(L, (L._i || 0) + d); } });
+      var voir = function () { var t = ol.getBoundingClientRect().top; if (t < 64) window.scrollBy(0, t - 72); };
+      [].forEach.call(L.querySelectorAll('[data-carte]'), function (b) { b.addEventListener('click', function () { aller(L, (L._i || 0) + Number(b.getAttribute('data-carte'))); voir(); }); });
+      var pl = L.querySelector('[data-plus]');
+      if (pl) pl.addEventListener('click', function () { var on = !L.hasAttribute('data-deplie'); if (on) L.setAttribute('data-deplie', ''); else L.removeAttribute('data-deplie'); pl.textContent = on ? RL().replier : RL().enSavoirPlus; aller(L, on ? (L._i || 0) + 1 : 0); });
+      var rg = [].slice.call(L.querySelectorAll('[data-mode][role="radio"]'));
+      rg.forEach(function (b, k) {
+        b.addEventListener('click', function () { var s = etat(); s.lecture = b.getAttribute('data-mode'); ecrire(s); appliquer(); voir(); });
+        b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); var x = rg[(k + d + rg.length) % rg.length]; x.click(); x.focus(); });
+      });
+      var det = L.closest('details'); if (det) det.addEventListener('toggle', function () { if (det.open) aller(L, 0); });
+    });
+    appliquer();
+    window.addEventListener('storage', function (e) { if (e.key === CLE) appliquer(); });
+    var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { Ls.forEach(function (L) { aller(L, L._i || 0); }); }, 120); });
+  }
+  function questionsEclair() {
+    [].forEach.call(document.querySelectorAll('.fo-eclair[data-eclair]'), function (z) {
+      var k = z.getAttribute('data-eclair'); if (!questionDe(k)) return;
+      z.appendChild(carteQuestion(k, '../../', function (ok) { var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok }); }));
+      z.hidden = false;
+    });
+  }
+
   function cheminPierres(s, su) {
     var V = document.getElementById('fo-voie'); if (!V) return;
     var C = (D.reglages && D.reglages.chemin) || {}, tous = V.getAttribute('data-titres') === 'tous';
@@ -556,6 +608,7 @@
   }
 
   if (D.page === 'niveau') {
+    lecteursCartes(); questionsEclair();
     var N = D.niveau;
     var scelleAvant = sceau(etat(), N);
     var zq = document.getElementById('fo-quiz-zone'), qa = document.getElementById('fo-quiz-attente');
@@ -748,7 +801,8 @@
       try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {  }
       if (lancer[1] === 'quiz') setTimeout(ouvrirQuiz, 60);
       else { var cible0 = document.getElementById((location.hash || '').slice(1)); if (cible0) {
-        var viser = function () { cible0.scrollIntoView({ behavior: 'auto', block: 'center' }); };
+        var lr0 = cible0.querySelector('details.fo-lire'); if (lr0 && !cible0.querySelector('[data-video]')) lr0.open = true;
+        var viser = function () { cible0.scrollIntoView({ behavior: 'auto', block: cible0.getBoundingClientRect().height > innerHeight - 140 ? 'start' : 'center' }); };
         setTimeout(function () { viser(); var bp = cible0.querySelector('.fo-liens .btn:not(.second)') || cible0.querySelector('.fo-liens .btn'); if (bp) bp.focus({ preventScroll: true }); }, 60);
         window.addEventListener('load', function () { setTimeout(viser, 30); }, { once: true });
       } }
@@ -917,6 +971,20 @@
       var mbz = h('label', 'fo-lc fo-mb'), mbc = document.createElement('input'); mbc.type = 'checkbox'; mbc.checked = !!s.mb;
       mbc.addEventListener('change', function () { var s5 = etat(); s5.mb = mbc.checked; ecrire(s5); dessiner(); });
       mbz.appendChild(mbc); mbz.appendChild(txt(' ' + L('moinsBulles'))); colA.appendChild(mbz);
+      if (RL().modes.length) {
+        var lz = h('div', 'fo-lecture-profil'), lid = 'fo-lec-titre'; lz.appendChild(h('p', 'fo-mode-q', [D.reglages.lecture.titreMode || '']));
+        lz.firstChild.id = lid;
+        var sg = h('div', 'fo-segment'); sg.setAttribute('role', 'radiogroup'); sg.setAttribute('aria-labelledby', lid);
+        var mCur = modeLecture(s), rbs = [];
+        RL().modes.forEach(function (m, k) {
+          var b = h('button', '', [m.nom]); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('data-mode', m.id); b.setAttribute('aria-checked', m.id === mCur ? 'true' : 'false'); b.tabIndex = m.id === mCur ? 0 : -1;
+          b.addEventListener('click', function () { var s6 = etat(); s6.lecture = m.id; ecrire(s6); rbs.forEach(function (x) { var o = x === b; x.setAttribute('aria-checked', o ? 'true' : 'false'); x.tabIndex = o ? 0 : -1; }); aideL.textContent = m.texte; });
+          b.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0; if (!d) return; e.preventDefault(); var x = rbs[(k + d + rbs.length) % rbs.length]; x.click(); x.focus(); });
+          rbs.push(b); sg.appendChild(b);
+        });
+        var aideL = h('p', 'fo-note', [(RL().modes.filter(function (m) { return m.id === mCur; })[0] || {}).texte || '']);
+        lz.appendChild(sg); lz.appendChild(aideL); colA.appendChild(lz);
+      }
       z = colB;
       z.appendChild(h('h2', '', ['Tes sceaux']));
       var med = h('div', 'fo-medailles fo-medailles-regle'); IDS.forEach(function (n) {

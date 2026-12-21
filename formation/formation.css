@@ -336,3 +336,38 @@
 .fo-voie-avenir{text-align:center}
 @media(prefers-reduced-motion:no-preference){.fo-pas-lien:active .fo-rond{transform:scale(.92)}.fo-pas.actuelle .fo-rond{animation:fo-pouls 2.2s infinite}}
 @keyframes fo-pouls{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bouton) 20%,transparent)}}
+/* Etape 4 (21/12/2026) : lecture en cartes, rapide ou lente, et question eclair. */
+.fo-lire{margin:10px 0 4px;min-width:0;max-width:680px}
+.fo-contenu,.fo-contenu>[data-usl-carte]{min-width:0}
+.fo-contenu:has(.fo-lire[open]){grid-column:1/-1}
+.fo-liseuse,.fo-cartes{min-width:0;max-width:100%}
+.fo-lire>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--encre);font-weight:600;cursor:pointer;list-style:none}
+.fo-lire>summary::-webkit-details-marker{display:none}
+.fo-lire[open]>summary{border-color:var(--or);color:var(--or)}
+.fo-liseuse{margin-top:10px}
+.fo-mode-q{margin:0 0 4px;font-weight:600}
+.fo-liseuse .fo-segment{margin:0 0 10px}
+.fo-segment button[aria-checked=true]{background:var(--fond);color:var(--encre);font-weight:800;box-shadow:0 1px 3px #0003}
+.fo-cartes{display:flex;align-items:flex-start;gap:12px;overflow-y:hidden;transition:height .2s;margin:0;padding:2px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.fo-cartes::-webkit-scrollbar{display:none}
+.fo-cartes:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.fo-carte{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;padding:16px 18px;border:1px solid var(--ligne);border-radius:16px;background:var(--fond);line-height:1.55}
+.fo-carte h3{margin:0 0 8px;font-size:var(--t3)}
+.fo-carte ul{margin:0;padding-left:20px}
+.fo-carte li+li{margin-top:6px}
+.fo-carte p{margin:0 0 10px}
+.fo-hors{color:var(--doux);font-size:var(--t1)}
+.fo-liseuse[data-mode=rapide]:not([data-deplie]) .fo-carte-l{display:none}
+.fo-liseuse[data-mode=lente] .fo-carte-r{order:2}
+.fo-carte-r h3{color:var(--or)}
+.fo-cartes-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}
+.fo-cartes-nav button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--encre);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.fo-cartes-nav button:disabled{opacity:.35;cursor:default}
+.fo-carte-n{color:var(--doux);font-size:var(--t1)}
+.fo-cartes-plus{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:2px 0 0}
+.fo-cartes-plus .fo-lien{min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:var(--encre);font:inherit;text-decoration:underline;cursor:pointer}
+.fo-eclair{margin:12px 0 4px;padding:12px 14px;border:1px dashed var(--ligne);border-radius:14px}
+.fo-eclair>small{display:block;color:var(--or);font-weight:800;font-size:var(--t1);letter-spacing:.04em;text-transform:uppercase}
+@media(min-width:700px){.fo-carte{flex-basis:calc(100% - 40px)}}
+.fo-lecture-profil{margin:14px 0 0;max-width:420px}
+.fo-lecture-profil .fo-segment{margin:4px 0}
