@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Stone Invest (nouveau)",
+  "name": "Invest (nouveau)",
   "short_name": "Invest next",
-  "description": "Stone Invest (nouveau) : la prochaine version de Stone Invest, sur son nouveau moteur.",
+  "description": "Invest (nouveau) : la prochaine version de Invest, sur son nouveau moteur.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./?source=pwa",

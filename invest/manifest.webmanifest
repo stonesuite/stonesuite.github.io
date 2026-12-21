@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Stone Invest",
+  "name": "Invest",
   "short_name": "Invest",
-  "description": "Stone Invest : ta performance réelle sur la BRVM, dans une application installable.",
+  "description": "Invest : ta performance réelle sur la BRVM, dans une application installable.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./?source=pwa",

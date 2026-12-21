@@ -434,8 +434,8 @@
 .home-panel .vb2 .pied nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .home-panel .vb2 .ml{color:#1F2933}
 .home-panel .vb2 .ml-tete span,.home-panel .vb2 .ml-tete .col,.home-panel .vb2 .ml-s{color:#5B6670}
-.home-panel .vb2 .ml .h{color:#1B7049}
-.home-panel .vb2 .ml .b{color:#A4443A}
+.home-panel .vb2 .ml .h{color:#17703F}
+.home-panel .vb2 .ml .b{color:#A8321F}
 .home-panel .vb2 .ml-l,.home-panel .vb2 .ml-x{border-top-color:#E6E1D6}
 .home-panel .vb2 .ml-t{border-top-color:#1F2933}
 .home-panel .vb2 .ml-l.top{background:#E1F0E7}
@@ -943,7 +943,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         '<p class="eyebrow">Avant de commencer</p>' +
         "<h1>Avant d’ouvrir Stone " + u.label + "</h1>" +
         "<p>Google va t’afficher un écran d’avertissement. C’est normal : Stone est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
-        '<p class="warn-hint"><b>Ce que Stone demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « Stone Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
+        '<p class="warn-hint"><b>Ce que Stone demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
         '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à Stone ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
         '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir Stone ' + u.label + "</button></section>";
     } else if (kind === "disabled") {
@@ -1652,7 +1652,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       u.key +
       ".html\">Guide</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
       u.key +
-      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Stone Invest · stoneinvest.ci</p></footer>";
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Invest · stoneinvest.ci</p></footer>";
   }
   function vitAccueilC(u) {
     return "<header class=\"hero vc-hero\"><div><p class=\"eyebrow\">Ta Bourse régionale, la BRVM</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Tes actions, tes dividendes et tes frais, lus simplement. Des faits et de l’arithmétique, jamais un pronostic.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
@@ -1665,7 +1665,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       u.key +
       ".html\">Guide</a><a href=\"/formation/\">Parcours Stone</a><a href=\"https://stoneinvest.ci/blog/\">Blog</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
       u.key +
-      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Stone Invest · stoneinvest.ci</p></footer>";
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Invest · stoneinvest.ci</p></footer>";
   }
   var DEMO = {"titres":[{"nom":"Société C","valeur":583000,"gain":"+37,3 %","dividendes":29726},{"nom":"Société A","valeur":747400,"gain":"+21,0 %","dividendes":45866},{"nom":"Société B","valeur":604000,"gain":"+9,3 %","dividendes":29920},{"nom":"Société D","valeur":370000,"gain":"−17,4 %","dividendes":0}],"liquidites":356762,"verse":2300000,"fraisCompte":6000,"total":2661162,"dividendes":105512,"bareme":{"fictif":true,"taux":0.0085,"minimum":1000,"pas":100},"cible":300000,"regle":{"min":10,"max":40,"defaut":30,"alerte":0.9},"mise":100000,"mois3":33,"series":[{"nom":"Société C","p":[100000,101992,102939,103890,105724,105321,104431,106895,106690,108589,110117,112975,113847,115116,114426,113320,110006,110194,108111,105930,107235,105784,105645,103947,103327,102854,103397,102707,101962,101489,103419,107623,107753,110638,112115,113365,115244,115507,114881,115581,117178,116284,116994,113771,113342,115121,113389,116534,116514,119193,122077,124977,126026,125942,126452,126075,125862,127009,127526,126250,127253,125395,127874,127345,126894,124600]},{"nom":"Société A","p":[100000,100068,101014,100503,100549,100503,101099,99440,99553,98993,99454,98989,98960,99759,98101,99273,98542,99125,98623,98676,99476,99263,98929,97415,97647,97163,96644,98137,98935,99263,97610,98377,98010,99651,99540,99791,99365,99340,100073,99252,97344,98207,98824,98922,100619,100213,102544,101924,100592,101544,101727,101442,101074,100777,102577,102679,102120,102218,103050,102718,101428,101081,101102,100060,100708,100800]},{"nom":"Société B","p":[100000,99561,99778,99715,99775,98605,98023,97303,95519,95577,94058,96159,95764,96485,95430,93864,93925,94416,91902,93715,92734,89774,90572,90663,90416,90441,91665,91267,91640,91792,89589,89899,87584,86750,87179,84973,84920,85353,85675,85191,87965,87629,88732,87014,87800,86006,86695,87171,86754,86760,87672,86040,85858,87002,88213,86059,86609,88515,89415,89018,88908,90183,91061,90912,88026,88700]},{"nom":"Société D","p":[100000,99493,99640,100701,98588,99888,100015,99641,100168,100991,103337,101564,100288,102731,104049,103868,97114,96885,95909,96663,95038,96201,91505,90045,94562,91996,89411,92773,92577,96974,98310,94737,94844,93094,94507,92514,93229,93770,93423,93698,93909,91443,91899,91235,95108,95757,92528,94205,93965,94667,94082,90636,88958,91589,90009,91526,90915,90028,91002,91510,93452,88905,88521,86446,90881,91100]}]};
   var vdEtat = { onglet: "portefeuille", periode: 6, limites: [], montant: DEMO.cible };
