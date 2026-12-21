@@ -541,7 +541,7 @@
     if (deRetour) {
     }
     var zj = document.getElementById('fo-jour');
-    if (zj && D.revision && deRetour) carteJour(zj, '../', 'espace/#consolider');
+    if (zj && D.revision && deRetour) carteJour(zj, '../', D.rel.moi + '#consolider');
     var commence = IDS.some(function (n) { return nbFaits(s, n) > 0; });
     var etats = { test: !!s.niveau, contenu: commence, sceau: IDS.some(function (n) { return sceau(s, n); }), tous: tousLesSceaux(s) };
     var pas = document.querySelectorAll('.fo-chemin li'), ici = false;
@@ -899,6 +899,7 @@
 
   if (D.page === 'espace') {
     var z = document.getElementById('fo-espace');
+    var P1 = D.rel.parcours, R0 = D.rel.racine;
     var dessiner = function () {
       var s = etat();
       z.innerHTML = '';
@@ -928,15 +929,15 @@
         profil.appendChild(h('span', '', [(D.nbTest || 7) + ' questions pour savoir par où commencer.']));
       }
       var pp = h('p', 'fo-actions');
-      if (enCours) pp.appendChild(lien('../test/', 'btn', 'Reprendre le test'));
+      if (enCours) pp.appendChild(lien(P1 + 'test/', 'btn', 'Reprendre le test'));
       else if (!s.niveau) {
-        pp.appendChild(lien('../test/', 'btn', Lr('passerTestDore'))); pp.appendChild(txt(' '));
-        var dd = lien(hrefContenu('../', RE().niveauDirect || IDS[0], ((D.contenus[RE().niveauDirect || IDS[0]] || [])[0] || {}).id || ''), 'btn second', (RE().direct || {}).bouton || ''); dd.setAttribute('data-entree-directe', ''); pp.appendChild(dd);
-      } else if (!testFait(s)) pp.appendChild(lien('../test/', 'fo-lien', Lr('passerTest')));
-      else pp.appendChild(lien('../test/', 'btn second', L('refaireTest')));
+        pp.appendChild(lien(P1 + 'test/', 'btn', Lr('passerTestDore'))); pp.appendChild(txt(' '));
+        var dd = lien(hrefContenu(P1, RE().niveauDirect || IDS[0], ((D.contenus[RE().niveauDirect || IDS[0]] || [])[0] || {}).id || ''), 'btn second', (RE().direct || {}).bouton || ''); dd.setAttribute('data-entree-directe', ''); pp.appendChild(dd);
+      } else if (!testFait(s)) pp.appendChild(lien(P1 + 'test/', 'fo-lien', Lr('passerTest')));
+      else pp.appendChild(lien(P1 + 'test/', 'btn second', L('refaireTest')));
       profil.appendChild(pp);
 
-      var su = suite(s, '../');
+      var su = suite(s, P1);
       var rep2 = h('div', 'carte fo-carte fo-heros'); rep2.id = 'fo-suite';
       rep2.appendChild(h('small', '', [su.fin ? 'Là où tu en es' : L('prochainePierre')]));
       var mn = su.id && D.durees && D.durees[su.niveau] ? D.durees[su.niveau][su.id] : 0;
@@ -945,7 +946,7 @@
       var pr = h('p', 'fo-actions'); pr.appendChild(lien(su.href, 'btn fo-btn-grand', su.bouton)); rep2.appendChild(pr);
       if (replie) { z.appendChild(rep2); z.appendChild(profil); } else { z.appendChild(profil); if (s.niveau || enCours) z.appendChild(rep2); }
       var zj2 = h('section', 'carte fo-jour fo-jour-espace'); zj2.id = 'fo-jour'; zj2.setAttribute('aria-live', 'polite'); zj2.hidden = true; z.appendChild(zj2);
-      if (D.revision) carteJour(zj2, '../../', '#consolider');
+      if (D.revision) carteJour(zj2, R0, '#consolider');
 
       var rz = h('div', 'carte fo-carte'); rz.id = 'consolider';
       rz.appendChild(h('small', '', [L('aConsolider')]));
@@ -958,7 +959,7 @@
           var file = aConsolider(etat()), pos = 0, bons = 0;
           var suivante = function () {
             rz.innerHTML = ''; rz.appendChild(h('small', '', [L('aConsolider') + ' · ' + (pos + 1) + ' sur ' + file.length]));
-            rz.appendChild(carteQuestion(file[pos], '../', function (ok) {
+            rz.appendChild(carteQuestion(file[pos], P1, function (ok) {
               var s4 = etat(); revue(s4, file[pos], ok); ecrire(s4); if (ok) bons++;
               var pn = h('p', 'fo-actions'), nx = h('button', 'btn', [pos + 1 < file.length ? 'Question suivante' : 'Terminer']); nx.type = 'button';
               nx.addEventListener('click', function () { pos++; if (pos < file.length) suivante(); else { dessiner(); var r2 = document.getElementById('consolider'); if (r2) { parler(['revision'], r2, { revisionToutJuste: bons === file.length, revisionBons: bons + ' sur ' + file.length }, { avant: r2.children[1] || null }); r2.scrollIntoView({ block: 'center' }); } } });
@@ -982,11 +983,11 @@
       if (rl.length) {
         var ra = h('div', 'carte fo-carte'); ra.id = 'relire'; ra.appendChild(h('small', '', [L('aRelire')]));
         ra.appendChild(h('span', '', [L('aRelire') + ' : ' + pluriel(rl.length, 'question') + ', sans presse.']));
-        var ul = h('ul', 'fo-relire'); rl.forEach(function (k) { var q = questionDe(k), li = h('li', '', [q.q.question + ' ']); if (q.q.article) li.appendChild(lien('../../blog/' + q.q.article + '/', '', 'Relire l’article')); ul.appendChild(li); });
+        var ul = h('ul', 'fo-relire'); rl.forEach(function (k) { var q = questionDe(k), li = h('li', '', [q.q.question + ' ']); if (q.q.article) li.appendChild(lien(R0 + 'blog/' + q.q.article + '/', '', 'Relire l’article')); ul.appendChild(li); });
         ra.appendChild(ul); z.appendChild(ra);
       }
 
-      parler(['espace'], colA, {}, { avant: colA.firstChild, liens: { suite: su.href, consolider: '#consolider', test: '../test/' } });
+      parler(['espace'], colA, {}, { avant: colA.firstChild, liens: { suite: su.href, consolider: '#consolider', test: P1 + 'test/' } });
       var mbz = h('label', 'fo-lc fo-mb'), mbc = document.createElement('input'); mbc.type = 'checkbox'; mbc.checked = !!s.mb;
       mbc.addEventListener('change', function () { var s5 = etat(); s5.mb = mbc.checked; ecrire(s5); dessiner(); });
       mbz.appendChild(mbc); mbz.appendChild(txt(' ' + L('moinsBulles'))); colA.appendChild(mbz);
@@ -1019,7 +1020,7 @@
         ess.forEach(function (n) {
           var e = s.essais[n], ok = e[0] >= RS().bonnes, p0 = h('p', ok ? 'fo-ok' : '');
           p0.appendChild(txt(Lf('dernierEssai', { niveau: nomNiveau(n), bonnes: e[0], questions: e[1], date: e[2].split('-').reverse().slice(0, 2).join('/') })));
-          if (!ok) { p0.appendChild(txt(' ' + Lf('ilManque', { n: pluriel(RS().bonnes - e[0], 'bonne réponse').replace('bonne réponses', 'bonnes réponses') }) + ' ')); p0.appendChild(lien('../' + adresseNiveau(n) + '/?lancer=quiz#quiz', 'btn second', L('reessayer'))); }
+          if (!ok) { p0.appendChild(txt(' ' + Lf('ilManque', { n: pluriel(RS().bonnes - e[0], 'bonne réponse').replace('bonne réponses', 'bonnes réponses') }) + ' ')); p0.appendChild(lien(P1 + adresseNiveau(n) + '/?lancer=quiz#quiz', 'btn second', L('reessayer'))); }
           tq.appendChild(p0);
         });
         z.appendChild(tq);
@@ -1031,7 +1032,7 @@
       z.appendChild(h('h2', '', ['Tes niveaux']));
       var liste = h('div', 'carte');
       IDS.forEach(function (niv, k) {
-        var total = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), total), a = lien('../' + adresseNiveau(niv) + '/', 'fo-esp-niv', '');
+        var total = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), total), a = lien(P1 + adresseNiveau(niv) + '/', 'fo-esp-niv', '');
         a.appendChild(h('b', '', [nomNiveau(niv)]));
         var m = minutes(niv, s), ouvre = debloque(s, niv);
         var etatNiv = !ouvre ? 'Verrouillé : il faut le sceau ' + nomNiveau(IDS[k - 1]) : fait(f) + sur(total, niv) + (sceau(s, niv) ? ' · sceau obtenu' + (s.sceaux[niv] ? ' (' + s.sceaux[niv] + ' sur ' + RS().questions + ')' : '') : (marque(s, niv) || (quizOuvert(niv) ? ' · sceau à gagner' : ' · en construction'))) + (m ? ' · ' + duree(m) + ' restantes' : '');
