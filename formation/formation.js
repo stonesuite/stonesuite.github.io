@@ -417,9 +417,41 @@
     dessinerJour();
   }
 
+  function cheminPierres(s, su) {
+    var V = document.getElementById('fo-voie'); if (!V) return;
+    var C = (D.reglages && D.reglages.chemin) || {}, tous = V.getAttribute('data-titres') === 'tous';
+    var onglets = [].slice.call(V.querySelectorAll('[role="tab"]'));
+    IDS.forEach(function (niv) {
+      var pan = document.getElementById('fo-voie-' + niv), ol = pan && pan.querySelector('.fo-pas-liste'); if (!ol) return;
+      var f = s.faits[niv] || {}, l = ordre(s, niv), sc = ol.querySelector('.fo-pas-sceau'), pc = prochainDe(s, niv), apres = null;
+      if (pc) for (var k = 0; k < l.length; k++) if (l[k].id === pc.id) { apres = l.slice(k + 1).filter(function (x) { return !f[x.id]; })[0] || null; break; }
+      l.forEach(function (c, i) {
+        var li = ol.querySelector('[data-id="' + c.id + '"]'); if (!li) return;
+        ol.insertBefore(li, sc || null);
+        var pose = !!f[c.id], cur = !!pc && pc.id === c.id, ens = !!apres && apres.id === c.id;
+        li.className = 'fo-pas ' + (pose ? 'posee' : cur ? 'actuelle' : 'suivante') + (i % 2 ? ' droite' : '');
+        li.querySelector('.fo-pas-n').textContent = pose ? '' : String(i + 1);
+        var t = li.querySelector('.fo-pas-t'); t.hidden = !(tous || cur || ens);
+        t.querySelector('small').textContent = cur ? C.actuelle : ens ? C.suivante : pose ? C.posee : '';
+        var a = li.querySelector('a'); a.setAttribute('aria-label', c.titre + ', ' + (pose ? C.posee : cur ? C.actuelle : C.suivante)); if (cur) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current');
+      });
+      if (sc) { var g = sceau(s, niv); sc.className = 'fo-pas fo-pas-sceau ' + (g ? 'posee' : 'suivante'); sc.querySelector('[data-sceau-etat]').textContent = g ? C.gagne : C.aGagner; }
+    });
+    var choisir = function (niv, focus) {
+      onglets.forEach(function (o) { var oui = o.getAttribute('data-niv') === niv; o.setAttribute('aria-selected', oui ? 'true' : 'false'); o.tabIndex = oui ? 0 : -1; if (oui && focus) o.focus(); });
+      IDS.forEach(function (n) { var p = document.getElementById('fo-voie-' + n); if (p) p.hidden = n !== niv; });
+    };
+    onglets.forEach(function (o, i) {
+      o.addEventListener('click', function () { choisir(o.getAttribute('data-niv')); });
+      o.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); choisir(onglets[(i + d + onglets.length) % onglets.length].getAttribute('data-niv'), true); });
+    });
+    choisir(su && su.niveau && IDS.indexOf(su.niveau) !== -1 ? su.niveau : (s.niveau || IDS[0]));
+  }
+
   if (D.page === 'accueil') {
     var s = etat();
     var su = suite(s, '');
+    cheminPierres(s, su);
     var deRetour = !!(s.niveau || IDS.some(function (n) { return nbFaits(s, n) > 0; }));
     if (deRetour) {
       var bloc = document.getElementById('fo-suite');

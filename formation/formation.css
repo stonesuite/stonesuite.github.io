@@ -304,3 +304,35 @@
 @media(max-width:699px){.fo-p-accueil .chapo{margin-bottom:0}.fo-p-accueil .fo-hero{gap:8px}}
 .fo-porte .fo-porte-btn{white-space:nowrap}
 @media(min-width:700px){.fo-portes{grid-template-columns:1fr 1fr}}
+/* Etape 3 (21/12/2026) : le chemin de pierres de la page Parcours (prototype Parcours facon appli), aux jetons communs. */
+.fo-voie{max-width:560px;margin:8px auto 36px}
+.fo-voie h2{margin-bottom:4px}
+.fo-segment{display:flex;gap:4px;padding:4px;margin:10px 0 6px;border-radius:14px;background:var(--carte)}
+.fo-segment button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;color:var(--doux);font:inherit;font-size:var(--t2);font-weight:600;cursor:pointer}
+.fo-segment button[aria-selected=true]{background:var(--fond);color:var(--encre);font-weight:800;box-shadow:0 1px 3px #0003}
+.fo-segment button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.fo-pas-liste{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.fo-pas-liste:before{content:"";position:absolute;left:50%;top:28px;bottom:28px;border-left:3px dashed var(--ligne);transform:translateX(-1.5px)}
+.fo-pas{position:relative;min-height:84px}
+.fo-pas-lien{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;min-height:84px;color:var(--encre);text-decoration:none}
+.fo-rond{grid-column:2;grid-row:1;justify-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bouton);color:var(--surbouton);font-weight:800;font-size:var(--t3);border:3px solid var(--or);position:relative;z-index:1}
+.fo-pas.posee .fo-pas-n:after{content:"";display:block;width:18px;height:10px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-3px) rotate(-45deg)}
+.fo-pas-t{grid-column:3;grid-row:1;padding-left:14px;display:flex;flex-direction:column;gap:1px}
+.fo-pas.droite .fo-pas-t{grid-column:1;text-align:right;padding:0 14px 0 0}
+.fo-pas-t small{color:var(--doux);font-size:var(--t1);font-weight:600}
+.fo-pas-t b{font-size:var(--t2);line-height:1.25}
+.fo-pas.suivante .fo-rond{background:var(--fond);color:var(--doux);border-style:dashed;border-color:var(--ligne)}
+.fo-pas.suivante .fo-pas-t b{color:var(--doux);font-weight:600}
+.fo-pas.actuelle{min-height:120px}
+.fo-pas.actuelle .fo-pas-lien{min-height:120px}
+.fo-pas.actuelle .fo-rond{width:76px;height:76px;font-size:var(--t4);box-shadow:0 0 0 6px color-mix(in srgb,var(--bouton) 35%,transparent)}
+.fo-pas.actuelle .fo-pas-t small{color:var(--or);font-weight:800}
+.fo-pas-lien:focus-visible{outline:none}
+.fo-pas-lien:focus-visible .fo-rond{outline:3px solid var(--or);outline-offset:3px}
+.fo-pas-sceau .fo-rond{background:none;border:0;width:64px;height:64px}
+.fo-pas-sceau .fo-rond svg{width:64px;height:64px}
+.fo-pas-sceau.suivante .fo-rond{opacity:.55;filter:grayscale(1)}
+.fo-pas-sceau .fo-pas-t small{color:var(--doux)}
+.fo-voie-avenir{text-align:center}
+@media(prefers-reduced-motion:no-preference){.fo-pas-lien:active .fo-rond{transform:scale(.92)}.fo-pas.actuelle .fo-rond{animation:fo-pouls 2.2s infinite}}
+@keyframes fo-pouls{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bouton) 20%,transparent)}}
