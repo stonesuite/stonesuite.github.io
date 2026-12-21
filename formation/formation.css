@@ -286,3 +286,21 @@
 .fo-av-choix button[aria-checked=true]{border-color:var(--or);color:var(--encre)}
 .fo-av-choix button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.fo-av-choix button{transition:transform .15s,border-color .15s}.fo-av-choix button:active{transform:scale(.92)}}
+/* Lot C (21/12/2026) : deux portes d'entree de meme poids, serie de la question du jour, reste apres le sceau, invitation au test. */
+.fo-portes{display:grid;gap:8px;margin:8px 0 4px}
+.fo-porte{display:flex;flex-direction:column;gap:2px;padding:12px 16px;text-decoration:none;color:var(--encre)}
+.fo-porte b{font-size:var(--t3);line-height:1.25}
+.fo-porte span{color:var(--doux);font-size:var(--t2);line-height:1.4}
+.fo-porte .fo-porte-btn{align-self:flex-start;margin-top:auto;color:var(--surbouton)}
+.fo-porte span:not(.fo-porte-btn){margin-bottom:8px}
+.fo-porte:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.fo-serie{display:inline-block;margin:2px 0 6px;color:var(--or);font-weight:800;font-size:var(--t1)}
+.fo-afaire{display:block;white-space:nowrap;color:var(--or);font-size:var(--t1);font-weight:600}
+.fo-mb{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.fo-mb input{width:22px;height:22px}
+.fo-invite{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.fo-plus-tard{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);text-decoration:underline;cursor:pointer}
+/* Telephone : la bulle et les deux portes tiennent dans le premier ecran (arbitrage de la mere) ; on serre l'espace, jamais les lettres. */
+@media(max-width:699px){.fo-p-accueil .chapo{margin-bottom:0}.fo-p-accueil .fo-hero{gap:8px}}
+.fo-porte .fo-porte-btn{white-space:nowrap}
+@media(min-width:700px){.fo-portes{grid-template-columns:1fr 1fr}}
