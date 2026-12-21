@@ -105,6 +105,18 @@
     _poster: function (f, m) { try { f.contentWindow.postMessage(m, '*'); } catch (e) {} },
     iframes: function () { return document.querySelectorAll('iframe[src*="youtube"]'); },
     reglage: R,
+    vitesse: function (v) {
+      v = Number(v); if (!(v >= 0.25 && v <= 2)) return api._vitesse;
+      api._vitesse = v; api._appliquerVitesse(); return v;
+    },
+    _vitesse: 0,
+    _appliquerVitesse: function () {
+      var v = api._vitesse; if (!v) return;
+      var med = document.querySelectorAll('audio,video'), i;
+      for (i = 0; i < med.length; i++) { try { med[i].playbackRate = v; } catch (e) {} }
+      var fr = api.iframes();
+      for (i = 0; i < fr.length; i++) api._poster(fr[i], JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [v] }));
+    },
     pauser: function (sauf) {
       var med = document.querySelectorAll('audio,video'), i;
       for (i = 0; i < med.length; i++) if (med[i] !== sauf && !med[i].paused) med[i].pause();
@@ -114,7 +126,7 @@
   };
   document.addEventListener('play', function (e) {
     var c = e.target;
-    if (c && (c.tagName === 'AUDIO' || c.tagName === 'VIDEO')) api.pauser(c);
+    if (c && (c.tagName === 'AUDIO' || c.tagName === 'VIDEO')) { api.pauser(c); if (api._vitesse) { try { c.playbackRate = api._vitesse; } catch (x) {} } }
   }, true);
   document.addEventListener('load', function (e) {
     var f = e.target;
@@ -133,6 +145,7 @@
     var src = null, fr = api.iframes();
     for (var i = 0; i < fr.length; i++) if (fr[i].contentWindow === e.source) src = fr[i];
     api.pauser(src);
+    if (api._vitesse && src) api._poster(src, JSON.stringify({ event: 'command', func: 'setPlaybackRate', args: [api._vitesse] }));
   });
   window.UnSeulLecteur = api;
 })();

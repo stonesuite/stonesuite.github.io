@@ -383,3 +383,10 @@
 .fo-pm-48 .pierre-trait{stroke-width:8}
 .fo-mode-q.fo-avec-pm,h2.fo-avec-pm,.fo-note.fo-avec-pm{display:flex;align-items:center;gap:10px}
 .fo-mode-q.fo-avec-pm .fo-pm,h2.fo-avec-pm .fo-pm,.fo-note.fo-avec-pm .fo-pm{float:none;margin:0;flex:0 0 auto}
+/* Lecture lente : les mots du lexique expliques sur place (etape 4b). Rien en lecture rapide. */
+.fo-mots{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--or);background:var(--fond);border-radius:0 10px 10px 0}
+.fo-mots small{display:block;color:var(--or);font-weight:600;margin:0 0 4px}
+.fo-mots dl{margin:0}
+.fo-mots dt{font-weight:800;margin:6px 0 0}
+.fo-mots dd{margin:0;color:var(--doux);font-size:var(--t2)}
+.fo-liseuse[data-mode=rapide] .fo-mots{display:none}

@@ -419,10 +419,15 @@
 
   function RL() { return (D.reglages && D.reglages.lecture) || { modes: [] }; }
   function modeLecture(s) { var m = s.lecture; return RL().modes.some(function (x) { return x.id === m; }) ? m : RL().defaut; }
+  function vitesseLecture() {
+    var s = etat(), m = modeLecture(s); if (!s.lecture || m !== s.lecture || !window.UnSeulLecteur || !window.UnSeulLecteur.vitesse) return;
+    var x = RL().modes.filter(function (k) { return k.id === m; })[0]; if (x && x.vitesse) window.UnSeulLecteur.vitesse(x.vitesse);
+  }
   function lecteursCartes() {
     var Ls = [].slice.call(document.querySelectorAll('.fo-liseuse')); if (!Ls.length) return;
     var appliquer = function () {
       var s = etat(), m = modeLecture(s), choisi = !!s.lecture && m === s.lecture;
+      vitesseLecture();
       document.documentElement.setAttribute('data-lecture', m);
       Ls.forEach(function (L) {
         L.setAttribute('data-mode', m); L.removeAttribute('data-deplie');
@@ -620,7 +625,7 @@
   }
 
   if (D.page === 'niveau') {
-    lecteursCartes(); questionsEclair();
+    lecteursCartes(); questionsEclair(); vitesseLecture();
     var N = D.niveau;
     var scelleAvant = sceau(etat(), N);
     var zq = document.getElementById('fo-quiz-zone'), qa = document.getElementById('fo-quiz-attente');
