@@ -15,5 +15,16 @@
       b.addEventListener('click', function () { pose(courant() === 'clair' ? 'nuit' : 'clair'); });
     });
   }
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', monte); else monte();
+  var AVATARS = {"soleil":{"nom":"Soleil","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#f1d9a6\"/>\u003ccircle cx=\"32\" cy=\"32\" r=\"11\" fill=\"#8a6420\"/>\u003cg stroke=\"#8a6420\" stroke-width=\"4\" stroke-linecap=\"round\">\u003cpath d=\"M32 8v6M32 50v6M8 32h6M50 32h6M15 15l4 4M45 45l4 4M49 15l-4 4M19 45l-4 4\"/>\u003c/g>\u003c/svg>"},"montagne":{"nom":"Montagne","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#cfe0d8\"/>\u003cpath d=\"M8 50 26 20l10 16 6-9 14 23z\" fill=\"#24493d\"/>\u003ccircle cx=\"46\" cy=\"18\" r=\"5\" fill=\"#24493d\"/>\u003c/svg>"},"feuille":{"nom":"Feuille","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#d8e8c4\"/>\u003cpath d=\"M16 48C14 26 28 14 50 14c0 22-12 36-34 34z\" fill=\"#3b5c1f\"/>\u003cpath d=\"M16 48 38 26\" stroke=\"#d8e8c4\" stroke-width=\"3\" stroke-linecap=\"round\"/>\u003c/svg>"},"etoile":{"nom":"Étoile","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#e0d5f0\"/>\u003cpath d=\"M32 8l7 15 16 2-12 11 3 16-14-8-14 8 3-16L9 25l16-2z\" fill=\"#47307a\"/>\u003c/svg>"},"vague":{"nom":"Vague","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#cfe3f2\"/>\u003cpath d=\"M6 28c8-10 14 10 22 0s14 10 22 0 8 6 8 6v20H6z\" fill=\"#1d4e7a\"/>\u003cpath d=\"M6 18c8-10 14 10 22 0s14 10 22 0\" fill=\"none\" stroke=\"#1d4e7a\" stroke-width=\"4\" stroke-linecap=\"round\"/>\u003c/svg>"},"flamme":{"nom":"Flamme","svg":"\u003csvg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\" aria-hidden=\"true\" focusable=\"false\">\u003ccircle cx=\"32\" cy=\"32\" r=\"32\" fill=\"#f5d3c6\"/>\u003cpath d=\"M32 8c2 12 16 16 16 32a16 16 0 0 1-32 0c0-8 5-11 8-16 1 5 4 7 6 7 2-8-2-14 2-23z\" fill=\"#8a3a1d\"/>\u003c/svg>"}};
+  function avatar() {
+    var id = ''; try { id = (JSON.parse(w.localStorage.getItem('stone_parcours_v1') || '{}') || {}).av || ''; } catch (e) {  }
+    Array.prototype.forEach.call(d.querySelectorAll('[data-ep-avatar]'), function (a) {
+      var ic = a.querySelector('.ep-av'); if (!ic) { ic = d.createElement('span'); ic.className = 'ep-av'; var s0 = a.querySelector('svg'); if (s0) { a.insertBefore(ic, s0); ic.appendChild(s0); } else a.insertBefore(ic, a.firstChild); ic.setAttribute('data-icone', ic.innerHTML); }
+      var x = AVATARS[id];
+      ic.innerHTML = x ? x.svg : ic.getAttribute('data-icone'); ic.className = 'ep-av' + (x ? ' choisi' : '');
+    });
+  }
+  w.STONE_EP_AVATAR = avatar;
+  function tout() { monte(); avatar(); }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tout); else tout();
 })(window, document);

@@ -1,5 +1,5 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v61';
+const SHELL_VERSION = 'v62';
 const SHELL_BUILD = 'gpiabgabicce';
 
 function scopeTag(scope) {

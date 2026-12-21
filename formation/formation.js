@@ -185,6 +185,7 @@
     var px = x.profil && Array.isArray(x.profil.r) ? x.profil : null, py = y.profil && Array.isArray(y.profil.r) ? y.profil : null;
     if (px || py) o.profil = !px ? py : !py ? px : (String(py.date) > String(px.date) ? py : px);
     if (x.lc === true || x.lc === false) o.lc = x.lc; else if (y.lc === true || y.lc === false) o.lc = y.lc;
+    ['av', 'lecture'].forEach(function (k) { var v = /^[a-z0-9-]{1,20}$/.test(String(x[k] || '')) ? x[k] : /^[a-z0-9-]{1,20}$/.test(String(y[k] || '')) ? y[k] : ''; if (v) o[k] = v; });
     o.rev = rv;
     var pp = {};
     [x, y].forEach(function (v) { var src = v.pierres && typeof v.pierres === 'object' ? v.pierres : {}; for (var id in src) if (/^[a-z0-9-]{1,40}$/.test(id) && /^\d{4}-\d{2}-\d{2}$/.test(String(src[id])) && (!pp[id] || String(src[id]) < pp[id])) pp[id] = String(src[id]); });
@@ -878,11 +879,21 @@
       }
     };
     dessiner();
+    var avs = document.querySelectorAll('#fo-avatars [data-av]'), avEtat = document.getElementById('fo-av-etat');
+    var montreAv = function () { var id = etat().av || '', nom = '';
+      Array.prototype.forEach.call(avs, function (b) { var oui = b.getAttribute('data-av') === id; b.setAttribute('aria-checked', oui ? 'true' : 'false'); b.tabIndex = oui ? 0 : -1; if (oui && id) nom = b.getAttribute('aria-label'); });
+      if (avEtat) avEtat.textContent = nom ? avEtat.getAttribute('data-choisi').replace('{nom}', nom) : '';
+      if (window.STONE_EP_AVATAR) window.STONE_EP_AVATAR(); };
+    Array.prototype.forEach.call(avs, function (b, i) {
+      b.addEventListener('click', function () { var s = etat(), id = b.getAttribute('data-av'); if (id) s.av = id; else delete s.av; ecrire(s); montreAv(); });
+      b.addEventListener('keydown', function (ev) { var d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 0; if (!d) return; ev.preventDefault(); var n = avs[(i + d + avs.length) % avs.length]; n.focus(); n.click(); });
+    });
+    if (avs.length) montreAv();
     var eff = document.getElementById('fo-effacer');
     if (eff) eff.addEventListener('click', function () {
       if (!window.confirm('Effacer ta progression sur cet appareil ? Celle gardée dans ton compte ne change pas.')) return;
       try { localStorage.removeItem(CLE); } catch (e) {  }
-      revenu = false; dessiner();
+      revenu = false; dessiner(); if (avs.length) montreAv();
     });
   }
   if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, migrerCles: migrerCles, questionDe: questionDe, questionDuJour: questionDuJour, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };

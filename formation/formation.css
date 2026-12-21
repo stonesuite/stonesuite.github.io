@@ -276,3 +276,13 @@
 .fo-profil-repli[open] > summary b::after { content: " ▴"; }
 .fo-tes-quiz p { margin: .35rem 0; }
 .fo-tes-quiz .btn { margin-left: .25rem; }
+
+/* Avatar de l'eleve (Mon espace) : six dessins et « Sans avatar », zones de toucher de 56 px, choix marque par l'or. */
+.fo-avatars{margin:18px 0}
+.fo-avatars h2{margin:0 0 4px;font-size:var(--t4)}
+.fo-av-choix{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+.fo-av-choix button{display:inline-grid;place-items:center;min-width:56px;min-height:56px;padding:2px;border:3px solid transparent;border-radius:999px;background:none;color:var(--doux);font:var(--t2)/1.2 var(--police-texte);font-weight:800;cursor:pointer}
+.fo-av-choix button.fo-av-aucun{padding:0 16px;border-color:var(--ligne)}
+.fo-av-choix button[aria-checked=true]{border-color:var(--or);color:var(--encre)}
+.fo-av-choix button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.fo-av-choix button{transition:transform .15s,border-color .15s}.fo-av-choix button:active{transform:scale(.92)}}

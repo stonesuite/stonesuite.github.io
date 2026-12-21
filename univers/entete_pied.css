@@ -8,12 +8,23 @@
 .ep-porte:hover{color:var(--encre)}
 .ep-porte[aria-current=page]{background:var(--carte2);color:var(--or)}
 .ep-outils{display:flex;align-items:center;gap:2px}
+/* Mon espace : dans l'en-tete a partir de la tablette, dans la barre du bas sur telephone (jamais deux fois). L'avatar de l'eleve, s'il en a
+   choisi un, remplace la cle de voute aux deux endroits. */
 .ep-espace{display:none}
+.ep-av{display:inline-grid;place-items:center;border-radius:50%;line-height:0}
+.ep-av.choisi{border:2px solid var(--ligne)}
+.ep-tab .ep-av.choisi svg{width:24px;height:24px}
+.ep-tab[aria-current=page] .ep-av.choisi{border-color:var(--or)}
+.ep-espace .ep-av{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;line-height:0}
+.ep-espace .ep-av svg{width:22px;height:22px}
+.ep-espace .ep-av.choisi{border:2px solid var(--ligne)}
+.ep-espace .ep-av.choisi svg{width:28px;height:28px}
+.ep-espace:hover .ep-av.choisi,.ep-espace[aria-current=page] .ep-av.choisi{border-color:var(--or)}
 .ep-theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--doux);cursor:pointer}
 .ep-theme:hover{color:var(--encre)}
 .ep-theme svg{width:22px;height:22px}
 .ep-porte:focus-visible,.ep-tab:focus-visible,.ep-theme:focus-visible,.ep-marque:focus-visible,.ep-liens a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-@media (min-width:768px){.ep-portes{display:flex}.ep-espace{display:inline-flex}.ep-marque{margin-right:12px}.ep-outils{margin-left:auto}.ep-haut{padding:12px 32px}}
+@media (min-width:768px){.ep-portes{display:flex}.ep-espace{display:inline-flex;padding:0 14px 0 6px}.ep-marque{margin-right:12px}.ep-outils{margin-left:auto}.ep-haut{padding:12px 32px}}
 @media (max-width:767px){.ep-haut{padding-bottom:6px}}
 .ep-pied{max-width:1200px;margin:0 auto;padding:8px 16px 40px;color:var(--doux);font-size:var(--t1,13px)}
 .ep-pied p{margin:0 0 10px}
@@ -29,6 +40,22 @@ html.appli .ep-barre{display:grid}
 .ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:11px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
+
+/* Rail (Parcours facon appli) : sur ordinateur, les pages marquees ep-rail portent la barre du bas a gauche, en colonne, a la place des portes de l'en-tete. */
+@media (min-width:1000px){
+body.ep-rail{padding-left:96px;padding-bottom:0}
+body.ep-rail .ep-portes{display:none}
+/* L'en-tete ne bouge pas d'un pixel (marque, cloche, theme au meme endroit que sur les pages sans rail) : seul le contenu laisse la place au rail.
+   Meme boite que sans rail (1200 px au plus, centree sur toute la fenetre), recalculee depuis la largeur laissee par le rail ; il passe au-dessus du rail. */
+body.ep-rail .ep-haut{position:relative;z-index:31;max-width:none;width:min(1200px,calc(100% + 96px));margin-left:max(calc(-1 * 96px),calc((100% - 96px - 1200px) / 2));margin-right:0}
+body.ep-rail .ep-barre{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;top:0;right:auto;width:96px;padding:84px 0 16px;border-top:0;border-right:1px solid var(--ligne)}
+body.ep-rail .ep-tab{min-height:64px;margin:0 8px;border-radius:14px;font-size:var(--t1,13px)}
+body.ep-rail .ep-tab svg{width:26px;height:26px}
+body.ep-rail .ep-tab:hover{background:var(--carte2);color:var(--encre)}
+body.ep-rail .ep-tab[aria-current=page]{background:var(--carte2)}
+}
+@media (min-width:1000px) and (display-mode:standalone){body.ep-rail{padding-bottom:0}}
+html.appli body.ep-rail{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 
 /* Guides : ligne sous l'en-tete (retour a l'application et selecteur d'apparence propre aux guides). */
 .ep-apparence{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;max-width:76rem;margin:0 auto;padding:10px 24px;font-size:12.5px}.ep-apparence a{color:inherit;text-decoration:none;font-weight:800}.ep-appar-mot{margin-left:auto;opacity:.7}
