@@ -44,6 +44,15 @@ body.ac-page{margin:0;background:var(--fond);color:var(--encre);font-family:var(
 .ac[data-vue=nouveau] .ac-nouveau,.ac[data-vue=aujourdhui] .ac-retour{display:flex}
 .ac-marque{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .ac h1{margin:0;color:var(--encre);font-size:var(--t4,20px);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance;max-width:640px}
+.ac-ouv{align-items:center;text-align:center;gap:10px}
+.ac-mascotte{width:56px;height:56px;margin:0 auto 2px;object-fit:contain}
+.ac-ouv .ac-nom{font-family:var(--ac-police-nom,Georgia,serif);font-size:var(--t6,36px);font-weight:800;letter-spacing:-.01em;line-height:1.05;max-width:none}
+.ac-produit{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
+.ac-accroche{margin:4px 0 0;color:var(--doux);font-size:var(--t2,15px)}
+.ac-histoire{margin:0;max-width:34ch;color:var(--encre);font-size:var(--t2,15px);line-height:1.5;text-wrap:balance}
+.ac-pastille{margin:2px 0;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid var(--or);border-radius:999px;color:var(--or);font-size:var(--t1,13px);font-weight:700;letter-spacing:.08em}
+.ac-bouton{display:flex;align-items:center;justify-content:center;width:100%;max-width:320px;min-height:52px;border-radius:14px;background:var(--bouton,var(--or));color:var(--surbouton,#fff);font-size:var(--t3,17px);font-weight:800;text-decoration:none}
+.ac-bouton:hover{filter:brightness(1.06)}.ac-bouton:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 .ac-tuiles{display:grid;grid-template-columns:1fr;gap:12px}
 .ac-tuile,.ac-carte{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;align-content:center;align-items:center;min-height:92px;padding:14px 18px;border:1px solid var(--ligne);border-radius:18px;background:var(--carte);color:var(--encre);text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ac-tuile svg,.ac-carte svg{grid-row:1 / span 2;width:32px;height:32px;color:var(--or)}
@@ -86,11 +95,14 @@ html.appli .ep-pied,html.appli .in-carte{display:none}
 <div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </header>
 <main class="ac" id="contenu" data-vue="nouveau">
-<section class="ac-vue ac-nouveau" aria-labelledby="ac-titre">
-<p class="ac-marque">La Bourse, pierre après pierre</p>
-<h1 id="ac-titre">Apprends la Bourse et suis ton portefeuille.</h1>
-<div class="ac-tuiles"><a class="ac-tuile" data-ac="apprendre" data-vu href="formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><strong>Apprendre la Bourse</strong><span>Le Parcours, à ton rythme</span></a><a class="ac-tuile" data-ac="portefeuille" data-vu href="?u=invest&amp;go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><strong>Suivre mon portefeuille</strong><span>Ton espace Invest</span></a></div>
-<a class="ac-lire" data-ac="lire" data-vu href="blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 8h6"/></svg><strong>Lire</strong><span>Le blog</span></a>
+<section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif">
+<img class="ac-mascotte" src="univers/pierre/salue.svg" width="64" height="64" alt="">
+<h1 id="ac-titre" class="ac-nom">Stone</h1>
+<p class="ac-produit">Invest</p>
+<p class="ac-accroche">La Bourse, pierre après pierre</p>
+<p class="ac-histoire">Stone vient de la pierre : ici, on construit son patrimoine pierre après pierre, avec une pierre pour guide.</p>
+<p class="ac-pastille">BRVM · FCFA</p>
+<a class="ac-bouton" data-ac="commencer" data-vu href="formation/">Commencer</a>
 <p class="ac-lien"><a href="decouvrir/">Comment ça marche ?</a></p>
 </section>
 <section class="ac-vue ac-retour" aria-labelledby="ac-retour-titre">
