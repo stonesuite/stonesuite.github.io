@@ -228,7 +228,7 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .lecteur-video .video button{min-height:48px;border-radius:999px;border:0;background:var(--bouton);color:var(--surbouton);font:800 var(--t3) var(--police-texte);cursor:pointer}
 .lecteur-video .discret{color:var(--doux);font-size:var(--t1);text-align:center}
 /* Video verticale (Short) : la boite prend le format 9:16, a la hauteur du reglage du lecteur (--usl-hauteur, univers/lecteur.json) ; plus de bandes noires (E678). */
-.lecteur-video .video[data-vertical]{min-height:0;aspect-ratio:9/16;width:min(100%,calc(var(--usl-hauteur,600px) * 9 / 16));margin:0 auto}
+.lecteur-video .video[data-vertical]{min-height:0;aspect-ratio:9/16;width:calc(var(--usl-hauteur,600px) * 9 / 16);max-width:100%;margin:0 auto}
 .lecteur-video .video[data-vertical] iframe,main.fiche .lecteur-video .video[data-vertical] iframe{height:100%}
 .video-une small{display:block}
 .podcast .pc-tete{display:none}

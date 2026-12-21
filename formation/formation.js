@@ -197,6 +197,9 @@
     var nl = [];
     [x, y].forEach(function (v) { (Array.isArray(v.nl) ? v.nl : []).forEach(function (id) { if (typeof id === 'string' && /^[a-z0-9:-]{1,90}$/.test(id) && nl.indexOf(id) === -1) nl.push(id); }); });
     if (nl.length) o.nl = nl.slice(-60);
+    var fv = {}, unFav = false;
+    [x, y].forEach(function (v) { var f = v.fav && typeof v.fav === 'object' && !Array.isArray(v.fav) ? v.fav : {}; for (var k in f) { var t = f[k]; if (/^[mb]:[a-z0-9-]{1,60}$/.test(k) && typeof t === 'number' && t % 1 === 0 && t !== 0 && (fv[k] === undefined || Math.abs(t) > Math.abs(fv[k]) || (Math.abs(t) === Math.abs(fv[k]) && t < 0))) { fv[k] = t; unFav = true; } } });
+    if (unFav) o.fav = window.StoneFavoris ? window.StoneFavoris.propres(fv) : fv;
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
     return o;
   }
@@ -879,6 +882,8 @@
       }
     };
     dessiner();
+    var favZone = document.getElementById('fo-fav-liste'), favDessin = function () { if (window.StoneFavoris && favZone) window.StoneFavoris.remplir(favZone, D.favoris || {}); };
+    if (window.StoneFavoris) favDessin(); else document.addEventListener('DOMContentLoaded', favDessin);
     var avs = document.querySelectorAll('#fo-avatars [data-av]'), avEtat = document.getElementById('fo-av-etat');
     var montreAv = function () { var id = etat().av || '', nom = '';
       Array.prototype.forEach.call(avs, function (b) { var oui = b.getAttribute('data-av') === id; b.setAttribute('aria-checked', oui ? 'true' : 'false'); b.tabIndex = oui ? 0 : -1; if (oui && id) nom = b.getAttribute('aria-label'); });
@@ -893,7 +898,7 @@
     if (eff) eff.addEventListener('click', function () {
       if (!window.confirm('Effacer ta progression sur cet appareil ? Celle gardée dans ton compte ne change pas.')) return;
       try { localStorage.removeItem(CLE); } catch (e) {  }
-      revenu = false; dessiner(); if (avs.length) montreAv();
+      revenu = false; dessiner(); if (avs.length) montreAv(); favDessin();
     });
   }
   if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, migrerCles: migrerCles, questionDe: questionDe, questionDuJour: questionDuJour, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };
