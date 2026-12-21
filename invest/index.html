@@ -1330,7 +1330,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function sortirVers(vers) {
     var S = REGLAGE && REGLAGE.sorties, u;
     try { u = new URL(String(vers || ""), window.location.href); } catch (e) { return; }
-    if (!S || !S.some(function (p) { return u.pathname.indexOf(p) === 0; })) return;
+    if (!S || !S.some(function (p) { return p === "/" ? u.pathname === "/" : u.pathname.indexOf(p) === 0; })) return;
     window.location.assign(window.location.origin + u.pathname + u.search);
   }
   function universHtml() {

@@ -36,7 +36,7 @@
     "messages": { "recu": "_THEME_SET", "envoi": "_THEME" }
   },
   "titres": { "modele": "{ecran} · {marque}", "accueil": "Accueil" },
-  "sorties": ["/formation/", "/blog/"],
+  "sorties": ["/", "/formation/", "/blog/"],
   "accueil": {
     "titre": "Les trois univers de Stone",
     "univers": [
