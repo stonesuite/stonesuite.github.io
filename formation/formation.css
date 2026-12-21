@@ -152,7 +152,7 @@
 @media(prefers-reduced-motion:reduce){[data-pierre-bulle],.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
 .fo-voir-video span{margin-right:6px}
 .fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:50}
-/* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
+/* ---------- Grand ecran (demande du proprietaire, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
 @media(min-width:1024px){
 .fo-p main{max-width:1200px;padding-left:32px;padding-right:32px}
 .fo-p h1{font-size:var(--t6)}
@@ -225,7 +225,7 @@
 .fo-illu .fo-illu-trait{fill:none;stroke-opacity:.6;stroke-width:1.5}
 .fo-niv-cote .fo-illu{width:80px;height:60px}
 .fo-pierre-mi{margin-top:12px}
-/* Motif des marges (demande de Stan, accord de la mere) : pierres taillees et petites pyramides, tres pale, seulement dans les
+/* Motif des marges (demande du proprietaire, accord de la mere) : pierres taillees et petites pyramides, tres pale, seulement dans les
    marges laissees libres par le contenu (1200 px) et seulement des 1024 px. Rien derriere le texte, rien sur telephone. Aucune image chargee. */
 @media(min-width:1024px){
 .fo-p::before,.fo-p::after{content:"";position:fixed;top:0;bottom:0;z-index:-1;pointer-events:none;width:max(0px,calc((100vw - 1200px) / 2 - 12px));
