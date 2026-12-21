@@ -1,0 +1,103 @@
+{
+ "version": 1,
+ "empreinte": "67bc5078",
+ "genere": "2026-12-21",
+ "entrees": [
+  {
+   "id": "module:intermediaire:ratio-bpa-per",
+   "type": "module",
+   "titre": "Le PER : une part divisée par une part",
+   "date": "2026-12-21",
+   "lien": "/batiste/formation/sculpteur/#c-ratio-bpa-per",
+   "symbole": "blocs_maillet"
+  },
+  {
+   "id": "article:lire-les-comptes-dune-societe",
+   "type": "article",
+   "titre": "Lire les comptes d’une société : cinq lignes, avec la SGBC",
+   "date": "2026-12-20",
+   "lien": "/batiste/blog/lire-les-comptes-dune-societe/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:per-bonne-et-mauvaise-division",
+   "type": "article",
+   "titre": "Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société",
+   "date": "2026-12-20",
+   "lien": "/batiste/blog/per-bonne-et-mauvaise-division/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "episode:mois-brvm-2026-06",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : juin 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-06/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:mois-brvm-2026-07",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : juillet 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-07/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:mois-brvm-2026-08",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : août 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-08/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:mois-brvm-2026-09",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : septembre 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-09/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:mois-brvm-2026-10",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : octobre 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-10/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:mois-brvm-2026-11",
+   "type": "episode",
+   "titre": "Le mois à la BRVM : novembre 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/mois-brvm-2026-11/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "episode:semaine-brvm-2026-12-18",
+   "type": "episode",
+   "titre": "Pierre par pierre : la BRVM du 14 au 18 décembre 2026",
+   "date": "2026-12-19",
+   "lien": "/batiste/blog/podcasts/semaine-brvm-2026-12-18/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "article:premier-ordre-brvm",
+   "type": "article",
+   "titre": "Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité",
+   "date": "2026-12-18",
+   "lien": "/batiste/blog/premier-ordre-brvm/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:prix-bas-nest-pas-bon-marche",
+   "type": "article",
+   "titre": "Erreur n° 1 : croire qu’une action à 500 FCFA est moins chère qu’une action à 5 000",
+   "date": "2026-12-18",
+   "lien": "/batiste/blog/prix-bas-nest-pas-bon-marche/",
+   "symbole": "bloc_ciseau"
+  }
+ ]
+}

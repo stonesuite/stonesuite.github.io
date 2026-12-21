@@ -1,0 +1,2440 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
+  <meta name="theme-color" content="#faf8f4">
+  <title>Batiste</title>
+  <meta name="description" content="La suite Batiste : tes univers patrimoniaux dans une seule application installable.">
+    <link rel="icon" href="icons/stone-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Batiste">
+  <meta property="og:title" content="Batiste">
+  <meta property="og:description" content="La suite Batiste : tes univers patrimoniaux dans une seule application installable.">
+  <meta property="og:image" content="https://stoneinvest.ci/batiste/icons/stone-og-1200.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" id="appleAppTitle" content="BATISTE">
+  <link rel="apple-touch-icon" href="icons/stone-maskable-192.png">
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script> (function(){var h=document.documentElement,t="clair";if(t!=="clair"&&t!=="nuit")t="nuit";try{var u=localStorage.getItem("STONE_THEME_SITE");if(u!=="clair"&&u!=="nuit"){u=localStorage.getItem("STONE_VIT_THEME")==="clair"?"clair":""}if(u)t=u}catch(e){}h.setAttribute("data-vit-theme",t);h.setAttribute("data-theme",t)})()</script>
+  <style>
+    @font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+    :root{
+      --bg:#08090c;--panel:#101218;--panel2:#161922;--line:#22262f;
+      --text:#eef0f4;--muted:#888d9a;--gold:#c9a567;--gold-dim:rgba(201,165,103,.14);
+      --green:#3ecf8e;--red:#ff6b6b;
+      --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;--police-texte:var(--font);
+      --t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:26px;--t6:36px;
+    }
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;overscroll-behavior:none}
+    .shell{display:flex;flex-direction:column;height:100vh;height:100dvh;height:var(--app-h,100dvh);--cut:var(--safe-b,env(safe-area-inset-bottom,0px))}
+    .shell:has(>.universe-nav:not([hidden])){--cut:0px}
+    .shell-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px);border-bottom:1px solid var(--line);background:var(--panel)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:0;background:none;border:0;padding:0;color:inherit;text-align:left;font:inherit;cursor:pointer}
+    .home-panel{padding-block:18px}
+    .home-panel .pyr{margin:12px auto 0;display:block;max-width:min(280px,64vh);width:100%}
+    @keyframes stone-rise{from{opacity:0;transform:translateY(46px) scaleY(.62)}55%{opacity:1}72%{transform:translateY(-3px) scaleY(1.02)}}
+    @keyframes stone-crown{from{opacity:0;transform:translateY(-70px) rotate(-7deg)}62%{opacity:1}78%{transform:translateY(4px) rotate(.5deg)}}
+    @keyframes stone-label{from{opacity:0;letter-spacing:.7em}60%{opacity:1}}
+    @keyframes stone-detail{from{opacity:0}}
+    @keyframes stone-sheen{0%{opacity:0;transform:translateX(-70px)}18%{opacity:1}82%{opacity:1}100%{opacity:0;transform:translateX(330px)}}
+    @keyframes stone-glow{from{opacity:0;transform:scale(.72)}70%{opacity:1}to{opacity:.85;transform:scale(1)}}
+    @keyframes stone-plinth{from{opacity:0;transform:scaleX(.15)}to{opacity:1;transform:scaleX(1)}}
+    @keyframes stone-gem{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+    @keyframes stone-row{from{opacity:0;transform:translateY(16px) scale(.985)}}
+    .home-panel .pyr [data-go]{transform-box:fill-box;transform-origin:50% 100%}
+    .home-panel .pyr .s-money{animation:stone-rise .72s cubic-bezier(.22,1,.36,1) .05s}
+    .home-panel .pyr .s-invest{animation:stone-rise .72s cubic-bezier(.22,1,.36,1) .34s}
+    .home-panel .pyr .s-estate{animation:stone-crown .78s cubic-bezier(.3,1.35,.5,1) .62s}
+    .home-panel .pyr text{animation:stone-label .62s cubic-bezier(.2,.7,.3,1) 1s}
+    .home-panel .pyr .detail{animation:stone-detail .5s ease 1.05s}
+    .home-panel .pyr .pyr-glow{transform-box:view-box;transform-origin:50% 62%;opacity:.85;animation:stone-glow 1.5s ease-out}
+    .home-panel .pyr .pyr-plinth{transform-box:view-box;transform-origin:50% 50%;animation:stone-plinth .7s cubic-bezier(.22,1,.36,1) .95s}
+    .home-panel .pyr .pyr-sheen{transform-box:view-box;opacity:0;animation:stone-sheen 1.25s ease-in-out 1.2s}
+    .home-panel .mark{animation:stone-gem .9s ease 1.5s}
+    .pyr-wrap{position:relative;max-width:280px;margin:0 auto}
+    .home-rows{display:grid;gap:8px;max-width:340px;margin:18px auto 0;width:100%}
+    .home-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
+      min-height:56px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;
+      background:var(--panel2);color:var(--text);font:inherit;text-align:left;cursor:pointer;
+      animation:stone-row .5s ease both}
+    .home-row:nth-child(1){animation-delay:1.5s}
+    .home-row:nth-child(2){animation-delay:1.63s}
+    .home-row:nth-child(3){animation-delay:1.76s}
+    .home-row:hover,.home-row:focus-visible{border-color:var(--u-accent,var(--gold));transform:translateX(2px)}
+    .home-row .r-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+      background:var(--panel);color:var(--u-accent,var(--gold))}
+    .home-row .r-copy{min-width:0}
+    .home-row .r-name{display:block;font-size:13px;font-weight:800;letter-spacing:.02em}
+    .home-row .r-sub{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+    .home-row.has-value{grid-template-columns:auto 1fr auto auto}
+    .home-row .r-value{display:none}
+    .home-row.has-value .r-value{display:block;text-align:right;font-size:12.5px;
+      font-weight:800;letter-spacing:.01em;color:var(--text);white-space:nowrap;
+      font-variant-numeric:tabular-nums}
+    .home-row.has-value .r-value .rv-note{display:block;font-size:10px;font-weight:600;
+      color:var(--muted);letter-spacing:.02em}
+    .home-row .r-value .rv-partial::before{content:"\2248 ";font-weight:800}
+    .home-row .r-value.is-empty{color:var(--muted);font-weight:600}
+    .home-row .r-go{color:var(--muted);font-size:15px}
+    .home-v2{background:radial-gradient(120% 55% at 50% 0%,rgba(201,165,103,.11),transparent 62%),var(--bg)}
+    .home-v2.home-panel{padding-top:26px;padding-bottom:52px;--muted:#a9aebb}
+    .home-v2 .home-status{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;
+      padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);
+      color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.4}
+    .home-v2 .home-status i{width:6px;height:6px;border-radius:50%;background:var(--green);display:block}
+    .home-v2 .hero-fig{display:grid;gap:3px;max-width:380px;margin:18px auto 0;padding:16px 18px;text-align:left;
+      border:1px solid var(--line);border-radius:18px;background:var(--panel2);
+      background:linear-gradient(135deg,rgba(201,165,103,.16),transparent 70%),var(--panel2);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.3);animation:hero-in .5s ease}
+    .home-v2 .hero-fig .hf-label{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .home-v2 .hero-fig .hf-amount{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.15;
+      font-variant-numeric:tabular-nums;color:var(--text)}
+    .home-v2 .hero-fig .hf-amount small{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:0}
+    .home-v2 .hero-fig .hf-note{color:var(--muted);font-size:11.5px;line-height:1.4}
+    @keyframes hero-in{from{opacity:0;transform:translateY(8px)}}
+    .home-v2 .home-rows{max-width:380px;gap:10px;margin-top:16px}
+    .home-v2 .home-row,.home-v2 .home-row.has-value{position:relative;overflow:hidden;
+      grid-template-columns:48px minmax(0,1fr) auto auto;
+      grid-template-areas:"mark copy state go" ". value value value" ". note note note";
+      column-gap:12px;row-gap:0;min-height:78px;padding:15px 14px 15px 18px;border-radius:18px;
+      background:var(--panel2);
+      background:linear-gradient(120deg,color-mix(in srgb,var(--u-accent,var(--gold)) 16%,transparent),transparent 62%),var(--panel2);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 10px 24px rgba(0,0,0,.28);
+      transition:transform .18s ease,border-color .18s ease;
+      animation:stone-row .55s cubic-bezier(.22,1,.36,1) both}
+    .home-v2 .home-row::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;
+      border-radius:0 3px 3px 0;background:var(--u-accent,var(--gold))}
+    .home-v2 .home-row:nth-child(1){animation-delay:.12s}
+    .home-v2 .home-row:nth-child(2){animation-delay:.2s}
+    .home-v2 .home-row:nth-child(3){animation-delay:.28s}
+    .home-v2 .home-row:nth-child(4){animation-delay:.36s}
+    .home-v2 .home-row:hover,.home-v2 .home-row:focus-visible{transform:translateY(-2px)}
+    .home-v2 .home-row .r-mark{grid-area:mark;width:48px;height:48px;border-radius:14px;font-size:22px;
+      background:var(--panel);
+      background:color-mix(in srgb,var(--u-accent,var(--gold)) 15%,var(--panel))}
+    .home-v2 .home-row .r-copy{grid-area:copy}
+    .home-v2 .home-row .r-name{font-size:15px;line-height:1.3}
+    .home-v2 .home-row .r-sub{font-size:12px;line-height:1.4}
+    .home-v2 .home-row .r-state{grid-area:state;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;
+      border:1px solid var(--line);border-radius:999px;color:var(--text);font-size:10.5px;font-weight:700;white-space:nowrap}
+    .home-v2 .home-row .r-state::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--u-accent,var(--gold))}
+    .home-v2 .home-row .r-go{grid-area:go}
+    .home-v2 .home-row.has-value .r-value{grid-area:value;display:block;margin-top:12px;padding-top:11px;
+      border-top:1px solid var(--line);text-align:left;font-size:22px;font-weight:800;letter-spacing:-.01em}
+    .home-v2 .home-row .r-note{display:none;grid-area:note;color:var(--muted);font-size:11.5px;line-height:1.4}
+    .home-v2 .home-row.has-value .r-note:not(:empty){display:block}
+    .home-v2 .home-row .r-sub{white-space:nowrap}
+    .home-v2 .home-row.in-hero.has-value .r-value,.home-v2 .home-row.in-hero.has-value .r-note:not(:empty){display:none}
+    .home-v2 .home-row .r-value .rv-unit{font-size:12px;font-weight:700;color:var(--muted)}
+    .home-v2 .home-row.has-value .r-value.is-empty{font-size:13px;font-weight:600}
+    .home-v2 .home-row.is-soon .r-state{display:none}
+    .home-v2 .home-row.is-soon.has-value .r-value{grid-area:state;margin:0;padding:4px 10px;border:1px dashed var(--line);
+      border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+    .home-v2 .home-row.is-soon{background:var(--panel)}
+    .home-v2 .home-row.is-soon .r-go{display:none}
+    .home-v2 .home-row.is-soon .r-mark{background:var(--panel2);filter:saturate(.25);opacity:.8}
+    .home-v2 .home-row.is-soon::before{filter:saturate(.25)}
+    @media(max-width:350px){.home-v2 .home-row .r-go{display:none}.home-v2 .home-row .r-sub{white-space:normal}}
+    @media(min-width:900px){.home-v2 .home-rows,.home-v2 .hero-fig{max-width:540px}}
+    .home-v2 .home-row.is-soon::before{opacity:.45}
+    .home-v2[data-mode="solo"] .home-row{min-height:92px}
+    .home-v2[data-mode="solo"] .home-row .r-name{font-size:17px}
+    .home-v2 .mark{animation:stone-gem .9s ease .3s}
+    .home-v2 .home-guides a{animation-delay:.45s}
+    .home-guides{margin-top:18px}
+    .home-guides a{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+      background:var(--panel2);color:var(--text);font-size:11.5px;font-weight:700;text-decoration:none;
+      animation:stone-row .5s ease both;animation-delay:1.89s}
+    .home-guides a:hover,.home-guides a:focus-visible{border-color:var(--gold);color:var(--gold)}
+    .home-trust{margin-top:14px;color:var(--muted);font-size:10.5px;letter-spacing:.02em}
+    .home-panel.is-vitrine.is-visible{display:flex;flex-direction:column;padding:0;
+      background:radial-gradient(90% 46% at 50% 30%,rgba(201,165,103,.13),transparent 70%),var(--bg)}
+    .vit{flex:1 0 auto;display:flex;flex-direction:column;width:100%}
+    .vit-accueil,.vit-demo{flex:1 0 auto;display:flex;flex-direction:column;width:100%;max-width:420px;margin:0 auto;
+      padding:28px 24px calc(16px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
+    .vit[data-vue="accueil"] .vit-demo,.vit[data-vue="demo"] .vit-accueil{display:none}
+    .vit-coeur{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:12px 0 28px}
+    .home-panel.is-vitrine .mark{font-size:var(--t6);width:84px;height:84px;display:grid;place-items:center;border-radius:24px;
+      border:1px solid rgba(201,165,103,.28);background:linear-gradient(160deg,rgba(201,165,103,.16),rgba(201,165,103,.03));
+      box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .home-panel.is-vitrine .eyebrow{margin-top:22px;font-size:var(--t1);letter-spacing:.2em}
+    .home-panel.is-vitrine .vit-titre{max-width:320px;margin:12px auto 0;color:var(--text);font-size:var(--t5);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+    .home-panel.is-vitrine .vit-lead{max-width:300px;margin:12px auto 0;color:var(--muted);font-size:var(--t2);line-height:1.45;text-wrap:balance}
+    .vit-actions{display:grid;gap:12px;width:100%;max-width:340px;margin:34px auto 0}
+    .vit-cta,.vit-compte{display:block;width:100%;min-height:54px;padding:0 18px;border-radius:16px;font:inherit;font-size:var(--t3);font-weight:800;cursor:pointer}
+    .vit-cta{border:1px solid var(--gold);background:var(--gold);color:#08090c;box-shadow:0 12px 28px rgba(201,165,103,.22)}
+    .vit-compte{border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
+    .vit-cta:hover,.vit-cta:focus-visible{filter:brightness(1.08)}
+    .vit-compte:hover,.vit-compte:focus-visible{background:rgba(201,165,103,.1)}
+    .vit-icone{display:block;width:88px;height:88px;margin:0 auto 18px;border-radius:22%;box-shadow:0 0 0 1px rgba(200,165,100,.28),0 10px 30px rgba(0,0,0,.45)}
+    .vit-apprendre{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;margin-top:4px;
+      color:var(--text);font-size:var(--t2);font-weight:600;text-decoration:none}
+    .vit-apprendre:hover,.vit-apprendre:focus-visible{color:var(--gold)}
+    .vit-play{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(201,165,103,.16);color:var(--gold);font-size:var(--t1)}
+    .vit-ext{display:inline-grid;place-items:center;font-size:var(--t2);color:var(--muted)}
+    .vit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .vit-pied{text-align:center}
+    .home-v2 .vit-liens{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 18px;margin:0}
+    .home-v2 .vit-liens a,.vit-installer{display:inline-block;min-height:32px;padding:7px 0;border:0;border-radius:0;background:none;
+      color:var(--muted);font:inherit;font-size:var(--t1);font-weight:600;text-decoration:none;cursor:pointer;animation:none}
+    .home-v2 .vit-liens a:hover,.home-v2 .vit-liens a:focus-visible,.vit-installer:hover,.vit-installer:focus-visible{color:var(--gold)}
+    .vit-pied .home-trust{margin:4px 0 0;font-size:var(--t1)}
+    @media (max-height:720px){
+      .vit-accueil{padding-top:12px}
+      .vit-coeur{padding:0 0 8px}
+      .vit-icone{width:64px;height:64px;margin-bottom:8px}
+      .home-panel.is-vitrine .eyebrow{margin-top:8px}
+      .vit-actions{gap:8px;margin-top:16px}
+    }
+    .vit-demo{padding-top:14px}
+    .vit-demo-barre{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+    .vit-retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 6px 0 0;border:0;background:none;color:var(--gold);
+      font:inherit;font-size:var(--t2);font-weight:600;cursor:pointer}
+    .vit-retour span{font-size:var(--t5);line-height:1}
+    .vit-tag{display:inline-block;padding:3px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-size:var(--t1);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    .vit-marche{margin:18px 0 0;text-align:left}
+    .vit-marche h2{margin:0;color:var(--muted);font-size:var(--t1);font-weight:600}
+    .home-v2 .vit-marche p.vit-total{margin:6px 0 6px;color:var(--text);font-size:var(--t6);font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+    .home-v2 .vit-marche p.vit-gain{margin:0 0 18px;color:var(--muted);font-size:var(--t1);line-height:1.55}
+    .vit-gain b{color:var(--green)}
+    .vit-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    .vit-table th{padding:6px 4px;border-bottom:1px solid var(--line);color:var(--muted);font-size:var(--t1);font-weight:600;letter-spacing:.04em;text-align:right}
+    .vit-table th:first-child,.vit-table td:first-child{text-align:left;padding-left:0}
+    .vit-table th:last-child,.vit-table td:last-child{padding-right:0}
+    .vit-table td{padding:12px 4px;border-bottom:1px solid var(--line);font-size:var(--t1);text-align:right;white-space:nowrap}
+    .vit-table td:first-child{white-space:normal;font-weight:600}
+    .vit-table .vit-hausse{color:var(--green)}
+    .vit-table .vit-baisse{color:var(--red)}
+    .home-v2 .vit-marche p.vit-note{margin:12px 0 0;color:var(--muted);font-size:var(--t1);line-height:1.5}
+    .vit-actions-demo{margin-top:auto;padding-top:28px;text-align:center}
+    .home-panel.is-vitrine .vit-google{margin:-4px 0 0;color:var(--muted);font-size:var(--t1)}
+    @media(max-width:350px){.vit-accueil,.vit-demo{padding-left:18px;padding-right:18px}.home-panel.is-vitrine .vit-titre{font-size:var(--t5)}
+      .vit-table th,.vit-table td{padding-left:2px;padding-right:2px}.vit-table td{font-size:var(--t1)}.vit-table th{font-size:var(--t1);letter-spacing:0}}
+    @media(min-width:900px){.home-panel.is-vitrine .vit-titre{max-width:440px;font-size:var(--t6)}.home-panel.is-vitrine .vit-lead{max-width:400px;font-size:var(--t3)}.vit-accueil,.vit-demo{max-width:460px}}
+    @keyframes vit-monte{from{opacity:0;transform:translateY(12px)}}
+    .vit-coeur>*,.vit-demo>*{animation:vit-monte .5s cubic-bezier(.22,1,.36,1)}
+    .vit-coeur .eyebrow,.vit-coeur .vit-titre{animation-delay:.06s}
+    .vit-coeur .vit-lead{animation-delay:.12s}
+    .vit-coeur .vit-actions{animation-delay:.18s}
+    @media(prefers-reduced-motion:reduce){.vit-coeur>*,.vit-demo>*{animation:none}}
+    .shell:has(.home-panel.is-vitrine.is-visible) .connection-pill.is-online,
+    .shell:has(.home-panel.is-vitrine.is-visible) #installButton{display:none}
+.home-panel .vb2{--card:var(--panel2);--ink:var(--text);--ink2:var(--muted);--pos:var(--green);--on-gold:#08090c;--bg2:var(--panel);--tel:#1d2028;--ombre:0 18px 50px rgba(0,0,0,.5);--neg:#ef7b7b;--warn:#f2af57;--cmp:#6f9ee8;width:100%;color:var(--ink);font-family:var(--police-texte);font-size:var(--t3);line-height:1.5;text-align:left}
+.home-panel .vit-accueil.vb2{max-width:none;margin:0;padding:0 0 calc(8px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
+.home-panel.is-vitrine.is-visible:has(.vit[data-vue="accueil"] .home-panel .vb2){display:block;background:var(--bg)}
+.home-panel .vb2 button.btn{appearance:none;-webkit-appearance:none;margin:0}
+.home-panel .vb2 .vit-apprendre{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;color:var(--ink);font-size:var(--t2);font-weight:600;text-decoration:none}
+.home-panel .vb2 .vit-play{width:30px;height:30px;font-size:var(--t1)}
+.home-panel .vb2 .pied .vit-installer{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--ink2);font-size:var(--t2);font-weight:600}
+.home-panel .vb2 .pied .vit-installer[hidden]{display:none}
+.home-panel .vb2 .pied .home-guides{margin-top:0}
+.home-panel .vb2 .pied .home-guides a{border:0;border-radius:0;background:none;animation:none}
+.home-panel .vb2 .pied .home-trust{margin:8px 0 0;max-width:none;text-align:center;color:var(--ink2);font-size:var(--t1);letter-spacing:0}
+.home-panel .vb2 .m{font-weight:600}
+.home-panel .vb2 img{max-width:100%;height:auto;display:block}
+.home-panel .vb2 h1,.home-panel .vb2 h2,.home-panel .vb2 h3,.home-panel .vb2 p,.home-panel .vb2 ol,.home-panel .vb2 ul,.home-panel .vb2 figure{margin:0}
+.home-panel .vb2 ol,.home-panel .vb2 ul{padding:0;list-style:none}
+.home-panel .vb2 a{color:inherit}
+.home-panel .vb2 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.home-panel .vb2 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.home-panel .vb2 .eyebrow{color:var(--gold);font-size:var(--t1);font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+.home-panel .vb2 .logo{width:72px;height:72px;border-radius:22%;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 35%,transparent),0 10px 28px rgba(0,0,0,.35)}
+.home-panel .vb2 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 20px;border-radius:16px;
+  font:inherit;font-size:var(--t3);font-weight:800;text-decoration:none;cursor:pointer;text-align:center}
+.home-panel .vb2 .btn-or{border:1px solid var(--gold);background:var(--gold);color:var(--on-gold);box-shadow:0 12px 28px color-mix(in srgb,var(--gold) 26%,transparent)}
+.home-panel .vb2 .btn-ligne{border:1.5px solid var(--gold);background:transparent;color:var(--gold)}
+.home-panel .vb2 .actions{display:grid;gap:12px;width:100%;max-width:340px}
+.home-panel .vb2 .video{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-weight:600;font-size:var(--t2);text-decoration:none}
+.home-panel .vb2 .video i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold)}
+.home-panel .vb2 .video svg{width:13px;height:13px}
+.home-panel .vb2 .tel{border:9px solid var(--tel);border-radius:36px;background:#faf8f4;overflow:hidden;box-shadow:var(--ombre)}
+.home-panel .vb2 .carte-ecran{border:1px solid var(--line);border-radius:22px;background:#faf8f4;overflow:hidden;box-shadow:var(--ombre)}
+.home-panel .vb2 .tag{display:inline-block;padding:3px 10px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);
+  font-size:var(--t1);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.home-panel .vb2 .note{color:var(--ink2);font-size:var(--t1)}
+.home-panel .vb2 .pied{padding:28px 22px 40px;border-top:1px solid var(--line);text-align:center}
+.home-panel .vb2 .pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.home-panel .vb2 .pied nav a{display:inline-block;padding:10px 0;color:var(--ink2);font-size:var(--t2);font-weight:600;text-decoration:none}
+.home-panel .vb2 .pied p{margin-top:8px;color:var(--ink2);font-size:var(--t1)}
+.home-panel .vb2 .tete{display:flex;align-items:center;gap:10px;max-width:1120px;margin:0 auto;padding:16px 22px 0}
+.home-panel .vb2 .tete img{width:36px;height:36px;border-radius:22%}
+.home-panel .vb2 .tete b{font-size:var(--t3);letter-spacing:.01em}
+.home-panel .vb2 .hero{display:grid;gap:26px;max-width:1120px;margin:0 auto;padding:26px 22px 0;overflow:hidden}
+.home-panel .vb2 .hero h1{font-size:var(--t6);line-height:1.15;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
+.home-panel .vb2 .hero .lead{margin-top:12px;color:var(--ink2);font-size:var(--t3);max-width:420px}
+.home-panel .vb2 .hero .actions{margin-top:22px}
+.home-panel .vb2 .hero .video{margin-top:8px}
+.home-panel .vb2 .hero figure{position:relative;justify-self:center;width:min(300px,82%)}
+.home-panel .vb2 .hero figure .tel{max-height:430px;border-bottom:0;border-radius:36px 36px 0 0;box-shadow:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent);mask-image:linear-gradient(to bottom,#000 62%,transparent)}
+.home-panel .vb2 .hero figure .tag{position:absolute;top:-12px;right:8px;background:var(--bg)}
+.home-panel .vb2 .voile{display:none}
+.home-panel .vb2 .bref{position:relative;z-index:2;display:grid;gap:12px;max-width:1120px;margin:0 auto;padding:6px 22px 8px}
+.home-panel .vb2 .q{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.home-panel .vb2 .q h3{font-size:var(--t2);color:var(--gold);font-weight:800}
+.home-panel .vb2 .q p{margin-top:6px;font-size:var(--t3)}
+.home-panel .vb2 .titre{max-width:1120px;margin:0 auto;padding:40px 22px 14px}
+.home-panel .vb2 .titre h2{font-size:var(--t5);letter-spacing:-.015em}
+.home-panel .vb2 .titre p{margin-top:6px;color:var(--ink2)}
+.home-panel .vb2 .rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 22px 18px;max-width:1120px;margin:0 auto;scrollbar-width:none}
+.home-panel .vb2 .rail::-webkit-scrollbar{display:none}
+.home-panel .vb2 .vue{flex:0 0 78%;max-width:320px;scroll-snap-align:center}
+.home-panel .vb2 .vue h3{margin-top:12px;font-size:var(--t3)}
+.home-panel .vb2 .vue p{margin-top:4px;color:var(--ink2);font-size:var(--t2)}
+.home-panel .vb2 .glisse{padding:0 22px;color:var(--ink2);font-size:var(--t1);font-weight:600}
+.home-panel .vb2 .bande{display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:1076px;margin:34px 22px 0;padding:22px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%),var(--card)}
+.home-panel .vb2 .bande h2{font-size:var(--t4)}
+.home-panel .vb2 .bande p{color:var(--ink2);margin-top:4px}
+.home-panel .vb2 .fin{display:flex;flex-direction:column;align-items:center;gap:12px;padding:44px 24px 52px;text-align:center}
+.home-panel .vb2 .fin h2{font-size:var(--t5);letter-spacing:-.015em}
+@media(max-width:350px){.home-panel .vb2 .hero h1{font-size:var(--t5)}
+.home-panel .vb2 .hero .lead{font-size:var(--t3)}
+.home-panel .vb2 .vue{flex-basis:84%}}
+@media(min-width:620px){.home-panel .vb2 .bref{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.home-panel .vb2 .tete{padding-top:26px}
+.home-panel .vb2 .hero{grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding-top:34px;min-height:calc(100svh - 150px)}
+.home-panel .vb2 .hero h1{font-size:var(--t6)}
+.home-panel .vb2 .hero .lead{font-size:var(--t4)}
+.home-panel .vb2 .hero figure{width:330px}
+.home-panel .vb2 .hero figure .tel{max-height:520px}
+.home-panel .vb2 .bref{grid-template-columns:repeat(4,1fr);gap:16px}
+.home-panel .vb2 .titre h2,.home-panel .vb2 .fin h2{font-size:var(--t6)}
+.home-panel .vb2 .rail{overflow:visible;gap:26px}
+.home-panel .vb2 .vue{flex:1 1 0;max-width:none}
+.home-panel .vb2 .glisse{display:none}
+.home-panel .vb2 .bande{flex-direction:row;align-items:center;justify-content:space-between;margin:44px auto 0;padding:28px 32px}}
+@media(min-width:1164px){.home-panel .vb2 .bande{margin-left:auto;margin-right:auto}}
+.home-panel .vb2 .gros{display:grid;gap:22px;max-width:1120px;margin:0 auto;padding:46px 22px 0}
+.home-panel .vb2 .gros h2{font-size:var(--t5);line-height:1.14;letter-spacing:-.02em;text-wrap:balance}
+.home-panel .vb2 .gros .txt{margin-top:10px;color:var(--ink2);font-size:var(--t3);max-width:440px}
+.home-panel .vb2 .gros figure{width:100%;max-width:520px}
+.home-panel .vb2 .gros figcaption{margin-top:10px}
+.home-panel .vb2 .ml{padding:18px 18px 16px;color:#141821;font-size:var(--t2);line-height:1.4}
+.home-panel .vb2 .ml-tete{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.home-panel .vb2 .ml-tete b{font-size:var(--t4);letter-spacing:-.01em}
+.home-panel .vb2 .ml-tete span{color:#545d6c;font-size:var(--t1)}
+.home-panel .vb2 .ml-l{padding:13px 0;border-top:1px solid #e4dccb}
+.home-panel .vb2 .ml-l:first-of-type{margin-top:12px}
+.home-panel .vb2 .ml-r{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.home-panel .vb2 .ml-r+.ml-r{margin-top:3px}
+.home-panel .vb2 .ml-n{font-weight:800;font-size:var(--t3)}
+.home-panel .vb2 .ml-v{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-panel .vb2 .ml-s{color:#545d6c;font-size:var(--t2)}
+.home-panel .vb2 .ml .h{color:#1c7a54;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-panel .vb2 .ml .b{color:#b3352b;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-panel .vb2 .ml-x{padding:11px 0;border-top:1px solid #e4dccb}
+.home-panel .vb2 .ml-r.ml-x+.ml-r.ml-x{margin-top:0}
+.home-panel .vb2 .ml-t{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:2px;padding-top:13px;border-top:2px solid #141821;font-weight:800;font-size:var(--t3)}
+.home-panel .vb2 .chemin{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);max-width:440px}
+.home-panel .vb2 .chemin img{flex:0 0 42%;width:42%;border-radius:10px;background:#fffdf8}
+.home-panel .vb2 .chemin b{display:block;font-size:var(--t2)}
+.home-panel .vb2 .chemin span{display:block;margin-top:2px;color:var(--ink2);font-size:var(--t1)}
+@media(max-width:350px){.home-panel .vb2 .gros h2{font-size:var(--t5)}
+.home-panel .vb2 .ml{padding:14px 13px}
+.home-panel .vb2 .ml-s{font-size:var(--t1)}}
+@media(min-width:900px){.home-panel .vb2 .gros{grid-template-columns:1fr 520px;align-items:center;gap:56px;padding-top:76px}
+.home-panel .vb2 .gros.inverse{grid-template-columns:480px 1fr;grid-template-rows:1fr auto 1fr;row-gap:22px}
+.home-panel .vb2 .gros.inverse figure{grid-column:1;grid-row:1/4}
+.home-panel .vb2 .gros.inverse>div:first-child{grid-column:2;grid-row:1;align-self:end}
+.home-panel .vb2 .gros.inverse .chemin{grid-column:2;grid-row:2}
+.home-panel .vb2 .gros h2{font-size:var(--t6)}
+.home-panel .vb2 .gros .txt{font-size:var(--t4)}}
+.home-panel .vb2 .legende{margin-top:10px;color:var(--ink2);font-size:var(--t1);line-height:1.45}
+@media(min-width:1100px){.home-panel .vb2 .gros{max-width:1240px;grid-template-columns:1fr 640px}
+.home-panel .vb2 .gros figure{max-width:640px}
+.home-panel .vb2 .gros.inverse{grid-template-columns:640px 1fr}
+.home-panel .vb2 .gros.inverse .chemin{max-width:none}}
+.home-panel .vb2 .ml-tete .col{color:#545d6c;font-size:var(--t1);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.home-panel .vb2 .ml-l.top{margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;background:#e8f3ec}
+.home-panel .vb2 .ml-l.top+.ml-l{border-top-color:transparent}
+.home-panel .vb2 .ml-badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#1c7a54;color:#fff;font-size:var(--t1);font-weight:800;letter-spacing:.03em;vertical-align:2px}
+.home-panel .vb2 .ml-r .ml-gros{font-size:var(--t3)}
+.home-panel .vb2 .etiq-haut{margin-bottom:10px}
+.home-panel .vb2 .milieu{margin-top:4px;max-width:340px}
+.home-panel .vb2 .chemin img{background:none}
+@media(max-width:350px){.home-panel .vb2 .ml-badge{display:block;width:max-content;margin:4px 0 0}}
+.home-panel .vb2 .plus{max-width:1120px;margin:0 auto;padding:56px 22px 0}
+.home-panel .vb2 .plus h2{margin-top:10px;font-size:var(--t5);line-height:1.14;letter-spacing:-.02em;text-wrap:balance;max-width:640px}
+.home-panel .vb2 .outils{display:grid;gap:14px;margin-top:22px}
+.home-panel .vb2 .outil{display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.home-panel .vb2 .outil h3{font-size:var(--t4);letter-spacing:-.01em}
+.home-panel .vb2 .outil>div:first-child>p{margin-top:4px;color:var(--ink2);font-size:var(--t2)}
+.home-panel .vb2 .vis{padding:12px;border-radius:14px;background:var(--bg);font-size:var(--t1)}
+.home-panel .vb2 .vis svg{display:block;width:100%;height:auto;overflow:visible}
+.home-panel .vb2 .vis .cmp-l{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.home-panel .vb2 .vis .cmp-t{font-size:var(--t1);font-weight:800}
+.home-panel .vb2 .vis .cmp-g{stroke:var(--line);stroke-width:1}
+.home-panel .vb2 .vis .cmp-d{fill:var(--ink2);font-size:var(--t1);font-weight:600}
+.home-panel .vb2 .k-c{stroke:var(--pos);fill:var(--pos)}
+.home-panel .vb2 .k-a{stroke:var(--gold);fill:var(--gold)}
+.home-panel .vb2 .k-b{stroke:var(--ink2);fill:var(--ink2)}
+.home-panel .vb2 .vis .ligne{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline}
+.home-panel .vb2 .vis .ligne+.ligne{margin-top:6px}
+.home-panel .vb2 .vis .petit{color:var(--ink2);font-size:var(--t1)}
+.home-panel .vb2 .vis b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-panel .vb2 .vis .pos{color:var(--pos);font-weight:800}
+.home-panel .vb2 .vis .neg{color:#b3352b;font-weight:800}
+.home-panel .vb2 .vis .neg{color:#ec7064}
+.home-panel .vb2 .vis .sim+.sim{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.home-panel .vb2 .plus .sous{margin-top:10px;color:var(--ink2);font-size:var(--t3)}
+.home-panel .vb2 .choix{display:grid;gap:6px;margin-top:8px}
+.home-panel .vb2 .choix>span{display:flex;align-items:center;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:600}
+.home-panel .vb2 .choix>span::before{content:"";flex:none;width:13px;height:13px;border:2px solid var(--ink2);border-radius:50%}
+.home-panel .vb2 .choix>span.on{border-color:var(--gold)}
+.home-panel .vb2 .choix>span>span{display:block;padding:0;border:0;background:none}
+.home-panel .vb2 .choix>span>span::before{content:none}
+.home-panel .vb2 .choix em{display:block;font-style:normal;font-weight:600;color:var(--ink2);font-size:var(--t1);font-variant-numeric:tabular-nums}
+.home-panel .vb2 .choix>span.on::before{border:4px solid var(--gold)}
+.home-panel .vb2 .regle{font-weight:600}
+.home-panel .vb2 .barres{display:grid;gap:7px;margin-top:9px}
+.home-panel .vb2 .barre-l{display:grid;grid-template-columns:76px 1fr 46px;gap:8px;align-items:center;font-size:var(--t1)}
+.home-panel .vb2 .barre-l i{position:relative;display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink2) 18%,transparent)}
+.home-panel .vb2 .barre-l i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);border-radius:99px;background:var(--pos)}
+.home-panel .vb2 .barre-l.pres i::after{background:#d08a1e}
+.home-panel .vb2 .barre-l i::before{content:"";position:absolute;top:-4px;bottom:-4px;left:calc(100% * 30 / 35);width:2px;background:var(--ink);opacity:.55;z-index:1}
+.home-panel .vb2 .barre-l b{text-align:right;font-weight:600}
+.home-panel .vb2 .alerte-regle{margin-top:9px;color:#b06d0c;font-weight:600;font-size:var(--t1)}
+.home-panel .vb2 .alerte-regle{color:#e2a54a}
+.home-panel .vb2 .plus .actions{margin:26px auto 0}
+@media(min-width:700px){.home-panel .vb2 .outils{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.home-panel .vb2 .plus{padding-top:84px;text-align:center}
+.home-panel .vb2 .plus h2{font-size:var(--t6);margin-left:auto;margin-right:auto}
+.home-panel .vb2 .plus .sous{font-size:var(--t3)}
+.home-panel .vb2 .outils{text-align:left;gap:20px;margin-top:34px}
+.home-panel .vb2 .outil{padding:24px}
+.home-panel .vb2 .outil h3{font-size:var(--t4)}
+.home-panel .vb2 .outil>div:first-child>p{font-size:var(--t3)}}
+.home-panel .vb2 h1,.home-panel .vb2 h2,.home-panel .vb2 h3,.home-panel .vb2 .btn,.home-panel .vb2 .ml-tete b,.home-panel .vb2 .chemin b,.home-panel .vb2 .video span{font-family:var(--police-texte);letter-spacing:-.02em}
+.home-panel .vb2 .eyebrow{font-family:var(--police-texte)}
+.home-panel .vb2 .m,.home-panel .vb2 .cmp-t,.home-panel .vb2 .cmp-d{font-family:var(--police-texte);font-variant-numeric:tabular-nums;letter-spacing:0}
+.home-panel .vb2 .m{font-weight:inherit;white-space:nowrap}
+.home-panel .vb2{--neg:#ef7b7b;--warn:#f2af57;--cmp:#6f9ee8}
+.home-panel .vb2 .btn{border-radius:14px}
+.home-panel .vb2 .tete{gap:12px}
+.home-panel .vb2 .marque{display:inline-flex}
+.home-panel .vb2 .marque img{width:122px;height:24px}
+.home-panel .vb2 .sur-clair{display:none}
+.home-panel .vb2 .appli{padding-left:12px;border-left:1px solid var(--line);color:var(--ink2);font-family:var(--police-texte);font-size:var(--t1);font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.home-panel .vb2 .q h3{color:var(--ink)}
+.home-panel .vb2 .bande{background:var(--card)}
+.home-panel .vb2 .hero figure .tel{max-height:none;-webkit-mask-image:none;mask-image:none;border-bottom:9px solid var(--tel);border-radius:36px}
+.home-panel .vb2 .relance{display:flex;justify-content:center;max-width:1120px;margin:0 auto;padding:30px 22px 0}
+.home-panel .vb2 .pied nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.home-panel .vb2 .ml{color:#1F2933}
+.home-panel .vb2 .ml-tete span,.home-panel .vb2 .ml-tete .col,.home-panel .vb2 .ml-s{color:#5B6670}
+.home-panel .vb2 .ml .h{color:#17703F}
+.home-panel .vb2 .ml .b{color:#A8321F}
+.home-panel .vb2 .ml-l,.home-panel .vb2 .ml-x{border-top-color:#E6E1D6}
+.home-panel .vb2 .ml-t{border-top-color:#1F2933}
+.home-panel .vb2 .ml-l.top{background:#E1F0E7}
+.home-panel .vb2 .ml-l.top .h{color:#0F4F31}
+.home-panel .vb2 .ml-l.top .ml-s{color:#38414D}
+.home-panel .vb2 .ml-l.top .ml-n{color:#1F2933}
+.home-panel .vb2 .ml-badge{background:#0F4F31;color:#fff}
+.home-panel .vb2 .vis .neg,.home-panel .vb2 .vis .neg{color:var(--neg)}
+.home-panel .vb2 .k-c{stroke:var(--cmp);fill:var(--cmp)}
+.home-panel .vb2 .k-a{stroke:var(--ink2);fill:var(--ink2)}
+.home-panel .vb2 .k-b{stroke:var(--ink);fill:var(--ink)}
+.home-panel .vb2 .barre-l i::after{background:var(--ink2)}
+.home-panel .vb2 .barre-l.pres i::after{background:var(--warn)}
+.home-panel .vb2 .alerte-regle,.home-panel .vb2 .alerte-regle{color:var(--warn)}
+.home-panel .vb2 .choix>span.on{border-color:var(--gold)}
+.home-panel .vb2 .vc-hero{background:radial-gradient(ellipse at 78% 20%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 62%)}
+.home-panel .vb2 .vc-sous-cta{margin-top:12px;color:var(--ink2);font-size:var(--t2)}
+.home-panel .vb2 .vc-hero figure .tag{z-index:2}
+.home-panel .vb2 .vc-preuve{display:grid;gap:10px;max-width:1120px;margin:22px auto 0;padding:0 22px}
+.home-panel .vb2 .vc-preuve li{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.home-panel .vb2 .vc-preuve b{font-size:var(--t2)}
+.home-panel .vb2 .vc-preuve span{color:var(--ink2);font-size:var(--t2)}
+.home-panel .vb2 .vc-etats{display:grid;gap:10px;padding:16px;background:var(--card)}
+.home-panel .vb2 .vc-etat{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:14px;background:var(--bg2)}
+.home-panel .vb2 .vc-etat b{display:block;font-size:var(--t3)}
+.home-panel .vb2 .vc-etat span{display:block;margin-top:2px;color:var(--ink2);font-size:var(--t1)}
+.home-panel .vb2 .vc-etat i{flex:none;padding:4px 12px;border:1px solid currentColor;border-radius:999px;font-style:normal;font-size:var(--t1);font-weight:600}
+.home-panel .vb2 .vc-etat .ok{color:#5fd6a0}
+.home-panel .vb2 .vc-etat .mid{color:var(--warn)}
+.home-panel .vb2 .vc-etat .bas{color:var(--neg)}
+.home-panel .vb2 .vc-offre{max-width:760px;margin:56px 22px 0;padding:26px 22px;border:1px solid var(--gold);border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%),var(--card)}
+.home-panel .vb2 .vc-offre h2{margin-top:8px;font-size:var(--t5)}
+.home-panel .vb2 .vc-offre .sous{margin-top:8px;color:var(--ink2)}
+.home-panel .vb2 .vc-liste{display:grid;gap:8px;margin-top:16px}
+.home-panel .vb2 .vc-liste li{position:relative;padding-left:26px}
+.home-panel .vb2 .vc-liste li::before{content:"";position:absolute;left:4px;top:.5em;width:7px;height:12px;border:solid var(--gold);border-width:0 2px 2px 0;transform:translateY(-30%) rotate(40deg)}
+.home-panel .vb2 .vc-offre .note{margin-top:14px}
+.home-panel .vb2 .vc-faq{max-width:760px;margin:56px auto 0;padding:0 22px}
+.home-panel .vb2 .vc-faq h2{font-size:var(--t5);margin-bottom:16px}
+.home-panel .vb2 .vc-faq details{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.home-panel .vb2 .vc-faq summary{display:flex;align-items:center;min-height:52px;padding:10px 16px;font-weight:600;cursor:pointer}
+.home-panel .vb2 .vc-faq details p{padding:0 16px 16px;color:var(--ink2)}
+.home-panel .vb2 .vc-parcours{max-width:760px;margin:56px 22px 0;padding:24px 22px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
+.home-panel .vb2 .vc-parcours h2{margin-top:8px;font-size:var(--t5)}
+.home-panel .vb2 .vc-parcours .txt{margin:10px 0 18px}
+.home-panel .vb2 .vc-parcours .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+@media(min-width:900px){.home-panel .vb2 .vc-parcours{margin-left:auto;margin-right:auto;padding:36px}
+.home-panel .vb2 .vc-offre{margin-left:auto;margin-right:auto}
+.home-panel .vb2 .vc-hero h1{font-size:var(--t6)}
+.home-panel .vb2 .vc-preuve{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.home-panel .vb2 .vc-offre{padding:36px}
+.home-panel .vb2 .vc-offre h2,.home-panel .vb2 .vc-faq h2{font-size:var(--t6)}}
+@media(prefers-reduced-motion:reduce){.home-panel .vb2 *{scroll-behavior:auto;animation:none!important;transition:none!important}}
+.home-panel .vb2 .btn.btn-lien{width:auto;min-height:44px;margin:0 auto;padding:0 12px;border:0;background:none;box-shadow:none;color:var(--ink2);font-size:var(--t2);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.home-panel .vb2 .btn.btn-lien:hover,.home-panel .vb2 .btn.btn-lien:focus-visible{color:var(--ink)}
+.home-panel .vb2 .vc-parcours .btn.btn-lien{margin:0;padding:0}
+.home-panel .vb2 .vc-etat i{white-space:nowrap}
+html[data-vit-theme="clair"]{--bg:#f5f2ea;--panel:#ece7db;--panel2:#fffdf8;--line:#dbd3c2;--text:#141821;--muted:#545d6c;--gold:#8a6526;--gold-dim:rgba(138,101,38,.14);--green:#1c7a54;--red:#a83a3a;color-scheme:light}
+html[data-vit-theme="clair"] .primary-button{color:#fff}
+html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible){--bg:#f5f2ea;--panel:#ece7db;--panel2:#fffdf8;--line:#dbd3c2;--text:#141821;--muted:#545d6c;--gold:#8a6526;--gold-dim:rgba(138,101,38,.14);--green:#1c7a54;--red:#a83a3a;color-scheme:light}
+html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible) .home-panel .vb2{--on-gold:#fff;--neg:#a83a3a;--warn:#9a5b00;--cmp:#2f5fb3;--ombre:0 18px 50px rgba(60,45,20,.18)}
+html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible) .home-panel .vb2 .vc-etat .ok{color:#1c7a54}
+html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
+.home-panel .vit-demo{max-width:560px}
+.vd-onglets{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 4px}
+.vd-onglets button{min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font:inherit;font-size:var(--t1);font-weight:600;cursor:pointer}
+.vd-onglets button[aria-selected="true"]{border-color:var(--gold);background:transparent;color:var(--gold)}
+.vd-onglets button:focus-visible,.vd-periode button:focus-visible,.vd-champ input:focus-visible,.vd-r2 input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(min-width:400px){.vd-onglets{grid-template-columns:repeat(4,1fr)}}
+.vd-panneau[hidden]{display:none}
+.vd-panneau h2{margin:14px 0 0;color:var(--muted);font-size:var(--t1);font-weight:600}
+.vd-lead{margin:6px 0 10px;color:var(--text);font-size:var(--t2);line-height:1.45}
+.vd-courbe{margin:4px 0 16px}
+.vd-courbe img{display:block;width:100%;height:auto;border-radius:14px;background:#fffdf8}
+.vd-courbe figcaption{display:flex;gap:6px;align-items:center;margin-top:8px;color:var(--muted);font-size:var(--t1)}
+.vd-cle{display:inline-block;width:22px;height:0;margin-left:10px;border-top:3px solid var(--green)}
+.vd-cle:first-child{margin-left:0}
+.vd-cle-p{border-top:3px dashed var(--muted)}
+.vd-etiq{display:block;margin:10px 0 6px;color:var(--text);font-size:var(--t2);font-weight:600}
+.vd-champ{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:0 14px}
+.vd-champ:focus-within{border-color:var(--gold)}
+.vd-champ input{flex:1;min-width:0;min-height:48px;border:0;background:transparent;color:var(--text);font:inherit;font-size:var(--t4);font-weight:800;font-variant-numeric:tabular-nums;outline-offset:6px}
+.vd-champ span{color:var(--muted);font-size:var(--t3);font-weight:600}
+.vd-facons{display:grid;gap:10px;margin-top:12px}
+.vd-msg{margin:12px 0 0;color:var(--warn,#f2af57);font-size:var(--t2);line-height:1.45}
+.vd-carte{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}
+.vd-carte h3{margin:0 0 6px;color:var(--text);font-size:var(--t2);font-weight:800}
+.vd-carte ul{margin:0;padding:0;list-style:none}
+.vd-carte li,.vd-bilan{display:flex;justify-content:space-between;gap:12px;font-size:var(--t1);font-variant-numeric:tabular-nums}
+.vd-carte li{padding:3px 0;color:var(--muted)}
+.vd-carte li b,.vd-bilan b{color:var(--text);font-weight:600;white-space:nowrap}
+.vd-bilan{margin:0;padding:5px 0 0;color:var(--muted)}
+.vd-carte ul+.vd-bilan{margin-top:6px;border-top:1px solid var(--line);padding-top:8px}
+.vd-bilan:last-child b{color:var(--gold)}
+.vd-note{margin:12px 0 0;color:var(--muted);font-size:var(--t1);line-height:1.5}
+.vd-regle{padding:12px 0;border-bottom:1px solid var(--line)}
+.vd-r1,.vd-r2{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vd-r1 b{font-size:var(--t2)}
+.vd-poids{font-size:var(--t2);font-weight:600;font-variant-numeric:tabular-nums}
+.vd-barre{position:relative;height:8px;margin:8px 0 6px;border-radius:99px;background:var(--panel2)}
+.vd-barre i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--muted)}
+.vd-barre u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:2px;background:var(--text);text-decoration:none}
+.vd-alerte .vd-barre i{background:var(--warn,#f2af57)}
+.vd-r2 label{color:var(--muted);font-size:var(--t1)}
+.vd-r2 input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--gold)}
+.vd-r2 output{min-width:3.2em;text-align:right;font-size:var(--t1);font-weight:600;font-variant-numeric:tabular-nums}
+.vd-resume{margin:12px 0 0;color:var(--warn,#f2af57);font-size:var(--t1);font-weight:600;line-height:1.45}
+.vd-periode{display:flex;gap:6px;margin:0 0 12px}
+.vd-periode button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--muted);font:inherit;font-size:var(--t2);font-weight:600;cursor:pointer}
+.vd-periode button[aria-pressed="true"]{border-color:var(--gold);background:transparent;color:var(--gold)}
+#vd-compare svg{display:block;width:100%;height:auto;margin-bottom:6px;overflow:visible}
+#vd-compare path{fill:none;stroke-width:2.2;stroke-linejoin:round}
+.vd-l-c{stroke:#6f9ee8}.vd-l-a{stroke:var(--muted);stroke-dasharray:6 3}.vd-l-b{stroke:var(--text)}.vd-l-d{stroke:#f2af57;stroke-dasharray:2 3}
+.vd-ref{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.vd-t{fill:var(--text);font-size:var(--t1);font-weight:600}
+.vd-d{fill:var(--muted);font-size:var(--t1);font-weight:600}
+.vd-table th[scope="row"]{padding-left:0;text-align:left;font-weight:600;color:var(--text);border-bottom:1px solid var(--line);font-size:var(--t1)}
+.vd-table th[scope="col"]:first-child{text-align:left}
+@media(prefers-reduced-motion:reduce){.vd-panneau{animation:none}}
+.home-panel .vit-demo p.vd-bilan,.home-panel .vit-demo p.vd-note,.home-panel .vit-demo p.vd-lead,.home-panel .vit-demo p.vd-msg,.home-panel .vit-demo p.vd-resume{max-width:none;margin-left:0;margin-right:0}
+.home-panel .vit-demo p.vit-pourquoi{margin:0;text-align:center}
+.vit-pourquoi a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--gold);font-size:var(--t1);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+    .tour-spot{position:fixed;z-index:60;border-radius:16px;border:2px solid var(--gold);
+      box-shadow:0 0 0 9999px rgba(4,6,11,.74),0 0 26px rgba(201,165,103,.35);
+      pointer-events:none;transition:top .28s ease,left .28s ease,width .28s ease,height .28s ease}
+    .tour-card{position:fixed;z-index:61;max-width:min(330px,calc(100vw - 28px));
+      border:1px solid var(--line);border-radius:16px;background:var(--panel);
+      padding:16px 18px 14px;box-shadow:0 22px 50px rgba(0,0,0,.55);
+      transition:top .28s ease,left .28s ease}
+    .tour-card .step{font-family:var(--police-texte);font-size:var(--t1);font-weight:800;letter-spacing:.22em;
+      text-transform:uppercase;color:var(--gold)}
+    .tour-card h2{margin:8px 0 0;font-size:var(--t3);letter-spacing:-.01em}
+    .tour-card p{margin:7px 0 0;color:var(--muted);font-size:var(--t1);line-height:1.55}
+    .tour-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
+    .tour-dots{display:flex;gap:5px;flex:1}
+    .tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--line);display:block}
+    .tour-dots i.on{background:var(--gold)}
+    .tour-skip{border:0;background:transparent;color:var(--muted);font:inherit;font-size:var(--t1);
+      font-weight:600;cursor:pointer;padding:8px 4px;min-height:38px}
+    .tour-skip:hover{color:var(--text)}
+    .tour-next{border:1px solid var(--gold);border-radius:10px;background:var(--gold);
+      color:#171109;font:inherit;font-size:var(--t1);font-weight:800;padding:9px 16px;min-height:38px;cursor:pointer}
+    .tour-replay{width:100%;min-height:44px;margin-top:4px;border:1px solid var(--line);
+      border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;font-size:var(--t1);
+      font-weight:600;cursor:pointer}
+    .tour-replay:hover{border-color:var(--gold)}
+    .privacy-link{display:block;width:100%;min-height:44px;margin-top:8px;padding:11px 0;
+      border:0;background:transparent;color:var(--muted);font:inherit;font-size:12px;
+      font-weight:700;text-align:center;text-decoration:none}
+    .privacy-link:hover,.privacy-link:focus-visible{color:var(--gold)}
+    @media(prefers-reduced-motion:reduce){.tour-spot,.tour-card{transition:none}}
+    @media(prefers-reduced-motion:reduce){
+      .home-panel .pyr [data-go],.home-panel .pyr text,.home-panel .pyr .detail,
+      .home-panel .pyr .pyr-glow,.home-panel .pyr .pyr-plinth,
+      .home-panel .mark,.home-v2 .hero-fig,.home-row,.home-guides a{animation:none}
+      .home-panel .pyr .pyr-sheen{display:none}
+      .home-v2 .home-row,.home-v2 .home-row.has-value,.home-v2 .mark,.home-v2 .home-guides a{animation:none}
+      .loading-mark .p1,.loading-mark .p2,.loading-mark .p3{animation:none;opacity:1;transform:none}
+    }
+    .home-panel .pyr [data-go]{cursor:pointer;transition:transform .18s ease,filter .18s ease}
+    .home-panel .pyr [data-go]:hover,.home-panel .pyr [data-go]:focus-visible{transform:translateY(-3px);filter:brightness(1.08)}
+    .home-panel .pyr text{font-family:inherit;font-weight:800;letter-spacing:.14em;fill:#141008;pointer-events:none}
+    .home-panel .pyr .detail{stroke:rgba(18,13,4,.5);stroke-width:1.4;fill:none;stroke-linecap:round;pointer-events:none}
+    .home-panel .home-hint{margin-top:14px}
+    .home-row.is-soon .r-mark,.home-row.is-soon .r-name{opacity:.72}
+    .home-panel .pyr [data-go].is-soon{opacity:.5}
+    .stage-panel .soon{max-width:420px;padding-bottom:26px}
+    .soon .soon-lead{margin:6px auto 0;max-width:34ch;color:var(--text);font-size:15px;line-height:1.5}
+    .soon-shot{position:relative;margin:18px auto 0;width:min(206px,56vw);border-radius:18px;
+      overflow:hidden;border:1px solid var(--line);background:var(--surface);
+      box-shadow:0 20px 44px rgba(0,0,0,.34)}
+    .soon-shot img{display:block;width:100%;height:auto;max-height:min(288px,34vh);
+      object-fit:cover;object-position:top;opacity:.94}
+    .soon-fade{position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+      background:linear-gradient(to bottom,transparent,var(--bg) 92%)}
+    .soon-points{list-style:none;margin:18px auto 0;padding:0;max-width:32ch;text-align:left;
+      display:grid;gap:9px}
+    .soon-points li{position:relative;padding-left:18px;color:var(--muted);font-size:12.5px;line-height:1.5}
+    .soon-points li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;
+      border-radius:50%;background:var(--u-accent,var(--gold))}
+    .soon-guide{margin-top:20px;display:inline-flex;align-items:center;justify-content:center;
+      text-decoration:none}
+    @media(max-width:420px){.soon-shot{width:min(208px,58vw)}}
+    .home-panel.is-visible{animation:home-in .34s ease}
+    @keyframes home-in{from{opacity:0}to{opacity:1}}
+    .brand-mark{color:var(--gold);font-size:20px;display:inline-flex}
+    .brand-copy strong{display:block;font-size:14px;letter-spacing:.14em;line-height:1.2}
+    .brand-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.2}
+    .theme-vit{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--gold);padding:0;cursor:pointer}
+    .theme-vit svg{width:20px;height:20px}
+    html[data-univers-ouvert] .shell-bar{display:none}
+    .stage-panel[data-kind="loading"][data-phase="debut"] .loading-mark svg path{animation:none;opacity:1}
+    .stage-panel[data-kind="loading"][data-phase="debut"] .loading-line,.stage-panel[data-kind="loading"]:not([data-phase="debut"]):not([data-phase="anim"]) .loading-line{display:none}
+    .att-bloc{max-width:420px;margin:14px auto 0;text-align:center}
+    .att-bloc .att-titre{margin:0;color:var(--text);font-weight:800;font-size:var(--t2)}
+    .att-etapes{list-style:none;margin:12px auto 0;padding:0;max-width:300px;text-align:left}
+    .att-etapes li{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--muted);font-size:var(--t1)}
+    .att-etapes li[data-fait]{color:var(--text)}
+    .att-etapes li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--line);flex:none}
+    .att-etapes li[data-fait]::before{background:var(--gold);border-color:var(--gold)}
+    .att-etapes li[data-courant]::before{border-color:var(--gold);animation:loading-pulse 1.5s ease-in-out infinite}
+    .att-astuce{margin:14px auto 0;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);max-width:340px;font-size:12px;line-height:1.5;text-align:left}
+    .att-astuce b{display:block;color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+    .att-lien{margin-top:12px;background:none;border:0;padding:6px 8px;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px}
+    .home-univers{max-width:420px;margin:18px auto 0;display:grid;gap:8px;text-align:left}
+    .home-univers h2{margin:0 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .home-univers a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);text-decoration:none;min-height:48px}
+    .home-univers a[aria-current="page"]{border-color:var(--gold)}
+    .home-univers a b{font-size:var(--t2)}
+    .home-univers a span{color:var(--muted);font-size:12px}
+    .theme-vit .tv-soleil{display:none}
+    html[data-vit-theme="clair"] .theme-vit .tv-soleil{display:inline}
+    html[data-vit-theme="clair"] .theme-vit .tv-lune{display:none}
+    .shell-actions{display:flex;align-items:center;gap:8px}
+    .connection-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--muted);font-size:10px;white-space:nowrap}
+    .connection-pill span{width:7px;height:7px;border-radius:50%;background:var(--red)}
+    .connection-pill.is-online span{background:var(--green)}
+    .quiet-button{border:1px solid var(--line);border-radius:10px;padding:7px 12px;background:var(--panel2);color:var(--text);font-size:11px;font-weight:700;cursor:pointer}
+    .quiet-button:hover{border-color:var(--gold)}
+    .notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--gold-dim);font-size:12px}
+    .notice button{border:1px solid var(--gold);border-radius:8px;padding:5px 10px;background:transparent;color:var(--gold);font-size:11px;font-weight:700;cursor:pointer}
+    .universe-nav{position:relative;display:grid;grid-template-columns:repeat(var(--nav-cols,4),1fr);gap:4px;padding:6px 8px calc(6px + var(--safe-b,env(safe-area-inset-bottom,0px)));border-top:1px solid var(--line);background:var(--panel)}
+    .universe-nav button[data-universe]{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:1px solid transparent;border-radius:12px;padding:6px 4px;background:transparent;color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
+    .universe-nav button[data-universe] .glyph{font-size:16px;line-height:1.2}
+    .universe-nav button[data-universe].active{border-color:var(--line);background:var(--panel2);color:var(--text)}
+    .universe-nav button[data-universe].active .glyph{color:var(--u-accent,var(--gold))}
+    .universe-nav button[data-universe]:disabled{opacity:.45;cursor:default}
+    .nav-toggle{position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+      width:44px;height:15px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;
+      background:var(--panel);color:var(--muted);display:flex;align-items:center;justify-content:center;
+      font-size:10px;line-height:1;cursor:pointer;padding:0}
+    .nav-toggle:hover{color:var(--text)}
+    .universe-nav.is-collapsed:has(button[data-universe].active){grid-template-columns:1fr}
+    .universe-nav.is-collapsed:has(button[data-universe].active) button[data-universe]:not(.active){display:none}
+    .universe-nav.is-collapsed button[data-universe].active{min-height:38px;flex-direction:row;gap:8px}
+    .stage{position:relative;flex:1;min-height:0;background:var(--bg)}
+    .stage iframe{position:absolute;inset:0;width:100%;height:calc(100% - var(--cut,0px));border:0;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .18s}
+    .stage iframe.is-visible{opacity:1;pointer-events:auto}
+    .stage-panel{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;background:var(--bg);overflow-y:auto;align-content:safe center}
+    .stage-panel.is-visible{display:grid}
+    .stage-panel .mark{font-size:40px;color:var(--u-accent,var(--gold));
+      display:flex;align-items:center;justify-content:center;height:50px;line-height:1}
+    .stage-panel .eyebrow{margin:12px 0 0;color:var(--u-accent,var(--gold));font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    .stage-panel h1{margin:8px 0 0;font-size:20px;letter-spacing:-.02em;line-height:1.2}
+    .stage-panel p{max-width:420px;margin:10px auto 0;color:var(--muted);font-size:12px;line-height:1.6}
+    .stage-panel .warn-hint{margin-top:14px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;
+      background:var(--panel2);text-align:left}
+    .stage-panel .warn-hint b{color:var(--text)}
+    .loading-line{width:180px;height:2px;margin:20px auto 0;border-radius:2px;background:var(--line);overflow:hidden}
+    .loading-line span{display:block;width:40%;height:100%;background:var(--u-accent,var(--gold));animation:slide 1.4s ease-in-out infinite}
+    @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+    .loading-mark svg{overflow:visible}
+    .loading-mark svg path{transform-origin:center;transform-box:fill-box}
+    .loading-mark .p1,.loading-mark .p2,.loading-mark .p3{animation:loading-pulse 1.5s ease-in-out infinite}
+    .loading-mark .p2{animation-delay:.16s}
+    .loading-mark .p1{animation-delay:.32s}
+    @keyframes loading-pulse{0%,100%{opacity:.38;transform:translateY(2px) scale(.94)}50%{opacity:1;transform:translateY(0) scale(1)}}
+    .primary-button{margin-top:18px;border:1px solid var(--gold);border-radius:10px;padding:9px 18px;background:var(--gold);color:#171109;font-size:12px;font-weight:800;cursor:pointer}
+    .settings-sheet{position:fixed;inset:auto 0 calc(100% - var(--app-h,100%)) 0;z-index:40;max-height:calc(var(--app-h,100vh) * .85);overflow:auto;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--safe-b,env(safe-area-inset-bottom,0px)));background:var(--panel);box-shadow:0 -20px 60px rgba(0,0,0,.6);transform:translateY(105%);visibility:hidden;transition:transform .22s,visibility 0s linear .22s}
+    .settings-sheet.is-open{transform:none;visibility:visible;transition:transform .22s,visibility 0s}
+    .settings-sheet h2{margin:0 0 4px;font-size:16px}
+    .settings-sheet .sheet-sub{margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.5}
+    .settings-field{margin-bottom:12px}
+    .settings-field label{display:block;margin-bottom:6px;color:var(--muted);font-size:11px;font-weight:700}
+    .settings-field input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--panel2);color:var(--text);font-size:12px}
+    .settings-actions{display:flex;gap:8px;margin-top:16px}
+    .settings-actions button{flex:1;min-height:46px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+    .settings-save{border:1px solid var(--gold);background:var(--gold);color:#171109}
+    .settings-cancel{border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+    .sheet-backdrop{position:fixed;inset:0;z-index:39;background:rgba(4,5,8,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+    .sheet-backdrop.is-open{opacity:1;pointer-events:auto}
+    @media(min-width:760px){.settings-sheet{inset:auto 0 0 auto;right:16px;bottom:16px;width:420px;border-radius:18px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+      .push-ask{position:fixed;inset:0 0 calc(100% - var(--app-h,100%)) 0;z-index:60;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + var(--safe-b,env(safe-area-inset-bottom,0px)));background:rgba(0,0,0,.6)}
+    .push-ask>div{width:100%;max-width:420px;max-height:100%;overflow:auto;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text)}
+    .push-ask h2{margin:0 0 8px;font-size:18px}
+    .push-ask p{margin:0 0 16px;line-height:1.45}
+    .push-ask button{display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;font-weight:700;cursor:pointer}
+    .push-ask [data-push-yes]{border-color:var(--gold);background:var(--gold);color:var(--bg)}
+</style>
+<script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="../univers/jetons.css?v=1b1c84f5">
+<link rel="stylesheet" href="../univers/entete_pied.css?v=1b1c84f5">
+<link rel="stylesheet" href="../univers/nouveautes.css?v=8ef1f063">
+<script src="../univers/entete_pied.js?v=1b1c84f5" defer></script>
+<script src="../univers/nouveautes.js?v=8ef1f063" defer></script>
+<link rel="stylesheet" href="../univers/installer.css?v=08653986">
+<script src="../univers/installer.js?v=08653986" defer></script>
+<style>.shell-bar{display:none}body{padding-bottom:calc(var(--ep-barre,56px) + env(safe-area-inset-bottom,0px))}</style>
+</head>
+<body>
+<header class="ep-haut">
+<a class="ep-marque" href="../"><img src="../icons/stone-192.png" width="32" height="32" alt="">BATISTE</a>
+<nav class="ep-portes" aria-label="Les portes de Batiste"><a class="ep-porte" data-porte="accueil" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a><a class="ep-porte" data-porte="parcours" href="../formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><span>Apprendre</span></a><a class="ep-porte" data-porte="portefeuille" href="../?u=invest&go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a1 1 0 0 1 1-1h11"/><circle cx="16" cy="13.5" r="1"/></svg><span>Portefeuille</span></a><a class="ep-porte" data-porte="marche" href="../?u=invest&go=market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Marché</span></a></nav>
+<div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="../moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+</header>
+<main class="shell">
+  <header class="shell-bar">
+    <button class="brand" id="brandHomeButton" type="button" aria-label="Accueil Batiste">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></span>
+      <span class="brand-copy"><strong>BATISTE</strong><small id="universeTagline">La suite Batiste</small></span>
+    </button>
+    <div class="shell-actions">
+      <button class="theme-vit" id="vitThemeButton" type="button" aria-label="Passer en apparence claire" title="Clair / nuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tv-lune" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/><g class="tv-soleil"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></g></svg></button>
+      <span class="connection-pill" id="connectionPill"><span aria-hidden="true"></span><b id="connectionLabel" style="font-weight:600">…</b></span>
+      <button class="quiet-button" id="installButton" type="button" hidden>Installer Batiste</button>
+      <button class="quiet-button" id="settingsButton" type="button" aria-label="Réglages des univers">⚙</button>
+    </div>
+  </header>
+
+  <section class="notice" id="inAppNotice" role="status" aria-live="polite" hidden>
+    <span id="inAppNoticeText"></span>
+  </section>
+  <section class="notice" id="updateNotice" role="status" aria-live="polite" hidden>
+    <span>Une nouvelle version de Batiste est disponible.</span>
+    <button type="button" id="updateButton">Mettre à jour</button>
+  </section>
+  <section class="notice" id="appleNotice" role="dialog" aria-label="Installer sur iPhone ou iPad" hidden>
+    <span><strong>Sur iPhone/iPad :</strong> Partager → Ajouter à l’écran d’accueil.</span>
+    <button type="button" id="appleNoticeClose" aria-label="Fermer">×</button>
+  </section>
+
+  <section class="stage" id="stage" aria-live="polite"></section>
+
+  <nav class="universe-nav" id="universeNav" aria-label="Univers Batiste"></nav>
+</main>
+
+<div class="sheet-backdrop" id="sheetBackdrop"></div>
+<section class="settings-sheet" id="settingsSheet" role="dialog" aria-label="Réglages des univers" aria-modal="true">
+  <h2>Réglages des univers</h2>
+  <p class="sheet-sub">Ces adresses restent uniquement sur cet appareil, jamais publiées. Laisse vide pour garder la valeur par défaut.</p>
+  <div id="settingsFields"></div>
+  <button type="button" class="tour-replay" id="tourReplay">Revoir la visite guidée</button>
+  <a class="privacy-link" id="privacyPolicyLink" href="guides/confidentialite.html">Confidentialité</a>
+  <div class="settings-actions">
+    <button type="button" class="settings-cancel" id="settingsCancel">Annuler</button>
+    <button type="button" class="settings-save" id="settingsSave">Enregistrer</button>
+  </div>
+</section>
+
+<script src="config.js"></script>
+<script>
+  (function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {}
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();
+(function () {
+  "use strict";
+  if (window.STONE_PWA_REDIRECTION) return;
+
+  var FRAME_READY_TIMEOUT_MS = 150000;
+  var REGLAGE = null;
+  var MARQUE_TITRE = document.title;
+  var reglageTermine = [];
+  function surReglage(f) { if (REGLAGE) f(REGLAGE); else reglageTermine.push(f); }
+  var INTRO_KEY = "STONE_PWA_INTRO_GOOGLE::" + String(window.STONE_PWA_INSTANCE || "default");
+  function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
+  function introRemember() { try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {} }
+  var ENGINE_ORIGIN_RE = /^https:\/\/(?:[a-z0-9-]+-)?script\.googleusercontent\.com$/i;
+  var ENGINE_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/;
+
+  var INSTANCE = String(window.STONE_PWA_INSTANCE || "default");
+  var OVERRIDES_KEY = "STONE_PWA_URL_OVERRIDES::" + INSTANCE;
+
+  var OVERRIDES_ALLOWED = INSTANCE === "perso" || INSTANCE === "local";
+  function overridesStore() { try { return OVERRIDES_ALLOWED ? window.localStorage : window.sessionStorage; } catch (e) { return null; } }
+  if (!OVERRIDES_ALLOWED) { try { window.localStorage.removeItem(OVERRIDES_KEY); } catch (e) {} }
+  function readOverrides() {
+    try { var st = overridesStore(); return JSON.parse((st && st.getItem(OVERRIDES_KEY)) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function effectiveUrl(u) {
+    var override = String(readOverrides()[u.key] || "").trim();
+    if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(override)) return override;
+    return u.url;
+  }
+  function engineUrl(u) {
+    var url = String(effectiveUrl(u) || "");
+    return ENGINE_URL_RE.test(url) ? url : "";
+  }
+
+  var OWNER_KEYS_KEY = "STONE_PWA_OWNER_KEYS::" + INSTANCE;
+  function readOwnerKeys() {
+    try { return JSON.parse(localStorage.getItem(OWNER_KEYS_KEY) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  function ownerKeyFor(u) {
+    if (!u || u.ownerKey !== true) return "";
+    var k = String(readOwnerKeys()[u.key] || "").trim();
+    return /^[\x21-\x7e]{8,200}$/.test(k) ? k : "";
+  }
+
+  var UNIVERSES = Array.isArray(window.STONE_PWA_UNIVERSES) ? window.STONE_PWA_UNIVERSES : [];
+
+  function settingsVisible(search, overrides, universes) {
+    var dev = false;
+    try { dev = new URLSearchParams(search || "").get("dev") === "1"; } catch (e) { dev = /[?&]dev=1(&|$)/.test(String(search || "")); }
+    if (dev) return true;
+    var o = overrides || {};
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k) && String(o[k] || "").trim()) return true;
+    return (universes || []).some(function (u) {
+      var adresse = String(o[u.key] || "").trim() || String(u.url || "").trim();
+      return u.enabled === true && !ENGINE_URL_RE.test(adresse);
+    });
+  }
+
+  var PYRAMIDE_MARQUE = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg>';
+  function marqueEtat(u) { return MODE_ACCUEIL === "solo" ? PYRAMIDE_MARQUE : u.glyph; }
+  function homeMode(universes) {
+    var etages = ["money", "invest", "estate"].filter(function (key) {
+      return universes.some(function (u) { return u.key === key; });
+    });
+    if (universes.length === 1 && etages.length === 1) return "solo";
+    if (universes.length > 1 && etages.length < 2) return "liste";
+    return "pyramide";
+  }
+  var MODE_ACCUEIL = homeMode(UNIVERSES);
+  var stage = document.getElementById("stage");
+  var nav = document.getElementById("universeNav");
+  var tagline = document.getElementById("universeTagline");
+
+  var frames = {};
+  var activeKey = "";
+
+  function universe(key) {
+    for (var i = 0; i < UNIVERSES.length; i++) if (UNIVERSES[i].key === key) return UNIVERSES[i];
+    return null;
+  }
+
+  function makeNonce() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, "");
+    var out = "";
+    for (var i = 0; i < 32; i++) out += "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(Math.random() * 36)];
+    return out;
+  }
+
+  function framedUrl(u, nonce) {
+    var url = new URL(engineUrl(u));
+    if (u.query) Object.keys(u.query).forEach(function (k) { url.searchParams.set(k, u.query[k]); });
+    if (GO_TARGET && u.key === GO_UNIVERSE) url.searchParams.set("go", GO_TARGET);
+    url.searchParams.set("pwa", "1");
+    url.searchParams.set("pwa_origin", window.location.origin);
+    url.searchParams.set("pwa_nonce", nonce);
+    var cleProprietaire = ownerKeyFor(u);
+    if (cleProprietaire) url.searchParams.set("key", cleProprietaire);
+    return url.toString();
+  }
+
+  function panel(u, kind) {
+    var el = document.createElement("div");
+    el.className = "stage-panel";
+    el.style.setProperty("--u-accent", u.accent);
+    el.dataset.universe = u.key;
+    el.dataset.kind = kind;
+    if (kind === "loading") {
+      el.setAttribute("role", "status");
+      el.dataset.phase = "debut";
+      el.innerHTML =
+        '<section><div class="mark loading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">' +
+        '<path class="p3" d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/>' +
+        '<path class="p2" d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/>' +
+        '<path class="p1" d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/></svg></div>' +
+        '<p class="eyebrow">Connexion sécurisée</p>' +
+        "<h1>Ouverture de Batiste " + u.label + "</h1>" +
+        "<p>Connexion à ton espace " + u.label + "…</p>" +
+        '<div class="att-bloc" data-att="reveil" hidden><p class="att-titre"></p><p class="att-texte"></p></div>' +
+        '<ul class="att-etapes" data-att="etapes" hidden></ul>' +
+        '<p data-att="google" hidden></p>' +
+        '<p class="att-astuce" data-att="astuce" hidden></p>' +
+        '<button class="att-lien" type="button" data-att="exemple" data-att-exemple hidden></button>' +
+        '<button class="att-lien" type="button" data-att="reessayer" data-att-reessayer="' + u.key + '" hidden></button>' +
+        '<div class="loading-line" aria-hidden="true"><span></span></div></section>';
+    } else if (kind === "offline") {
+      el.setAttribute("role", "status");
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+        "<h1>Connexion indisponible</h1>" +
+        "<p>Batiste " + u.label + " a besoin d’une connexion pour afficher tes données. Aucune donnée financière n’est servie depuis le cache : dès que le réseau revient, " + u.label + " s’ouvre tout seul.</p>" +
+        '<button class="primary-button" type="button" data-retry="' + u.key + '">Réessayer</button></section>';
+    } else if (kind === "error") {
+      el.setAttribute("role", "alert");
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+        '<h1 data-err-title>Batiste ' + u.label + ' n’a pas pu s’ouvrir</h1>' +
+        '<p data-err-text>Première visite ? Google demande une autorisation qui ne peut pas s’afficher ici : ' +
+        "ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens réessayer.</p>" +
+        '<p class="warn-hint">Google va d’abord afficher <b>« Cette application n’a pas été vérifiée »</b> : ' +
+        'c’est normal pour un projet indépendant à ce stade, ce n’est pas un signe de danger. ' +
+        'Touche <b>Paramètres avancés</b> puis <b>Accéder à Batiste ' + u.label + '</b> pour continuer. ' +
+        'Tes données restent dans ton propre compte Google, jamais sur un serveur Batiste.</p>' +
+        '<button class="primary-button" type="button" data-authorize="' + u.key + '">Autoriser dans le navigateur</button>' +
+        '<div style="height:10px"></div>' +
+        '<button class="quiet-button" type="button" data-retry="' + u.key + '">Réessayer ici</button></section>';
+    } else if (kind === "intro") {
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+        '<p class="eyebrow">Avant de commencer</p>' +
+        "<h1>Avant d’ouvrir Batiste " + u.label + "</h1>" +
+        "<p>Google va t’afficher un écran d’avertissement. C’est normal : Batiste est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
+        '<p class="warn-hint"><b>Ce que Batiste demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
+        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à Batiste ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
+        '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir Batiste ' + u.label + "</button></section>";
+    } else if (kind === "disabled") {
+      var apercu = u.preview || {};
+      var puces = (apercu.points || []).map(function (point) {
+        return '<li>' + point + "</li>";
+      }).join("");
+      el.innerHTML =
+        '<section class="soon"><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+        '<p class="eyebrow">Bientôt</p>' +
+        "<h1>Batiste " + u.label + "</h1>" +
+        "<p class=\"soon-lead\">" + (apercu.lead || "Cet univers arrive bientôt dans Batiste.") + "</p>" +
+        (apercu.shot
+          ? '<div class="soon-shot"><img src="' + apercu.shot + '" alt="Aperçu de Batiste ' + u.label +
+            '" loading="lazy" decoding="async" width="750" height="1240"><span class="soon-fade" aria-hidden="true"></span></div>'
+          : "") +
+        (puces ? '<ul class="soon-points">' + puces + "</ul>" : "") +
+        (apercu.guide
+          ? '<a class="quiet-button soon-guide" href="' + apercu.guide + '">Découvrir ' + u.label + "</a>"
+          : "") +
+        "</section>";
+    } else if (kind === "configure") {
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+        '<p class="eyebrow">Configuration requise</p>' +
+        "<h1>Batiste " + u.label + "</h1>" +
+        "<p>Renseigne l’adresse du moteur " + u.label + " dans les réglages. Elle restera uniquement sur cet appareil.</p>" +
+        '<button class="primary-button" type="button" data-open-settings="1">Ouvrir les réglages</button></section>';
+    } else {
+      el.setAttribute("role", "status");
+      el.innerHTML =
+        '<section><div class="mark" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M12 2 L14.55 7.39 H9.45 Z\" fill=\"currentColor\"/><path d=\"M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z\" fill=\"currentColor\"/><path d=\"M5.55 15.61 H18.45 L21 21 H3 Z\" fill=\"currentColor\"/></svg></div>' +
+        "<h1>Connexion indisponible</h1>" +
+        "<p>Batiste a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est servie depuis le cache.</p>" +
+        '<button class="primary-button" type="button" data-retry="__reload__">Réessayer</button></section>';
+    }
+    stage.appendChild(el);
+    return el;
+  }
+
+  var PANELS = ["loadingPanel", "errorPanel", "disabledPanel", "offlinePanel", "introPanel"];
+  function setPanelVisible(state, kind) {
+    PANELS.forEach(function (name) {
+      if (state[name]) state[name].classList.toggle("is-visible", name === kind);
+    });
+  }
+
+  function mountUniverse(u) {
+    var state = {
+      universe: u,
+      nonce: "",
+      loaded: false,
+      trustedSource: null,
+      trustedOrigin: "",
+      timeoutId: null,
+      attIds: [],
+      challenged: false,
+      offline: false,
+      startedAt: 0,
+      iframe: null,
+      loadingPanel: panel(u, "loading"),
+      errorPanel: panel(u, "error"),
+      disabledPanel: null,
+      offlinePanel: null,
+      introPanel: null,
+      intro: false
+    };
+    frames[u.key] = state;
+    startFrame(state);
+    return state;
+  }
+
+  function startFrame(state) {
+    var u = state.universe;
+    effacerAttente(state);
+    if (state.iframe) { stage.removeChild(state.iframe); state.iframe = null; }
+    state.loaded = false;
+    if (u.key === "invest" && !introSeen()) {
+      if (!state.introPanel) state.introPanel = panel(u, "intro");
+      state.intro = true;
+      setPanelVisible(state, "introPanel");
+      syncVisibility();
+      return;
+    }
+    state.intro = false;
+    if (navigator.onLine === false) {
+      state.offline = true;
+      if (!state.offlinePanel) state.offlinePanel = panel(u, "offline");
+      setPanelVisible(state, "offlinePanel");
+      syncVisibility();
+      return;
+    }
+    state.offline = false;
+    state.nonce = makeNonce();
+    state.trustedSource = null;
+    state.trustedOrigin = "";
+    state.startedAt = performance.now();
+    state.challenged = false;
+    armerAttente(state);
+
+    var iframe = document.createElement("iframe");
+    iframe.title = "Batiste " + u.label;
+    iframe.referrerPolicy = "origin";
+    iframe.setAttribute("allow", "clipboard-write");
+    iframe.dataset.universe = u.key;
+    iframe.src = framedUrl(u, state.nonce);
+    state.iframe = iframe;
+    stage.appendChild(iframe);
+    setPanelVisible(state, "loadingPanel");
+    syncVisibility();
+  }
+
+  function aideOuverture(state) {
+    var u = state.universe;
+    if (state.loaded) return;
+    if (state.errorPanel) {
+      var t = state.errorPanel.querySelector("[data-err-title]"), p = state.errorPanel.querySelector("[data-err-text]");
+      if (t) t.textContent = "Batiste " + u.label + " démarre plus lentement que prévu";
+      if (p) p.textContent = "Le premier démarrage peut dépasser deux minutes. Réessaie dans un instant. Si Google t’a demandé une autorisation, ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens.";
+      state.errorPanel.dataset.shown = "1";
+    }
+    syncVisibility();
+  }
+  function effacerAttente(state) {
+    if (state.timeoutId) { clearTimeout(state.timeoutId); state.timeoutId = null; }
+    (state.attIds || []).forEach(function (id) { clearTimeout(id); });
+    state.attIds = [];
+  }
+  function phaseAttente(state, phase) {
+    var p = state.loadingPanel; if (!p || state.loaded) return;
+    p.dataset.phase = phase;
+    var A = REGLAGE && REGLAGE.attente, T = A && A.textes; if (!T) return;
+    var rang = ["debut", "anim", "reveil", "etapes", "reessayer"].indexOf(phase);
+    var q = function (s) { return p.querySelector(s); };
+    if (rang >= 2) { var r = q("[data-att=reveil]"); r.querySelector(".att-titre").textContent = T.reveilTitre; r.querySelector(".att-texte").textContent = T.reveilTexte; r.hidden = false; }
+    if (rang >= 3) {
+      var et = q("[data-att=etapes]"); et.hidden = false;
+      var ordre = ["ouverture", "connexion", "affichage"], fait = { ouverture: true, connexion: state.challenged, affichage: false }, courant = fait.connexion ? "affichage" : "connexion";
+      et.innerHTML = ordre.map(function (k) { return "<li" + (fait[k] ? " data-fait" : k === courant ? " data-courant" : "") + ">" + vitTexte(T.etapes[k]) + "</li>"; }).join("");
+      var g = q("[data-att=google]"); g.textContent = T.google; g.hidden = false;
+      var a = q("[data-att=astuce]"); a.innerHTML = "<b>" + vitTexte(T.astucesTitre) + "</b><span></span>"; a.querySelector("span").textContent = T.astuces[Math.floor(Math.random() * T.astuces.length)]; a.hidden = false;
+      var ex = q("[data-att=exemple]"); ex.textContent = T.exemple; ex.hidden = window.STONE_PWA_VITRINE !== true;
+    }
+    if (rang >= 4) { var re = q("[data-att=reessayer]"); re.textContent = T.reessayer; re.hidden = false; }
+  }
+  function armerAttente(state) {
+    effacerAttente(state);
+    var p = state.loadingPanel;
+    if (p) {
+      p.dataset.phase = "debut";
+      Array.prototype.forEach.call(p.querySelectorAll("[data-att]"), function (n) { n.hidden = true; });
+    }
+    var A = REGLAGE && REGLAGE.attente;
+    if (!A) { state.timeoutId = setTimeout(function () { aideOuverture(state); }, FRAME_READY_TIMEOUT_MS); return; }
+    var depuis = performance.now() - state.startedAt;
+    [["animationMs", "anim"], ["reveilMs", "reveil"], ["etapesMs", "etapes"], ["reessayerMs", "reessayer"]].forEach(function (c) {
+      state.attIds.push(setTimeout(function () { phaseAttente(state, c[1]); }, Math.max(0, A[c[0]] - depuis)));
+    });
+    state.timeoutId = setTimeout(function () { aideOuverture(state); }, Math.max(0, A.aideMs - depuis));
+  }
+
+  function mountDisabled(u) {
+    var state = { universe: u, disabledPanel: panel(u, "disabled"), loadingPanel: null, errorPanel: null, offlinePanel: null, iframe: null, loaded: false };
+    frames[u.key] = state;
+    setPanelVisible(state, "disabledPanel");
+    return state;
+  }
+
+  function mountConfigure(u) {
+    var state = { universe: u, disabledPanel: panel(u, "configure"), loadingPanel: null, errorPanel: null, offlinePanel: null, iframe: null, loaded: false };
+    frames[u.key] = state;
+    setPanelVisible(state, "disabledPanel");
+    return state;
+  }
+
+  function remountAll() {
+    for (var key in frames) {
+      var state = frames[key];
+      effacerAttente(state);
+      if (state.iframe) stage.removeChild(state.iframe);
+      PANELS.forEach(function (name) {
+        if (state[name]) stage.removeChild(state[name]);
+      });
+    }
+    frames = {};
+    if (activeKey) activate(activeKey, false);
+  }
+
+  window.addEventListener("online", function () {
+    for (var key in frames) {
+      var state = frames[key];
+      if (state && state.offline && state.loadingPanel) startFrame(state);
+    }
+  });
+
+  var CLE_PUSH_RE = /^B[A-Za-z0-9_-]{86}$/;
+  var textesPush = null;
+
+  function lireTextesPush() {
+    if (!textesPush) {
+      textesPush = fetch("push.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }, function () { textesPush = null; return null; });
+    }
+    return textesPush;
+  }
+
+  function installeSurEcran() {
+    return window.navigator.standalone === true || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  }
+
+  function abonnementCourant() {
+    return navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription().then(function (sub) { return { reg: reg, sub: sub }; }); });
+  }
+
+  function etatPush() {
+    var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+    if (ios && !installeSurEcran()) return Promise.resolve({ state: "ios_install" });
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return Promise.resolve({ state: "unsupported" });
+    if (Notification.permission === "denied") return Promise.resolve({ state: "denied" });
+    return abonnementCourant().then(function (a) {
+      return a.sub && Notification.permission === "granted" ? { state: "on", endpoint: a.sub.endpoint } : { state: "off" };
+    });
+  }
+
+  function octetsCle(texte) {
+    var brut = atob(texte.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - texte.length % 4) % 4));
+    var o = new Uint8Array(brut.length);
+    for (var i = 0; i < brut.length; i++) o[i] = brut.charCodeAt(i);
+    return o;
+  }
+
+  function fermerDemandePush() {
+    var el = document.querySelector("[data-push-ask]");
+    if (el) el.remove();
+  }
+
+  function demanderPush(textes, cle, repondre) {
+    fermerDemandePush();
+    var fond = document.createElement("div");
+    fond.className = "push-ask";
+    fond.setAttribute("data-push-ask", "");
+    fond.setAttribute("role", "dialog");
+    fond.setAttribute("aria-modal", "true");
+    fond.setAttribute("aria-labelledby", "pushTitre");
+    var boite = document.createElement("div");
+    var titre = document.createElement("h2");
+    titre.id = "pushTitre";
+    titre.textContent = textes.demandeTitre;
+    var texte = document.createElement("p");
+    texte.textContent = textes.demandeTexte;
+    var oui = document.createElement("button");
+    oui.type = "button";
+    oui.setAttribute("data-push-yes", "");
+    oui.textContent = textes.activer;
+    var non = document.createElement("button");
+    non.type = "button";
+    non.setAttribute("data-push-no", "");
+    non.textContent = textes.annuler;
+    non.addEventListener("click", function () { fermerDemandePush(); repondre({ state: "off", reason: "cancelled" }); });
+    oui.addEventListener("click", function () {
+      oui.disabled = true;
+      Notification.requestPermission().then(function (reponse) {
+        if (reponse !== "granted") { fermerDemandePush(); repondre({ state: reponse === "denied" ? "denied" : "off" }); return null; }
+        return abonnementCourant().then(function (a) {
+          var avant = a.sub ? a.sub.unsubscribe() : Promise.resolve();
+          return avant.then(function () { return a.reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octetsCle(cle) }); });
+        }).then(function (sub) { fermerDemandePush(); repondre({ state: "on", endpoint: sub.endpoint }); });
+      }).catch(function () { fermerDemandePush(); repondre({ state: "error" }); });
+    });
+    boite.appendChild(titre);
+    boite.appendChild(texte);
+    boite.appendChild(oui);
+    boite.appendChild(non);
+    fond.appendChild(boite);
+    document.body.appendChild(fond);
+    oui.focus();
+  }
+
+  function traiterPush(key, state, data) {
+    var source = state.trustedSource, origine = state.trustedOrigin, nonce = state.nonce;
+    var type = state.universe.msgPrefix + "_PUSH_STATE", op = String(data.op || "");
+    function repondre(extra) {
+      if (state.nonce !== nonce) return;
+      var m = { type: type, nonce: nonce, op: op };
+      for (var k in extra) m[k] = extra[k];
+      source.postMessage(m, origine);
+    }
+    lireTextesPush().then(function (textes) {
+      if (!textes || textes.univers !== key) { repondre({ state: "unavailable" }); return null; }
+      if (op === "status") return etatPush().then(repondre);
+      if (op === "disable") {
+        return abonnementCourant().then(function (a) {
+          if (!a.sub) { repondre({ state: "off" }); return null; }
+          var adresse = a.sub.endpoint;
+          return a.sub.unsubscribe().then(function () { repondre({ state: "off", removed: adresse }); });
+        });
+      }
+      if (op !== "enable" || !CLE_PUSH_RE.test(String(data.key || ""))) { repondre({ state: "unavailable" }); return null; }
+      return etatPush().then(function (e) {
+        if (e.state !== "off" && e.state !== "on") { repondre(e); return; }
+        if (activeKey !== key) { repondre(e); return; }
+        demanderPush(textes, String(data.key), repondre);
+      });
+    }).catch(function () { repondre({ state: "error" }); });
+  }
+
+  function membreRetenir(u) {
+    if (window.STONE_PWA_VITRINE !== true || !u || u.key !== "invest") return;
+    try { localStorage.setItem("STONE_PWA_MEMBRE", "1"); } catch (e) {}
+  }
+  function membreConnu() { try { return localStorage.getItem("STONE_PWA_MEMBRE") === "1"; } catch (e) { return false; } }
+  window.addEventListener("message", function (event) {
+    if (!ENGINE_ORIGIN_RE.test(event.origin)) return;
+    var data = event.data || {};
+    if (!event.source || typeof data.type !== "string") return;
+    for (var key in frames) {
+      var state = frames[key];
+      if (!state || !state.nonce || data.nonce !== state.nonce) continue;
+      var prefix = state.universe.msgPrefix;
+      if (data.type === prefix + "_CHALLENGE") {
+        state.trustedSource = event.source;
+        state.trustedOrigin = event.origin;
+        state.challenged = true;
+        if (state.loadingPanel && /^(etapes|reessayer)$/.test(state.loadingPanel.dataset.phase || "")) phaseAttente(state, state.loadingPanel.dataset.phase);
+        state.trustedSource.postMessage({ type: prefix + "_ACK", nonce: state.nonce }, event.origin);
+        return;
+      }
+      if (data.type === prefix + "_READY") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin) return;
+        effacerAttente(state);
+        state.loaded = true;
+        if (activeKey === state.universe.key) membreRetenir(state.universe);
+        setPanelVisible(state, "");
+        if (state.iframe) state.iframe.classList.add("is-visible");
+        document.documentElement.dataset.shellReady = "true";
+        document.documentElement.dataset.shellLoadMs = String(Math.round(performance.now() - state.startedAt));
+        syncVisibility();
+        requestWealth(state);
+        envoyerTheme(state);
+        return;
+      }
+      if (data.type === prefix + "_THEME_SET") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        if (data.theme === "dark" || data.theme === "light") poserTheme(data.theme === "dark" ? "nuit" : "clair", true);
+        return;
+      }
+      if (data.type === prefix + "_TITLE") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        titreEcran(typeof data.ecran === "string" ? data.ecran.slice(0, 60) : "");
+        return;
+      }
+      if (data.type === prefix + "_NAVIGATE") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        sortirVers(data.vers);
+        return;
+      }
+      if (data.type === prefix + "_PUSH") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        traiterPush(key, state, data);
+        return;
+      }
+      if (data.type === prefix + "_WEALTH") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin) return;
+        applyWealth(key, data.snapshot);
+        return;
+      }
+    }
+  });
+
+  function themeCourant() { return document.documentElement.getAttribute("data-theme") === "clair" ? "clair" : "nuit"; }
+  function majBoutonTheme() {
+    var b = document.getElementById("vitThemeButton"); if (!b) return;
+    var c = themeCourant() === "clair", L = REGLAGE && REGLAGE.theme && REGLAGE.theme.libelles;
+    b.setAttribute("aria-pressed", String(c));
+    if (L) { var l = c ? L.versNuit : L.versClair; b.setAttribute("aria-label", l); b.title = l; }
+  }
+  function majBarreTheme() {
+    var m = document.querySelector('meta[name="theme-color"]'), B = REGLAGE && REGLAGE.theme && REGLAGE.theme.barre;
+    if (m && B) m.setAttribute("content", B[themeCourant()]);
+  }
+  function envoyerTheme(state) {
+    if (!state || !state.trustedSource || !state.trustedOrigin || !state.loaded || !REGLAGE) return;
+    try { state.trustedSource.postMessage({ type: state.universe.msgPrefix + REGLAGE.theme.messages.envoi, nonce: state.nonce, theme: themeCourant() === "clair" ? "light" : "dark" }, state.trustedOrigin); } catch (e) {}
+  }
+  function poserTheme(t, garder) {
+    if (t !== "clair" && t !== "nuit") return;
+    var h = document.documentElement;
+    if (themeCourant() !== t || h.getAttribute("data-vit-theme") !== t) { h.setAttribute("data-theme", t); h.setAttribute("data-vit-theme", t); }
+    if (garder) { try { localStorage.setItem((REGLAGE && REGLAGE.theme.cleSite) || "STONE_THEME_SITE", t); ((REGLAGE && REGLAGE.theme.clesMiroir) || ["STONE_GUIDE_THEME"]).forEach(function (c) { localStorage.setItem(c, t); }); } catch (e) {} }
+    majBoutonTheme(); majBarreTheme();
+    for (var k in frames) envoyerTheme(frames[k]);
+  }
+  function titreEcran(ecran) {
+    var T = REGLAGE && REGLAGE.titres; if (!T) return;
+    var nom = ecran || (activeKey && universe(activeKey) ? universe(activeKey).label : T.accueil);
+    document.title = T.modele.replace("{ecran}", nom).replace("{marque}", MARQUE_TITRE);
+  }
+  function sortirVers(vers) {
+    var S = REGLAGE && REGLAGE.sorties, u;
+    try { u = new URL(String(vers || ""), window.location.href); } catch (e) { return; }
+    if (!S || !S.some(function (p) { return p === "/" ? u.pathname === "/" : u.pathname.indexOf(p) === 0; })) return;
+    window.location.assign(window.location.origin + u.pathname + u.search);
+  }
+  function universHtml() {
+    var A = REGLAGE && REGLAGE.accueil; if (!A) return "";
+    var ici = window.location.pathname;
+    return '<nav class="home-univers" aria-label="' + vitTexte(A.titre) + '"><h2>' + vitTexte(A.titre) + "</h2>" + A.univers.map(function (x) {
+      return '<a href="' + vitTexte(x.chemin) + '"' + (ici.indexOf(x.chemin) === 0 ? ' aria-current="page"' : "") + "><b>" + vitTexte(x.nom) + "</b><span>" + vitTexte(x.phrase) + "</span></a>";
+    }).join("") + "</nav>";
+  }
+  function ajouterUnivers() {
+    if (!homeEl || homeEl.querySelector(".home-univers") || MODE_ACCUEIL !== "solo") return;
+    var s = homeEl.querySelector("section"); if (s) s.insertAdjacentHTML("beforeend", universHtml());
+  }
+  function reveillerMoteurs() {
+    var R = REGLAGE && REGLAGE.reveil; if (!R) return;
+    UNIVERSES.forEach(function (u) {
+      if (!u.enabled || !u.url || !/^https:\/\/script\.google\.com\//.test(u.url)) return;
+      var cle = "stone_reveil_" + u.key;
+      try { if (sessionStorage.getItem(cle)) return; sessionStorage.setItem(cle, "1"); } catch (e) {}
+      try { fetch(u.url + "?" + R.parametre + "=" + R.valeur, { mode: "no-cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" }).catch(function () {}); } catch (e) {}
+    });
+  }
+  (function () { var bt = document.getElementById("vitThemeButton"); if (bt) bt.addEventListener("click", function () { poserTheme(themeCourant() === "clair" ? "nuit" : "clair", true); }); })();
+  try {
+    fetch("coque-reglage.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+      REGLAGE = j;
+      majBoutonTheme(); majBarreTheme(); titreEcran("");
+      reglageTermine.splice(0).forEach(function (f) { f(j); });
+      for (var k in frames) { var s = frames[k]; if (s && s.iframe && !s.loaded) { s.startedAt = s.startedAt || performance.now(); armerAttente(s); } }
+      ajouterUnivers();
+      reveillerMoteurs();
+    }).catch(function () {});
+  } catch (e) {}
+
+  function syncVisibility() {
+    var ouvert = MODE_ACCUEIL === "solo" && activeKey && frames[activeKey] && frames[activeKey].loaded && frames[activeKey].iframe;
+    if (ouvert) document.documentElement.setAttribute("data-univers-ouvert", "1"); else document.documentElement.removeAttribute("data-univers-ouvert");
+    for (var key in frames) {
+      var state = frames[key];
+      var isActive = key === activeKey;
+      if (state.iframe) state.iframe.classList.toggle("is-visible", isActive && state.loaded);
+      PANELS.forEach(function (name) {
+        if (state[name] && !isActive) state[name].classList.remove("is-visible");
+      });
+      if (isActive && !state.loaded) {
+        if (state.disabledPanel) setPanelVisible(state, "disabledPanel");
+        else if (state.intro && state.introPanel) setPanelVisible(state, "introPanel");
+        else if (state.offline && state.offlinePanel) setPanelVisible(state, "offlinePanel");
+        else if (state.errorPanel && state.errorPanel.dataset.shown === "1") setPanelVisible(state, "errorPanel");
+        else if (state.loadingPanel) setPanelVisible(state, "loadingPanel");
+      }
+    }
+  }
+
+  var wealth = {};
+
+  function requestWealth(state) {
+    if (!state || !state.trustedSource || !state.trustedOrigin || !state.nonce) return;
+    state.trustedSource.postMessage(
+      { type: state.universe.msgPrefix + "_WEALTH_QUERY", nonce: state.nonce },
+      state.trustedOrigin
+    );
+  }
+
+  function moneyFormat(value) {
+    try { return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 }).format(value) + " XOF"; }
+    catch (e) { return String(value) + " XOF"; }
+  }
+
+  function moneyHtml(value) {
+    var t = moneyFormat(value), i = t.lastIndexOf(" ");
+    if (i < 1) return t;
+    return t.slice(0, i) + '<small class="rv-unit"> ' + t.slice(i + 1) + "</small>";
+  }
+
+  function montantAdmis(key, s) {
+    if (!s || s.ok !== true || s.amountXOF == null || !isFinite(Number(s.amountXOF))) return false;
+    if (key !== "invest") return s.state !== "UNAVAILABLE" && s.state !== "EMPTY" && s.state !== "PRIVACY";
+    var jour = /^\d{4}-\d{2}-\d{2}$/;
+    return s.scope === "ONE_PORTFOLIO" && s.state === "READY" && typeof s.portfolioName === "string" && s.portfolioName.trim() !== "" &&
+      jour.test(s.asOf) && (!s.oldestDate || jour.test(s.oldestDate));
+  }
+
+  function jourCourt(iso) { return iso.slice(8, 10) + "/" + iso.slice(5, 7); }
+
+  var HERO_LABELS = { invest: "Valeur de ton portefeuille", money: "Soldes de tes comptes", estate: "Estimation de tes biens" };
+  function refreshHero() {
+    if (!homeEl) return;
+    var fig = homeEl.querySelector("[data-hero]");
+    if (!fig) return;
+    var pick = null, masque = false;
+    UNIVERSES.forEach(function (u) {
+      var s = wealth[u.key];
+      if (!s || s.ok !== true) return;
+      if (s.state === "PRIVACY") { masque = true; return; }
+      if (!pick && montantAdmis(u.key, s)) pick = { u: u, s: s };
+    });
+    Array.prototype.forEach.call(homeEl.querySelectorAll(".home-row.in-hero"), function (r) { r.classList.remove("in-hero"); });
+    if (!pick || masque) { fig.hidden = true; return; }
+    var carte = homeEl.querySelector('.home-row[data-go="' + pick.u.key + '"]');
+    if (carte) carte.classList.add("in-hero");
+    var partiel = pick.s.proof === "PARTIEL";
+    fig.querySelector(".hf-label").textContent = HERO_LABELS[pick.u.key] || (pick.u.label + " · " + pick.u.tagline);
+    fig.querySelector(".hf-amount").innerHTML = (partiel ? "≈ " : "") + moneyHtml(Number(pick.s.amountXOF));
+    fig.querySelector(".hf-note").textContent = wealthNote(pick.u.key, pick.s, partiel);
+    fig.hidden = false;
+  }
+
+  function wealthFreshness(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var jour = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var now = new Date();
+    var aujourdhui = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var ecart = Math.round((aujourdhui - jour) / 86400000);
+    if (ecart <= 0) return "aujourd’hui";
+    if (ecart === 1) return "hier";
+    var options = ecart > 330
+      ? { day: "numeric", month: "long", year: "numeric" }
+      : { day: "numeric", month: "long" };
+    try { return "le " + new Intl.DateTimeFormat("fr-FR", options).format(d); }
+    catch (e) { return ""; }
+  }
+
+  function markSoonUniverses() {
+    if (!homeEl) return;
+    UNIVERSES.forEach(function (u) {
+      if (u.enabled) return;
+      var valueEl = homeEl.querySelector('[data-wealth-value="' + u.key + '"]');
+      var row = valueEl && valueEl.closest(".home-row");
+      if (!valueEl || !row) return;
+      row.classList.add("has-value", "is-soon");
+      valueEl.className = "r-value is-empty";
+      valueEl.textContent = "Bientôt";
+    });
+  }
+
+  function applyWealth(key, snapshot) {
+    applyWealthCard(key, snapshot);
+    refreshHero();
+  }
+
+  function restoreNote(noteEl, u) {
+    if (!noteEl) return;
+    noteEl.textContent = noteEl.classList.contains("r-note") ? "" : (u ? u.tagline : "");
+  }
+
+  function applyWealthCard(key, snapshot) {
+    wealth[key] = snapshot || null;
+    if (!homeEl) return;
+    var valueEl = homeEl.querySelector('[data-wealth-value="' + key + '"]');
+    var noteEl = homeEl.querySelector('[data-wealth-note="' + key + '"]');
+    var row = valueEl && valueEl.closest(".home-row");
+    if (!valueEl || !row) return;
+
+    var u = universe(key);
+    var etat = snapshot && snapshot.state;
+
+    if (!snapshot || snapshot.ok !== true || etat === "UNAVAILABLE") {
+      row.classList.remove("has-value");
+      valueEl.textContent = "";
+      restoreNote(noteEl, u);
+      return;
+    }
+
+    if (etat === "PRIVACY") {
+      row.classList.add("has-value");
+      valueEl.className = "r-value";
+      valueEl.textContent = "•••";
+      if (noteEl) noteEl.textContent = "Masqué à ta demande";
+      return;
+    }
+
+    if (key === "invest" && etat === "NO_SELECTION") {
+      row.classList.add("has-value");
+      valueEl.className = "r-value is-empty";
+      valueEl.textContent = "";
+      if (noteEl) noteEl.textContent = "Choisis un portefeuille dans Invest";
+      return;
+    }
+
+    if (etat === "EMPTY" || snapshot.amountXOF == null) {
+      row.classList.add("has-value");
+      valueEl.className = "r-value is-empty";
+      valueEl.textContent = "Non renseigné";
+      restoreNote(noteEl, u);
+      return;
+    }
+
+    if (!montantAdmis(key, snapshot)) {
+      row.classList.remove("has-value");
+      valueEl.textContent = "";
+      restoreNote(noteEl, u);
+      return;
+    }
+
+    var partiel = snapshot.proof === "PARTIEL";
+    row.classList.add("has-value");
+    valueEl.className = "r-value";
+    valueEl.innerHTML = '<span class="' + (partiel ? "rv-partial" : "") + '">' +
+      moneyHtml(Number(snapshot.amountXOF)) + "</span>";
+    if (noteEl) noteEl.textContent = wealthNote(key, snapshot, partiel);
+  }
+
+  function wealthNote(key, snapshot, partiel) {
+    var quand = wealthFreshness(snapshot.asOf);
+    if (key === "invest") {
+      var note = snapshot.portfolioName + " · Clôture BRVM · séance du " + jourCourt(snapshot.asOf);
+      var anciens = Number(snapshot.olderCount || 0);
+      if (anciens > 0) note += " · " + anciens + " cours plus ancien" + (anciens > 1 ? "s" : "") +
+        (snapshot.oldestDate ? " (depuis le " + jourCourt(snapshot.oldestDate) + ")" : "");
+      if (partiel) note += " · " + snapshot.pricedPositionCount + "/" + snapshot.positionCount + " titres cotés";
+      return note;
+    }
+    if (key === "money") {
+      var base = "Soldes saisis" + (quand ? " · dernier mouvement " + quand : "");
+      if (Number(snapshot.debtAccountCount || 0) > 0) {
+        return base + " · hors " + snapshot.debtAccountCount + " compte(s) de dette";
+      }
+      return base;
+    }
+    if (key === "estate") {
+      if (partiel) return "Estimations déclarées · " + snapshot.valuedAssetCount + "/" + snapshot.assetCount + " biens estimés";
+      return "Estimation déclarée" + (quand ? " · la plus ancienne " + quand : "");
+    }
+    return quand ? "Mis à jour " + quand : "";
+  }
+
+  var wealthMounted = {};
+  function ensureWealthFrames() {
+    ["money", "invest", "estate"].forEach(function (key) {
+      if (wealthMounted[key]) return;
+      var u = universe(key);
+      if (!u || !u.enabled || !engineUrl(u)) return;
+      wealthMounted[key] = true;
+      var state = frames[key];
+      if (!state) state = mountUniverse(u);
+      else if (state.loaded) requestWealth(state);
+    });
+  }
+
+  var homeEl = null;
+  function pyramidSlice(u, path, detail, labelX, labelY, labelSize) {
+    if (!u) return "";
+    return '<g class="s-' + u.key + '" role="button" tabindex="0" data-go="' + u.key + '" aria-label="Ouvrir Batiste ' + u.label + '">' +
+      '<path d="' + path + '" fill="' + u.accent + '"/>' + (detail || "") +
+      '<text x="' + labelX + '" y="' + labelY + '" text-anchor="middle" font-size="' + labelSize + '">' + u.label.toUpperCase() + "</text></g>";
+  }
+  function homeRow(u, rich) {
+    if (!u) return "";
+    return '<button class="home-row" type="button" data-go="' + u.key + '" style="--u-accent:' + u.accent + '">' +
+      '<span class="r-mark" aria-hidden="true">' + marqueEtat(u) + "</span>" +
+      '<span class="r-copy"><span class="r-name">' + u.label + '</span>' +
+      (rich ? '<span class="r-sub">' : '<span class="r-sub" data-wealth-note="' + u.key + '">') + u.tagline + "</span></span>" +
+      (rich ? '<span class="r-state">' + (u.enabled ? "Ouvert" : "Bientôt") + "</span>" : "") +
+      '<span class="r-value" data-wealth-value="' + u.key + '"></span>' +
+      (rich ? '<span class="r-note" data-wealth-note="' + u.key + '"></span>' : "") +
+      '<span class="r-go" aria-hidden="true">→</span></button>';
+  }
+
+  function homeStatus(universes) {
+    var ouverts = universes.filter(function (u) { return u.enabled; }).length;
+    var bientot = universes.length - ouverts;
+    var txt = ouverts + (ouverts > 1 ? " univers ouverts" : " univers ouvert") + (bientot ? " · " + bientot + " bientôt" : "");
+    return '<p class="home-status"><i aria-hidden="true"></i>' + txt + "</p>";
+  }
+
+  var HERO_FIG = '<div class="hero-fig" data-hero hidden aria-live="polite">' +
+    '<span class="hf-label"></span><span class="hf-amount"></span><span class="hf-note"></span></div>';
+
+  function soloHome(u) {
+    if (window.STONE_PWA_VITRINE === true && u.preview && u.preview.lead) return soloVitrine(u);
+    return '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
+      '<p class="eyebrow">La suite Batiste</p>' +
+      "<h1>Batiste " + u.label + "</h1>" +
+      '<div class="home-rows">' + homeRow(u, true) + "</div>" +
+      '<p class="home-guides"><a href="guides/' + u.key + '.html">Le guide ' + u.label + "</a> " +
+      '<a href="guides/confidentialite.html">Confidentialité</a> ' +
+      '<a href="guides/conditions-' + u.key + '.html">Conditions</a></p>' +
+      '<p class="home-trust">Tes chiffres restent dans ton espace privé. Batiste ne les conserve jamais.</p>' +
+      "</section>";
+  }
+
+  function vitTexte(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var VIT_EXEMPLE = [["Société C", "583\u202f000", "+37,3\u00a0%", "29\u202f726"], ["Société A", "747\u202f400", "+21,0\u00a0%", "45\u202f866"], ["Société B", "604\u202f000", "+9,3\u00a0%", "29\u202f920"], ["Société D", "370\u202f000", "−17,4\u00a0%", "0"]];
+  var VIT_EXEMPLE_COMPTE = { verse: "2\u202f300\u202f000", liquidites: "356\u202f762", frais: "6\u202f000" };
+  function vitApprendre(u) {
+    var a = u.preview.apprendre || {};
+    var externe = /^https:\/\//.test(String(a.url || ""));
+    var lien = externe ? a.url : "guides/" + u.key + ".html";
+    return '<a class="vit-apprendre" href="' + vitTexte(lien) + '"' + (externe ? ' target="_blank" rel="noopener"' : "") + ">" +
+      '<span class="vit-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
+      "<span>" + vitTexte(a.label || "Apprendre la Bourse") + "</span>" +
+      (externe ? '<span class="vit-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>' +
+        '<span class="vit-sr"> (s\u2019ouvre sur YouTube, dans un nouvel onglet)</span>' : "") + "</a>";
+  }
+  function vitAccueilB2(u) {
+    return "\n<header class=\"hero\"><div><p class=\"eyebrow\">La Bourse, pierre après pierre</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Suis tes actions à la BRVM, dividendes et frais compris. Gratuit pendant la bêta.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-ligne\" type=\"button\" data-go=\"" +
+      u.key +
+      "\">Me connecter avec Google</button></div></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><section class=\"bref\" aria-label=\"En bref\"><div class=\"q\"><h3>C’est pour qui ?</h3><p>Pour toi si tu as des actions à la BRVM, ou si tu veux commencer.</p></div><div class=\"q\"><h3>C’est gratuit ?</h3><p>Oui, pendant la bêta, la phase de test. L’exemple s’ouvre sans compte.</p></div><div class=\"q\"><h3>Et mes chiffres ?</h3><p>Ils restent à toi, dans ton espace privé.</p></div><div class=\"q\"><h3>Comment commencer ?</h3><p>Regarde l’exemple, connecte-toi, puis ajoute tes achats.</p></div></section><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div><figcaption class=\"legende\">Frais payés en tout : courtage compris. Frais de compte : la tenue du compte.</figcaption></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲ +187 976 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲ +175 766 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747 400 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲ +81 420 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼ −78 000 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370 000 F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲ +367 162 F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼ −6 000 F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲ +361 162 F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"322\" loading=\"lazy\" alt=\"Courbe de la valeur du portefeuille face à ce qui a été versé, de janvier à décembre 2026.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><div class=\"relance\"><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button></div></div><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100 000 F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">100 000 F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲ +24 600 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">124 600 F</span></span><span class=\"pos\"><span class=\"m\">+24,6 %</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼ −11 300 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">88 700 F</span></span><span class=\"neg\"><span class=\"m\">−11,3 %</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300 000 F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">2 572 F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">4 000 F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3 734 F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30 %</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1 %</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7 %</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9 %</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9 %</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
+      vitApprendre(u) +
+      "</section><section class=\"fin\"><h2>Pose ta première pierre.</h2><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-ligne\" type=\"button\" data-go=\"" +
+      u.key +
+      "\">Me connecter avec Google</button></div></section></div><footer class=\"pied\"><nav class=\"home-guides\" aria-label=\"Liens utiles\"><a href=\"guides/" +
+      u.key +
+      ".html\">Guide</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
+      u.key +
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Invest · stoneinvest.ci</p></footer>";
+  }
+  function vitAccueilC(u) {
+    return "<header class=\"hero vc-hero\"><div><p class=\"eyebrow\">Ta Bourse régionale, la BRVM</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Tes actions, tes dividendes et tes frais, lus simplement. Des faits et de l’arithmétique, jamais un pronostic.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
+      u.key +
+      "\">Me connecter avec Google</button></div><p class=\"vc-sous-cta\">L’exemple s’ouvre sans compte.</p></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><ul class=\"vc-preuve\" aria-label=\"Nos engagements\"><li><b>Sources officielles</b><span>Cours de la BRVM et comptes publiés des sociétés.</span></li><li><b>Tes chiffres restent à toi</b><span>Dans ton espace privé. Batiste ne les conserve jamais.</span></li><li><b>Aucun ordre passé</b><span>Batiste lit et calcule. Ton ordre reste chez ta SGI.</span></li></ul><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div><figcaption class=\"legende\">Frais payés en tout : courtage compris. Frais de compte : la tenue du compte.</figcaption></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲ +187 976 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲ +175 766 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747 400 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲ +81 420 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼ −78 000 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370 000 F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲ +367 162 F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼ −6 000 F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲ +361 162 F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"322\" loading=\"lazy\" alt=\"Courbe de la valeur du portefeuille face à ce qui a été versé, de janvier à décembre 2026.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><section class=\"gros vc-div\"><div><p class=\"eyebrow\">Dividendes</p><h2 style=\"margin-top:10px\">Ton dividende est-il couvert ?</h2><p class=\"txt\">Pour chaque société : le dividende versé, face aux bénéfices et aux réserves. Couvert, à surveiller ou fragile, avec les chiffres qui le disent.</p></div><figure><div class=\"carte-ecran vc-etats\" role=\"img\" aria-label=\"Trois sociétés fictives, une couverte, une à surveiller, une fragile.\"><div class=\"vc-etat\"><div><b>Société A</b><span>Dividende couvert par le bénéfice</span></div><i class=\"ok\">✓ Couvert</i></div><div class=\"vc-etat\"><div><b>Société B</b><span>Bénéfice juste au niveau du dividende</span></div><i class=\"mid\">À surveiller</i></div><div class=\"vc-etat\"><div><b>Société C</b><span>Dividende au-dessus du bénéfice</span></div><i class=\"bas\">Fragile</i></div></div><figcaption class=\"legende\">Sociétés fictives. Dans l’application, l’état dépend des derniers comptes publiés.</figcaption></figure></section><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100 000 F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">100 000 F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲ +24 600 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">124 600 F</span></span><span class=\"pos\"><span class=\"m\">+24,6 %</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼ −11 300 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">88 700 F</span></span><span class=\"neg\"><span class=\"m\">−11,3 %</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300 000 F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">2 572 F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">4 000 F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3 734 F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30 %</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1 %</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7 %</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9 %</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9 %</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
+      vitApprendre(u) +
+      "</section><section class=\"vc-offre\" id=\"offre\"><p class=\"eyebrow\">Pour commencer</p><h2>Tout ce que tu as dès le départ.</h2><p class=\"sous\">Sur téléphone comme sur ordinateur.</p><ul class=\"vc-liste\"><li>Ton portefeuille, ton gain et tes dividendes</li><li>Le marché et les cours de la séance</li><li>Les comptes des sociétés, avec leur source</li><li>Dividendes, Scanner, Saisonnalité et points de revue</li><li>L’exemple, sans compte</li></ul></section><section class=\"vc-parcours\" id=\"parcours\"><p class=\"eyebrow\">Le Parcours Batiste</p><h2>Apprends à ton rythme.</h2><p class=\"txt\">Cinq étapes, trois niveaux, un test de départ pour savoir où commencer. Tu avances à ton pas, et rien ne quitte ton navigateur.</p><a class=\"btn btn-lien\" href=\"/batiste/formation/\">Découvrir le Parcours</a></section><section class=\"vc-faq\" id=\"faq\"><h2>Questions fréquentes</h2><details><summary>Batiste passe-t-il des ordres à ma place ?</summary><p>Non. Batiste lit et calcule. Tes ordres restent chez ta SGI.</p></details><details><summary>Où sont gardées mes données ?</summary><p>Dans ton espace privé, avec ton compte Google. Batiste ne conserve pas tes chiffres.</p></details><details><summary>D’où viennent les chiffres ?</summary><p>Des cours de la BRVM et des comptes publiés par les sociétés. La source est affichée.</p></details><details><summary>Je débute, est-ce pour moi ?</summary><p>Oui. L’exemple et le guide montrent tout, pas à pas. Le blog explique les mots de la Bourse.</p></details><details><summary>Faut-il un compte ?</summary><p>Non pour regarder l’exemple. Oui, avec Google, pour suivre ton propre portefeuille.</p></details></section><section class=\"fin\"><h2>Pose ta première pierre.</h2><p class=\"note\">Sur téléphone comme sur ordinateur.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
+      u.key +
+      "\">Me connecter avec Google</button></div></section></div><footer class=\"pied\"><nav class=\"home-guides\" aria-label=\"Liens utiles\"><a href=\"guides/" +
+      u.key +
+      ".html\">Guide</a><a href=\"/batiste/formation/\">Parcours Batiste</a><a href=\"https://stoneinvest.ci/batiste/blog/\">Blog</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
+      u.key +
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Invest · stoneinvest.ci</p></footer>";
+  }
+  var DEMO = {"titres":[{"nom":"Société C","valeur":583000,"gain":"+37,3 %","dividendes":29726},{"nom":"Société A","valeur":747400,"gain":"+21,0 %","dividendes":45866},{"nom":"Société B","valeur":604000,"gain":"+9,3 %","dividendes":29920},{"nom":"Société D","valeur":370000,"gain":"−17,4 %","dividendes":0}],"liquidites":356762,"verse":2300000,"fraisCompte":6000,"total":2661162,"dividendes":105512,"bareme":{"fictif":true,"taux":0.0085,"minimum":1000,"pas":100},"cible":300000,"regle":{"min":10,"max":40,"defaut":30,"alerte":0.9},"mise":100000,"mois3":33,"series":[{"nom":"Société C","p":[100000,101992,102939,103890,105724,105321,104431,106895,106690,108589,110117,112975,113847,115116,114426,113320,110006,110194,108111,105930,107235,105784,105645,103947,103327,102854,103397,102707,101962,101489,103419,107623,107753,110638,112115,113365,115244,115507,114881,115581,117178,116284,116994,113771,113342,115121,113389,116534,116514,119193,122077,124977,126026,125942,126452,126075,125862,127009,127526,126250,127253,125395,127874,127345,126894,124600]},{"nom":"Société A","p":[100000,100068,101014,100503,100549,100503,101099,99440,99553,98993,99454,98989,98960,99759,98101,99273,98542,99125,98623,98676,99476,99263,98929,97415,97647,97163,96644,98137,98935,99263,97610,98377,98010,99651,99540,99791,99365,99340,100073,99252,97344,98207,98824,98922,100619,100213,102544,101924,100592,101544,101727,101442,101074,100777,102577,102679,102120,102218,103050,102718,101428,101081,101102,100060,100708,100800]},{"nom":"Société B","p":[100000,99561,99778,99715,99775,98605,98023,97303,95519,95577,94058,96159,95764,96485,95430,93864,93925,94416,91902,93715,92734,89774,90572,90663,90416,90441,91665,91267,91640,91792,89589,89899,87584,86750,87179,84973,84920,85353,85675,85191,87965,87629,88732,87014,87800,86006,86695,87171,86754,86760,87672,86040,85858,87002,88213,86059,86609,88515,89415,89018,88908,90183,91061,90912,88026,88700]},{"nom":"Société D","p":[100000,99493,99640,100701,98588,99888,100015,99641,100168,100991,103337,101564,100288,102731,104049,103868,97114,96885,95909,96663,95038,96201,91505,90045,94562,91996,89411,92773,92577,96974,98310,94737,94844,93094,94507,92514,93229,93770,93423,93698,93909,91443,91899,91235,95108,95757,92528,94205,93965,94667,94082,90636,88958,91589,90009,91526,90915,90028,91002,91510,93452,88905,88521,86446,90881,91100]}]};
+  var vdEtat = { onglet: "portefeuille", periode: 6, limites: [], montant: DEMO.cible };
+  DEMO.titres.forEach(function () { vdEtat.limites.push(DEMO.regle.defaut); });
+  function vdN(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f"); }
+  function vdF(n) { return vdN(n) + "\u00a0F"; }
+  function vdPct(x, signe) { return (signe && x >= 0 ? "+" : x < 0 ? "\u2212" : "") + Math.abs(x).toFixed(1).replace(".", ",") + "\u00a0%"; }
+  function vdFrais(g) { return g > 0 ? Math.max(DEMO.bareme.minimum, Math.floor(g * DEMO.bareme.taux + 0.5)) : 0; }
+  function vdNet(ventes) { var s = 0; ventes.forEach(function (g) { if (g > 0) s += g - vdFrais(g); }); return s; }
+  function vdPas(t) { return parseFloat(t.gain.replace("\u2212", "-").replace(",", ".")); }
+  function vdVendre(cible) {
+    var tit = DEMO.titres, pas = DEMO.bareme.pas, tot = 0, i, g, k, t, v, facons = [];
+    tit.forEach(function (x) { tot += x.valeur; });
+    if (vdNet(tit.map(function (x) { return x.valeur; })) < cible) return null;
+    var ordre = tit.slice().sort(function (a, b) { return vdPas(b) - vdPas(a); }), une = null;
+    for (i = 0; i < ordre.length && !une; i++) {
+      if (vdNet([ordre[i].valeur]) >= cible) { g = cible; while (vdNet([g]) < cible) g += pas; une = {}; une[ordre[i].nom] = g; }
+    }
+    if (une) facons.push(["Une seule action", une]);
+    var chaque = null;
+    for (t = cible; t <= tot && !chaque; t += 500) {
+      v = tit.map(function (x) { return Math.min(x.valeur, Math.round(t * x.valeur / tot / pas) * pas); });
+      if (vdNet(v) >= cible) { chaque = {}; tit.forEach(function (x, j) { if (v[j] > 0) chaque[x.nom] = v[j]; }); }
+    }
+    if (chaque) facons.push(["Un peu de chaque action", chaque]);
+    var reste = tit.map(function (x) { return x.valeur; }), vendu = tit.map(function () { return 0; });
+    while (vdNet(vendu) < cible) {
+      k = 0; reste.forEach(function (r, j) { if (r > reste[k]) k = j; });
+      g = Math.min(1000, reste[k]); reste[k] -= g; vendu[k] += g;
+    }
+    var gros = {}; tit.forEach(function (x, j) { if (vendu[j] > 0) gros[x.nom] = vendu[j]; });
+    facons.push(["D\u2019abord les plus grosses", gros]);
+    return facons.map(function (f) {
+      var lignes = [], frais = 0, vs = [];
+      Object.keys(f[1]).forEach(function (n) { lignes.push([n, f[1][n]]); frais += vdFrais(f[1][n]); vs.push(f[1][n]); });
+      return { nom: f[0], lignes: lignes, frais: frais, net: vdNet(vs) };
+    });
+  }
+  function vdVendreHtml(texte) {
+    var n = parseInt(String(texte).replace(/\D/g, ""), 10) || 0, f = n >= 10000 ? vdVendre(n) : null, h = "";
+    if (n < 10000) return '<p class="vd-msg">Entre un montant d\u2019au moins 10\u202f000\u00a0F.</p>';
+    if (!f) return '<p class="vd-msg">Ce montant dépasse la valeur des actions du portefeuille.</p>';
+    f.forEach(function (x) {
+      h += '<article class="vd-carte"><h3>' + x.nom + "</h3><ul>" + x.lignes.map(function (l) {
+        return "<li><span>" + l[0] + "</span><b>" + vdF(l[1]) + "</b></li>"; }).join("") +
+        '</ul><p class="vd-bilan"><span>Frais</span><b>' + vdF(x.frais) + '</b></p><p class="vd-bilan"><span>Tu encaisses</span><b>' + vdF(x.net) + "</b></p></article>";
+    });
+    return h;
+  }
+  function vdPoids(x) { return x.valeur / DEMO.total * 100; }
+  function vdEtatRegle(i) {
+    var p = vdPoids(DEMO.titres[i]), l = vdEtat.limites[i];
+    return p > l ? 2 : p >= l * DEMO.regle.alerte ? 1 : 0;
+  }
+  function vdReglesHtml() {
+    return DEMO.titres.map(function (x, i) {
+      var p = vdPoids(x), l = vdEtat.limites[i], e = vdEtatRegle(i);
+      return '<div class="vd-regle' + (e ? " vd-alerte" : "") + '" data-i="' + i + '"><div class="vd-r1"><b>' + x.nom + '</b><span class="vd-poids">' + vdPct(p) + "</span></div>" +
+        '<div class="vd-barre" aria-hidden="true"><i style="width:' + (p * 2).toFixed(1) + '%"></i><u style="left:' + (l * 2) + '%"></u></div>' +
+        '<div class="vd-r2"><label for="vd-lim' + i + '">Limite</label><input type="range" id="vd-lim' + i + '" data-demo-limite="' + i + '" min="' + DEMO.regle.min + '" max="' + DEMO.regle.max +
+        '" step="1" value="' + l + '" aria-valuetext="' + l + ' pour cent"><output for="vd-lim' + i + '">' + l + "\u00a0%</output></div>" +
+        "</div>";
+    }).join("");
+  }
+  function vdResume() {
+    var noms = [];
+    DEMO.titres.forEach(function (x, i) { var e = vdEtatRegle(i); if (e) noms.push(x.nom + (e === 2 ? " dépasse" : " est tout près de") + " ta limite."); });
+    return noms.join(" ");
+  }
+  function vdComparaison() {
+    var debut = vdEtat.periode === 3 ? DEMO.mois3 : 0;
+    return DEMO.series.map(function (s) {
+      var pts = s.p.slice(debut), b = pts[0];
+      return { nom: s.nom, pts: pts.map(function (v) { return DEMO.mise * v / b; }) };
+    });
+  }
+  var VD_TRAIT = ["vd-l-c", "vd-l-a", "vd-l-b", "vd-l-d"];
+  function vdComparerHtml() {
+    var c = vdComparaison(), lo = 1e9, hi = 0, W = 270, H = 130, h = "", n = c[0].pts.length;
+    c.forEach(function (s) { s.pts.forEach(function (v) { if (v < lo) lo = v; if (v > hi) hi = v; }); });
+    var X = function (i) { return (W * i / (n - 1)).toFixed(1); }, Y = function (v) { return (8 + (H - 16) * (1 - (v - lo) / (hi - lo))).toFixed(1); };
+    var svg = '<svg viewBox="0 0 300 ' + (H + 18) + '" role="img" aria-label="Évolution de 100\u202f000\u00a0F placés sur chaque titre, sur ' + vdEtat.periode + ' mois"><line class="vd-ref" x1="0" x2="' + W + '" y1="' + Y(DEMO.mise) + '" y2="' + Y(DEMO.mise) + '"/>';
+    var bouts = [];
+    c.forEach(function (s, k) {
+      svg += '<path class="' + VD_TRAIT[k] + '" d="M' + s.pts.map(function (v, i) { return X(i) + " " + Y(v); }).join("L") + '"/>';
+      bouts.push([+Y(s.pts[n - 1]) + 4, s.nom.slice(-1)]);
+    });
+    bouts.sort(function (a, b) { return a[0] - b[0]; });
+    bouts.forEach(function (b, i) { if (i && b[0] < bouts[i - 1][0] + 17) b[0] = bouts[i - 1][0] + 17; });
+    for (var q = bouts.length - 1; q >= 0; q--) { var plafond = H - 2 - (bouts.length - 1 - q) * 17; if (bouts[q][0] > plafond) bouts[q][0] = plafond; }
+    bouts.forEach(function (b) { svg += '<text class="vd-t" x="' + (W + 6) + '" y="' + b[0].toFixed(1) + '">' + b[1] + "</text>"; });
+    svg += '<text class="vd-d" x="0" y="' + (H + 14) + '">il y a ' + vdEtat.periode + "\u00a0mois</text>" + '<text class="vd-d" x="' + W + '" y="' + (H + 14) + '" text-anchor="end">aujourd\u2019hui</text>';
+    svg += "</svg>";
+    c.forEach(function (s) {
+      var fin = s.pts[n - 1], g = (fin / DEMO.mise - 1) * 100;
+      h += "<tr><th scope=\"row\">" + s.nom + "</th><td>" + vdF(fin) + '</td><td class="' + (g >= 0 ? "vit-hausse" : "vit-baisse") + '">' + vdPct(g, true) + "</td></tr>";
+    });
+    return svg + '<table class="vit-table vd-table"><thead><tr><th scope="col">Titre</th><th scope="col">Valeur aujourd\u2019hui</th><th scope="col">Résultat</th></tr></thead><tbody>' + h + "</tbody></table>";
+  }
+  var VD_ONGLETS = [["portefeuille", "Portefeuille"], ["vendre", "Vendre"], ["regles", "Mes règles"], ["comparer", "Comparer"]];
+  function vdOngletsHtml() {
+    return '<div class="vd-onglets" role="tablist" aria-label="Rubriques">' + VD_ONGLETS.map(function (o, i) {
+      return '<button type="button" role="tab" id="vd-tab-' + o[0] + '" aria-controls="vd-p-' + o[0] + '" data-demo-tab="' + o[0] + '" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '">' + o[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function vdPanneau(id, contenu) {
+    return '<div class="vit-marche vd-panneau" role="tabpanel" id="vd-p-' + id + '" aria-labelledby="vd-tab-' + id + '"' + (id === "portefeuille" ? "" : " hidden") + ">" + contenu + "</div>";
+  }
+  function vitDemoEnrichie(u) {
+    var lignes = VIT_EXEMPLE.map(function (x) {
+      return "<tr><td>" + x[0] + "</td><td>" + x[1] + '</td><td class="' + (x[2].charAt(0) === "+" ? "vit-hausse" : "vit-baisse") + '">' + x[2] + "</td><td>" + x[3] + "</td></tr>";
+    }).join("") + "<tr><td>Liquidités</td><td>" + VIT_EXEMPLE_COMPTE.liquidites + "</td><td></td><td></td></tr>";
+    var portefeuille = "<h2>Ton portefeuille</h2>" +
+      '<p class="vit-total">2\u202f661\u202f162\u00a0F</p>' +
+      '<p class="vit-gain"><b>+361\u202f162\u00a0F</b> de gain, pour ' + VIT_EXEMPLE_COMPTE.verse + '\u00a0F versés<br>Dividendes reçus\u202f: 105\u202f512\u00a0F<br>Frais de compte\u202f: \u2212' + VIT_EXEMPLE_COMPTE.frais + "\u00a0F</p>" +
+      '<figure class="vd-courbe"><img src="icons/accueil-courbe.svg" width="600" height="322" loading="lazy" alt="Courbe de la valeur du portefeuille face à ce qui a été versé, de janvier à décembre 2026.">' +
+      '<figcaption><span class="vd-cle vd-cle-v" aria-hidden="true"></span>Valeur <span class="vd-cle vd-cle-p" aria-hidden="true"></span>Versé</figcaption></figure>' +
+      '<table class="vit-table"><thead><tr><th scope="col">Ligne</th><th scope="col">Valeur (F)</th><th scope="col">Gain</th><th scope="col">Dividendes (F)</th></tr></thead><tbody>' + lignes + "</tbody></table>";
+    var vendre = "<h2>Vendre</h2>" +
+      '<label class="vd-etiq" for="vd-montant">Montant à encaisser</label><div class="vd-champ"><input id="vd-montant" type="text" inputmode="numeric" autocomplete="off" data-demo-montant value="' + vdN(DEMO.cible) + '"><span aria-hidden="true">F</span></div>' +
+      '<div id="vd-facons" class="vd-facons" aria-live="polite">' + vdVendreHtml(DEMO.cible) + "</div>" +
+      '<p class="vd-note">Frais : ' + String(Math.round(DEMO.bareme.taux * 10000) / 100).replace(".", ",") + "\u00a0% du montant de chaque ordre, " + vdN(DEMO.bareme.minimum) + "\u00a0F au minimum.</p>";
+    var regles = "<h2>Mes règles</h2><p class=\"vd-lead\">Ma règle : aucune action au-dessus de la limite.</p>" +
+      '<div id="vd-regles">' + vdReglesHtml() + '</div><p id="vd-resume" class="vd-resume" aria-live="polite">' + vdResume() + "</p>";
+    var comparer = "<h2>Comparer</h2>" +
+      '<p class="vd-lead">100\u202f000\u00a0F placés sur chaque titre, il y a&nbsp;:</p>' +
+      '<div class="vd-periode" role="group" aria-label="Période"><button type="button" data-demo-periode="3" aria-pressed="false">3 mois</button><button type="button" data-demo-periode="6" aria-pressed="true">6 mois</button></div>' +
+      '<div id="vd-compare">' + vdComparerHtml() + "</div>";
+    return '<div class="vit-demo" role="region" aria-label="Portefeuille d\u2019exemple">' +
+      '<div class="vit-demo-barre"><button class="vit-retour" type="button" data-demo-close><span aria-hidden="true">\u2039</span> Retour</button></div>' +
+      vdOngletsHtml() + vdPanneau("portefeuille", portefeuille) + vdPanneau("vendre", vendre) + vdPanneau("regles", regles) + vdPanneau("comparer", comparer) +
+      '<div class="vit-actions vit-actions-demo"><button class="vit-cta" type="button" data-go="' + u.key + '">Créer mon portefeuille</button>' +
+      '<p class="vit-google">Connexion avec ton compte Google</p><p class="vit-pourquoi"><a href="guides/confidentialite.html#google">Pourquoi Google\u202f?</a></p>' + vitApprendre(u) + "</div></div>";
+  }
+  function vdOnglet(id, focus) {
+    var racine = homeEl && homeEl.querySelector(".vit-demo");
+    if (!racine) return;
+    vdEtat.onglet = id;
+    VD_ONGLETS.forEach(function (o) {
+      var b = racine.querySelector("#vd-tab-" + o[0]), p = racine.querySelector("#vd-p-" + o[0]), actif = o[0] === id;
+      b.setAttribute("aria-selected", actif); b.tabIndex = actif ? 0 : -1; p.hidden = !actif;
+      if (actif && focus) b.focus();
+    });
+  }
+  function vitDemoBranche(racine) {
+    racine.addEventListener("click", function (e) {
+      var t = e.target.closest ? e.target.closest("[data-demo-tab],[data-demo-periode]") : null;
+      if (!t) return;
+      if (t.dataset.demoTab) { vdOnglet(t.dataset.demoTab, false); return; }
+      vdEtat.periode = +t.dataset.demoPeriode;
+      Array.prototype.forEach.call(racine.querySelectorAll("[data-demo-periode]"), function (b) { b.setAttribute("aria-pressed", +b.dataset.demoPeriode === vdEtat.periode); });
+      racine.querySelector("#vd-compare").innerHTML = vdComparerHtml();
+    });
+    racine.addEventListener("input", function (e) {
+      var t = e.target;
+      if (t.matches && t.matches("[data-demo-montant]")) { racine.querySelector("#vd-facons").innerHTML = vdVendreHtml(t.value); return; }
+      if (t.matches && t.matches("[data-demo-limite]")) {
+        var i = +t.dataset.demoLimite, ligne = t.closest(".vd-regle"), e2;
+        vdEtat.limites[i] = +t.value;
+        e2 = vdEtatRegle(i);
+        ligne.classList.toggle("vd-alerte", e2 > 0);
+        ligne.querySelector("output").textContent = t.value + "\u00a0%";
+        ligne.querySelector(".vd-barre u").style.left = (t.value * 2) + "%";
+        t.setAttribute("aria-valuetext", t.value + " pour cent");
+        racine.querySelector("#vd-resume").textContent = vdResume();
+      }
+    });
+    racine.addEventListener("focusout", function (e) {
+      var t = e.target;
+      if (t.matches && t.matches("[data-demo-montant]")) { var n = parseInt(t.value.replace(/\D/g, ""), 10); if (n) t.value = vdN(n); }
+    });
+    racine.addEventListener("keydown", function (e) {
+      var t = e.target;
+      if (!(t.matches && t.matches("[data-demo-tab]"))) return;
+      var i = VD_ONGLETS.map(function (o) { return o[0]; }).indexOf(t.dataset.demoTab), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (e.key === "Home") i = 0; else if (e.key === "End") i = VD_ONGLETS.length - 1; else if (k) i = (i + k + VD_ONGLETS.length) % VD_ONGLETS.length; else return;
+      e.preventDefault(); vdOnglet(VD_ONGLETS[i][0], true);
+    });
+  }
+  function soloVitrine(u) {
+    return '<section class="vit" data-vue="accueil">' +
+      '<div class="vit-accueil vb2">' + vitAccueilC(u) + "</div>" +
+      vitDemoEnrichie(u) +
+      "</section>";
+  }
+  var vitOuvreur = null;
+  function vitVue(vue, depuis) {
+    var s = homeEl && homeEl.querySelector(".vit");
+    if (!s) return;
+    if (vue === "demo") vitOuvreur = depuis || null;
+    s.dataset.vue = vue;
+    homeEl.scrollTop = 0;
+    var cible = vue === "demo" ? s.querySelector("[data-demo-close]") :
+      (vitOuvreur && s.contains(vitOuvreur) ? vitOuvreur : s.querySelector("[data-demo-open]"));
+    if (!cible) return;
+    try { cible.focus({ preventScroll: true }); } catch (e) { cible.focus(); }
+    if (vue !== "demo" && cible.scrollIntoView) cible.scrollIntoView({ block: "center" });
+  }
+  function syncVitInstall() {
+    var b = document.getElementById("installButton");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-vit-install]"), function (l) { l.hidden = !b || b.hidden; });
+  }
+
+  function listHome(universes) {
+    return '<section><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></div>' +
+      '<p class="eyebrow">La suite Batiste</p>' +
+      "<h1>Ta suite Batiste</h1>" +
+      homeStatus(universes) + HERO_FIG +
+      '<div class="home-rows">' + universes.map(function (u) { return homeRow(u, true); }).join("") + "</div>" +
+      '<p class="home-guides"><a href="guides/">Découvrir la suite · les guides</a> ' +
+      '<a href="guides/confidentialite.html">Confidentialité</a></p>' +
+      '<p class="home-trust">Tes chiffres restent dans ton espace privé. Batiste ne les conserve jamais.</p>' +
+      "</section>";
+  }
+
+  function showHome() {
+    if (!homeEl) {
+      var byKey = {};
+      UNIVERSES.forEach(function (u) { byKey[u.key] = u; });
+      var others = UNIVERSES.filter(function (u) {
+        return u.enabled && u.key !== "money" && u.key !== "invest" && u.key !== "estate";
+      });
+      homeEl = document.createElement("div");
+      homeEl.className = "stage-panel home-panel" + (MODE_ACCUEIL === "pyramide" ? "" : " home-v2");
+      homeEl.dataset.kind = "home";
+      homeEl.dataset.mode = MODE_ACCUEIL;
+      homeEl.innerHTML = MODE_ACCUEIL === "solo" ? soloHome(UNIVERSES[0]) :
+        MODE_ACCUEIL === "liste" ? listHome(UNIVERSES) :
+        '<section><div class="mark" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M12 2 L14.55 7.39 H9.45 Z\" fill=\"currentColor\"/><path d=\"M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z\" fill=\"currentColor\"/><path d=\"M5.55 15.61 H18.45 L21 21 H3 Z\" fill=\"currentColor\"/></svg></div>' +
+        '<p class="eyebrow">La suite Batiste</p>' +
+        "<h1>Ta pyramide patrimoniale</h1>" +
+        '<div class="pyr-wrap"><svg class="pyr" viewBox="0 0 260 200" role="group" aria-label="Pyramide Batiste : Money la base, Invest l’étage, Estate la pointe">' +
+        '<defs>' +
+          '<radialGradient id="stoneGlowGrad" cx="50%" cy="62%" r="52%">' +
+            '<stop offset="0%" stop-color="#c9a567" stop-opacity=".30"/>' +
+            '<stop offset="100%" stop-color="#c9a567" stop-opacity="0"/></radialGradient>' +
+          '<linearGradient id="stoneSheenGrad" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#fff6de" stop-opacity="0"/>' +
+            '<stop offset="50%" stop-color="#fff6de" stop-opacity=".62"/>' +
+            '<stop offset="100%" stop-color="#fff6de" stop-opacity="0"/></linearGradient>' +
+          '<clipPath id="stonePyrClip">' +
+            '<path d="M130 10 L162 62 H98 Z"/><path d="M93 70 H167 L199 122 H61 Z"/><path d="M56 130 H204 L236 182 H24 Z"/>' +
+          '</clipPath>' +
+        '</defs>' +
+        '<ellipse class="pyr-glow" cx="130" cy="124" rx="126" ry="92" fill="url(#stoneGlowGrad)"/>' +
+        pyramidSlice(byKey.estate, "M130 10 L162 62 H98 Z",
+          '<path class="detail" d="M124 62 V51 H136 V62"/>', 130, 48, 7) +
+        pyramidSlice(byKey.invest, "M93 70 H167 L199 122 H61 Z",
+          '<path class="detail" d="M86 109 L112 95 L132 102 L156 89"/><circle class="detail" cx="156" cy="89" r="2" fill="rgba(18,13,4,.5)" stroke="none"/>', 130, 104, 12) +
+        pyramidSlice(byKey.money, "M56 130 H204 L236 182 H24 Z",
+          '<path class="detail" d="M60 166 H200"/>', 130, 160, 13) +
+        '<path class="pyr-plinth" d="M22 188 H238" stroke="#c9a567" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
+        '<g clip-path="url(#stonePyrClip)" aria-hidden="true"><rect class="pyr-sheen" x="-56" y="0" width="52" height="200" fill="url(#stoneSheenGrad)"/></g>' +
+        "</svg></div>" +
+        '<p class="home-hint">Money soutient tout, Invest fait grandir, Estate couronne.</p>' +
+        '<div class="home-rows">' + ["money", "invest", "estate"].map(function (key) {
+          return homeRow(byKey[key]);
+        }).join("") + "</div>" +
+        '<p class="home-guides"><a href="guides/">Découvrir la suite · les guides</a> ' +
+        '<a href="guides/confidentialite.html">Confidentialité</a></p>' +
+        '<p class="home-trust">Tes chiffres restent dans ton espace privé. Batiste ne les conserve jamais.</p>' +
+        (others.length
+          ? '<p style="margin-top:16px">' + others.map(function (u) {
+              return '<button class="quiet-button" type="button" data-go="' + u.key + '">' + u.glyph + " " + u.label + "</button>";
+            }).join(" ") + "</p>"
+          : "") +
+        "</section>";
+      if (homeEl.querySelector(".vit")) homeEl.classList.add("is-vitrine");
+      stage.appendChild(homeEl);
+      surReglage(ajouterUnivers);
+      homeEl.addEventListener("click", function (event) {
+        var t = event.target.closest ? event.target : null;
+        if (t && t.closest("[data-demo-open]")) { vitVue("demo", t.closest("[data-demo-open]")); return; }
+        if (t && t.closest("[data-demo-close]")) { vitVue("accueil"); return; }
+        if (t && t.closest("[data-vit-install]")) { var ib = document.getElementById("installButton"); if (ib) ib.click(); return; }
+        var go = event.target.closest && event.target.closest("[data-go]");
+        if (go) activate(go.dataset.go, true);
+      });
+      if (homeEl.querySelector(".vit")) vitDemoBranche(homeEl);
+      homeEl.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && homeEl.querySelector('.vit[data-vue="demo"]')) vitVue("accueil");
+      });
+      homeEl.addEventListener("keydown", function (event) {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        var go = event.target.closest && event.target.closest("[data-go]");
+        if (go) { event.preventDefault(); activate(go.dataset.go, true); }
+      });
+    }
+    activeKey = "";
+    document.documentElement.removeAttribute("data-univers-ouvert");
+    titreEcran("");
+    tagline.textContent = MODE_ACCUEIL === "solo"
+      ? UNIVERSES[0].label
+      : MODE_ACCUEIL === "liste" ? "Tes univers Batiste"
+      : "Chaque tranche porte la suivante";
+    Array.prototype.forEach.call(nav.querySelectorAll("button[data-universe]"), function (btn) {
+      btn.classList.remove("active");
+      btn.setAttribute("aria-current", "false");
+    });
+    syncVisibility();
+    UNIVERSES.forEach(function (u) {
+      if (u.enabled) return;
+      var tranche = homeEl.querySelector('.pyr [data-go="' + u.key + '"]');
+      if (tranche) tranche.classList.add("is-soon");
+    });
+    homeEl.classList.add("is-visible");
+    syncVitInstall();
+    markSoonUniverses();
+    refreshHero();
+    if (window.requestAnimationFrame) requestAnimationFrame(ensureWealthFrames);
+    else setTimeout(ensureWealthFrames, 0);
+    if (MODE_ACCUEIL === "pyramide" && !tourSeen()) setTimeout(function () { tourStart(); }, 2300);
+    try {
+      var home = new URL(window.location.href);
+      if (home.searchParams.has("u")) {
+        home.searchParams.delete("u");
+        history.replaceState(null, "", home.toString());
+      }
+    } catch (e) {}
+  }
+
+  var TOUR_KEY = "STONE_PWA_TOUR_SEEN::" + INSTANCE;
+  var TOUR_STEPS = [
+    { sel: ".home-panel .pyr", titre: "Ta pyramide patrimoniale",
+      texte: "Trois étages d'un même patrimoine. Chaque tranche porte la suivante : sans revenu maîtrisé, pas d'épargne ; sans capital, pas de pierre." },
+    { sel: '.home-panel .pyr [data-go="money"]', titre: "La base : Money",
+      texte: "Ce que ton revenu libère réellement chaque mois, une fois les dépenses et les remboursements comptés." },
+    { sel: '.home-panel .pyr [data-go="invest"]', titre: "L'étage : Invest",
+      texte: "Ce que ton épargne devient à la BRVM, et ce qu'elle rapporte vraiment une fois les frais payés." },
+    { sel: '.home-panel .pyr [data-go="estate"]', titre: "La pointe : Estate",
+      texte: "Ce que ton capital devient en pierre : tes biens, leur coût réel et leurs papiers." },
+    { sel: ".home-rows", titre: "Entrer dans un univers",
+      texte: "Touche une tranche de la pyramide ou sa rangée ici : les deux mènent au même endroit." },
+    { sel: ".home-guides a", titre: "Les guides",
+      texte: "Chaque univers a son guide : à quoi il sert, ce qu'il change pour toi, comment commencer." },
+    { sel: ".universe-nav", titre: "Passer d'un univers à l'autre",
+      texte: "Cette barre reste toujours là. Tu changes d'univers sans rien recharger ni perdre ta place." },
+    { sel: "#brandHomeButton", titre: "Revenir ici",
+      texte: "Ce logo te ramène toujours à la pyramide. Et la molette garde une entrée pour revoir cette visite." }
+  ];
+  var tour = { i: 0, spot: null, card: null, open: false, onResize: null };
+
+  function tourSeen() { try { return localStorage.getItem(TOUR_KEY) === "1"; } catch (e) { return true; } }
+  function tourRemember() { try { localStorage.setItem(TOUR_KEY, "1"); } catch (e) {} }
+
+  function tourPlace() {
+    var step = TOUR_STEPS[tour.i];
+    var el = document.querySelector(step.sel);
+    if (!el) { tourNext(); return; }
+    var r = el.getBoundingClientRect();
+    var pad = 8;
+    tour.spot.style.top = Math.max(4, r.top - pad) + "px";
+    tour.spot.style.left = Math.max(4, r.left - pad) + "px";
+    tour.spot.style.width = Math.min(window.innerWidth - 8, r.width + pad * 2) + "px";
+    tour.spot.style.height = Math.min(window.innerHeight - 8, r.height + pad * 2) + "px";
+
+    tour.card.querySelector(".step").textContent = "Étape " + (tour.i + 1) + " sur " + TOUR_STEPS.length;
+    tour.card.querySelector("h2").textContent = step.titre;
+    tour.card.querySelector(".txt").textContent = step.texte;
+    tour.card.querySelector(".tour-next").textContent =
+      tour.i === TOUR_STEPS.length - 1 ? "Terminer" : "Suivant";
+    Array.prototype.forEach.call(tour.card.querySelectorAll(".tour-dots i"), function (dot, n) {
+      dot.classList.toggle("on", n === tour.i);
+    });
+
+    var cr = tour.card.getBoundingClientRect();
+    var dessous = r.bottom + 12;
+    var top = dessous + cr.height > window.innerHeight - 8 ? Math.max(8, r.top - cr.height - 12) : dessous;
+    var left = Math.min(Math.max(8, r.left + r.width / 2 - cr.width / 2), window.innerWidth - cr.width - 8);
+    tour.card.style.top = top + "px";
+    tour.card.style.left = left + "px";
+  }
+
+  function tourNext() {
+    tour.i += 1;
+    if (tour.i >= TOUR_STEPS.length) { tourEnd(); return; }
+    tourPlace();
+  }
+
+  function tourEnd() {
+    tour.open = false;
+    tourRemember();
+    if (tour.spot) { tour.spot.remove(); tour.spot = null; }
+    if (tour.card) { tour.card.remove(); tour.card = null; }
+    if (tour.onResize) { window.removeEventListener("resize", tour.onResize); tour.onResize = null; }
+    var home = document.querySelector("#brandHomeButton");
+    if (home) home.focus({ preventScroll: true });
+  }
+
+  function tourStart() {
+    if (tour.open || !homeEl || !homeEl.classList.contains("is-visible")) return;
+    tour.open = true;
+    tour.i = 0;
+    tour.spot = document.createElement("div");
+    tour.spot.className = "tour-spot";
+    tour.card = document.createElement("section");
+    tour.card.className = "tour-card";
+    tour.card.setAttribute("role", "dialog");
+    tour.card.setAttribute("aria-label", "Visite guidée de Batiste");
+    tour.card.innerHTML =
+      '<p class="step"></p><h2></h2><p class="txt"></p>' +
+      '<div class="tour-actions"><span class="tour-dots">' +
+      TOUR_STEPS.map(function () { return "<i></i>"; }).join("") +
+      '</span><button type="button" class="tour-skip">Passer</button>' +
+      '<button type="button" class="tour-next">Suivant</button></div>';
+    document.body.appendChild(tour.spot);
+    document.body.appendChild(tour.card);
+    tour.card.querySelector(".tour-next").addEventListener("click", tourNext);
+    tour.card.querySelector(".tour-skip").addEventListener("click", tourEnd);
+    tour.onResize = function () { if (tour.open) tourPlace(); };
+    window.addEventListener("resize", tour.onResize);
+    document.addEventListener("keydown", function esc(event) {
+      if (!tour.open) { document.removeEventListener("keydown", esc); return; }
+      if (event.key === "Escape") { event.preventDefault(); tourEnd(); }
+      else if (event.key === "Enter" || event.key === "ArrowRight") { event.preventDefault(); tourNext(); }
+    });
+    tourPlace();
+    tour.card.querySelector(".tour-next").focus({ preventScroll: true });
+  }
+
+  function activate(key, fromUser) {
+    if (tour.open) tourEnd();
+
+    var u = universe(key);
+    if (!u) return;
+    if (homeEl) homeEl.classList.remove("is-visible");
+    activeKey = key;
+    tagline.textContent = u.label + " · " + u.tagline;
+    titreEcran("");
+    Array.prototype.forEach.call(nav.querySelectorAll("button[data-universe]"), function (btn) {
+      var on = btn.dataset.universe === key;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-current", on ? "page" : "false");
+      btn.style.setProperty("--u-accent", universe(btn.dataset.universe).accent);
+    });
+    if (!frames[key]) {
+      if (!u.enabled) mountDisabled(u);
+      else if (engineUrl(u)) mountUniverse(u);
+      else mountConfigure(u);
+    }
+    syncVisibility();
+    if (frames[key] && frames[key].loaded) membreRetenir(u);
+    if (fromUser) {
+      try {
+        var qs = new URL(window.location.href);
+        qs.searchParams.set("u", key);
+        history.replaceState(null, "", qs.toString());
+      } catch (e) {}
+    }
+  }
+
+  UNIVERSES.forEach(function (u) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.universe = u.key;
+    btn.innerHTML = '<span class="glyph" aria-hidden="true">' + u.glyph + "</span><span>" + u.label + "</span>";
+    btn.addEventListener("click", function () { activate(u.key, true); });
+    nav.appendChild(btn);
+  });
+  nav.style.setProperty("--nav-cols", String(Math.max(UNIVERSES.length, 1)));
+  if (UNIVERSES.length < 2) nav.hidden = true;
+  if (MODE_ACCUEIL === "solo") {
+    var appleTitle = document.getElementById("appleAppTitle");
+    if (appleTitle) appleTitle.content = "BATISTE " + UNIVERSES[0].label;
+  }
+
+  var NAV_COLLAPSED_KEY = "STONE_PWA_NAV_COLLAPSED::" + INSTANCE;
+  function readNavCollapsed() {
+    try { return localStorage.getItem(NAV_COLLAPSED_KEY) === "1"; } catch (e) { return false; }
+  }
+  function writeNavCollapsed(collapsed) {
+    try { localStorage.setItem(NAV_COLLAPSED_KEY, collapsed ? "1" : "0"); } catch (e) {}
+  }
+  var navToggle = document.createElement("button");
+  navToggle.type = "button";
+  navToggle.className = "nav-toggle";
+  navToggle.setAttribute("aria-controls", "universeNav");
+  function applyNavCollapsed(collapsed) {
+    nav.classList.toggle("is-collapsed", collapsed);
+    navToggle.textContent = collapsed ? "▴" : "▾";
+    navToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    navToggle.setAttribute("aria-label", collapsed ? "Déplier la barre des univers" : "Réduire la barre des univers");
+  }
+  navToggle.addEventListener("click", function () {
+    var collapsed = !nav.classList.contains("is-collapsed");
+    applyNavCollapsed(collapsed);
+    writeNavCollapsed(collapsed);
+  });
+  nav.appendChild(navToggle);
+  applyNavCollapsed(readNavCollapsed());
+
+  stage.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("[data-open-settings]")) { openSettings(); return; }
+    var authorize = event.target.closest && event.target.closest("[data-authorize]");
+    if (authorize) {
+      var au = universe(authorize.dataset.authorize);
+      if (au && engineUrl(au)) {
+        var direct = new URL(engineUrl(au));
+        if (au.query) Object.keys(au.query).forEach(function (k) { direct.searchParams.set(k, au.query[k]); });
+        window.open(direct.toString(), "_blank", "noopener");
+      }
+      return;
+    }
+    var reess = event.target.closest && event.target.closest("[data-att-reessayer]");
+    if (reess) { var sr = frames[reess.dataset.attReessayer]; if (sr) { if (sr.errorPanel) sr.errorPanel.dataset.shown = "0"; startFrame(sr); } return; }
+    if (event.target.closest && event.target.closest("[data-att-exemple]")) { showHome(); var bd = homeEl && homeEl.querySelector("[data-demo-open]"); if (bd) bd.click(); return; }
+    var introOk = event.target.closest && event.target.closest("[data-intro-ok]");
+    if (introOk) { introRemember(); var si = frames[introOk.dataset.introOk]; if (si) { si.intro = false; startFrame(si); } return; }
+    var retry = event.target.closest && event.target.closest("[data-retry]");
+    if (!retry) return;
+    if (retry.dataset.retry === "__reload__") { window.location.reload(); return; }
+    var state = frames[retry.dataset.retry];
+    if (state) { if (state.errorPanel) state.errorPanel.dataset.shown = "0"; startFrame(state); }
+  });
+
+  var settingsSheet = document.getElementById("settingsSheet");
+  var sheetBackdrop = document.getElementById("sheetBackdrop");
+  var settingsFields = document.getElementById("settingsFields");
+  function openSettings() {
+    var overrides = readOverrides();
+    settingsFields.innerHTML = "";
+    UNIVERSES.forEach(function (u) {
+      if (!u.enabled) return;
+      var field = document.createElement("div");
+      field.className = "settings-field";
+      var label = document.createElement("label");
+      label.textContent = "Moteur " + u.label + (u.url ? "" : " (requis)");
+      label.htmlFor = "setting-" + u.key;
+      var input = document.createElement("input");
+      input.type = "url";
+      input.id = "setting-" + u.key;
+      input.dataset.universe = u.key;
+      input.placeholder = u.url ? "Par défaut : coque" : "https://script.google.com/macros/s/…/exec";
+      input.value = overrides[u.key] || "";
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("spellcheck", "false");
+      field.appendChild(label);
+      field.appendChild(input);
+      settingsFields.appendChild(field);
+      if (u.ownerKey === true) {
+        var dejaCle = !!ownerKeyFor(u);
+        var keyField = document.createElement("div");
+        keyField.className = "settings-field";
+        var keyLabel = document.createElement("label");
+        keyLabel.textContent = "Clé propriétaire " + u.label + (dejaCle ? " (enregistrée sur cet appareil)" : " (à coller une fois)");
+        keyLabel.htmlFor = "setting-key-" + u.key;
+        var keyInput = document.createElement("input");
+        keyInput.type = "password";
+        keyInput.id = "setting-key-" + u.key;
+        keyInput.dataset.ownerKey = u.key;
+        keyInput.placeholder = dejaCle ? "Laisser vide pour la garder" : "Ta clé privée";
+        keyInput.value = "";
+        keyInput.setAttribute("autocomplete", "off");
+        keyInput.setAttribute("spellcheck", "false");
+        keyField.appendChild(keyLabel);
+        keyField.appendChild(keyInput);
+        if (dejaCle) {
+          var forget = document.createElement("label");
+          var forgetBox = document.createElement("input");
+          forgetBox.type = "checkbox";
+          forgetBox.dataset.forgetKey = u.key;
+          forget.appendChild(forgetBox);
+          forget.appendChild(document.createTextNode(" Oublier la clé sur cet appareil"));
+          keyField.appendChild(forget);
+        }
+        settingsFields.appendChild(keyField);
+      }
+    });
+    settingsSheet.classList.add("is-open");
+    sheetBackdrop.classList.add("is-open");
+    settingsButton.setAttribute("aria-expanded", "true");
+    var premier = settingsSheet.querySelector("input, button, a");
+    if (premier) premier.focus({ preventScroll: true });
+  }
+  function closeSettings() {
+    var avaitFocus = settingsSheet.contains(document.activeElement);
+    settingsSheet.classList.remove("is-open");
+    sheetBackdrop.classList.remove("is-open");
+    settingsButton.setAttribute("aria-expanded", "false");
+    if (avaitFocus) settingsButton.focus({ preventScroll: true });
+  }
+  var settingsButton = document.getElementById("settingsButton");
+  settingsButton.setAttribute("aria-haspopup", "dialog");
+  settingsButton.setAttribute("aria-expanded", "false");
+  settingsButton.addEventListener("click", openSettings);
+  settingsButton.hidden = !settingsVisible(window.location.search, readOverrides(), UNIVERSES);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && settingsSheet.classList.contains("is-open")) {
+      event.preventDefault();
+      closeSettings();
+    }
+  });
+  document.getElementById("settingsCancel").addEventListener("click", closeSettings);
+  sheetBackdrop.addEventListener("click", closeSettings);
+  document.getElementById("settingsSave").addEventListener("click", function () {
+    var overrides = {};
+    Array.prototype.forEach.call(settingsFields.querySelectorAll("input[data-universe]"), function (input) {
+      var value = String(input.value || "").trim().replace(/\?.*$/, "");
+      if (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(value)) {
+        overrides[input.dataset.universe] = value;
+      }
+    });
+    try { var stOv = overridesStore(); if (stOv) stOv.setItem(OVERRIDES_KEY, JSON.stringify(overrides)); } catch (e) {}
+    var keys = readOwnerKeys();
+    Array.prototype.forEach.call(settingsFields.querySelectorAll("input[data-owner-key]"), function (input) {
+      var cle = String(input.value || "").trim();
+      input.value = "";
+      if (/^[\x21-\x7e]{8,200}$/.test(cle)) keys[input.dataset.ownerKey] = cle;
+    });
+    Array.prototype.forEach.call(settingsFields.querySelectorAll("input[data-forget-key]"), function (box) {
+      if (box.checked) delete keys[box.dataset.forgetKey];
+    });
+    try { localStorage.setItem(OWNER_KEYS_KEY, JSON.stringify(keys)); } catch (e) {}
+    closeSettings();
+    remountAll();
+  });
+
+  var pill = document.getElementById("connectionPill");
+  var pillLabel = document.getElementById("connectionLabel");
+  function syncOnline() {
+    var online = navigator.onLine;
+    pill.classList.toggle("is-online", online);
+    pillLabel.textContent = online ? "En ligne" : "Hors connexion";
+  }
+  window.addEventListener("online", syncOnline);
+  window.addEventListener("offline", syncOnline);
+  syncOnline();
+
+  var installButton = document.getElementById("installButton");
+  var appleNotice = document.getElementById("appleNotice");
+  var deferredPrompt = null;
+  function isStandalone() {
+    return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  }
+  function isAppleMobile() { return /iphone|ipad|ipod/i.test(navigator.userAgent); }
+  function isInAppBrowser() {
+    return /FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|Snapchat|TikTok|musical_ly|LinkedInApp/i.test(navigator.userAgent || "");
+  }
+  var inAppNotice = document.getElementById("inAppNotice");
+  var inAppNoticeText = document.getElementById("inAppNoticeText");
+  if (isInAppBrowser() && !isStandalone()) {
+    inAppNoticeText.textContent = isAppleMobile()
+      ? "Ce lien s’est ouvert dans le navigateur d’une autre application : l’installation n’est pas possible ici. Touche ⋯ puis « Ouvrir dans Safari »."
+      : "Ce lien s’est ouvert dans le navigateur d’une autre application : l’installation n’est pas possible ici. Touche ⋮ puis « Ouvrir dans Chrome ».";
+    inAppNotice.hidden = false;
+  }
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (!isStandalone() && !isInAppBrowser()) installButton.hidden = false;
+  });
+  window.addEventListener("appinstalled", function () {
+    deferredPrompt = null;
+    installButton.hidden = true;
+    appleNotice.hidden = true;
+  });
+  if (isAppleMobile() && !isStandalone() && !isInAppBrowser()) installButton.hidden = false;
+  if (window.MutationObserver) new MutationObserver(syncVitInstall).observe(installButton, { attributes: true, attributeFilter: ["hidden"] });
+  syncVitInstall();
+  installButton.addEventListener("click", function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
+    } else if (isAppleMobile()) {
+      appleNotice.hidden = false;
+    }
+  });
+  document.getElementById("appleNoticeClose").addEventListener("click", function () { appleNotice.hidden = true; });
+
+  var updateNotice = document.getElementById("updateNotice");
+  var updateButton = document.getElementById("updateButton");
+  var waitingWorker = null;
+  var MAJ_CLE = "stone-maj-auto";
+  var MAJ_FENETRE_MS = 120000;
+  var MAJ_SECOURS_MS = 15000;
+  var aInteragi = false;
+  var majDemandeeParBouton = false;
+  ["pointerdown", "keydown", "touchstart", "input"].forEach(function (nom) {
+    document.addEventListener(nom, function () { aInteragi = true; }, { capture: true, passive: true });
+  });
+  function majDejaTentee() {
+    try {
+      var t = Number(window.sessionStorage.getItem(MAJ_CLE) || 0);
+      return t > 0 && Date.now() - t < MAJ_FENETRE_MS;
+    } catch (e) { return true; }
+  }
+  function noterMaj() { try { window.sessionStorage.setItem(MAJ_CLE, String(Date.now())); } catch (e) {  } }
+  function afficherSecours() { updateNotice.hidden = false; }
+  function appliquerMaj() {
+    if (!waitingWorker) return;
+    if (majDejaTentee()) { afficherSecours(); return; }
+    noterMaj();
+    waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    window.setTimeout(function () { if (!rechargeEnCours) afficherSecours(); }, MAJ_SECOURS_MS);
+  }
+  function offerUpdate(worker) {
+    waitingWorker = worker;
+    if (!aInteragi || document.hidden) appliquerMaj();
+  }
+  document.addEventListener("visibilitychange", function () { if (document.hidden && waitingWorker) appliquerMaj(); });
+  updateButton.addEventListener("click", function () {
+    majDemandeeParBouton = true;
+    if (waitingWorker) waitingWorker.postMessage({ type: "SKIP_WAITING" });
+  });
+  var rechargeEnCours = false;
+  if ("serviceWorker" in navigator) {
+    var avaitControleur = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (registration) {
+      if (registration.waiting) offerUpdate(registration.waiting);
+      registration.addEventListener("updatefound", function () {
+        var candidate = registration.installing;
+        if (!candidate) return;
+        candidate.addEventListener("statechange", function () {
+          if (candidate.state === "installed" && navigator.serviceWorker.controller) offerUpdate(candidate);
+        });
+      });
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (!avaitControleur || rechargeEnCours) return;
+        if (aInteragi && !document.hidden && !majDemandeeParBouton) return;
+        rechargeEnCours = true;
+        window.location.reload();
+      });
+    }).catch(function (error) { console.warn("[Batiste PWA] Service worker indisponible", error); });
+  }
+
+  function bootTarget(href) {
+    try { return new URL(href).searchParams.get("u") || ""; } catch (e) { return ""; }
+  }
+  function bootGo(href) {
+    try {
+      var go = String(new URL(href).searchParams.get("go") || "").toLowerCase();
+      return /^[a-z][a-z0-9_-]{0,31}$/.test(go) ? go : "";
+    } catch (e) { return ""; }
+  }
+  try { localStorage.removeItem("STONE_PWA_LAST_UNIVERSE::" + INSTANCE); } catch (e) {}
+  document.getElementById("brandHomeButton").addEventListener("click", function () {
+    var accueil = window.STONE_PWA_ACCUEIL_URL;
+    if (typeof accueil === "string" && /^\/[a-z0-9\/-]*$/.test(accueil) && MODE_ACCUEIL === "solo") { window.location.assign(accueil); return; }
+    showHome();
+  });
+  if (MODE_ACCUEIL !== "pyramide") document.getElementById("tourReplay").hidden = true;
+  document.getElementById("tourReplay").addEventListener("click", function () {
+    closeSettings();
+    showHome();
+    setTimeout(function () { tourStart(); }, 420);
+  });
+  var requested = bootTarget(window.location.href);
+  var GO_TARGET = bootGo(window.location.href);
+  if (GO_TARGET && !requested && MODE_ACCUEIL === "solo") requested = UNIVERSES[0].key;
+  var DEMO_DEMANDEE = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search) && !membreConnu();
+  var PRESENTATION = window.STONE_PWA_PRESENTATION === true || /(?:^|[?&])accueil=1(?:&|$)/.test(window.location.search) || DEMO_DEMANDEE;
+  if (!requested && MODE_ACCUEIL === "solo" && window.STONE_PWA_VITRINE === true && membreConnu() && !PRESENTATION) requested = UNIVERSES[0].key;
+  function visiteInvestConnue() {
+    try { for (var i = 0; i < localStorage.length; i += 1) { var k = localStorage.key(i) || ""; if (k.slice(-("::" + INSTANCE).length) === "::" + INSTANCE) return true; } } catch (e) { return true; }
+    return false;
+  }
+  if (window.STONE_PWA_VITRINE_VERS_ACCUEIL === true && typeof window.STONE_PWA_ACCUEIL_URL === "string" && /^\/[a-z0-9\/-]*$/.test(window.STONE_PWA_ACCUEIL_URL) &&
+      MODE_ACCUEIL === "solo" && !requested && !GO_TARGET && !PRESENTATION && !membreConnu() && !visiteInvestConnue() && navigator.onLine !== false &&
+      !window.location.search && !window.location.hash) {
+    window.location.replace(window.STONE_PWA_ACCUEIL_URL);
+    return;
+  }
+  var GO_UNIVERSE = universe(requested) ? requested : "";
+  if (universe(requested)) activate(requested, false);
+  else showHome();
+  if (DEMO_DEMANDEE && !universe(requested) && homeEl && homeEl.querySelector(".vit")) vitVue("demo");
+})();
+</script>
+<nav class="ep-barre" data-fond data-fixe aria-label="Navigation de Batiste"><a class="ep-tab" data-porte="accueil" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a><a class="ep-tab" data-porte="parcours" href="../formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><span>Apprendre</span></a><a class="ep-tab" data-porte="portefeuille" href="../?u=invest&go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a1 1 0 0 1 1-1h11"/><circle cx="16" cy="13.5" r="1"/></svg><span>Portefeuille</span></a><a class="ep-tab" data-porte="marche" href="../?u=invest&go=market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Marché</span></a><a class="ep-tab" data-porte="espace" data-ep-avatar href="../moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a></nav>
+</body>
+</html>

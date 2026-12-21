@@ -1,0 +1,406 @@
+/* Le Parcours Batiste : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
+[hidden]{display:none!important}
+.fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
+.chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
+.fo-squelette{display:grid;gap:12px;margin:8px 0}
+.fo-squelette i{display:block;height:84px;border-radius:var(--rayon,14px);background:linear-gradient(90deg,var(--carte2) 25%,var(--carte) 50%,var(--carte2) 75%);background-size:200% 100%;animation:fo-sq 1.2s ease-in-out infinite}
+.fo-squelette i:first-child{height:120px}
+@keyframes fo-sq{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.fo-squelette i{animation:none}}
+.fo-porte-compte{margin:14px 0 4px}
+.fo-porte-compte b{display:block}
+.fo-porte-compte span{display:block;color:var(--doux);margin:4px 0 8px}
+.fo-plus-accueil{margin:6px 0 10px}
+.fo-plus-accueil summary{cursor:pointer;color:var(--or);font-weight:800;min-height:44px;display:flex;align-items:center;list-style:none}
+.fo-plus-accueil summary::-webkit-details-marker{display:none}
+.fo-plus-accueil summary::after{content:"\00a0+"}
+.fo-plus-accueil[open] summary::after{content:"\00a0\2212"}
+.fo-plus-accueil .chapo{margin-top:6px}
+.fo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.fo-note{color:var(--doux);font-size:var(--t2);margin:4px 0 12px}
+.fo-tag{display:inline-block;font-style:normal;font-size:var(--t1);line-height:1.4;padding:1px 9px;border:1px dashed var(--ligne);border-radius:999px;color:var(--doux);margin-left:4px;vertical-align:1px}
+.fo-etapes{list-style:none;padding:0;margin:0}
+.fo-etapes li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--ligne);color:var(--doux);font-size:var(--t3)}
+.fo-etapes li b{display:block;color:var(--encre)}
+.fo-num{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--carte2);color:var(--or)}
+.fo-etapes li.bientot .fo-num{background:transparent;border:1px dashed var(--ligne)}
+.fo-niveaux{display:grid;gap:12px}
+@media(min-width:700px){.fo-niveaux{grid-template-columns:repeat(3,1fr)}}
+.fo-niv small{margin:0 0 6px;color:var(--or)}
+.fo-avance{color:var(--or)!important;margin-top:8px}
+.fo-suite{margin:16px 0}
+.fo-suite small,.fo-carte small{display:block;color:var(--or);margin:0 0 4px}
+.fo-carte{margin:12px 0}
+.fo-carte b{font-size:var(--t3)}
+.fo-barre{display:block;height:8px;border-radius:999px;background:var(--carte2);overflow:hidden;margin:8px 0 14px}
+.fo-barre i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+.fo-question{font-size:var(--t4);margin:10px 0 12px;outline:none}
+.fo-resultat{font-size:var(--t5);margin:4px 0 8px;outline:none}
+.fo-choix{display:block;width:100%;text-align:left;min-height:52px;padding:12px 16px;margin:10px 0;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);color:var(--encre);font:inherit;font-size:var(--t3);cursor:pointer}
+.fo-choix:hover,.fo-choix:focus-visible{border-color:var(--or)}
+.fo-retour{margin-top:8px;border:1px solid var(--ligne);cursor:pointer;font-family:inherit}
+.fo-chantier{padding:12px 14px;border-left:3px solid var(--or);background:var(--carte);border-radius:8px;color:var(--encre);font-size:var(--t3)}
+.fo-prog{margin:14px 0 4px;color:var(--doux);font-size:var(--t2)}
+.fo-contenus{list-style:none;padding:0;margin:0}
+.fo-contenu{padding:16px 0;border-bottom:1px solid var(--ligne)}
+.fo-contenu b{font-size:var(--t3)}
+.fo-contenu p{margin:6px 0;color:var(--doux);font-size:var(--t3)}
+.fo-contenu.bientot b{color:var(--doux)}
+.fo-avenir{font-size:var(--t1)!important;color:var(--doux)}
+.fo-liens{display:flex;flex-wrap:wrap;gap:8px}
+.fo-liens .btn{font-size:var(--t2)}
+.fo-quiz fieldset{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);margin:12px 0;padding:12px 16px}
+.fo-quiz legend{font-weight:800;padding:0 4px;font-size:var(--t3)}
+.fo-quiz label{display:flex;gap:10px;align-items:center;min-height:44px;font-size:var(--t3);cursor:pointer}
+.fo-quiz input{width:20px;height:20px;accent-color:var(--or);flex:none}
+.fo-quiz fieldset.juste{border-color:var(--hausse)}
+.fo-quiz fieldset.faux{border-color:var(--baisse)}
+.fo-expl{margin:8px 0 0;font-size:var(--t2);color:var(--doux)}
+.fo-expl a{color:var(--or)}
+.fo-score{padding:14px 16px;border:1px solid var(--or);border-radius:var(--rayon);background:var(--carte)}
+.fo-score p{margin:0 0 6px}
+.fo-score-chiffre{font-size:var(--t5);font-weight:800;color:var(--or)}
+@media(max-width:430px){h1{font-size:var(--t6)}}
+/* Mon espace et deblocage (20/12/2026) */
+.fo-verrou{border-left:3px solid var(--or)}
+.fo-verrou p{margin:6px 0}
+.fo-ferme .fo-fait{display:none}
+.fo-cadenas{display:block;color:var(--doux)!important;font-size:var(--t1);margin-top:8px}
+.fo-esp-niv{display:block;padding:12px 0;border-bottom:1px solid var(--ligne);color:var(--encre);text-decoration:none}
+.fo-esp-niv:last-child{border-bottom:0}
+.fo-esp-niv span{display:block;color:var(--doux);font-size:var(--t2)}
+.fo-esp-niv .fo-barre{margin:8px 0 0}
+.fo-ok{color:var(--or);font-weight:800}
+.fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:var(--t2)}
+/* Zones a toucher d'au moins 44 px sur mobile (audit du 20/12/2026) */
+/* ---------- Refonte du 20/12/2026 : accueil vivant, chemin de pierres, sceau, video dans la page, quiz pas a pas ---------- */
+.fo-hero{display:grid;gap:14px;align-items:center;margin:6px 0 8px}
+@media(min-width:760px){.fo-hero{grid-template-columns:1.6fr 1fr}}
+.fo-pierre{display:flex;gap:12px;align-items:flex-end;margin:12px 0}
+.fo-pierre-dessin{flex:0 0 64px;width:64px;height:68px;display:block}
+.fo-pierre-dessin svg{width:100%;height:100%;display:block}
+.fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:var(--t3);color:var(--encre)}
+.fo-pierre p b{display:block;color:var(--or);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+/* La Pierre entre legerement, une fois ; aucune autre animation (fiche LA_PIERRE.md). */
+[data-pierre-bulle]{animation:fo-entre .35s ease-out}
+@keyframes fo-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.btn.fo-gros{font-size:var(--t3);padding:14px 26px;min-height:52px}
+.fo-cta{margin-top:18px}
+.fo-total{color:var(--or);font-size:var(--t2);margin:10px 0}
+.fo-pays{color:var(--doux);font-size:var(--t2);margin:16px 0}
+.fo-suite b{display:block;font-size:var(--t4);margin:2px 0 4px}
+.fo-suite>span{display:block;color:var(--doux);font-size:var(--t2)}
+/* Le chemin de pierres : une piste de galets reliee, chaque etape franchie s'allume en or. */
+.fo-chemin{list-style:none;padding:0;margin:8px 0 0;position:relative}
+.fo-chemin li{display:flex;gap:16px;align-items:flex-start;padding:10px 0 18px;position:relative;color:var(--doux);font-size:var(--t3)}
+.fo-chemin li b{display:block;color:var(--encre);font-size:var(--t3)}
+.fo-chemin li:not(:last-child)::before{content:"";position:absolute;left:23px;top:52px;bottom:-6px;border-left:3px dotted var(--ligne)}
+.fo-chemin li.allume:not(:last-child)::before{border-left-style:solid;border-color:var(--or)}
+.fo-galet{flex:none;width:48px;height:42px;display:grid;place-items:center;font-weight:800;font-size:var(--t3);color:var(--doux);background:var(--carte2);border:2px solid var(--ligne);border-radius:52% 48% 44% 56%/58% 52% 48% 42%;transition:background .4s,border-color .4s,color .4s,transform .4s}
+.fo-chemin li:nth-child(even) .fo-galet{border-radius:46% 54% 58% 42%/48% 58% 42% 52%}
+.fo-chemin li.allume .fo-galet{background:linear-gradient(145deg,#f1d9a6,#d8b273 55%,#a88347);border-color:#f1d9a6;color:#14110a;box-shadow:0 0 18px rgba(216,178,115,.35)}
+.fo-chemin li.ici .fo-galet{border-color:var(--or);color:var(--or);animation:fo-bat 2.2s ease-in-out infinite}
+.fo-chemin li.bientot .fo-galet{background:transparent;border-style:dashed}
+@keyframes fo-bat{0%,100%{box-shadow:0 0 0 0 rgba(216,178,115,.45)}50%{box-shadow:0 0 0 9px rgba(216,178,115,0)}}
+/* Cartes de niveau */
+.fo-niv{position:relative;transition:transform .2s,border-color .2s}
+.fo-niv:hover{transform:translateY(-2px);border-color:var(--or)}
+.fo-niv.scelle{border-color:var(--or)}
+.fo-niv.scelle small::after{content:" · sceau ✓"}
+.fo-duree{display:block;color:var(--doux);font-size:var(--t1);margin-top:8px}
+.fo-niv .fo-barre{margin:8px 0 0}
+.fo-tag{border-style:solid;border-color:var(--or);color:var(--or);font-weight:800}
+/* Contenus : case a cocher, contenu fait, video dans la page */
+.fo-contenu{transition:background .3s}
+.fo-contenu.fait b{color:var(--doux)}
+.fo-fait{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
+.fo-case{width:22px;height:22px;border-radius:7px;border:2px solid var(--doux);display:grid;place-items:center;transition:background .25s,border-color .25s}
+.fo-fait[aria-pressed=true]{border-color:var(--or);color:var(--or);font-weight:800}
+.fo-fait[aria-pressed=true] .fo-case{background:var(--or);border-color:var(--or)}
+.fo-fait[aria-pressed=true] .fo-case::after{content:"";width:6px;height:11px;border:solid #14110a;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px);animation:fo-coche .3s ease-out}
+@keyframes fo-coche{from{transform:rotate(45deg) scale(0)}to{transform:rotate(45deg) scale(1)}}
+.fo-lecteur{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:10px 0;border-radius:var(--rayon);overflow:hidden;background:#000;border:1px solid var(--ligne)}
+.fo-lecteur iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Quiz pas a pas */
+.fo-quiz.pas-a-pas .fo-q{animation:fo-entre .3s ease-out}
+@keyframes fo-entre{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.fo-quiz-pas .fo-actions{margin-top:6px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+/* Le sceau : pierre gravee, qui apparait en tournant quand on la gagne */
+.fo-sceau{display:inline-flex;flex-direction:column;align-items:center;gap:4px;width:104px;margin:6px 8px 6px 0;text-align:center}
+.fo-sceau svg{width:88px;height:88px;filter:saturate(.7) brightness(.85);opacity:.5}
+.fo-sceau.gagne svg{filter:drop-shadow(0 0 12px var(--fo-metal,#d8b273));opacity:1}
+.fo-sceau small{color:var(--doux);font-size:var(--t1)}
+.fo-sceau.gagne small{color:var(--fo-metal,var(--or));font-weight:800}
+.fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
+.fo-celebre{text-align:center;padding:6px 0 10px}
+.fo-celebre .fo-sceau{width:auto}
+.fo-celebre .fo-sceau svg{width:140px;height:140px;animation:fo-sceau 1s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes fo-sceau{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}
+.fo-celebre .fo-pierre{justify-content:center;text-align:left}
+.fo-celebre .fo-actions{justify-content:center}
+.fo-score-titre{font-size:var(--t4);font-weight:800;color:var(--encre)}
+.fo-test .fo-sceau{width:auto}
+/* Barre du bas, collante : retour au Parcours et suite */
+.fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--fond) 94%,transparent);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
+.fo-bas a,.fo-bas button{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
+.fo-bas .fo-bas-suite{color:var(--or);font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+.fo-bas button{background:none;border:0;padding:0;font:inherit;font-size:var(--t2);cursor:pointer;display:inline-block;line-height:44px}
+/* Page introuvable */
+.fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
+.fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
+@media(prefers-reduced-motion:reduce){[data-pierre-bulle],.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
+.fo-voir-video span{margin-right:6px}
+.fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:50}
+/* ---------- Grand ecran (demande du proprietaire, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
+@media(min-width:1024px){
+.fo-p main{max-width:1200px;padding-left:32px;padding-right:32px}
+.fo-p h1{font-size:var(--t6)}
+.fo-hero{grid-template-columns:1.25fr 1fr;gap:48px;margin:18px 0 24px}
+.fo-hero-cote .fo-pierre{margin-top:0}
+.fo-deux{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:56px;align-items:start}
+.fo-col-chemin{position:sticky;top:16px}
+.fo-col-niveaux .fo-niveaux{grid-template-columns:repeat(3,1fr)}
+.fo-niv{display:flex;flex-direction:column}
+.fo-niv .fo-duree{margin-top:auto;padding-top:10px}
+/* Niveau : contenus en grille a gauche, progression et verrou a droite, qui suivent le defilement */
+.fo-niv-page{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
+.fo-niv-cote{grid-column:2;grid-row:1;position:sticky;top:16px}
+.fo-niv-principal{grid-column:1;grid-row:1;min-width:0}
+.fo-contenus{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fo-contenu{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);padding:16px 18px}
+.fo-contenu.fait{border-color:rgba(216,178,115,.5)}
+.fo-contenu:has(.fo-lecteur){grid-column:1/-1}
+.fo-quiz,.fo-score,#fo-quiz-zone>p{max-width:760px}
+.fo-quiz label{min-height:40px}
+/* Test : la question au centre, les choix sur deux colonnes */
+.fo-p-test main>h1,.fo-p-test .fil,.fo-p-test .fo-note{max-width:900px;margin-left:auto;margin-right:auto}
+.fo-test{max-width:900px;margin:0 auto}
+.fo-choix-liste{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
+.fo-choix-liste .fo-choix{margin:0}
+/* Mon espace : cartes sur deux colonnes */
+#fo-espace{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+#fo-espace>*{margin:0}
+.fo-esp-col>h2:first-child{margin-top:0}
+#fo-espace>.fo-plein{grid-column:1/-1}
+.fo-p-espace #fo-compte{max-width:none}
+.fo-bas{margin-left:0;margin-right:0;border-radius:12px 12px 0 0}
+.fo-404{max-width:960px;display:grid;grid-template-columns:auto 1fr;gap:12px 40px;align-items:center;padding-top:80px}
+.fo-404 .fo-pierre{grid-row:1/3}
+.fo-404 .fo-pierre-dessin{flex-basis:160px;width:160px;height:168px}
+}
+@media(min-width:1440px){.fo-p h1{font-size:var(--t6)}}
+/* Rapport du testeur Chrome sur Mon espace (20/12/2026) */
+.fo-regle{display:block;max-width:150px;color:var(--doux);font-size:var(--t1);line-height:1.35;margin-top:2px}
+.fo-medailles-regle .fo-sceau{width:150px;vertical-align:top}
+.fo-sceau.gagne .fo-regle{color:var(--fo-metal,var(--or))}
+.fo-effacer-zone{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--ligne)}
+.fo-effacer{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:var(--t1);color:#c97a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.fo-effacer:hover{color:var(--baisse)}
+/* Zones a toucher de 44 px : fil d'Ariane et logo de l'en-tete */
+.fo-p .fil a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
+/* Lien d'evitement et focus visible partout */
+.fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}
+.fo-evite:focus{top:12px}
+#contenu:focus{outline:none}
+.fo-p a:focus-visible,.fo-p button:focus-visible,.fo-p input:focus-visible,.fo-p summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.fo-p .fo-quiz label:focus-within{outline:2px solid var(--or);outline-offset:2px;border-radius:8px}
+.fo-p .btn{height:auto;white-space:normal;text-align:center;line-height:1.3;padding:10px 20px}
+/* Question du jour et pierres a resserrer */
+.fo-jour{margin-top:16px}
+.fo-jour small,.fo-carte small{display:block}
+.fo-qj-texte{font-weight:800;font-size:var(--t3);margin:8px 0 2px}
+.fo-choix.juste{border-color:var(--hausse);box-shadow:inset 0 0 0 1px var(--hausse)}
+.fo-choix.faux{border-color:var(--baisse);box-shadow:inset 0 0 0 1px var(--baisse)}
+.fo-choix:disabled{cursor:default;opacity:1}
+.fo-choix:disabled:not(.juste):not(.faux){opacity:.6}
+.fo-jour .fo-pierre,#consolider .fo-pierre,#relire .fo-pierre{margin:12px 0}
+/* Place du contenu dans son niveau (« 3 sur 8 ») : une etiquette, pas une pastille */
+.fo-p .fo-contenu small.fo-num{display:block;width:auto;height:auto;min-width:0;background:none;border:0;border-radius:0;padding:0;margin:0 0 4px;font-size:var(--t1);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--or);line-height:1.4}
+/* Lignes lisibles : 70 caracteres au plus pour l'introduction et le texte courant (rapport testeur v04).
+   En Manrope, 1ch (largeur du chiffre 0) vaut 1,17 lettre moyenne : 60ch donne environ 70 caracteres, mesure a 1280 px. */
+.fo-p .chapo,.fo-p main>p:not(.fil):not(.fo-actions),.fo-p .fo-note,.fo-contenu p,.fo-carte span,.fo-p .fo-qj-texte{max-width:60ch}
+/* Illustration du niveau : pierre brute, pierre taillee, edifice (parcours.json, niveaux[].illustration) */
+.fo-illu{display:block;width:64px;height:48px;margin:0 0 8px;color:var(--or);fill:currentColor;fill-opacity:.12;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fo-illu .fo-illu-trait{fill:none;stroke-opacity:.6;stroke-width:1.5}
+.fo-niv-cote .fo-illu{width:80px;height:60px}
+.fo-pierre-mi{margin-top:12px}
+/* Motif des marges (demande du proprietaire, accord de la mere) : pierres taillees et petites pyramides, tres pale, seulement dans les
+   marges laissees libres par le contenu (1200 px) et seulement des 1024 px. Rien derriere le texte, rien sur telephone. Aucune image chargee. */
+@media(min-width:1024px){
+.fo-p::before,.fo-p::after{content:"";position:fixed;top:0;bottom:0;z-index:-1;pointer-events:none;width:max(0px,calc((100vw - 1200px) / 2 - 12px));
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23d8b273' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M20 52 40 20l20 32Z M28 40h24'/%3E%3Cpath d='M92 30l22-9 22 9-22 9Z M92 30v18l22 9V39 M136 30v18l-22 9'/%3E%3Cpath d='M30 118l16-7 16 7-16 7Z M30 118v12l16 7v-12 M62 118v12l-16 7'/%3E%3Cpath d='M104 140l16-26 16 26Z'/%3E%3C/svg%3E");
+  background-size:160px 160px;opacity:.07}
+.fo-p::before{left:0;background-position:right 0 top 24px}
+.fo-p::after{right:0;background-position:left 80px top 104px}
+}
+@media(min-width:1024px) and (prefers-reduced-transparency:reduce){.fo-p::before,.fo-p::after{display:none}}
+
+/* ---------- Lot premier ecran et utilisateur paresseux (20/12/2026) ---------- */
+/* Etapes du chemin cliquables (rapport v06) */
+.fo-etape{display:flex;gap:12px;color:inherit;text-decoration:none;border-radius:12px}
+.fo-etape:hover b,.fo-etape:focus-visible b{text-decoration:underline;text-underline-offset:3px}
+.fo-bonus{color:var(--doux);font-size:var(--t2);margin:10px 0 0}
+/* Niveau conseille, sans verrou */
+.fo-niv.conseille{border-color:var(--or)}
+.fo-conseille{margin-left:6px}
+/* Ordre guide sans blocage : le prochain ressort, les suivants s'effacent un peu mais restent ouverts */
+.fo-contenu.fo-prochain{border-color:var(--or);box-shadow:0 8px 24px rgba(0,0,0,.28);transform:translateY(-2px)}
+.fo-contenu.fo-ensuite{opacity:.72}
+.fo-contenu.fo-ensuite:hover,.fo-contenu.fo-ensuite:focus-within{opacity:1}
+.fo-guide{margin-right:8px}
+.fo-prochain .fo-guide{background:var(--or);color:#141414}
+.fo-mot,.fo-objectif{display:inline-block;margin:8px 8px 0 0}
+/* Suivant : un gros bouton, juste sous ce qu'on vient de faire */
+.fo-apres{margin:12px 0 0}
+.fo-suivant-gros{width:100%;max-width:520px;text-align:left}
+/* Lecture continue */
+.fo-lc{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:var(--t2);cursor:pointer}
+.fo-lc input{width:20px;height:20px;accent-color:var(--or)}
+.fo-lc small{color:var(--doux)}
+/* Resultat du test : profil et effets */
+.fo-effets p{margin:6px 0}
+.fo-ailleurs{margin:8px 0 18px}
+.fo-ailleurs summary{cursor:pointer;color:var(--doux);font-size:var(--t2)}
+.fo-ailleurs .fo-niveaux{margin-top:12px}
+.fo-profil{margin:10px 0 0;padding-left:18px}
+.fo-profil li{margin:4px 0}
+@media (prefers-reduced-motion: reduce){.fo-contenu.fo-prochain{transform:none}}
+/* Cartes propres (E653) : un seul bouton principal, actions secondaires en liens texte, « Pierre posee » en pastille d'etat. */
+.fo-liens{align-items:center;gap:8px 16px}
+.fo-lien{color:var(--doux);font-size:var(--t2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.fo-lien:hover{color:var(--encre)}
+.fo-parties{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.fo-partie{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
+.fo-partie[aria-current=true]{border-color:var(--or);color:var(--or);font-weight:600}
+.fo-contenu{position:relative}
+.fo-contenu.fait .fo-fait{position:absolute;top:6px;right:6px;margin:0;min-height:44px;padding:0 10px;border:0;font-size:var(--t1);gap:6px}
+.fo-contenu.fait .fo-fait .fo-case{width:18px;height:18px;border-radius:50%}
+.fo-contenu.fait .fo-fait::before{content:"";position:absolute;inset:8px 0;border:1px solid var(--or);border-radius:999px;pointer-events:none}
+.fo-contenu.fait > div > b{padding-right:120px;display:block}
+.fo-quiz-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}.fo-quiz-nav .btn{white-space:nowrap;margin-left:auto}.fo-lien-bouton{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--t2);white-space:nowrap}
+.fo-pierre-action{display:inline-block;margin-left:4px;font-weight:600;color:var(--or);min-height:24px}.fo-mb{margin-top:8px;font-size:var(--t2);color:var(--doux)}
+
+/* Mon espace, rapport v17 : la prochaine pierre en premier, un seul gros bouton ; le profil du test replie en une ligne. */
+.fo-heros b { font-size: var(--t3); }
+.fo-btn-grand { display: block; text-align: center; padding: .85rem 1rem; font-size: var(--t3); }
+.fo-profil-repli > summary { cursor: pointer; list-style: none; display: flex; flex-direction: column; gap: .15rem; }
+.fo-profil-repli > summary::-webkit-details-marker { display: none; }
+.fo-profil-repli > summary b::after { content: " ▾"; font-weight: 400; opacity: .6; }
+.fo-profil-repli[open] > summary b::after { content: " ▴"; }
+.fo-tes-quiz p { margin: .35rem 0; }
+.fo-tes-quiz .btn { margin-left: .25rem; }
+
+/* Avatar de l'eleve (Mon espace) : six dessins et « Sans avatar », zones de toucher de 56 px, choix marque par l'or. */
+.fo-avatars{margin:18px 0}
+.fo-favoris{margin:18px 0}
+.fo-favoris>h2:first-child,.fo-avatars>h2:first-child{margin-top:0}
+.fo-avatars h2{margin:0 0 4px;font-size:var(--t4)}
+.fo-av-choix{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 6px}
+.fo-av-choix button{display:inline-grid;place-items:center;min-width:56px;min-height:56px;padding:2px;border:3px solid transparent;border-radius:999px;background:none;color:var(--doux);font:var(--t2)/1.2 var(--police-texte);font-weight:800;cursor:pointer}
+.fo-av-choix button.fo-av-aucun{padding:0 16px;border-color:var(--ligne)}
+.fo-av-choix button[aria-checked=true]{border-color:var(--or);color:var(--encre)}
+.fo-av-choix button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.fo-av-choix button{transition:transform .15s,border-color .15s}.fo-av-choix button:active{transform:scale(.92)}}
+/* Lot C (21/12/2026) : deux portes d'entree de meme poids, serie de la question du jour, reste apres le sceau, invitation au test. */
+.fo-portes{display:grid;gap:8px;margin:8px 0 4px}
+.fo-porte{display:flex;flex-direction:column;gap:2px;padding:12px 16px;text-decoration:none;color:var(--encre)}
+.fo-porte b{font-size:var(--t3);line-height:1.25}
+.fo-porte span{color:var(--doux);font-size:var(--t2);line-height:1.4}
+.fo-porte .fo-porte-btn{align-self:flex-start;margin-top:auto;color:var(--surbouton)}
+.fo-porte span:not(.fo-porte-btn){margin-bottom:8px}
+.fo-porte:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.fo-serie{display:inline-block;margin:2px 0 6px;color:var(--or);font-weight:800;font-size:var(--t1)}
+.fo-afaire{display:block;white-space:nowrap;color:var(--or);font-size:var(--t1);font-weight:600}
+.fo-mb{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.fo-mb input{width:22px;height:22px}
+.fo-invite{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.fo-plus-tard{min-height:44px;padding:0 12px;border:0;background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);text-decoration:underline;cursor:pointer}
+/* Telephone : la bulle et les deux portes tiennent dans le premier ecran (arbitrage de la mere) ; on serre l'espace, jamais les lettres. */
+@media(max-width:699px){.fo-p-accueil .chapo{margin-bottom:0}.fo-p-accueil .fo-hero{gap:8px}}
+.fo-porte .fo-porte-btn{white-space:nowrap}
+@media(min-width:700px){.fo-portes{grid-template-columns:1fr 1fr}}
+/* Etape 3 (21/12/2026) : le chemin de pierres de la page Parcours (prototype Parcours facon appli), aux jetons communs. */
+.fo-voie{max-width:560px;margin:8px auto 36px}
+.fo-voie h2{margin-bottom:4px}
+.fo-segment{display:flex;gap:4px;padding:4px;margin:10px 0 6px;border-radius:14px;background:var(--carte)}
+.fo-segment button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;color:var(--doux);font:inherit;font-size:var(--t2);font-weight:600;cursor:pointer}
+.fo-segment button[aria-selected=true]{background:var(--fond);color:var(--encre);font-weight:800;box-shadow:0 1px 3px #0003}
+.fo-segment button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.fo-pas-liste{list-style:none;margin:8px 0 0;padding:0;position:relative}
+.fo-pas-liste:before{content:"";position:absolute;left:50%;top:28px;bottom:28px;border-left:3px dashed var(--ligne);transform:translateX(-1.5px)}
+.fo-pas{position:relative;min-height:84px}
+.fo-pas-lien{display:grid;grid-template-columns:1fr 76px 1fr;align-items:center;min-height:84px;color:var(--encre);text-decoration:none}
+.fo-rond{grid-column:2;grid-row:1;justify-self:center;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bouton);color:var(--surbouton);font-weight:800;font-size:var(--t3);border:3px solid var(--or);position:relative;z-index:1}
+.fo-pas.posee .fo-pas-n:after{content:"";display:block;width:18px;height:10px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-3px) rotate(-45deg)}
+.fo-pas-t{grid-column:3;grid-row:1;padding-left:14px;display:flex;flex-direction:column;gap:1px}
+.fo-pas.droite .fo-pas-t{grid-column:1;text-align:right;padding:0 14px 0 0}
+.fo-pas-t small{color:var(--doux);font-size:var(--t1);font-weight:600}
+.fo-pas-t b{font-size:var(--t2);line-height:1.25}
+.fo-pas.suivante .fo-rond{background:var(--fond);color:var(--doux);border-style:dashed;border-color:var(--ligne)}
+.fo-pas.suivante .fo-pas-t b{color:var(--doux);font-weight:600}
+.fo-pas.actuelle{min-height:120px}
+.fo-pas.actuelle .fo-pas-lien{min-height:120px}
+.fo-pas.actuelle .fo-rond{width:76px;height:76px;font-size:var(--t4);box-shadow:0 0 0 6px color-mix(in srgb,var(--bouton) 35%,transparent)}
+.fo-pas.actuelle .fo-pas-t small{color:var(--or);font-weight:800}
+.fo-pas-lien:focus-visible{outline:none}
+.fo-pas-lien:focus-visible .fo-rond{outline:3px solid var(--or);outline-offset:3px}
+.fo-pas-sceau .fo-rond{background:none;border:0;width:64px;height:64px}
+.fo-pas-sceau .fo-rond svg{width:64px;height:64px}
+.fo-pas-sceau.suivante .fo-rond{opacity:.55;filter:grayscale(1)}
+.fo-pas-sceau .fo-pas-t small{color:var(--doux)}
+.fo-voie-avenir{text-align:center}
+@media(prefers-reduced-motion:no-preference){.fo-pas-lien:active .fo-rond{transform:scale(.92)}.fo-pas.actuelle .fo-rond{animation:fo-pouls 2.2s infinite}}
+@keyframes fo-pouls{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bouton) 20%,transparent)}}
+/* Etape 4 (21/12/2026) : lecture en cartes, rapide ou lente, et question eclair. */
+.fo-lire{margin:10px 0 4px;min-width:0;max-width:680px}
+.fo-contenu,.fo-contenu>[data-usl-carte]{min-width:0}
+.fo-contenu:has(.fo-lire[open]){grid-column:1/-1}
+.fo-lire>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--encre);font-weight:600;cursor:pointer;list-style:none}
+.fo-lire>summary::-webkit-details-marker{display:none}
+.fo-lire[open]>summary{border-color:var(--or);color:var(--or)}
+.fo-liseuse{margin-top:10px;min-width:0;max-width:100%}
+.fo-mode-q{margin:0 0 4px;font-weight:600}
+.fo-liseuse .fo-segment{margin:0 0 10px}
+.fo-segment button[aria-checked=true]{background:var(--fond);color:var(--encre);font-weight:800;box-shadow:0 1px 3px #0003}
+.fo-fiches{min-width:0;max-width:100%;display:flex;align-items:flex-start;gap:12px;overflow-y:hidden;transition:height .2s;margin:0;padding:2px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.fo-fiches::-webkit-scrollbar{display:none}
+.fo-fiches:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.fo-fiche{flex:0 0 100%;box-sizing:border-box;scroll-snap-align:start;padding:16px 18px;border:1px solid var(--ligne);border-radius:16px;background:var(--fond);line-height:1.55}
+.fo-fiche h3{margin:0 0 8px;font-size:var(--t3)}
+.fo-fiche ul{margin:0;padding-left:20px}
+.fo-fiche li+li{margin-top:6px}
+.fo-fiche p{margin:0 0 10px}
+.fo-hors{color:var(--doux);font-size:var(--t1)}
+.fo-liseuse[data-mode=rapide]:not([data-deplie]) .fo-fiche-l{display:none}
+.fo-liseuse[data-mode=lente] .fo-fiche-r{order:2}
+.fo-fiche-r h3{color:var(--or)}
+.fo-fiches-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}
+.fo-fiches-nav button{min-height:44px;padding:0 6px;border:0;background:none;color:var(--encre);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.fo-fiches-nav button:disabled{opacity:.35;cursor:default}
+.fo-fiche-n{color:var(--doux);font-size:var(--t1)}
+.fo-fiches-plus{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:2px 0 0}
+.fo-fiches-plus .fo-lien{min-height:44px;display:inline-flex;align-items:center;padding:0;border:0;background:none;color:var(--encre);font:inherit;text-decoration:underline;cursor:pointer}
+.fo-eclair{margin:12px 0 4px;padding:12px 14px;border:1px dashed var(--ligne);border-radius:14px}
+.fo-eclair>small{display:block;color:var(--or);font-weight:800;font-size:var(--t1);letter-spacing:.04em;text-transform:uppercase}
+@media(min-width:700px){.fo-fiche{flex-basis:calc(100% - 40px)}}
+.fo-lecture-profil{margin:14px 0 0;max-width:420px}
+.fo-lecture-profil .fo-segment{margin:4px 0}
+/* Mister Batiste en petit, sans bulle (etats vides, sceaux, aides ; reglage univers.json pierre.portraits, E687). En 32 et 48 px,
+   les traits du visage (classe pierre-trait des dessins) sont epaissis pour rester lisibles sur un telephone. */
+.fo-avec-pm{display:flow-root}
+.fo-pm{float:left;margin:0 10px 2px 0}
+.fo-pm svg{width:100%;height:100%;display:block}
+.fo-pm-32{width:32px;height:34px}
+.fo-pm-48{width:48px;height:51px;margin-top:-6px}
+.fo-pm-32 .pierre-trait{stroke-width:11}
+.fo-pm-48 .pierre-trait{stroke-width:8}
+.fo-mode-q.fo-avec-pm,h2.fo-avec-pm,.fo-note.fo-avec-pm{display:flex;align-items:center;gap:10px}
+.fo-mode-q.fo-avec-pm .fo-pm,h2.fo-avec-pm .fo-pm,.fo-note.fo-avec-pm .fo-pm{float:none;margin:0;flex:0 0 auto}
+/* Lecture lente : les mots du lexique expliques sur place (etape 4b). Rien en lecture rapide. */
+.fo-mots{margin:12px 0 0;padding:10px 12px;border-left:3px solid var(--or);background:var(--fond);border-radius:0 10px 10px 0}
+.fo-mots small{display:block;color:var(--or);font-weight:600;margin:0 0 4px}
+.fo-mots dl{margin:0}
+.fo-mots dt{font-weight:800;margin:6px 0 0}
+.fo-mots dd{margin:0;color:var(--doux);font-size:var(--t2)}
+.fo-liseuse[data-mode=rapide] .fo-mots{display:none}

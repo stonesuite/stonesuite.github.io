@@ -1,0 +1,10 @@
+/* Carte d'installation (piece « installer ») : sobre, au-dessus de la barre du bas, zones de 44 px minimum. */
+.in-carte{position:fixed;z-index:40;left:12px;right:12px;bottom:calc(var(--ep-barre,48px) + 12px + env(safe-area-inset-bottom,0px));max-width:26rem;margin:0 auto;padding:14px 16px;border-radius:16px;background:var(--carte,#111c2e);color:var(--encre,#eef1f7);border:1px solid var(--ligne,#243147);box-shadow:0 12px 32px -12px rgba(0,0,0,.5)}
+@media (min-width:768px){.in-carte{left:auto;right:20px;bottom:20px;margin:0}}
+.in-titre{margin:0 0 6px;font-weight:800;font-size:var(--t3,17px)}
+.in-corps p{margin:0 0 4px;color:var(--doux,#b3bdd0);font-size:var(--t2,15px);line-height:1.4}
+.in-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:10px}
+.in-bouton{min-height:44px;padding:0 16px;border-radius:12px;font-size:var(--t2,15px);font-weight:800;cursor:pointer;border:1px solid var(--ligne,#243147)}
+.in-pri{background:var(--bouton,#d8b273);color:var(--surbouton,#14110a);border-color:transparent}
+.in-sec{background:transparent;color:var(--encre,#eef1f7)}
+.in-bouton:focus-visible{outline:2px solid var(--or,#d8b273);outline-offset:2px}
