@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v72';
-const SHELL_BUILD = 'kldfleacchdh';
+const SHELL_VERSION = 'v73';
+const SHELL_BUILD = 'ojmijcglmkpk';
 
 function scopeTag(scope) {
   let chemin = '/';
@@ -17,6 +17,7 @@ const SHELL_FILES = [
   './',
   './index.html',
   './config.js',
+  './coque-reglage.json',
   './offline.html',
   './manifest.webmanifest',
   './icons/stone-192.png',
@@ -55,7 +56,7 @@ self.addEventListener('message', (event) => {
 function textesPush() {
   return fetch(new URL('./push.json', self.location.href), { cache: 'no-store' })
     .then((reponse) => (reponse.ok ? reponse.json() : Promise.reject(new Error('push.json absent'))))
-    .catch(() => ({ titre: 'STONE', texte: '', univers: '' }));
+    .catch(() => ({ titre: 'Stone', texte: '', univers: '' }));
 }
 
 self.addEventListener('push', (event) => {

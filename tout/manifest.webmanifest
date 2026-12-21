@@ -2,7 +2,7 @@
   "id": "./",
   "name": "STONE — suite complète",
   "short_name": "STONE +",
-  "description": "STONE Invest, dans une application installable.",
+  "description": "Stone Invest, dans une application installable.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./?source=pwa",
@@ -12,8 +12,8 @@
     "window-controls-overlay",
     "standalone"
   ],
-  "background_color": "#08090c",
-  "theme_color": "#08090c",
+  "background_color": "#faf8f4",
+  "theme_color": "#faf8f4",
   "orientation": "any",
   "categories": [
     "finance"

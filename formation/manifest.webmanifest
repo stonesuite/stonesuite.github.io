@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "Le Parcours STONE",
+  "name": "Le Parcours Stone",
   "short_name": "Parcours",
   "description": "La Bourse, pierre après pierre",
   "lang": "fr",
@@ -8,8 +8,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08090c",
-  "theme_color": "#08090c",
+  "background_color": "#faf8f4",
+  "theme_color": "#faf8f4",
   "categories": [
     "education"
   ],

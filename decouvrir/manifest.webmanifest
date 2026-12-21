@@ -2,7 +2,7 @@
   "id": "./",
   "name": "STONE",
   "short_name": "STONE",
-  "description": "La suite STONE : tes univers patrimoniaux dans une seule application installable.",
+  "description": "La suite Stone : tes univers patrimoniaux dans une seule application installable.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./?source=pwa",
@@ -12,8 +12,8 @@
     "window-controls-overlay",
     "standalone"
   ],
-  "background_color": "#08090c",
-  "theme_color": "#08090c",
+  "background_color": "#faf8f4",
+  "theme_color": "#faf8f4",
   "orientation": "any",
   "categories": [
     "finance"

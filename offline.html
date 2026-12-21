@@ -6,7 +6,7 @@
   <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
   <meta name="theme-color" content="#08090c">
   <meta name="color-scheme" content="dark">
-  <title>STONE · Hors connexion</title>
+  <title>Stone · Hors connexion</title>
   <link rel="icon" href="icons/stone-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,13 +27,13 @@
   <main>
     <div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></div>
     <h1>Connexion indisponible</h1>
-    <p>STONE a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est conservée dans le cache de la coque.</p>
+    <p>Stone a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est conservée dans le cache de la coque.</p>
     <a class="retry" href="./">Réessayer</a>
     <p id="back" role="status" aria-live="polite"></p>
   </main>
   <script>
     window.addEventListener("online", function () {
-      document.getElementById("back").textContent = "Ta connexion est de retour : STONE se rouvre.";
+      document.getElementById("back").textContent = "Ta connexion est de retour : Stone se rouvre.";
       setTimeout(function () { window.location.replace("./"); }, 700);
     });
   </script>

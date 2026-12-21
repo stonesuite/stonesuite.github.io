@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
-  <meta name="theme-color" content="#08090c">
-  <title>STONE</title>
-  <meta name="description" content="La suite STONE : tes univers patrimoniaux dans une seule application installable.">
+  <meta name="theme-color" content="#faf8f4">
+  <title>Stone</title>
+  <meta name="description" content="La suite Stone : tes univers patrimoniaux dans une seule application installable.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/stone-192.png" type="image/png">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="STONE">
-  <meta property="og:title" content="STONE">
-  <meta property="og:description" content="La suite STONE : tes univers patrimoniaux dans une seule application installable.">
+  <meta property="og:site_name" content="Stone">
+  <meta property="og:title" content="Stone">
+  <meta property="og:description" content="La suite Stone : tes univers patrimoniaux dans une seule application installable.">
   <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,7 +23,7 @@
   <meta name="apple-mobile-web-app-title" id="appleAppTitle" content="STONE">
   <link rel="apple-touch-icon" href="icons/stone-maskable-192.png">
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>(function(){try{if(localStorage.getItem("STONE_VIT_THEME")==="clair")document.documentElement.setAttribute("data-vit-theme","clair")}catch(e){}})()</script>
+  <script> (function(){var h=document.documentElement,t="clair";if(t!=="clair"&&t!=="nuit")t="nuit";try{var u=localStorage.getItem("STONE_THEME_SITE");if(u!=="clair"&&u!=="nuit"){u=localStorage.getItem("STONE_VIT_THEME")==="clair"?"clair":""}if(u)t=u}catch(e){}h.setAttribute("data-vit-theme",t);h.setAttribute("data-theme",t)})()</script>
   <style>
     @font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
     :root{
@@ -494,6 +494,8 @@
 .home-panel .vb2 .btn.btn-lien:hover,.home-panel .vb2 .btn.btn-lien:focus-visible{color:var(--ink)}
 .home-panel .vb2 .vc-parcours .btn.btn-lien{margin:0;padding:0}
 .home-panel .vb2 .vc-etat i{white-space:nowrap}
+html[data-vit-theme="clair"]{--bg:#f5f2ea;--panel:#ece7db;--panel2:#fffdf8;--line:#dbd3c2;--text:#141821;--muted:#545d6c;--gold:#8a6526;--gold-dim:rgba(138,101,38,.14);--green:#1c7a54;--red:#a83a3a;color-scheme:light}
+html[data-vit-theme="clair"] .primary-button{color:#fff}
 html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible){--bg:#f5f2ea;--panel:#ece7db;--panel2:#fffdf8;--line:#dbd3c2;--text:#141821;--muted:#545d6c;--gold:#8a6526;--gold-dim:rgba(138,101,38,.14);--green:#1c7a54;--red:#a83a3a;color-scheme:light}
 html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible) .home-panel .vb2{--on-gold:#fff;--neg:#a83a3a;--warn:#9a5b00;--cmp:#2f5fb3;--ombre:0 18px 50px rgba(60,45,20,.18)}
 html[data-vit-theme="clair"]:has(.home-panel.is-vitrine.is-visible) .home-panel .vb2 .vc-etat .ok{color:#1c7a54}
@@ -623,9 +625,28 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     .brand-mark{color:var(--gold);font-size:20px;display:inline-flex}
     .brand-copy strong{display:block;font-size:14px;letter-spacing:.14em;line-height:1.2}
     .brand-copy small{display:block;color:var(--muted);font-size:10px;line-height:1.2}
-    .theme-vit{display:none;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--gold);padding:0;cursor:pointer}
+    .theme-vit{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel2);color:var(--gold);padding:0;cursor:pointer}
     .theme-vit svg{width:20px;height:20px}
-    html:has(.home-panel.is-vitrine.is-visible) .theme-vit{display:grid}
+    html[data-univers-ouvert] .shell-bar{display:none}
+    .stage-panel[data-kind="loading"][data-phase="debut"] .loading-mark svg path{animation:none;opacity:1}
+    .stage-panel[data-kind="loading"][data-phase="debut"] .loading-line,.stage-panel[data-kind="loading"]:not([data-phase="debut"]):not([data-phase="anim"]) .loading-line{display:none}
+    .att-bloc{max-width:420px;margin:14px auto 0;text-align:center}
+    .att-bloc .att-titre{margin:0;color:var(--text);font-weight:800;font-size:var(--t2)}
+    .att-etapes{list-style:none;margin:12px auto 0;padding:0;max-width:300px;text-align:left}
+    .att-etapes li{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--muted);font-size:var(--t1)}
+    .att-etapes li[data-fait]{color:var(--text)}
+    .att-etapes li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--line);flex:none}
+    .att-etapes li[data-fait]::before{background:var(--gold);border-color:var(--gold)}
+    .att-etapes li[data-courant]::before{border-color:var(--gold);animation:loading-pulse 1.5s ease-in-out infinite}
+    .att-astuce{margin:14px auto 0;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);max-width:340px;font-size:12px;line-height:1.5;text-align:left}
+    .att-astuce b{display:block;color:var(--gold);font-size:10px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+    .att-lien{margin-top:12px;background:none;border:0;padding:6px 8px;color:var(--muted);font:inherit;font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px}
+    .home-univers{max-width:420px;margin:18px auto 0;display:grid;gap:8px;text-align:left}
+    .home-univers h2{margin:0 0 2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+    .home-univers a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);text-decoration:none;min-height:48px}
+    .home-univers a[aria-current="page"]{border-color:var(--gold)}
+    .home-univers a b{font-size:var(--t2)}
+    .home-univers a span{color:var(--muted);font-size:12px}
     .theme-vit .tv-soleil{display:none}
     html[data-vit-theme="clair"] .theme-vit .tv-soleil{display:inline}
     html[data-vit-theme="clair"] .theme-vit .tv-lune{display:none}
@@ -700,14 +721,14 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 <body>
 <main class="shell">
   <header class="shell-bar">
-    <button class="brand" id="brandHomeButton" type="button" aria-label="Accueil STONE">
+    <button class="brand" id="brandHomeButton" type="button" aria-label="Accueil Stone">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></span>
-      <span class="brand-copy"><strong>STONE</strong><small id="universeTagline">La suite STONE</small></span>
+      <span class="brand-copy"><strong>STONE</strong><small id="universeTagline">La suite Stone</small></span>
     </button>
     <div class="shell-actions">
       <button class="theme-vit" id="vitThemeButton" type="button" aria-label="Passer en apparence claire" title="Clair / nuit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tv-lune" d="M20 14.2A8.4 8.4 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/><g class="tv-soleil"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></g></svg></button>
       <span class="connection-pill" id="connectionPill"><span aria-hidden="true"></span><b id="connectionLabel" style="font-weight:600">…</b></span>
-      <button class="quiet-button" id="installButton" type="button" hidden>Installer STONE</button>
+      <button class="quiet-button" id="installButton" type="button" hidden>Installer Stone</button>
       <button class="quiet-button" id="settingsButton" type="button" aria-label="Réglages des univers">⚙</button>
     </div>
   </header>
@@ -716,7 +737,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     <span id="inAppNoticeText"></span>
   </section>
   <section class="notice" id="updateNotice" role="status" aria-live="polite" hidden>
-    <span>Une nouvelle version de STONE est disponible.</span>
+    <span>Une nouvelle version de Stone est disponible.</span>
     <button type="button" id="updateButton">Mettre à jour</button>
   </section>
   <section class="notice" id="appleNotice" role="dialog" aria-label="Installer sur iPhone ou iPad" hidden>
@@ -726,7 +747,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 
   <section class="stage" id="stage" aria-live="polite"></section>
 
-  <nav class="universe-nav" id="universeNav" aria-label="Univers STONE"></nav>
+  <nav class="universe-nav" id="universeNav" aria-label="Univers Stone"></nav>
 </main>
 
 <div class="sheet-backdrop" id="sheetBackdrop"></div>
@@ -745,17 +766,6 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 <script src="config.js"></script>
 <script>
   (function () {
-    var b = document.getElementById("vitThemeButton"); if (!b) return;
-    function maj() { var c = document.documentElement.getAttribute("data-vit-theme") === "clair"; b.setAttribute("aria-label", c ? "Passer en apparence nuit" : "Passer en apparence claire"); b.setAttribute("aria-pressed", String(c)); }
-    b.addEventListener("click", function () {
-      var c = document.documentElement.getAttribute("data-vit-theme") === "clair";
-      if (c) document.documentElement.removeAttribute("data-vit-theme"); else document.documentElement.setAttribute("data-vit-theme", "clair");
-      try { if (c) localStorage.removeItem("STONE_VIT_THEME"); else localStorage.setItem("STONE_VIT_THEME", "clair"); } catch (e) {}
-      maj();
-    });
-    maj();
-  })();
-  (function () {
     var encadree = window.top !== window.self;
     if (!encadree) return;
     var ok = false;
@@ -772,8 +782,10 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   if (window.STONE_PWA_REDIRECTION) return;
 
   var FRAME_READY_TIMEOUT_MS = 150000;
-  var FRAME_WAIT_HINT_MS = 20000;
-  var FRAME_WAIT_HINT = "Premier démarrage : jusqu’à deux minutes, ensuite c’est beaucoup plus rapide. Si Google te demande une autorisation, c’est normal la première fois sur cet appareil : accepte-la pour continuer.";
+  var REGLAGE = null;
+  var MARQUE_TITRE = document.title;
+  var reglageTermine = [];
+  function surReglage(f) { if (REGLAGE) f(REGLAGE); else reglageTermine.push(f); }
   var INTRO_KEY = "STONE_PWA_INTRO_GOOGLE::" + String(window.STONE_PWA_INSTANCE || "default");
   function introSeen() { try { return localStorage.getItem(INTRO_KEY) === "1"; } catch (e) { return true; } }
   function introRemember() { try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {} }
@@ -875,34 +887,40 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     el.dataset.kind = kind;
     if (kind === "loading") {
       el.setAttribute("role", "status");
+      el.dataset.phase = "debut";
       el.innerHTML =
         '<section><div class="mark loading-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">' +
         '<path class="p3" d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/>' +
         '<path class="p2" d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/>' +
         '<path class="p1" d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/></svg></div>' +
         '<p class="eyebrow">Connexion sécurisée</p>' +
-        "<h1>Ouverture de STONE " + u.label + "</h1>" +
+        "<h1>Ouverture de Stone " + u.label + "</h1>" +
         "<p>Connexion à ton espace " + u.label + "…</p>" +
-        '<p data-wait-hint hidden></p>' +
+        '<div class="att-bloc" data-att="reveil" hidden><p class="att-titre"></p><p class="att-texte"></p></div>' +
+        '<ul class="att-etapes" data-att="etapes" hidden></ul>' +
+        '<p data-att="google" hidden></p>' +
+        '<p class="att-astuce" data-att="astuce" hidden></p>' +
+        '<button class="att-lien" type="button" data-att="exemple" data-att-exemple hidden></button>' +
+        '<button class="att-lien" type="button" data-att="reessayer" data-att-reessayer="' + u.key + '" hidden></button>' +
         '<div class="loading-line" aria-hidden="true"><span></span></div></section>';
     } else if (kind === "offline") {
       el.setAttribute("role", "status");
       el.innerHTML =
         '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         "<h1>Connexion indisponible</h1>" +
-        "<p>STONE " + u.label + " a besoin d’une connexion pour afficher tes données. Aucune donnée financière n’est servie depuis le cache : dès que le réseau revient, " + u.label + " s’ouvre tout seul.</p>" +
+        "<p>Stone " + u.label + " a besoin d’une connexion pour afficher tes données. Aucune donnée financière n’est servie depuis le cache : dès que le réseau revient, " + u.label + " s’ouvre tout seul.</p>" +
         '<button class="primary-button" type="button" data-retry="' + u.key + '">Réessayer</button></section>';
     } else if (kind === "error") {
       el.setAttribute("role", "alert");
       el.innerHTML =
         '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
-        '<h1 data-err-title>STONE ' + u.label + ' n’a pas pu s’ouvrir</h1>' +
+        '<h1 data-err-title>Stone ' + u.label + ' n’a pas pu s’ouvrir</h1>' +
         '<p data-err-text>Première visite ? Google demande une autorisation qui ne peut pas s’afficher ici : ' +
         "ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens réessayer.</p>" +
         '<p class="warn-hint">Google va d’abord afficher <b>« Cette application n’a pas été vérifiée »</b> : ' +
         'c’est normal pour un projet indépendant à ce stade, ce n’est pas un signe de danger. ' +
-        'Touche <b>Paramètres avancés</b> puis <b>Accéder à STONE ' + u.label + '</b> pour continuer. ' +
-        'Tes données restent dans ton propre compte Google, jamais sur un serveur STONE.</p>' +
+        'Touche <b>Paramètres avancés</b> puis <b>Accéder à Stone ' + u.label + '</b> pour continuer. ' +
+        'Tes données restent dans ton propre compte Google, jamais sur un serveur Stone.</p>' +
         '<button class="primary-button" type="button" data-authorize="' + u.key + '">Autoriser dans le navigateur</button>' +
         '<div style="height:10px"></div>' +
         '<button class="quiet-button" type="button" data-retry="' + u.key + '">Réessayer ici</button></section>';
@@ -910,11 +928,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       el.innerHTML =
         '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Avant de commencer</p>' +
-        "<h1>Avant d’ouvrir STONE " + u.label + "</h1>" +
-        "<p>Google va t’afficher un écran d’avertissement. C’est normal : STONE est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
-        '<p class="warn-hint"><b>Ce que STONE demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « STONE Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
-        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à STONE ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
-        '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir STONE ' + u.label + "</button></section>";
+        "<h1>Avant d’ouvrir Stone " + u.label + "</h1>" +
+        "<p>Google va t’afficher un écran d’avertissement. C’est normal : Stone est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
+        '<p class="warn-hint"><b>Ce que Stone demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « Stone Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
+        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à Stone ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
+        '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir Stone ' + u.label + "</button></section>";
     } else if (kind === "disabled") {
       var apercu = u.preview || {};
       var puces = (apercu.points || []).map(function (point) {
@@ -923,10 +941,10 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       el.innerHTML =
         '<section class="soon"><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Bientôt</p>' +
-        "<h1>STONE " + u.label + "</h1>" +
-        "<p class=\"soon-lead\">" + (apercu.lead || "Cet univers arrive bientôt dans STONE.") + "</p>" +
+        "<h1>Stone " + u.label + "</h1>" +
+        "<p class=\"soon-lead\">" + (apercu.lead || "Cet univers arrive bientôt dans Stone.") + "</p>" +
         (apercu.shot
-          ? '<div class="soon-shot"><img src="' + apercu.shot + '" alt="Aperçu de STONE ' + u.label +
+          ? '<div class="soon-shot"><img src="' + apercu.shot + '" alt="Aperçu de Stone ' + u.label +
             '" loading="lazy" decoding="async" width="750" height="1240"><span class="soon-fade" aria-hidden="true"></span></div>'
           : "") +
         (puces ? '<ul class="soon-points">' + puces + "</ul>" : "") +
@@ -938,7 +956,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       el.innerHTML =
         '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Configuration requise</p>' +
-        "<h1>STONE " + u.label + "</h1>" +
+        "<h1>Stone " + u.label + "</h1>" +
         "<p>Renseigne l’adresse du moteur " + u.label + " dans les réglages. Elle restera uniquement sur cet appareil.</p>" +
         '<button class="primary-button" type="button" data-open-settings="1">Ouvrir les réglages</button></section>';
     } else {
@@ -946,7 +964,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       el.innerHTML =
         '<section><div class="mark" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M12 2 L14.55 7.39 H9.45 Z\" fill=\"currentColor\"/><path d=\"M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z\" fill=\"currentColor\"/><path d=\"M5.55 15.61 H18.45 L21 21 H3 Z\" fill=\"currentColor\"/></svg></div>' +
         "<h1>Connexion indisponible</h1>" +
-        "<p>STONE a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est servie depuis le cache.</p>" +
+        "<p>Stone a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est servie depuis le cache.</p>" +
         '<button class="primary-button" type="button" data-retry="__reload__">Réessayer</button></section>';
     }
     stage.appendChild(el);
@@ -968,7 +986,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       trustedSource: null,
       trustedOrigin: "",
       timeoutId: null,
-      hintId: null,
+      attIds: [],
+      challenged: false,
       offline: false,
       startedAt: 0,
       iframe: null,
@@ -986,8 +1005,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 
   function startFrame(state) {
     var u = state.universe;
-    if (state.timeoutId) { clearTimeout(state.timeoutId); state.timeoutId = null; }
-    if (state.hintId) { clearTimeout(state.hintId); state.hintId = null; }
+    effacerAttente(state);
     if (state.iframe) { stage.removeChild(state.iframe); state.iframe = null; }
     state.loaded = false;
     if (u.key === "invest" && !introSeen()) {
@@ -1010,26 +1028,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     state.trustedSource = null;
     state.trustedOrigin = "";
     state.startedAt = performance.now();
-    var hint = state.loadingPanel && state.loadingPanel.querySelector("[data-wait-hint]");
-    if (hint) { hint.hidden = true; hint.textContent = ""; }
-    state.hintId = setTimeout(function () {
-      if (state.loaded || !hint) return;
-      hint.textContent = FRAME_WAIT_HINT;
-      hint.hidden = false;
-    }, FRAME_WAIT_HINT_MS);
-    state.timeoutId = setTimeout(function () {
-      if (state.loaded) return;
-      if (state.errorPanel) {
-        var t = state.errorPanel.querySelector("[data-err-title]"), p = state.errorPanel.querySelector("[data-err-text]");
-        if (t) t.textContent = "STONE " + u.label + " démarre plus lentement que prévu";
-        if (p) p.textContent = "Le premier démarrage peut dépasser deux minutes. Réessaie dans un instant. Si Google t’a demandé une autorisation, ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens.";
-        state.errorPanel.dataset.shown = "1";
-      }
-      syncVisibility();
-    }, FRAME_READY_TIMEOUT_MS);
+    state.challenged = false;
+    armerAttente(state);
 
     var iframe = document.createElement("iframe");
-    iframe.title = "STONE " + u.label;
+    iframe.title = "Stone " + u.label;
     iframe.referrerPolicy = "origin";
     iframe.setAttribute("allow", "clipboard-write");
     iframe.dataset.universe = u.key;
@@ -1038,6 +1041,55 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     stage.appendChild(iframe);
     setPanelVisible(state, "loadingPanel");
     syncVisibility();
+  }
+
+  function aideOuverture(state) {
+    var u = state.universe;
+    if (state.loaded) return;
+    if (state.errorPanel) {
+      var t = state.errorPanel.querySelector("[data-err-title]"), p = state.errorPanel.querySelector("[data-err-text]");
+      if (t) t.textContent = "Stone " + u.label + " démarre plus lentement que prévu";
+      if (p) p.textContent = "Le premier démarrage peut dépasser deux minutes. Réessaie dans un instant. Si Google t’a demandé une autorisation, ouvre " + u.label + " une fois dans le navigateur, accepte, puis reviens.";
+      state.errorPanel.dataset.shown = "1";
+    }
+    syncVisibility();
+  }
+  function effacerAttente(state) {
+    if (state.timeoutId) { clearTimeout(state.timeoutId); state.timeoutId = null; }
+    (state.attIds || []).forEach(function (id) { clearTimeout(id); });
+    state.attIds = [];
+  }
+  function phaseAttente(state, phase) {
+    var p = state.loadingPanel; if (!p || state.loaded) return;
+    p.dataset.phase = phase;
+    var A = REGLAGE && REGLAGE.attente, T = A && A.textes; if (!T) return;
+    var rang = ["debut", "anim", "reveil", "etapes", "reessayer"].indexOf(phase);
+    var q = function (s) { return p.querySelector(s); };
+    if (rang >= 2) { var r = q("[data-att=reveil]"); r.querySelector(".att-titre").textContent = T.reveilTitre; r.querySelector(".att-texte").textContent = T.reveilTexte; r.hidden = false; }
+    if (rang >= 3) {
+      var et = q("[data-att=etapes]"); et.hidden = false;
+      var ordre = ["ouverture", "connexion", "affichage"], fait = { ouverture: true, connexion: state.challenged, affichage: false }, courant = fait.connexion ? "affichage" : "connexion";
+      et.innerHTML = ordre.map(function (k) { return "<li" + (fait[k] ? " data-fait" : k === courant ? " data-courant" : "") + ">" + vitTexte(T.etapes[k]) + "</li>"; }).join("");
+      var g = q("[data-att=google]"); g.textContent = T.google; g.hidden = false;
+      var a = q("[data-att=astuce]"); a.innerHTML = "<b>" + vitTexte(T.astucesTitre) + "</b><span></span>"; a.querySelector("span").textContent = T.astuces[Math.floor(Math.random() * T.astuces.length)]; a.hidden = false;
+      var ex = q("[data-att=exemple]"); ex.textContent = T.exemple; ex.hidden = window.STONE_PWA_VITRINE !== true;
+    }
+    if (rang >= 4) { var re = q("[data-att=reessayer]"); re.textContent = T.reessayer; re.hidden = false; }
+  }
+  function armerAttente(state) {
+    effacerAttente(state);
+    var p = state.loadingPanel;
+    if (p) {
+      p.dataset.phase = "debut";
+      Array.prototype.forEach.call(p.querySelectorAll("[data-att]"), function (n) { n.hidden = true; });
+    }
+    var A = REGLAGE && REGLAGE.attente;
+    if (!A) { state.timeoutId = setTimeout(function () { aideOuverture(state); }, FRAME_READY_TIMEOUT_MS); return; }
+    var depuis = performance.now() - state.startedAt;
+    [["animationMs", "anim"], ["reveilMs", "reveil"], ["etapesMs", "etapes"], ["reessayerMs", "reessayer"]].forEach(function (c) {
+      state.attIds.push(setTimeout(function () { phaseAttente(state, c[1]); }, Math.max(0, A[c[0]] - depuis)));
+    });
+    state.timeoutId = setTimeout(function () { aideOuverture(state); }, Math.max(0, A.aideMs - depuis));
   }
 
   function mountDisabled(u) {
@@ -1057,8 +1109,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function remountAll() {
     for (var key in frames) {
       var state = frames[key];
-      if (state.timeoutId) clearTimeout(state.timeoutId);
-      if (state.hintId) clearTimeout(state.hintId);
+      effacerAttente(state);
       if (state.iframe) stage.removeChild(state.iframe);
       PANELS.forEach(function (name) {
         if (state[name]) stage.removeChild(state[name]);
@@ -1201,13 +1252,14 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       if (data.type === prefix + "_CHALLENGE") {
         state.trustedSource = event.source;
         state.trustedOrigin = event.origin;
+        state.challenged = true;
+        if (state.loadingPanel && /^(etapes|reessayer)$/.test(state.loadingPanel.dataset.phase || "")) phaseAttente(state, state.loadingPanel.dataset.phase);
         state.trustedSource.postMessage({ type: prefix + "_ACK", nonce: state.nonce }, event.origin);
         return;
       }
       if (data.type === prefix + "_READY") {
         if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin) return;
-        if (state.timeoutId) { clearTimeout(state.timeoutId); state.timeoutId = null; }
-        if (state.hintId) { clearTimeout(state.hintId); state.hintId = null; }
+        effacerAttente(state);
         state.loaded = true;
         if (activeKey === state.universe.key) membreRetenir(state.universe);
         setPanelVisible(state, "");
@@ -1216,6 +1268,22 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         document.documentElement.dataset.shellLoadMs = String(Math.round(performance.now() - state.startedAt));
         syncVisibility();
         requestWealth(state);
+        envoyerTheme(state);
+        return;
+      }
+      if (data.type === prefix + "_THEME_SET") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        if (data.theme === "dark" || data.theme === "light") poserTheme(data.theme === "dark" ? "nuit" : "clair", true);
+        return;
+      }
+      if (data.type === prefix + "_TITLE") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        titreEcran(typeof data.ecran === "string" ? data.ecran.slice(0, 60) : "");
+        return;
+      }
+      if (data.type === prefix + "_NAVIGATE") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        sortirVers(data.vers);
         return;
       }
       if (data.type === prefix + "_PUSH") {
@@ -1231,7 +1299,75 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     }
   });
 
+  function themeCourant() { return document.documentElement.getAttribute("data-theme") === "clair" ? "clair" : "nuit"; }
+  function majBoutonTheme() {
+    var b = document.getElementById("vitThemeButton"); if (!b) return;
+    var c = themeCourant() === "clair", L = REGLAGE && REGLAGE.theme && REGLAGE.theme.libelles;
+    b.setAttribute("aria-pressed", String(c));
+    if (L) { var l = c ? L.versNuit : L.versClair; b.setAttribute("aria-label", l); b.title = l; }
+  }
+  function majBarreTheme() {
+    var m = document.querySelector('meta[name="theme-color"]'), B = REGLAGE && REGLAGE.theme && REGLAGE.theme.barre;
+    if (m && B) m.setAttribute("content", B[themeCourant()]);
+  }
+  function envoyerTheme(state) {
+    if (!state || !state.trustedSource || !state.trustedOrigin || !state.loaded || !REGLAGE) return;
+    try { state.trustedSource.postMessage({ type: state.universe.msgPrefix + REGLAGE.theme.messages.envoi, nonce: state.nonce, theme: themeCourant() === "clair" ? "light" : "dark" }, state.trustedOrigin); } catch (e) {}
+  }
+  function poserTheme(t, garder) {
+    if (t !== "clair" && t !== "nuit") return;
+    var h = document.documentElement;
+    if (themeCourant() !== t || h.getAttribute("data-vit-theme") !== t) { h.setAttribute("data-theme", t); h.setAttribute("data-vit-theme", t); }
+    if (garder) { try { localStorage.setItem((REGLAGE && REGLAGE.theme.cleSite) || "STONE_THEME_SITE", t); ((REGLAGE && REGLAGE.theme.clesMiroir) || ["STONE_GUIDE_THEME"]).forEach(function (c) { localStorage.setItem(c, t); }); } catch (e) {} }
+    majBoutonTheme(); majBarreTheme();
+    for (var k in frames) envoyerTheme(frames[k]);
+  }
+  function titreEcran(ecran) {
+    var T = REGLAGE && REGLAGE.titres; if (!T) return;
+    var nom = ecran || (activeKey && universe(activeKey) ? universe(activeKey).label : T.accueil);
+    document.title = T.modele.replace("{ecran}", nom).replace("{marque}", MARQUE_TITRE);
+  }
+  function sortirVers(vers) {
+    var S = REGLAGE && REGLAGE.sorties, u;
+    try { u = new URL(String(vers || ""), window.location.href); } catch (e) { return; }
+    if (!S || !S.some(function (p) { return u.pathname.indexOf(p) === 0; })) return;
+    window.location.assign(window.location.origin + u.pathname + u.search);
+  }
+  function universHtml() {
+    var A = REGLAGE && REGLAGE.accueil; if (!A) return "";
+    var ici = window.location.pathname;
+    return '<nav class="home-univers" aria-label="' + vitTexte(A.titre) + '"><h2>' + vitTexte(A.titre) + "</h2>" + A.univers.map(function (x) {
+      return '<a href="' + vitTexte(x.chemin) + '"' + (ici.indexOf(x.chemin) === 0 ? ' aria-current="page"' : "") + "><b>" + vitTexte(x.nom) + "</b><span>" + vitTexte(x.phrase) + "</span></a>";
+    }).join("") + "</nav>";
+  }
+  function ajouterUnivers() {
+    if (!homeEl || homeEl.querySelector(".home-univers") || MODE_ACCUEIL !== "solo") return;
+    var s = homeEl.querySelector("section"); if (s) s.insertAdjacentHTML("beforeend", universHtml());
+  }
+  function reveillerMoteurs() {
+    var R = REGLAGE && REGLAGE.reveil; if (!R) return;
+    UNIVERSES.forEach(function (u) {
+      if (!u.enabled || !u.url || !/^https:\/\/script\.google\.com\//.test(u.url)) return;
+      var cle = "stone_reveil_" + u.key;
+      try { if (sessionStorage.getItem(cle)) return; sessionStorage.setItem(cle, "1"); } catch (e) {}
+      try { fetch(u.url + "?" + R.parametre + "=" + R.valeur, { mode: "no-cors", credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer" }).catch(function () {}); } catch (e) {}
+    });
+  }
+  (function () { var bt = document.getElementById("vitThemeButton"); if (bt) bt.addEventListener("click", function () { poserTheme(themeCourant() === "clair" ? "nuit" : "clair", true); }); })();
+  try {
+    fetch("coque-reglage.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (j) {
+      REGLAGE = j;
+      majBoutonTheme(); majBarreTheme(); titreEcran("");
+      reglageTermine.splice(0).forEach(function (f) { f(j); });
+      for (var k in frames) { var s = frames[k]; if (s && s.iframe && !s.loaded) { s.startedAt = s.startedAt || performance.now(); armerAttente(s); } }
+      ajouterUnivers();
+      reveillerMoteurs();
+    }).catch(function () {});
+  } catch (e) {}
+
   function syncVisibility() {
+    var ouvert = MODE_ACCUEIL === "solo" && activeKey && frames[activeKey] && frames[activeKey].loaded && frames[activeKey].iframe;
+    if (ouvert) document.documentElement.setAttribute("data-univers-ouvert", "1"); else document.documentElement.removeAttribute("data-univers-ouvert");
     for (var key in frames) {
       var state = frames[key];
       var isActive = key === activeKey;
@@ -1440,7 +1576,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var homeEl = null;
   function pyramidSlice(u, path, detail, labelX, labelY, labelSize) {
     if (!u) return "";
-    return '<g class="s-' + u.key + '" role="button" tabindex="0" data-go="' + u.key + '" aria-label="Ouvrir STONE ' + u.label + '">' +
+    return '<g class="s-' + u.key + '" role="button" tabindex="0" data-go="' + u.key + '" aria-label="Ouvrir Stone ' + u.label + '">' +
       '<path d="' + path + '" fill="' + u.accent + '"/>' + (detail || "") +
       '<text x="' + labelX + '" y="' + labelY + '" text-anchor="middle" font-size="' + labelSize + '">' + u.label.toUpperCase() + "</text></g>";
   }
@@ -1469,13 +1605,13 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function soloHome(u) {
     if (window.STONE_PWA_VITRINE === true && u.preview && u.preview.lead) return soloVitrine(u);
     return '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
-      '<p class="eyebrow">La suite STONE</p>' +
-      "<h1>STONE " + u.label + "</h1>" +
+      '<p class="eyebrow">La suite Stone</p>' +
+      "<h1>Stone " + u.label + "</h1>" +
       '<div class="home-rows">' + homeRow(u, true) + "</div>" +
       '<p class="home-guides"><a href="guides/' + u.key + '.html">Le guide ' + u.label + "</a> " +
       '<a href="guides/confidentialite.html">Confidentialité</a> ' +
       '<a href="guides/conditions-' + u.key + '.html">Conditions</a></p>' +
-      '<p class="home-trust">Tes chiffres restent dans ton espace privé. STONE ne les conserve jamais.</p>' +
+      '<p class="home-trust">Tes chiffres restent dans ton espace privé. Stone ne les conserve jamais.</p>' +
       "</section>";
   }
 
@@ -1503,20 +1639,20 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       u.key +
       ".html\">Guide</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
       u.key +
-      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">STONE Invest · stoneinvest.ci</p></footer>";
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Stone Invest · stoneinvest.ci</p></footer>";
   }
   function vitAccueilC(u) {
     return "<header class=\"hero vc-hero\"><div><p class=\"eyebrow\">Ta Bourse régionale, la BRVM</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Tes actions, tes dividendes et tes frais, lus simplement. Des faits et de l’arithmétique, jamais un pronostic.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
       u.key +
-      "\">Me connecter avec Google</button></div><p class=\"vc-sous-cta\">L’exemple s’ouvre sans compte.</p></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><ul class=\"vc-preuve\" aria-label=\"Nos engagements\"><li><b>Sources officielles</b><span>Cours de la BRVM et comptes publiés des sociétés.</span></li><li><b>Tes chiffres restent à toi</b><span>Dans ton espace privé. STONE ne les conserve jamais.</span></li><li><b>Aucun ordre passé</b><span>STONE lit et calcule. Ton ordre reste chez ta SGI.</span></li></ul><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div><figcaption class=\"legende\">Frais payés en tout : courtage compris. Frais de compte : la tenue du compte.</figcaption></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲ +187 976 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲ +175 766 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747 400 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲ +81 420 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼ −78 000 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370 000 F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲ +367 162 F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼ −6 000 F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲ +361 162 F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"322\" loading=\"lazy\" alt=\"Courbe de la valeur du portefeuille face à ce qui a été versé, de janvier à décembre 2026.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><section class=\"gros vc-div\"><div><p class=\"eyebrow\">Dividendes</p><h2 style=\"margin-top:10px\">Ton dividende est-il couvert ?</h2><p class=\"txt\">Pour chaque société : le dividende versé, face aux bénéfices et aux réserves. Couvert, à surveiller ou fragile, avec les chiffres qui le disent.</p></div><figure><div class=\"carte-ecran vc-etats\" role=\"img\" aria-label=\"Trois sociétés fictives, une couverte, une à surveiller, une fragile.\"><div class=\"vc-etat\"><div><b>Société A</b><span>Dividende couvert par le bénéfice</span></div><i class=\"ok\">✓ Couvert</i></div><div class=\"vc-etat\"><div><b>Société B</b><span>Bénéfice juste au niveau du dividende</span></div><i class=\"mid\">À surveiller</i></div><div class=\"vc-etat\"><div><b>Société C</b><span>Dividende au-dessus du bénéfice</span></div><i class=\"bas\">Fragile</i></div></div><figcaption class=\"legende\">Sociétés fictives. Dans l’application, l’état dépend des derniers comptes publiés.</figcaption></figure></section><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100 000 F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">100 000 F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲ +24 600 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">124 600 F</span></span><span class=\"pos\"><span class=\"m\">+24,6 %</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼ −11 300 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">88 700 F</span></span><span class=\"neg\"><span class=\"m\">−11,3 %</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300 000 F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">2 572 F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">4 000 F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3 734 F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30 %</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1 %</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7 %</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9 %</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9 %</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
+      "\">Me connecter avec Google</button></div><p class=\"vc-sous-cta\">L’exemple s’ouvre sans compte.</p></div><figure><div class=\"tel\"><img src=\"icons/accueil-synthese.png\" width=\"780\" height=\"708\" alt=\"Écran de l’application, le portefeuille vaut 2 661 162 F, pour 2 300 000 F versés.\"></div></figure></header><div class=\"voile\" aria-hidden=\"true\"></div><div class=\"vb2-corps\"><ul class=\"vc-preuve\" aria-label=\"Nos engagements\"><li><b>Sources officielles</b><span>Cours de la BRVM et comptes publiés des sociétés.</span></li><li><b>Tes chiffres restent à toi</b><span>Dans ton espace privé. Stone ne les conserve jamais.</span></li><li><b>Aucun ordre passé</b><span>Stone lit et calcule. Ton ordre reste chez ta SGI.</span></li></ul><section class=\"gros\"><div><p class=\"eyebrow\">Tout compte fait</p><h2 style=\"margin-top:10px\">D’où vient ton gain ?</h2><p class=\"txt\">Ce que tes actions ont pris en valeur, plus les dividendes reçus, moins les frais payés.</p></div><figure><div class=\"carte-ecran\"><img src=\"icons/accueil-gain.png\" width=\"780\" height=\"693\" loading=\"lazy\" alt=\"Écran de l’application, plus-value 261 650 F, plus dividendes reçus 105 512 F, moins frais de compte 6 000 F, égale gain total 361 162 F.\"></div><figcaption class=\"legende\">Frais payés en tout : courtage compris. Frais de compte : la tenue du compte.</figcaption></figure></section><section class=\"gros inverse\"><div><h2>Quelle action te rapporte le plus ?</h2><p class=\"txt\">Pour chaque action : ce qu’elle t’a rapporté, son gain, et ce qu’elle vaut aujourd’hui.</p></div><figure><div class=\"carte-ecran ml\" aria-label=\"Mes actions\"><div class=\"ml-tete\"><b>Mes actions</b><span class=\"col\">Rapporté</span></div><div class=\"ml-l top\"><div class=\"ml-r\"><span class=\"ml-n\">Société C<span class=\"ml-badge\">Rapporte le plus</span></span><span class=\"h ml-gros\"><span class=\"m\">▲ +187 976 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+37,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">583 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société A</span><span class=\"h ml-gros\"><span class=\"m\">▲ +175 766 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+21,0 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">747 400 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société B</span><span class=\"h ml-gros\"><span class=\"m\">▲ +81 420 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"h\"><span class=\"m\">+9,3 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">604 000 F</span></span></div></div><div class=\"ml-l\"><div class=\"ml-r\"><span class=\"ml-n\">Société D</span><span class=\"b ml-gros\"><span class=\"m\">▼ −78 000 F</span></span></div><div class=\"ml-r\"><span class=\"ml-s\">gain <span class=\"b\"><span class=\"m\">−17,4 %</span></span></span><span class=\"ml-s\">vaut <span class=\"m\">370 000 F</span></span></div></div><div class=\"ml-r ml-x\"><span>Total des actions</span><span class=\"h\"><span class=\"m\">▲ +367 162 F</span></span></div><div class=\"ml-r ml-x\"><span>Frais de compte</span><span class=\"b\"><span class=\"m\">▼ −6 000 F</span></span></div><div class=\"ml-t\"><span>Gain total</span><span class=\"h\"><span class=\"m\">▲ +361 162 F</span></span></div></div></figure><div><div class=\"chemin\"><img src=\"icons/accueil-courbe.svg\" width=\"600\" height=\"322\" loading=\"lazy\" alt=\"Courbe de la valeur du portefeuille face à ce qui a été versé, de janvier à décembre 2026.\"><div><b>Ton portefeuille dans le temps.</b><span>La valeur de ton portefeuille face à ce que tu as versé, depuis le début.</span></div></div></div></section><section class=\"gros vc-div\"><div><p class=\"eyebrow\">Dividendes</p><h2 style=\"margin-top:10px\">Ton dividende est-il couvert ?</h2><p class=\"txt\">Pour chaque société : le dividende versé, face aux bénéfices et aux réserves. Couvert, à surveiller ou fragile, avec les chiffres qui le disent.</p></div><figure><div class=\"carte-ecran vc-etats\" role=\"img\" aria-label=\"Trois sociétés fictives, une couverte, une à surveiller, une fragile.\"><div class=\"vc-etat\"><div><b>Société A</b><span>Dividende couvert par le bénéfice</span></div><i class=\"ok\">✓ Couvert</i></div><div class=\"vc-etat\"><div><b>Société B</b><span>Bénéfice juste au niveau du dividende</span></div><i class=\"mid\">À surveiller</i></div><div class=\"vc-etat\"><div><b>Société C</b><span>Dividende au-dessus du bénéfice</span></div><i class=\"bas\">Fragile</i></div></div><figcaption class=\"legende\">Sociétés fictives. Dans l’application, l’état dépend des derniers comptes publiés.</figcaption></figure></section><section class=\"plus\"><p class=\"eyebrow\">Et ça va plus loin</p><h2>Plus qu’un relevé de compte.</h2><p class=\"sous\">Des outils pour comprendre, avant de décider.</p><div class=\"outils\"><article class=\"outil\"><div><h3>Compare tes actions.</h3><p>Même période, même somme : laquelle a le mieux fait.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:6px\"><span class=\"m\">100 000 F</span> sur chacune, il y a six mois</p><svg viewBox=\"0 0 300 130\" role=\"img\" aria-label=\"100 000 F placés le même jour sur trois sociétés, six mois plus tard.\"><line class=\"cmp-g\" x1=\"0\" x2=\"238\" y1=\"71.6\" y2=\"71.6\"/><path class=\"cmp-l k-c\" style=\"fill:none\" d=\"M0.0 71.6L1.8 69.0L3.7 67.3L5.5 64.8L7.4 65.3L9.2 64.4L11.1 63.3L12.9 65.3L14.8 59.4L16.6 58.2L18.4 60.2L20.3 62.8L22.1 62.1L24.0 62.2L25.8 56.8L27.7 56.6L29.5 57.3L31.4 53.7L33.2 53.2L35.1 52.7L36.9 50.0L38.7 47.9L40.6 43.9L42.4 42.0L44.3 42.0L46.1 41.3L48.0 39.3L49.8 39.3L51.7 40.8L53.5 40.1L55.3 43.1L57.2 45.3L59.0 50.2L60.9 52.3L62.7 49.8L64.6 50.4L66.4 54.2L68.3 57.8L70.1 58.9L72.0 60.4L73.8 56.1L75.6 56.8L77.5 59.2L79.3 61.5L81.2 59.5L83.0 58.0L84.9 63.1L86.7 61.6L88.6 64.5L90.4 66.6L92.2 65.5L94.1 66.3L95.9 64.3L97.8 64.4L99.6 65.8L101.5 68.3L103.3 67.4L105.2 68.4L107.0 68.4L108.9 68.5L110.7 64.3L112.5 59.1L114.4 55.3L116.2 51.9L118.1 55.0L119.9 53.2L121.8 48.9L123.6 46.5L125.5 45.7L127.3 40.5L129.1 43.0L131.0 38.1L132.8 39.0L134.7 40.7L136.5 38.4L138.4 38.9L140.2 39.8L142.1 36.3L143.9 38.3L145.8 38.0L147.6 34.9L149.4 37.6L151.3 36.8L153.1 34.3L155.0 35.3L156.8 40.2L158.7 42.2L160.5 41.9L162.4 43.1L164.2 42.4L166.0 39.3L167.9 41.5L169.7 43.0L171.6 40.8L173.4 36.3L175.3 33.1L177.1 36.3L179.0 33.3L180.8 30.6L182.7 30.2L184.5 24.4L186.3 20.8L188.2 18.2L190.0 20.4L191.9 16.0L193.7 16.1L195.6 16.1L197.4 16.6L199.3 15.1L201.1 20.9L202.9 15.9L204.8 12.7L206.6 16.3L208.5 17.0L210.3 13.9L212.2 13.9L214.0 12.8L215.9 12.0L217.7 15.5L219.6 14.8L221.4 13.3L223.2 16.1L225.1 17.3L226.9 17.7L228.8 12.0L230.6 13.4L232.5 13.2L234.3 16.1L236.2 14.1L238.0 19.0\"/><path class=\"cmp-l k-a\" style=\"fill:none\" d=\"M0.0 71.6L1.8 72.5L3.7 71.4L5.5 70.3L7.4 69.4L9.2 69.4L11.1 70.5L12.9 69.2L14.8 70.4L16.6 69.6L18.4 70.5L20.3 68.9L22.1 69.2L24.0 71.4L25.8 72.8L27.7 72.7L29.5 72.5L31.4 72.6L33.2 73.7L35.1 73.5L36.9 72.7L38.7 72.9L40.6 73.7L42.4 75.5L44.3 73.8L46.1 72.4L48.0 72.1L49.8 74.1L51.7 75.6L53.5 74.1L55.3 73.1L57.2 75.7L59.0 74.7L60.9 73.9L62.7 73.5L64.6 74.2L66.4 74.5L68.3 73.0L70.1 74.4L72.0 72.8L73.8 72.7L75.6 71.9L77.5 73.2L79.3 74.2L81.2 73.9L83.0 76.8L84.9 77.1L86.7 76.0L88.6 76.6L90.4 77.7L92.2 77.6L94.1 78.5L95.9 78.8L97.8 78.6L99.6 75.6L101.5 74.4L103.3 73.9L105.2 74.2L107.0 73.2L108.9 75.4L110.7 76.7L112.5 76.7L114.4 75.0L116.2 75.7L118.1 75.8L119.9 73.9L121.8 72.3L123.6 72.6L125.5 72.6L127.3 71.3L129.1 72.0L131.0 72.6L132.8 72.9L134.7 73.8L136.5 73.0L138.4 73.0L140.2 71.4L142.1 73.0L143.9 73.2L145.8 74.4L147.6 77.3L149.4 76.8L151.3 75.4L153.1 75.7L155.0 74.1L156.8 74.1L158.7 73.9L160.5 72.5L162.4 70.3L164.2 68.4L166.0 71.1L167.9 67.8L169.7 66.1L171.6 67.9L173.4 67.5L175.3 69.4L177.1 70.3L179.0 68.7L180.8 68.3L182.7 68.6L184.5 67.9L186.3 68.2L188.2 68.5L190.0 69.0L191.9 69.3L193.7 69.4L195.6 69.9L197.4 67.6L199.3 66.1L201.1 66.3L202.9 65.9L204.8 67.0L206.6 67.1L208.5 68.1L210.3 66.8L212.2 66.4L214.0 65.1L215.9 64.9L217.7 65.8L219.6 68.5L221.4 68.5L223.2 69.0L225.1 69.3L226.9 69.2L228.8 69.2L230.6 69.5L232.5 71.5L234.3 70.2L236.2 70.1L238.0 69.9\"/><path class=\"cmp-l k-b\" style=\"fill:none\" d=\"M0.0 71.6L1.8 71.0L3.7 72.5L5.5 73.1L7.4 72.1L9.2 70.4L11.1 72.2L12.9 71.4L14.8 72.1L16.6 76.0L18.4 74.6L20.3 75.6L22.1 75.8L24.0 75.2L25.8 77.3L27.7 78.9L29.5 81.2L31.4 83.4L33.2 81.0L35.1 83.9L36.9 84.3L38.7 83.9L40.6 79.8L42.4 78.6L44.3 80.6L46.1 78.7L48.0 79.1L49.8 80.5L51.7 81.3L53.5 82.2L55.3 84.7L57.2 83.3L59.0 84.6L60.9 81.2L62.7 83.5L64.6 84.4L66.4 88.9L68.3 87.2L70.1 85.0L72.0 86.1L73.8 87.1L75.6 91.7L77.5 93.4L79.3 90.5L81.2 91.7L83.0 90.2L84.9 91.5L86.7 91.7L88.6 92.1L90.4 90.4L92.2 92.0L94.1 91.0L95.9 89.4L97.8 90.8L99.6 90.2L101.5 90.4L103.3 89.4L105.2 89.2L107.0 89.1L108.9 92.1L110.7 93.8L112.5 94.0L114.4 93.2L116.2 94.9L118.1 98.1L119.9 99.2L121.8 99.9L123.6 99.3L125.5 99.0L127.3 103.1L129.1 103.7L131.0 104.0L132.8 103.8L134.7 104.0L136.5 102.9L138.4 103.2L140.2 102.2L142.1 101.6L143.9 103.2L145.8 102.6L147.6 97.3L149.4 97.4L151.3 98.0L153.1 99.2L155.0 95.7L156.8 97.5L158.7 99.3L160.5 98.0L162.4 97.6L164.2 97.1L166.0 101.5L167.9 101.4L169.7 100.0L171.6 98.9L173.4 99.0L175.3 100.7L177.1 99.9L179.0 99.5L180.8 99.9L182.7 100.1L184.5 97.9L186.3 99.6L188.2 101.4L190.0 101.0L191.9 101.8L193.7 101.4L195.6 99.4L197.4 97.9L199.3 96.8L201.1 100.5L202.9 101.4L204.8 102.7L206.6 100.2L208.5 96.4L210.3 96.1L212.2 97.3L214.0 94.2L215.9 93.8L217.7 95.0L219.6 96.5L221.4 95.3L223.2 96.4L225.1 92.6L226.9 92.3L228.8 90.7L230.6 90.9L232.5 91.0L234.3 93.7L236.2 97.2L238.0 95.7\"/><text class=\"cmp-t k-c\" style=\"stroke:none\" x=\"246\" y=\"23.0\">C  +24,6 %</text><text class=\"cmp-t k-a\" style=\"stroke:none\" x=\"246\" y=\"73.9\">A  +0,8 %</text><text class=\"cmp-t k-b\" style=\"stroke:none\" x=\"246\" y=\"99.7\">B  −11,3 %</text><text class=\"cmp-d\" x=\"0\" y=\"128\">il y a six mois</text><text class=\"cmp-d\" x=\"238\" y=\"128\" text-anchor=\"end\">aujourd’hui</text></svg></div></article><article class=\"outil\"><div><h3>Essaie avant d’acheter.</h3><p>Simule un achat et suis-le, sans dépenser un franc.</p></div><div class=\"vis\"><p class=\"petit\" style=\"margin-bottom:8px\">Achat simulé il y a six mois, <span class=\"m\">100 000 F</span> sur chacune</p><div class=\"sim\"><p class=\"ligne\"><b>Société C</b><span class=\"pos\"><span class=\"m\">▲ +24 600 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">124 600 F</span></span><span class=\"pos\"><span class=\"m\">+24,6 %</span></span></p></div><div class=\"sim\"><p class=\"ligne\"><b>Société B</b><span class=\"neg\"><span class=\"m\">▼ −11 300 F</span></span></p><p class=\"ligne petit\"><span><span class=\"m\">100 000 F</span> → <span class=\"m\">88 700 F</span></span><span class=\"neg\"><span class=\"m\">−11,3 %</span></span></p></div></div></article><article class=\"outil\"><div><h3>Vends en sachant ce que ça coûte.</h3><p>Besoin d’une somme ? Trois façons de vendre, frais compris.</p></div><div class=\"vis\"><p class=\"ligne\"><span class=\"petit\">Je veux encaisser</span><b><span class=\"m\">300 000 F</span></b></p><p class=\"choix\"><span class=\"on\"><span>Une seule action<em>frais ≈ <span class=\"m\">2 572 F</span></em></span></span><span><span>Un peu de chaque action<em>frais ≈ <span class=\"m\">4 000 F</span></em></span></span><span><span>D’abord les plus grosses<em>frais ≈ <span class=\"m\">3 734 F</span></em></span></span></p></div></article><article class=\"outil\"><div><h3>Tes règles, surveillées.</h3><p>Fixe tes limites et vois tout de suite quelle action s’en approche.</p></div><div class=\"vis\"><p class=\"regle\">Ma règle : aucune action au-dessus de <span class=\"m\">30 %</span></p><div class=\"barres\"><p class=\"barre-l pres\"><span>Société A</span><i style=\"--w:calc(100% * 28.1 / 35)\"></i><b><span class=\"m\">28,1 %</span></b></p><p class=\"barre-l\"><span>Société B</span><i style=\"--w:calc(100% * 22.7 / 35)\"></i><b><span class=\"m\">22,7 %</span></b></p><p class=\"barre-l\"><span>Société C</span><i style=\"--w:calc(100% * 21.9 / 35)\"></i><b><span class=\"m\">21,9 %</span></b></p><p class=\"barre-l\"><span>Société D</span><i style=\"--w:calc(100% * 13.9 / 35)\"></i><b><span class=\"m\">13,9 %</span></b></p></div><p class=\"alerte-regle\">Société A est tout près de ta limite.</p></div></article></div></section><section class=\"bande\"><div><h2>Tu débutes ?</h2><p>La Bourse expliquée simplement, en courtes vidéos.</p></div>" +
       vitApprendre(u) +
-      "</section><section class=\"vc-offre\" id=\"offre\"><p class=\"eyebrow\">Pour commencer</p><h2>Tout ce que tu as dès le départ.</h2><p class=\"sous\">Sur téléphone comme sur ordinateur.</p><ul class=\"vc-liste\"><li>Ton portefeuille, ton gain et tes dividendes</li><li>Le marché et les cours de la séance</li><li>Les comptes des sociétés, avec leur source</li><li>Dividendes, Scanner, Saisonnalité et points de revue</li><li>L’exemple, sans compte</li></ul></section><section class=\"vc-parcours\" id=\"parcours\"><p class=\"eyebrow\">Le Parcours STONE</p><h2>Apprends à ton rythme.</h2><p class=\"txt\">Cinq étapes, trois niveaux, un test de départ pour savoir où commencer. Tu avances à ton pas, et rien ne quitte ton navigateur.</p><a class=\"btn btn-lien\" href=\"/formation/\">Découvrir le Parcours</a></section><section class=\"vc-faq\" id=\"faq\"><h2>Questions fréquentes</h2><details><summary>STONE passe-t-il des ordres à ma place ?</summary><p>Non. STONE lit et calcule. Tes ordres restent chez ta SGI.</p></details><details><summary>Où sont gardées mes données ?</summary><p>Dans ton espace privé, avec ton compte Google. STONE ne conserve pas tes chiffres.</p></details><details><summary>D’où viennent les chiffres ?</summary><p>Des cours de la BRVM et des comptes publiés par les sociétés. La source est affichée.</p></details><details><summary>Je débute, est-ce pour moi ?</summary><p>Oui. L’exemple et le guide montrent tout, pas à pas. Le blog explique les mots de la Bourse.</p></details><details><summary>Faut-il un compte ?</summary><p>Non pour regarder l’exemple. Oui, avec Google, pour suivre ton propre portefeuille.</p></details></section><section class=\"fin\"><h2>Pose ta première pierre.</h2><p class=\"note\">Sur téléphone comme sur ordinateur.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
+      "</section><section class=\"vc-offre\" id=\"offre\"><p class=\"eyebrow\">Pour commencer</p><h2>Tout ce que tu as dès le départ.</h2><p class=\"sous\">Sur téléphone comme sur ordinateur.</p><ul class=\"vc-liste\"><li>Ton portefeuille, ton gain et tes dividendes</li><li>Le marché et les cours de la séance</li><li>Les comptes des sociétés, avec leur source</li><li>Dividendes, Scanner, Saisonnalité et points de revue</li><li>L’exemple, sans compte</li></ul></section><section class=\"vc-parcours\" id=\"parcours\"><p class=\"eyebrow\">Le Parcours Stone</p><h2>Apprends à ton rythme.</h2><p class=\"txt\">Cinq étapes, trois niveaux, un test de départ pour savoir où commencer. Tu avances à ton pas, et rien ne quitte ton navigateur.</p><a class=\"btn btn-lien\" href=\"/formation/\">Découvrir le Parcours</a></section><section class=\"vc-faq\" id=\"faq\"><h2>Questions fréquentes</h2><details><summary>Stone passe-t-il des ordres à ma place ?</summary><p>Non. Stone lit et calcule. Tes ordres restent chez ta SGI.</p></details><details><summary>Où sont gardées mes données ?</summary><p>Dans ton espace privé, avec ton compte Google. Stone ne conserve pas tes chiffres.</p></details><details><summary>D’où viennent les chiffres ?</summary><p>Des cours de la BRVM et des comptes publiés par les sociétés. La source est affichée.</p></details><details><summary>Je débute, est-ce pour moi ?</summary><p>Oui. L’exemple et le guide montrent tout, pas à pas. Le blog explique les mots de la Bourse.</p></details><details><summary>Faut-il un compte ?</summary><p>Non pour regarder l’exemple. Oui, avec Google, pour suivre ton propre portefeuille.</p></details></section><section class=\"fin\"><h2>Pose ta première pierre.</h2><p class=\"note\">Sur téléphone comme sur ordinateur.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-lien\" type=\"button\" data-go=\"" +
       u.key +
       "\">Me connecter avec Google</button></div></section></div><footer class=\"pied\"><nav class=\"home-guides\" aria-label=\"Liens utiles\"><a href=\"guides/" +
       u.key +
-      ".html\">Guide</a><a href=\"/formation/\">Parcours STONE</a><a href=\"https://stoneinvest.ci/blog/\">Blog</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
+      ".html\">Guide</a><a href=\"/formation/\">Parcours Stone</a><a href=\"https://stoneinvest.ci/blog/\">Blog</a><a href=\"guides/confidentialite.html\">Confidentialité</a><a href=\"guides/conditions-" +
       u.key +
-      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">STONE Invest · stoneinvest.ci</p></footer>";
+      ".html\">Conditions</a><button class=\"vit-installer\" type=\"button\" data-vit-install hidden>Installer</button></nav><p class=\"home-trust\">Stone Invest · stoneinvest.ci</p></footer>";
   }
   var DEMO = {"titres":[{"nom":"Société C","valeur":583000,"gain":"+37,3 %","dividendes":29726},{"nom":"Société A","valeur":747400,"gain":"+21,0 %","dividendes":45866},{"nom":"Société B","valeur":604000,"gain":"+9,3 %","dividendes":29920},{"nom":"Société D","valeur":370000,"gain":"−17,4 %","dividendes":0}],"liquidites":356762,"verse":2300000,"fraisCompte":6000,"total":2661162,"dividendes":105512,"bareme":{"fictif":true,"taux":0.0085,"minimum":1000,"pas":100},"cible":300000,"regle":{"min":10,"max":40,"defaut":30,"alerte":0.9},"mise":100000,"mois3":33,"series":[{"nom":"Société C","p":[100000,101992,102939,103890,105724,105321,104431,106895,106690,108589,110117,112975,113847,115116,114426,113320,110006,110194,108111,105930,107235,105784,105645,103947,103327,102854,103397,102707,101962,101489,103419,107623,107753,110638,112115,113365,115244,115507,114881,115581,117178,116284,116994,113771,113342,115121,113389,116534,116514,119193,122077,124977,126026,125942,126452,126075,125862,127009,127526,126250,127253,125395,127874,127345,126894,124600]},{"nom":"Société A","p":[100000,100068,101014,100503,100549,100503,101099,99440,99553,98993,99454,98989,98960,99759,98101,99273,98542,99125,98623,98676,99476,99263,98929,97415,97647,97163,96644,98137,98935,99263,97610,98377,98010,99651,99540,99791,99365,99340,100073,99252,97344,98207,98824,98922,100619,100213,102544,101924,100592,101544,101727,101442,101074,100777,102577,102679,102120,102218,103050,102718,101428,101081,101102,100060,100708,100800]},{"nom":"Société B","p":[100000,99561,99778,99715,99775,98605,98023,97303,95519,95577,94058,96159,95764,96485,95430,93864,93925,94416,91902,93715,92734,89774,90572,90663,90416,90441,91665,91267,91640,91792,89589,89899,87584,86750,87179,84973,84920,85353,85675,85191,87965,87629,88732,87014,87800,86006,86695,87171,86754,86760,87672,86040,85858,87002,88213,86059,86609,88515,89415,89018,88908,90183,91061,90912,88026,88700]},{"nom":"Société D","p":[100000,99493,99640,100701,98588,99888,100015,99641,100168,100991,103337,101564,100288,102731,104049,103868,97114,96885,95909,96663,95038,96201,91505,90045,94562,91996,89411,92773,92577,96974,98310,94737,94844,93094,94507,92514,93229,93770,93423,93698,93909,91443,91899,91235,95108,95757,92528,94205,93965,94667,94082,90636,88958,91589,90009,91526,90915,90028,91002,91510,93452,88905,88521,86446,90881,91100]}]};
   var vdEtat = { onglet: "portefeuille", periode: 6, limites: [], montant: DEMO.cible };
@@ -1722,13 +1858,13 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 
   function listHome(universes) {
     return '<section><div class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg></div>' +
-      '<p class="eyebrow">La suite STONE</p>' +
-      "<h1>Ta suite STONE</h1>" +
+      '<p class="eyebrow">La suite Stone</p>' +
+      "<h1>Ta suite Stone</h1>" +
       homeStatus(universes) + HERO_FIG +
       '<div class="home-rows">' + universes.map(function (u) { return homeRow(u, true); }).join("") + "</div>" +
       '<p class="home-guides"><a href="guides/">Découvrir la suite · les guides</a> ' +
       '<a href="guides/confidentialite.html">Confidentialité</a></p>' +
-      '<p class="home-trust">Tes chiffres restent dans ton espace privé. STONE ne les conserve jamais.</p>' +
+      '<p class="home-trust">Tes chiffres restent dans ton espace privé. Stone ne les conserve jamais.</p>' +
       "</section>";
   }
 
@@ -1746,9 +1882,9 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       homeEl.innerHTML = MODE_ACCUEIL === "solo" ? soloHome(UNIVERSES[0]) :
         MODE_ACCUEIL === "liste" ? listHome(UNIVERSES) :
         '<section><div class="mark" aria-hidden="true"><svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path d=\"M12 2 L14.55 7.39 H9.45 Z\" fill=\"currentColor\"/><path d=\"M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z\" fill=\"currentColor\"/><path d=\"M5.55 15.61 H18.45 L21 21 H3 Z\" fill=\"currentColor\"/></svg></div>' +
-        '<p class="eyebrow">La suite STONE</p>' +
+        '<p class="eyebrow">La suite Stone</p>' +
         "<h1>Ta pyramide patrimoniale</h1>" +
-        '<div class="pyr-wrap"><svg class="pyr" viewBox="0 0 260 200" role="group" aria-label="Pyramide STONE : Money la base, Invest l’étage, Estate la pointe">' +
+        '<div class="pyr-wrap"><svg class="pyr" viewBox="0 0 260 200" role="group" aria-label="Pyramide Stone : Money la base, Invest l’étage, Estate la pointe">' +
         '<defs>' +
           '<radialGradient id="stoneGlowGrad" cx="50%" cy="62%" r="52%">' +
             '<stop offset="0%" stop-color="#c9a567" stop-opacity=".30"/>' +
@@ -1777,7 +1913,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         }).join("") + "</div>" +
         '<p class="home-guides"><a href="guides/">Découvrir la suite · les guides</a> ' +
         '<a href="guides/confidentialite.html">Confidentialité</a></p>' +
-        '<p class="home-trust">Tes chiffres restent dans ton espace privé. STONE ne les conserve jamais.</p>' +
+        '<p class="home-trust">Tes chiffres restent dans ton espace privé. Stone ne les conserve jamais.</p>' +
         (others.length
           ? '<p style="margin-top:16px">' + others.map(function (u) {
               return '<button class="quiet-button" type="button" data-go="' + u.key + '">' + u.glyph + " " + u.label + "</button>";
@@ -1786,6 +1922,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         "</section>";
       if (homeEl.querySelector(".vit")) homeEl.classList.add("is-vitrine");
       stage.appendChild(homeEl);
+      surReglage(ajouterUnivers);
       homeEl.addEventListener("click", function (event) {
         var t = event.target.closest ? event.target : null;
         if (t && t.closest("[data-demo-open]")) { vitVue("demo", t.closest("[data-demo-open]")); return; }
@@ -1805,9 +1942,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       });
     }
     activeKey = "";
+    document.documentElement.removeAttribute("data-univers-ouvert");
+    titreEcran("");
     tagline.textContent = MODE_ACCUEIL === "solo"
       ? UNIVERSES[0].label
-      : MODE_ACCUEIL === "liste" ? "Tes univers STONE"
+      : MODE_ACCUEIL === "liste" ? "Tes univers Stone"
       : "Chaque tranche porte la suivante";
     Array.prototype.forEach.call(nav.querySelectorAll("button[data-universe]"), function (btn) {
       btn.classList.remove("active");
@@ -1912,7 +2051,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     tour.card = document.createElement("section");
     tour.card.className = "tour-card";
     tour.card.setAttribute("role", "dialog");
-    tour.card.setAttribute("aria-label", "Visite guidée de STONE");
+    tour.card.setAttribute("aria-label", "Visite guidée de Stone");
     tour.card.innerHTML =
       '<p class="step"></p><h2></h2><p class="txt"></p>' +
       '<div class="tour-actions"><span class="tour-dots">' +
@@ -1942,6 +2081,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     if (homeEl) homeEl.classList.remove("is-visible");
     activeKey = key;
     tagline.textContent = u.label + " · " + u.tagline;
+    titreEcran("");
     Array.prototype.forEach.call(nav.querySelectorAll("button[data-universe]"), function (btn) {
       var on = btn.dataset.universe === key;
       btn.classList.toggle("active", on);
@@ -1975,7 +2115,6 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   nav.style.setProperty("--nav-cols", String(Math.max(UNIVERSES.length, 1)));
   if (UNIVERSES.length < 2) nav.hidden = true;
   if (MODE_ACCUEIL === "solo") {
-    document.title = "STONE " + UNIVERSES[0].label;
     var appleTitle = document.getElementById("appleAppTitle");
     if (appleTitle) appleTitle.content = "STONE " + UNIVERSES[0].label;
   }
@@ -2017,6 +2156,9 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       }
       return;
     }
+    var reess = event.target.closest && event.target.closest("[data-att-reessayer]");
+    if (reess) { var sr = frames[reess.dataset.attReessayer]; if (sr) { if (sr.errorPanel) sr.errorPanel.dataset.shown = "0"; startFrame(sr); } return; }
+    if (event.target.closest && event.target.closest("[data-att-exemple]")) { showHome(); var bd = homeEl && homeEl.querySelector("[data-demo-open]"); if (bd) bd.click(); return; }
     var introOk = event.target.closest && event.target.closest("[data-intro-ok]");
     if (introOk) { introRemember(); var si = frames[introOk.dataset.introOk]; if (si) { si.intro = false; startFrame(si); } return; }
     var retry = event.target.closest && event.target.closest("[data-retry]");
@@ -2233,7 +2375,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         rechargeEnCours = true;
         window.location.reload();
       });
-    }).catch(function (error) { console.warn("[STONE PWA] Service worker indisponible", error); });
+    }).catch(function (error) { console.warn("[Stone PWA] Service worker indisponible", error); });
   }
 
   function bootTarget(href) {

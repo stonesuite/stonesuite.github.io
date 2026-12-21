@@ -1,4 +1,4 @@
-/* Le Parcours STONE : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
+/* Le Parcours Stone : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
 [hidden]{display:none!important}
 .fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
 .chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}

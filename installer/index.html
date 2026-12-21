@@ -8,9 +8,9 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icons/stone-maskable-192.png">
 <meta name="apple-mobile-web-app-title" content="STONE">
-<title>Installer STONE</title>
+<title>Installer Stone</title>
 <meta name="description" content="Ton argent, tes placements, tes biens. Trois applications dans une seule, installables depuis le navigateur.">
-<meta property="og:title" content="Installer STONE">
+<meta property="og:title" content="Installer Stone">
 <meta property="og:description" content="Ton argent, tes placements, tes biens. Rien à télécharger sur un store.">
 <meta property="og:image" content="https://stoneinvest.ci/guides/qr-stone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,17 +136,17 @@ main>*:nth-child(7){animation-delay:.50s}
   <header>
     <div class="marque">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg>
-      <b>STONE</b>
+      <b>Stone</b>
     </div>
   </header>
 
   <section>
-    <p class="eyebrow">La suite STONE</p>
+    <p class="eyebrow">La suite Stone</p>
     <h1>Ton argent, tes placements, tes biens.</h1>
     <p class="lede">Trois applications qui se répondent, dans une seule. Tes chiffres restent chez toi.</p>
   </section>
 
-  <svg class="pyr" viewBox="0 0 260 200" role="img" aria-label="La pyramide STONE : Money la base, Invest l’étage, Estate la pointe">
+  <svg class="pyr" viewBox="0 0 260 200" role="img" aria-label="La pyramide Stone : Money la base, Invest l’étage, Estate la pointe">
     <g><path d="M130 10 L162 62 H98 Z" fill="var(--estate)"/>
        <path class="detail" d="M124 62 V51 H136 V62"/>
        <text x="130" y="48" text-anchor="middle" font-size="7">ESTATE</text></g>
@@ -163,7 +163,7 @@ main>*:nth-child(7){animation-delay:.50s}
   <div class="agir">
     <button class="cta" id="installer" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
-      <span id="ctaTexte">Installer STONE</span>
+      <span id="ctaTexte">Installer Stone</span>
     </button>
     <p class="note" id="ctaNote">Aucun store, aucun compte à créer. Ton compte Google suffit.</p>
     <a class="quiet" href="https://stoneinvest.ci/invest/">Ouvrir sans installer</a>
@@ -193,7 +193,7 @@ main>*:nth-child(7){animation-delay:.50s}
     </div>
   </div>
 
-  <p class="socle">Tes données vivent dans <b>ton propre compte Google</b>. STONE n’en garde aucune copie, et ne peut pas les lire.</p>
+  <p class="socle">Tes données vivent dans <b>ton propre compte Google</b>. Stone n’en garde aucune copie, et ne peut pas les lire.</p>
 
   <footer>
     <a href="../guides/">Découvrir la suite</a>
@@ -217,8 +217,8 @@ main>*:nth-child(7){animation-delay:.50s}
     || window.navigator.standalone === true;
 
   if (dejaInstallee) {
-    texte.textContent = "Ouvrir STONE";
-    note.textContent = "STONE est déjà installée sur cet appareil.";
+    texte.textContent = "Ouvrir Stone";
+    note.textContent = "Stone est déjà installée sur cet appareil.";
     bouton.addEventListener("click", function () { location.href = "https://stoneinvest.ci/invest/"; });
     return;
   }
@@ -230,7 +230,7 @@ main>*:nth-child(7){animation-delay:.50s}
   });
 
   window.addEventListener("appinstalled", function () {
-    texte.textContent = "Ouvrir STONE";
+    texte.textContent = "Ouvrir Stone";
     note.textContent = "Installée. Tu la retrouveras sur ton écran d’accueil.";
     invite = null;
   });
