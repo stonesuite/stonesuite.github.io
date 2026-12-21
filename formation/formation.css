@@ -137,7 +137,7 @@
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
 @media(prefers-reduced-motion:reduce){[data-pierre-bulle],.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
 .fo-voir-video span{margin-right:6px}
-.fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
+.fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:50}
 /* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
 @media(min-width:1024px){
 .fo-p main{max-width:1200px;padding-left:32px;padding-right:32px}

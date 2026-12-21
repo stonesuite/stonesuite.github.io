@@ -6,7 +6,7 @@
     h.setAttribute('data-theme', t);
     try { w.localStorage.setItem('STONE_THEME_SITE', t); w.localStorage.setItem('STONE_GUIDE_THEME', t); } catch (e) {  }
     try { w.sessionStorage.setItem('stone_blog_theme', t); } catch (e) {  }
-    var m = d.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', getComputedStyle(h).getPropertyValue('--fond').trim() || m.getAttribute('content'));
+    Array.prototype.forEach.call(d.querySelectorAll('meta[name=theme-color]'), function (m) { m.removeAttribute('media'); m.setAttribute('content', getComputedStyle(h).getPropertyValue('--fond').trim() || m.getAttribute('content')); });
     Array.prototype.forEach.call(d.querySelectorAll('[data-ep-theme]'), function (b) { b.setAttribute('aria-pressed', t === 'clair' ? 'true' : 'false'); });
   }
   function monte() {

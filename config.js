@@ -36,6 +36,12 @@ window.STONE_PWA_UNIVERSES = [
   if (!loc || !w.document || !w.document.documentElement) return;
   if (loc.pathname !== "/" && loc.pathname !== "/index.html") return;
   if (w.navigator && w.navigator.onLine === false) return;
+  var GARDEES = ["source","accueil"];
+  try {
+    var ps = new URLSearchParams(loc.search), seul = true;
+    ps.forEach(function (v, cle) { if (GARDEES.indexOf(cle) === -1 || (cle === "source" && v !== "pwa")) seul = false; });
+    if (seul) return;
+  } catch (e) {  }
   var GARDE = "STONE_PWA_RACINE_VERS_INVEST";
   try {
     var dernier = Number(w.sessionStorage.getItem(GARDE) || 0);
@@ -55,14 +61,7 @@ window.STONE_PWA_UNIVERSES = [
       ls.setItem("STONE_PWA_MIGRATION_RACINE", "1");
     }
   } catch (e) {  }
-  var FACES = {"cle":"STONE_DERNIERE_FACE","defaut":"invest","faces":{"invest":"/invest/","formation":"/formation/","blog":"/blog/"}};
   var cible = "/invest/" + loc.search + loc.hash;
-  try {
-    if (FACES && loc.search === "?source=pwa") {
-      var face = w.localStorage.getItem(FACES.cle);
-      if (face && face !== FACES.defaut && Object.prototype.hasOwnProperty.call(FACES.faces, face)) cible = FACES.faces[face];
-    }
-  } catch (e) {  }
   w.STONE_PWA_REDIRECTION = true;
   w.document.documentElement.style.visibility = "hidden";
   loc.replace(cible);

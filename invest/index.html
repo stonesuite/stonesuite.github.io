@@ -2246,7 +2246,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     } catch (e) { return ""; }
   }
   try { localStorage.removeItem("STONE_PWA_LAST_UNIVERSE::" + INSTANCE); } catch (e) {}
-  document.getElementById("brandHomeButton").addEventListener("click", function () { showHome(); });
+  document.getElementById("brandHomeButton").addEventListener("click", function () {
+    var accueil = window.STONE_PWA_ACCUEIL_URL;
+    if (typeof accueil === "string" && /^\/[a-z0-9\/-]*$/.test(accueil) && MODE_ACCUEIL === "solo") { window.location.assign(accueil); return; }
+    showHome();
+  });
   if (MODE_ACCUEIL !== "pyramide") document.getElementById("tourReplay").hidden = true;
   document.getElementById("tourReplay").addEventListener("click", function () {
     closeSettings();
@@ -2256,10 +2260,13 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var requested = bootTarget(window.location.href);
   var GO_TARGET = bootGo(window.location.href);
   if (GO_TARGET && !requested && MODE_ACCUEIL === "solo") requested = UNIVERSES[0].key;
-  if (!requested && MODE_ACCUEIL === "solo" && window.STONE_PWA_VITRINE === true && membreConnu() && !/(?:^|[?&])accueil=1(?:&|$)/.test(window.location.search)) requested = UNIVERSES[0].key;
+  var DEMO_DEMANDEE = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search) && !membreConnu();
+  var PRESENTATION = window.STONE_PWA_PRESENTATION === true || /(?:^|[?&])accueil=1(?:&|$)/.test(window.location.search) || DEMO_DEMANDEE;
+  if (!requested && MODE_ACCUEIL === "solo" && window.STONE_PWA_VITRINE === true && membreConnu() && !PRESENTATION) requested = UNIVERSES[0].key;
   var GO_UNIVERSE = universe(requested) ? requested : "";
   if (universe(requested)) activate(requested, false);
   else showHome();
+  if (DEMO_DEMANDEE && !universe(requested) && homeEl && homeEl.querySelector(".vit")) vitVue("demo");
 })();
 </script>
 </body>

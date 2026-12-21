@@ -83,6 +83,9 @@ h1,h2,h3,h4,h5,h6{font-weight:800}b,strong,legend,th{font-weight:600}
 @media(min-width:900px){h1{font-size:var(--t6)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 h1,h2,.une b,.titre-section{font-family:var(--police-titre)}
+body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)){--police-titre:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) :is(h1,h2,.une b,.titre-section){font-weight:800}
+body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:var(--t6)}
 .f-hausse{fill:var(--hausse)}
 .f-baisse{fill:var(--baisse)}
 .tx-nom{fill:var(--encre);font:600 12px system-ui,sans-serif}
