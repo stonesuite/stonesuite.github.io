@@ -36,7 +36,7 @@
 @media (display-mode:standalone){body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
 html.appli body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 html.appli .ep-barre{display:grid}
-.ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(4,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
+.ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
 .ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:var(--t1,13px);font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
@@ -71,3 +71,7 @@ input,select,textarea{font-size:max(16px,1em)}
 html.appli [class~="ep-pied"],html.appli [class~="in-carte"]{display:none}
 /* Passage d'un ecran a l'autre : fondu court quand le navigateur sait le faire (View Transitions), rien sinon ni si l'eleve limite les animations. Duree : gestes.transitionMs. */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}}
+/* Sous-sections d'Apprendre (Le Parcours, Blog) : pastilles en tete de leurs pages d'accueil. */
+.ep-sous{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
+.ep-sous-lien{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:600;text-decoration:none}
+.ep-sous-lien[aria-current=page]{background:var(--bouton);border-color:var(--bouton);color:var(--surbouton)}

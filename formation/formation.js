@@ -419,7 +419,7 @@
       if (n0) zj.appendChild(h('span', 'fo-serie', [texteSerie(n0)]));
       var reste1 = function (s3) {
         var n = aConsolider(s3).length, pz = h('p', 'fo-note');
-        if (n && lienConsolider) { pz.appendChild(txt(pluriel(n, 'pierre') + ' à consolider : ')); pz.appendChild(lien(lienConsolider, '', lienConsolider.charAt(0) === '#' ? 'les revoir plus bas' : 'les revoir dans Mon espace')); pz.appendChild(txt('.')); }
+        if (n && lienConsolider) { pz.appendChild(txt(pluriel(n, 'pierre') + ' à consolider : ')); pz.appendChild(lien(lienConsolider, '', lienConsolider.charAt(0) === '#' ? 'les revoir plus bas' : 'les revoir dans ' + (D.moiMot || ''))); pz.appendChild(txt('.')); }
         else pz.appendChild(txt('Prochaine question demain.'));
         return pz;
       };
@@ -641,7 +641,7 @@
       var R = D.rythmes[rythme];
       zone.appendChild(h('div', 'carte fo-carte', [h('small', '', ['Ton rythme']), h('b', '', [R.nom]), h('span', '', [R.texte])]));
       var p2 = h('p', 'fo-actions'); var again = h('button', 'btn second', [L('refaireTest')]); again.type = 'button';
-      again.addEventListener('click', function () { rep = []; i0 = 0; if (ail) { ail.hidden = true; zone.parentNode.insertBefore(ail, zone.nextSibling); } question(); }); p2.appendChild(again); p2.appendChild(txt(' ')); p2.appendChild(lien('../espace/', 'btn second', 'Mon espace'));
+      again.addEventListener('click', function () { rep = []; i0 = 0; if (ail) { ail.hidden = true; zone.parentNode.insertBefore(ail, zone.nextSibling); } question(); }); p2.appendChild(again); p2.appendChild(txt(' ')); p2.appendChild(lien(D.rel.moi, 'btn second', D.moiMot));
       zone.appendChild(p2);
       t.focus();
     };
