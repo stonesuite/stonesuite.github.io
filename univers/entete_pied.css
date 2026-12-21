@@ -3,7 +3,7 @@
 .ep-marque{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--encre);font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap;margin-right:auto}
 .ep-marque img{border-radius:9px}
 .ep-portes{display:none;gap:4px}
-.ep-porte{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:700;text-decoration:none}
+.ep-porte{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:600;text-decoration:none}
 .ep-porte svg{width:20px;height:20px;flex:none}
 .ep-porte:hover{color:var(--encre)}
 .ep-porte[aria-current=page]{background:var(--carte2);color:var(--or)}
@@ -37,7 +37,7 @@
 html.appli body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
 html.appli .ep-barre{display:grid}
 .ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(4,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
-.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:11px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:var(--t1,13px);font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
 
