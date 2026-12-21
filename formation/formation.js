@@ -428,22 +428,22 @@
         L.setAttribute('data-mode', m); L.removeAttribute('data-deplie');
         var q = L.querySelector('.fo-mode-q'); if (q) q.hidden = choisi;
         [].forEach.call(L.querySelectorAll('[data-mode][role="radio"]'), function (b) { var oui = b.getAttribute('data-mode') === m; b.setAttribute('aria-checked', oui ? 'true' : 'false'); b.tabIndex = oui ? 0 : -1; });
-        var pl = L.querySelector('[data-plus]'); if (pl) { pl.hidden = m === 'lente' || !L.querySelector('.fo-carte-l'); pl.textContent = RL().enSavoirPlus; }
+        var pl = L.querySelector('[data-plus]'); if (pl) { pl.hidden = m === 'lente' || !L.querySelector('.fo-fiche-l'); pl.textContent = RL().enSavoirPlus; }
         aller(L, 0);
       });
     };
-    var visibles = function (L) { return [].filter.call(L.querySelectorAll('.fo-carte'), function (c) { return c.offsetParent !== null || getComputedStyle(c).display !== 'none'; }).sort(function (a, b) { return (Number(getComputedStyle(a).order) || 0) - (Number(getComputedStyle(b).order) || 0); }); };
+    var visibles = function (L) { return [].filter.call(L.querySelectorAll('.fo-fiche'), function (c) { return c.offsetParent !== null || getComputedStyle(c).display !== 'none'; }).sort(function (a, b) { return (Number(getComputedStyle(a).order) || 0) - (Number(getComputedStyle(b).order) || 0); }); };
     var compter = function (L) {
-      var v = visibles(L), ol = L.querySelector('.fo-cartes'), i = 0, best = 1e9;
+      var v = visibles(L), ol = L.querySelector('.fo-fiches'), i = 0, best = 1e9;
       v.forEach(function (c, k) { var d = Math.abs(c.getBoundingClientRect().left - ol.getBoundingClientRect().left); if (d < best) { best = d; i = k; } });
       L._i = i; if (v[i]) { ol.style.height = (v[i].offsetHeight + 4) + 'px'; }
-      var n = L.querySelector('.fo-carte-n'); if (n) n.textContent = String(RL().carteN).replace('{i}', i + 1).replace('{n}', v.length);
+      var n = L.querySelector('.fo-fiche-n'); if (n) n.textContent = String(RL().carteN).replace('{i}', i + 1).replace('{n}', v.length);
       var bs = L.querySelectorAll('[data-carte]'); if (bs.length === 2) { bs[0].disabled = i <= 0; bs[1].disabled = i >= v.length - 1; }
       return v;
     };
-    var aller = function (L, i) { var v = visibles(L), ol = L.querySelector('.fo-cartes'); i = Math.max(0, Math.min(v.length - 1, i)); if (v[i]) ol.scrollTo({ left: ol.scrollLeft + v[i].getBoundingClientRect().left - ol.getBoundingClientRect().left, behavior: 'auto' }); L._i = i; compter(L); };
+    var aller = function (L, i) { var v = visibles(L), ol = L.querySelector('.fo-fiches'); i = Math.max(0, Math.min(v.length - 1, i)); if (v[i]) ol.scrollTo({ left: ol.scrollLeft + v[i].getBoundingClientRect().left - ol.getBoundingClientRect().left, behavior: 'auto' }); L._i = i; compter(L); };
     Ls.forEach(function (L) {
-      var ol = L.querySelector('.fo-cartes'), t = null;
+      var ol = L.querySelector('.fo-fiches'), t = null;
       ol.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(function () { compter(L); }, 80); });
       ol.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); aller(L, (L._i || 0) + d); } });
       var voir = function () { var t = ol.getBoundingClientRect().top; if (t < 64) window.scrollBy(0, t - 72); };
@@ -499,6 +499,18 @@
     });
     choisir(su && su.niveau && IDS.indexOf(su.niveau) !== -1 ? su.niveau : (s.niveau || IDS[0]));
   }
+
+  function portrait(cle, el) {
+    var R = ((D.reglages && D.reglages.pierre) || {}).portraits || {}, r = R[cle];
+    if (!r || !el || !window.Pierre) return null;
+    var sp = el.firstChild && el.firstChild.className && String(el.firstChild.className).indexOf('fo-pm') === 0 ? el.firstChild : null;
+    if (!sp) { sp = h('span', 'fo-pm'); el.insertBefore(sp, el.firstChild); }
+    sp.className = 'fo-pm fo-pm-' + r.taille; sp.setAttribute('data-pm', cle); sp.setAttribute('data-expression', r.expression); sp.setAttribute('aria-hidden', 'true');
+    sp.innerHTML = window.Pierre.dessin(r.expression);
+    if (el.classList) el.classList.add('fo-avec-pm');
+    return sp;
+  }
+  if (document.querySelectorAll) [].forEach.call(document.querySelectorAll('[data-portrait]'), function (el) { portrait(el.getAttribute('data-portrait'), el); });
 
   if (D.page === 'accueil') {
     var s = etat();
@@ -954,9 +966,11 @@
         var ceJour = Object.keys(s.rev || {}).filter(function (k) { return questionDe(k) && s.rev[k][0] === proche; });
         rz.appendChild(h('b', '', [Lr('revoirLe', { n: pluriel(ceJour.length, 'question'), date: dateFr(proche) }) + sujets(ceJour)]));
         rz.appendChild(h('span', '', ['Rien à revoir aujourd’hui. ' + rythmeEnClair()]));
+        portrait('revoirAujourdhui', rz);
       } else {
         rz.appendChild(h('b', '', ['Rien à revoir pour l’instant']));
         rz.appendChild(h('span', '', ['Une question ratée au quiz ou à la question du jour revient ici. ' + rythmeEnClair()]));
+        portrait('revoirJamais', rz);
       }
       z.appendChild(rz);
       var rl = Object.keys(s.relire || {}).filter(questionDe);
@@ -986,7 +1000,7 @@
         lz.appendChild(sg); lz.appendChild(aideL); colA.appendChild(lz);
       }
       z = colB;
-      z.appendChild(h('h2', '', ['Tes sceaux']));
+      var h2s = h('h2', '', ['Tes sceaux']); z.appendChild(h2s); portrait(faitsPierre(s).auMoinsUnSceau ? 'sceauxGagnes' : 'sceauxAucun', h2s);
       var med = h('div', 'fo-medailles fo-medailles-regle'); IDS.forEach(function (n) {
         if (!quizOuvert(n)) return;
         var g = sceau(s, n), m = medaille(n, g);
@@ -1031,7 +1045,7 @@
       }
     };
     dessiner();
-    var favZone = document.getElementById('fo-fav-liste'), favDessin = function () { if (window.StoneFavoris && favZone) window.StoneFavoris.remplir(favZone, D.favoris || {}); };
+    var favZone = document.getElementById('fo-fav-liste'), favDessin = function () { if (window.StoneFavoris && favZone) window.StoneFavoris.remplir(favZone, D.favoris || {}); if (!favZone.querySelector('[data-favori]')) portrait('favorisVide', favZone.querySelector('.fo-note')); };
     if (window.StoneFavoris) favDessin(); else document.addEventListener('DOMContentLoaded', favDessin);
     var avs = document.querySelectorAll('#fo-avatars [data-av]'), avEtat = document.getElementById('fo-av-etat');
     var montreAv = function () { var id = etat().av || '', nom = '';
