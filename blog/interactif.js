@@ -186,7 +186,8 @@
         var id = zone.getAttribute('data-video');
         if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
         var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1&autoplay=1&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3';
+        var u = 'https://www.youtube-nocookie.com/embed/' + id + '?enablejsapi=1&autoplay=1&mute=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3';
+        if (window.UnSeulLecteur && window.UnSeulLecteur.recharger) f.setAttribute('data-usl-src', u); else f.src = u;
         f.title = 'Vidéo : ' + (zone.getAttribute('data-titre') || '');
         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
         f.setAttribute('allowfullscreen', '');

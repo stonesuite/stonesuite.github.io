@@ -534,13 +534,13 @@
     };
     var idVideo = function (url) { var m = /(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([A-Za-z0-9_-]{6,20})/.exec(url || ''); return m ? m[1] : ''; };
     var partiesDe = function (vb) { var l = []; try { l = JSON.parse(vb.getAttribute('data-parties') || '[]'); } catch (e) { l = []; } return l.length ? l : [{ y: vb.getAttribute('data-video'), t: '' }]; };
-    var srcVideo = function (id) { return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1&enablejsapi=1' + (positions[id] ? '&start=' + positions[id] : '') + '&origin=' + encodeURIComponent(location.origin); };
+    var srcVideo = function (id) { return 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&mute=0&rel=0&playsinline=1&enablejsapi=1' + (positions[id] ? '&start=' + positions[id] : '') + '&origin=' + encodeURIComponent(location.origin); };
     var jouer = function (vb, k) {
       var parties = partiesDe(vb), cadre = vb.closest('.fo-contenu'); k = k || 0;
       var id = idVideo(parties[k] && parties[k].y);
       if (!id) return;
       var lecteur = h('div', 'fo-lecteur'), fr = document.createElement('iframe');
-      fr.src = srcVideo(id);
+      if (window.UnSeulLecteur && window.UnSeulLecteur.recharger) fr.setAttribute('data-usl-src', srcVideo(id)); else fr.src = srcVideo(id);
       fr.setAttribute('data-yt', id);
       fr.title = vb.getAttribute('data-titre') || 'Vidéo'; fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; fr.allowFullscreen = true;
       fr.addEventListener('load', function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (e) {  } });
@@ -548,7 +548,7 @@
       var puces = null;
       var choisir = function (n) {
         var idn = idVideo(parties[n].y); if (!idn) return;
-        fr.setAttribute('data-yt', idn); fr.src = srcVideo(idn);
+        fr.setAttribute('data-yt', idn); if (window.UnSeulLecteur && window.UnSeulLecteur.recharger) window.UnSeulLecteur.recharger(fr, srcVideo(idn)); else fr.src = srcVideo(idn);
         if (actif && actif.fr === fr) actif.partie = n;
         if (puces) for (var q = 0; q < puces.children.length; q++) puces.children[q].setAttribute('aria-current', q === n ? 'true' : 'false');
       };
