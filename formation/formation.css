@@ -2,6 +2,15 @@
 [hidden]{display:none!important}
 .fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
 .chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
+.fo-porte-compte{margin:14px 0 4px}
+.fo-porte-compte b{display:block}
+.fo-porte-compte span{display:block;color:var(--doux);margin:4px 0 8px}
+.fo-plus-accueil{margin:6px 0 10px}
+.fo-plus-accueil summary{cursor:pointer;color:var(--or);font-weight:800;min-height:44px;display:flex;align-items:center;list-style:none}
+.fo-plus-accueil summary::-webkit-details-marker{display:none}
+.fo-plus-accueil summary::after{content:"\00a0+"}
+.fo-plus-accueil[open] summary::after{content:"\00a0\2212"}
+.fo-plus-accueil .chapo{margin-top:6px}
 .fo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .fo-note{color:var(--doux);font-size:var(--t2);margin:4px 0 12px}
 .fo-tag{display:inline-block;font-style:normal;font-size:var(--t1);line-height:1.4;padding:1px 9px;border:1px dashed var(--ligne);border-radius:999px;color:var(--doux);margin-left:4px;vertical-align:1px}

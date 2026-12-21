@@ -13,6 +13,29 @@
   var EN_COURS = 'stone_parcours_test';
   function testEnCours() { try { var ec = JSON.parse(sessionStorage.getItem(EN_COURS) || 'null'); return ec && ec.rep && ec.rep.length === ec.i && ec.i > 0 && ec.i < (D.nbTest || (D.test && D.test.length) || 6) ? ec.i : 0; } catch (e) { return 0; } }
   function lire() { try { var v = JSON.parse(localStorage.getItem(CLE) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+
+  var CLE_PORTE = 'stone_parcours_porte';
+  function lirePorte() { try { return JSON.parse(localStorage.getItem(CLE_PORTE) || '{}') || {}; } catch (e) { return {}; } }
+  function poserPorte(e) { try { localStorage.setItem(CLE_PORTE, JSON.stringify({ e: e, d: Date.now() })); } catch (x) {  } }
+  function RPC() { return (D.reglages && D.reglages.porteCompte) || null; }
+  function cartePorte(rappel) {
+    var C = RPC(); if (!C || !D.espace) return null;
+    var c = h('section', 'carte fo-porte-compte'); c.setAttribute('aria-label', C.titre);
+    c.appendChild(h('b', '', [rappel ? C.rappelTitre : C.titre]));
+    c.appendChild(h('span', '', [rappel ? C.rappelTexte : C.texte]));
+    var a = h('p', 'fo-actions');
+    var g = lien(D.rel.moi + '#fo-compte', 'btn', C.garder); g.addEventListener('click', function () { poserPorte('garde'); }); a.appendChild(g);
+    var p = h('button', 'btn second', [rappel ? C.fermer : C.plusTard]); p.type = 'button';
+    p.addEventListener('click', function () { poserPorte(rappel ? 'ferme' : 'plus-tard'); if (c.parentNode) c.parentNode.removeChild(c); });
+    a.appendChild(p); c.appendChild(a); return c;
+  }
+  function rappelCompte(s) {
+    var C = RPC(), pt = lirePorte(), fc = document.getElementById('fo-compte');
+    if (!C || !D.espace || !fc || document.querySelector('.fo-porte-compte')) return;
+    if (pt.e !== 'plus-tard' || !(Date.now() - (pt.d || 0) >= C.rappelJours * 86400000)) return;
+    if (!IDS.some(function (n) { return sceau(s, n); })) return;
+    var c = cartePorte(true); if (c) fc.parentNode.insertBefore(c, fc);
+  }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {  } }
   function reloger(s) {
     var O = D.ouverts || {}, change = false;
@@ -741,6 +764,7 @@
       else ps.appendChild(lien(su.href, 'btn fo-gros', su.niveau === D.suivant ? L('niveauSuivant') + ' : ' + nomNiveau(su.niveau) : su.bouton + ' : ' + nomNiveau(su.niveau)));
       ps.appendChild(boutonPartage(N));
       z.appendChild(ps);
+      if (!lirePorte().e) { var cp = cartePorte(false); if (cp) z.appendChild(cp); }
       sc.insertBefore(z, sc.firstChild);
       sc.hidden = false;
       parlerNiveau();
@@ -1051,6 +1075,7 @@
       }
     };
     dessiner();
+    rappelCompte(etat());
     var favZone = document.getElementById('fo-fav-liste'), favDessin = function () { if (window.StoneFavoris && favZone) window.StoneFavoris.remplir(favZone, D.favoris || {}); if (!favZone.querySelector('[data-favori]')) portrait('favorisVide', favZone.querySelector('.fo-note')); };
     if (window.StoneFavoris) favDessin(); else document.addEventListener('DOMContentLoaded', favDessin);
     var avs = document.querySelectorAll('#fo-avatars [data-av]'), avEtat = document.getElementById('fo-av-etat');
