@@ -1,4 +1,4 @@
-const VERSION = 'cae63ceb';
+const VERSION = 'a7b41180';
 const PORTEE = new URL('./', self.location.href).pathname;
 const ETIQUETTE = PORTEE.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'racine';
 const CACHE = 'stone-contenu-' + ETIQUETTE + '-' + VERSION;

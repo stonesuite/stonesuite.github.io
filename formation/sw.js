@@ -1,11 +1,11 @@
-const VERSION = 'e70d27ce';
+const VERSION = '7a4c497e';
 const PORTEE = new URL('./', self.location.href).pathname;
 const ETIQUETTE = PORTEE.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'racine';
 const CACHE = 'stone-contenu-' + ETIQUETTE + '-' + VERSION;
 const ANCIEN = new RegExp('^stone-contenu-' + ETIQUETTE + '-');
 const PAGE_HORS_LIGNE = new URL('./offline.html', self.location.href).href;
 const MAX_ENTREES = 250;
-const PRECACHE = [["/formation/apprenti/",true],["/icons/stone-192.png",false],["/blog/style.css?v=6396acba",false],["/formation/formation.css?v=282e6a0d",false],["/blog/un-seul-lecteur.js?v=653a676d",false],["/formation/pierre.js?v=6f7ee31a",false],["/formation/formation.js?v=6f7ee31a",false],["/formation/batisseur/",true],["/formation/espace/",true],["/formation/",true],["/formation/sculpteur/",true],["/formation/test/",true],["/blog/manrope-latin.woff2",false],["/hors-ligne.js?v=0872d1ae",false],["/formation/manifest.webmanifest",false]];
+const PRECACHE = [["/formation/apprenti/",true],["/icons/stone-192.png",false],["/blog/style.css?v=133868aa",false],["/formation/formation.css?v=470243e2",false],["/univers/jetons.css?v=22829bd7",false],["/univers/entete_pied.css?v=22829bd7",false],["/univers/nouveautes.css?v=83ef1275",false],["/univers/entete_pied.js?v=22829bd7",false],["/univers/nouveautes.js?v=83ef1275",false],["/univers/installer.css?v=c484777b",false],["/univers/installer.js?v=c484777b",false],["/blog/un-seul-lecteur.js?v=653a676d",false],["/formation/pierre.js?v=3313c98d",false],["/formation/formation.js?v=3313c98d",false],["/formation/batisseur/",true],["/formation/espace/",true],["/formation/",true],["/formation/sculpteur/",true],["/formation/test/",true],["/blog/manrope-latin.woff2",false],["/hors-ligne.js?v=30dec79b",false],["/formation/manifest.webmanifest",false]];
 const ORIGINE = self.location.origin;
 const CLE_PRECACHE = (u, page) => (page ? ORIGINE + new URL(u, self.location.href).pathname : new URL(u, self.location.href).href);
 const PROTEGES = new Set(PRECACHE.map(([u, page]) => CLE_PRECACHE(u, page)));

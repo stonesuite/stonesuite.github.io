@@ -6,6 +6,8 @@
   var D;
   try { D = JSON.parse(el.textContent); } catch (e) { return; }
   var IDS = D.niveaux.map(function (n) { return n.id; });
+  var FORME_CLE = /^[a-z0-9-]{1,40}:[a-z0-9-]{1,20}$/, PAR_CLE = {};
+  for (var nivR in (D.revision || {})) (D.revision[nivR] || []).forEach(function (q, i) { if (q.cle) PAR_CLE[q.cle] = { niv: nivR, i: i, q: q }; });
   var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var EN_COURS = 'stone_parcours_test';
@@ -38,6 +40,7 @@
     if (syncPierres(s)) ecrire(s);
     if (s.regle !== 2) { var a = {}; for (var n in s.sceaux) if (IDS.indexOf(n) !== -1 && Number(s.sceaux[n]) >= 4) a[n] = true; s.acquis = a; s.regle = 2; ecrire(s); }
     s.acquis = s.acquis || {};
+    if (migrerCles(s)) ecrire(s);
     if (entretienRevisions(s)) ecrire(s);
     if (reloger(s)) ecrire(s);
     return s;
@@ -174,10 +177,10 @@
     var dx = x.dernier, dy = y.dernier;
     if (dx || dy) o.dernier = !dx ? dy : !dy ? dx : (String(dy.date) > String(dx.date) ? dy : dx);
     var rv = {};
-    [x, y].forEach(function (v) { var t = { rev: v.rev || {} }; entretienRevisions(t); for (var k in t.rev) { var r = t.rev[k]; if (/^[a-z]+:\d{1,2}$/.test(k) && r && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && /^\d{4}-\d{2}-\d{2}$/.test(r[2]))
+    [x, y].forEach(function (v) { var t = { rev: v.rev || {}, relire: v.relire || {}, qj: v.qj }; migrerCles(t); v = t; entretienRevisions(t); for (var k in t.rev) { var r = t.rev[k]; if (FORME_CLE.test(k) && r && /^\d{4}-\d{2}-\d{2}$/.test(r[0]) && /^\d{4}-\d{2}-\d{2}$/.test(r[2]))
       rv[k] = !rv[k] ? [r[0], r[1], r[2]] : [r[0] < rv[k][0] ? r[0] : rv[k][0], Math.min(r[1], rv[k][1]), r[2] < rv[k][2] ? r[2] : rv[k][2]]; } });
     var rl = {};
-    [x, y].forEach(function (v) { for (var k in (v.relire || {})) if (/^[a-z]+:\d{1,2}$/.test(k) && /^\d{4}-\d{2}-\d{2}$/.test(v.relire[k]) && !rv[k] && (!rl[k] || v.relire[k] < rl[k])) rl[k] = v.relire[k]; });
+    [x, y].forEach(function (v) { var t = { relire: v.relire || {} }; migrerCles(t); v = t; for (var k in (v.relire || {})) if (FORME_CLE.test(k) && /^\d{4}-\d{2}-\d{2}$/.test(v.relire[k]) && !rv[k] && (!rl[k] || v.relire[k] < rl[k])) rl[k] = v.relire[k]; });
     o.relire = rl;
     var px = x.profil && Array.isArray(x.profil.r) ? x.profil : null, py = y.profil && Array.isArray(y.profil.r) ? y.profil : null;
     if (px || py) o.profil = !px ? py : !py ? px : (String(py.date) > String(px.date) ? py : px);
@@ -189,7 +192,10 @@
     var es = {};
     [x, y].forEach(function (v) { for (var n in (v.essais || {})) { var e = v.essais[n]; if (IDS.indexOf(n) !== -1 && Array.isArray(e) && e.length === 3 && /^\d{4}-\d{2}-\d{2}$/.test(String(e[2])) && (!es[n] || e[2] >= es[n][2])) es[n] = [Number(e[0]) || 0, Number(e[1]) || 0, String(e[2])]; } });
     o.essais = es;
-    var qx = x.qj, qy = y.qj; if (qx || qy) o.qj = !qx ? qy : !qy ? qx : (String(qy.d) > String(qx.d) ? qy : qx);
+    var qx = x.qj && { d: x.qj.d, k: cleNeuve(x.qj.k), ok: x.qj.ok }, qy = y.qj && { d: y.qj.d, k: cleNeuve(y.qj.k), ok: y.qj.ok }; if (qx || qy) o.qj = !qx ? qy : !qy ? qx : (String(qy.d) > String(qx.d) ? qy : qx);
+    var nl = [];
+    [x, y].forEach(function (v) { (Array.isArray(v.nl) ? v.nl : []).forEach(function (id) { if (typeof id === 'string' && /^[a-z0-9:-]{1,90}$/.test(id) && nl.indexOf(id) === -1) nl.push(id); }); });
+    if (nl.length) o.nl = nl.slice(-60);
     if (IDS.indexOf(o.niveau) === -1) o.niveau = '';
     return o;
   }
@@ -197,7 +203,15 @@
   function rythmeEnClair() { var R = rg(); return 'Une question ratée revient ' + R.premierRetour + ' jours après, puis ' + (R.ensuite === 7 ? 'chaque semaine' : 'tous les ' + R.ensuite + ' jours') + ', jusqu’à ' + R.bonnesPourSortir + ' bonnes réponses de suite. Au bout de ' + R.limite + ' jours, elle passe dans « ' + L('aRelire') + ' ».'; }
   function rg() { return (D.reglages && D.reglages.revision) || { premierRetour: 2, ensuite: 7, bonnesPourSortir: 2, limite: 30 }; }
   function jour(dans) { var d = new Date(); d.setDate(d.getDate() + (dans || 0)); return d.getFullYear() + '-' + (d.getMonth() < 9 ? '0' : '') + (d.getMonth() + 1) + '-' + (d.getDate() < 10 ? '0' : '') + d.getDate(); }
-  function questionDe(k) { var m = /^([a-z]+):(\d{1,2})$/.exec(k || ''), l = m && D.revision && D.revision[m[1]]; return l && l[Number(m[2])] ? { niv: m[1], i: Number(m[2]), q: l[Number(m[2])] } : null; }
+  function cleNeuve(k) { var m = /^([a-z]+):(\d{1,2})$/.exec(k || ''), l = m && D.revision && D.revision[m[1]]; return l && l[Number(m[2])] && l[Number(m[2])].cle ? l[Number(m[2])].cle : String(k || ''); }
+  function questionDe(k) { return PAR_CLE[cleNeuve(k)] || null; }
+  function migrerCles(s) {
+    var change = false;
+    ['rev', 'relire'].forEach(function (champ) { var o = s[champ]; if (!o || typeof o !== 'object') return; for (var k in o) { var n = cleNeuve(k); if (n === k) continue; var v = o[k]; delete o[k]; change = true;
+      if (!(n in o)) o[n] = v; else if (champ === 'rev' && Array.isArray(v) && Array.isArray(o[n])) o[n] = [v[0] < o[n][0] ? v[0] : o[n][0], Math.min(v[1] || 0, o[n][1] || 0), v[2] < o[n][2] ? v[2] : o[n][2]]; else if (champ === 'relire' && v < o[n]) o[n] = v; } });
+    if (s.qj && s.qj.k) { var nq = cleNeuve(s.qj.k); if (nq !== s.qj.k) { s.qj.k = nq; change = true; } }
+    return change;
+  }
   function entretienRevisions(s) {
     var R = rg(), aj = jour(0), change = false; s.rev = s.rev || {};
     for (var k in s.rev) {
@@ -221,7 +235,7 @@
     if (s.qj && s.qj.d === aj && questionDe(s.qj.k)) return s.qj.k;
     var dues = aConsolider(s); if (dues.length) return dues[0];
     var pool = [];
-    IDS.forEach(function (niv) { if ((s.sceaux[niv] || 0) > 0 || (s.essais && s.essais[niv]) || sceau(s, niv)) (D.revision[niv] || []).forEach(function (q, i) { if (q.jour) pool.push(niv + ':' + i); }); });
+    IDS.forEach(function (niv) { if ((s.sceaux[niv] || 0) > 0 || (s.essais && s.essais[niv]) || sceau(s, niv)) (D.revision[niv] || []).forEach(function (q) { if (q.jour && q.cle) pool.push(q.cle); }); });
     var n = 0; for (var c = 0; c < aj.length; c++) n = (n * 31 + aj.charCodeAt(c)) % 9973;
     return pool.length ? pool[n % pool.length] : '';
   }
@@ -256,7 +270,7 @@
   var revenu = false;
   if (/^#p=[A-Za-z0-9_-]{1,12000}$/.test(location.hash)) {
     var duCompte = decode(location.hash.slice(3));
-    if (duCompte && typeof duCompte === 'object') { ecrire(fusion(lire(), duCompte)); revenu = true; }
+    if (duCompte && typeof duCompte === 'object') { var fus = fusion(lire(), duCompte); ecrire(fus); if (fus.nl && window.StoneNouveautes) window.StoneNouveautes.fusionner(fus.nl); revenu = true; }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {  }
   }
 
@@ -672,7 +686,7 @@
     var form = document.getElementById('fo-quiz');
     if (form) {
       var qs = form.querySelectorAll('.fo-q'), q0 = 0, pied = document.getElementById('fo-quiz-pas'), voir = document.getElementById('fo-voir');
-      for (var m = 0; m < qs.length; m++) { var lbs = qs[m].querySelectorAll('label'), exq = qs[m].querySelector('.fo-expl'), dq = D.quiz[m] || {}; melange(lbs.length, N + ':' + dq.k).forEach(function (j) { qs[m].insertBefore(lbs[j], exq); }); }
+      for (var m = 0; m < qs.length; m++) { var lbs = qs[m].querySelectorAll('label'), exq = qs[m].querySelector('.fo-expl'), dq = D.quiz[m] || {}; melange(lbs.length, dq.cle || N + ':' + dq.k).forEach(function (j) { qs[m].insertBefore(lbs[j], exq); }); }
       var montrer = function () {
         for (var k = 0; k < qs.length; k++) qs[k].hidden = k !== q0;
         pied.innerHTML = '';
@@ -714,7 +728,7 @@
         for (var k = 0; k < qs.length; k++) qs[k].hidden = false;
         form.classList.remove('pas-a-pas'); if (pied) pied.hidden = true; if (voir) voir.hidden = true;
         var s = etat();
-        D.quiz.forEach(function (q, i) { var c2 = form.querySelector('[data-q="' + i + '"] input:checked'); if (c2) revue(s, N + ':' + q.k, Number(c2.value) === q.bonne); });
+        D.quiz.forEach(function (q, i) { var c2 = form.querySelector('[data-q="' + i + '"] input:checked'); if (c2) revue(s, q.cle, Number(c2.value) === q.bonne); });
         var gagne = bon >= RS().bonnes;
         if (gagne) s.sceaux[N] = Math.max(s.sceaux[N] || 0, bon);
         s.essais = s.essais || {}; s.essais[N] = [bon, D.quiz.length, jour(0)];
@@ -859,7 +873,7 @@
 
       var cx = document.getElementById('fo-connexion');
       if (cx) {
-        if (D.espace) { cx.href = D.espace + '?app=parcours&p=' + encode(s); document.getElementById('fo-compte').hidden = false; }
+        if (D.espace) { cx.href = D.espace + '?app=parcours&p=' + encode(window.StoneNouveautes ? Object.assign({}, s, { nl: window.StoneNouveautes.lues().slice(-60) }) : s); document.getElementById('fo-compte').hidden = false; }
         else document.getElementById('fo-compte').hidden = true;
       }
     };
@@ -871,5 +885,5 @@
       revenu = false; dessiner();
     });
   }
-  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };
+  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, migrerCles: migrerCles, questionDe: questionDe, questionDuJour: questionDuJour, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };
 })();

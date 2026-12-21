@@ -184,6 +184,7 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .parcours a>span{margin:0;color:inherit}
 .haut nav a{margin-left:12px}
 .portes{display:flex;gap:4px}
+.rub-zone{max-width:var(--largeur);margin:0 auto;padding:0 20px 6px}
 .portes a{margin:0!important;padding:8px 12px;border-radius:999px;color:var(--doux)!important;font-size:var(--t2)!important;font-weight:800!important}
 .portes a[aria-current=page]{background:var(--carte2);color:var(--or)!important}
 .lignes{list-style:none;padding:0;margin:0 0 24px}
@@ -249,7 +250,7 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .sommaire{display:none}
 @media(min-width:1024px){
 :root{--large:1200px}
-.haut,main,.pied{max-width:var(--large);padding-left:32px;padding-right:32px}
+.rub-zone,main{max-width:var(--large);padding-left:32px;padding-right:32px}
 .haut{padding-top:18px;padding-bottom:18px}
 main{padding-top:12px;padding-bottom:72px}
 main.texte{max-width:860px}
@@ -299,31 +300,7 @@ main.fiche .video-fichier video{max-height:min(78vh,720px)}
 }
 @media(min-width:1400px){.lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
-.retour-ligne{flex:1 1 100%;order:3;display:flex;margin:2px 0 0}
-.retour{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--or);color:var(--or);font-weight:800;font-size:var(--t3);text-decoration:none;background:transparent}
-.retour:hover{background:var(--carte2)}
-.retour-visiteur{display:none}
-html.visiteur .retour-membre{display:none}
-html.visiteur .retour-visiteur{display:inline-flex}
-.tete-appli,.barre-appli{display:none}
 html.appli{--fond:#FAF8F4;--carte:#FFFFFF;--carte2:#F4F1EA;--encre:#1F2933;--doux:#4A5560;--ligne:#E6E1D6;--or:#1F6F5C;--bouton:#1F6F5C;--surbouton:#FFFFFF;--hausse:#1B7049;--baisse:#A4443A;--accent-soft:#E3F0EB;--nav-bg:#FFFFFF;--nav-line:#E6E1D6;--police-titre:var(--police-texte);color-scheme:light}
 html.appli[data-theme=nuit]{--fond:#12171C;--carte:#1B2229;--carte2:#222B33;--encre:#E8ECEF;--doux:#AAB5BE;--ligne:#2C363F;--or:#5FC3A5;--bouton:#5FC3A5;--surbouton:#0C1A15;--hausse:#6FD0A4;--baisse:#EE9C8F;--accent-soft:#1E3A32;--nav-bg:#222B33;--nav-line:#3E4A56;color-scheme:dark}
-html.appli body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-html.appli .haut{flex-wrap:wrap;padding:14px 16px 4px;gap:10px}
-html.appli .haut .marque{display:none}
-html.appli .tete-appli{display:flex;order:0;flex:1 1 100%;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
-html.appli .tete-titre{margin:0;font:800 var(--t4)/1.2 var(--police-texte);letter-spacing:-.01em;color:var(--encre)}
-html.appli .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--ligne);background:var(--carte);display:inline-grid;place-items:center;color:var(--encre);flex:none;text-decoration:none}
-html.appli .iconbtn svg{width:20px;height:20px}
-html.appli .iconbtn[aria-current=page]{color:var(--or);border-color:var(--or);background:var(--accent-soft)}
-html.appli .retour-ligne{order:1}
-html.appli .retour{background:var(--accent-soft)}
 html.appli .portes{order:2}
 html.appli .portes a[aria-current=page]{background:var(--accent-soft)}
-html.appli .barre-appli{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav-bg);border-top:1px solid var(--nav-line);grid-template-columns:1fr 1fr 64px 1fr 1fr 1fr;align-items:end;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}
-.barre-appli .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font:600 var(--t1)/1.3 var(--police-texte);letter-spacing:-.01em;color:var(--doux);text-decoration:none;border-radius:10px;padding:4px 0}
-.barre-appli .tab svg{width:22px;height:22px}
-.barre-appli .plus-wrap{display:flex;flex-direction:column;align-items:center}
-.barre-appli .plus{width:56px;height:56px;border-radius:50%;background:var(--or);color:var(--surbouton);display:grid;place-items:center;margin:-22px auto 0;box-shadow:0 0 0 5px var(--nav-bg);text-decoration:none}
-.barre-appli .plus svg{width:26px;height:26px}
-.barre-appli a:focus-visible{outline:2px solid var(--or);outline-offset:2px}

@@ -30,3 +30,5 @@ window.STONE_PWA_UNIVERSES = [
   }
 ];
 window.STONE_PWA_VITRINE = true;
+
+;(function(){try{localStorage.setItem("STONE_DERNIERE_FACE","invest")}catch(e){}})();

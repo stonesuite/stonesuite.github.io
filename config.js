@@ -55,7 +55,14 @@ window.STONE_PWA_UNIVERSES = [
       ls.setItem("STONE_PWA_MIGRATION_RACINE", "1");
     }
   } catch (e) {  }
+  var FACES = {"cle":"STONE_DERNIERE_FACE","defaut":"invest","faces":{"invest":"/invest/","formation":"/formation/","blog":"/blog/"}};
   var cible = "/invest/" + loc.search + loc.hash;
+  try {
+    if (FACES && loc.search === "?source=pwa") {
+      var face = w.localStorage.getItem(FACES.cle);
+      if (face && face !== FACES.defaut && Object.prototype.hasOwnProperty.call(FACES.faces, face)) cible = FACES.faces[face];
+    }
+  } catch (e) {  }
   w.STONE_PWA_REDIRECTION = true;
   w.document.documentElement.style.visibility = "hidden";
   loc.replace(cible);

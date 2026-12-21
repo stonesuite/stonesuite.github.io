@@ -1,0 +1,34 @@
+/* Piece « entete_pied » : en-tete, pied et barre du bas communs. Lit les jetons (--fond, --encre, --or...) ; telephone d'abord ; zones de toucher de 44 px (48 px dans la barre). */
+.ep-haut{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:10px 16px}
+.ep-marque{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--encre);font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap;margin-right:auto}
+.ep-marque img{border-radius:9px}
+.ep-portes{display:none;gap:4px}
+.ep-porte{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:700;text-decoration:none}
+.ep-porte svg{width:20px;height:20px;flex:none}
+.ep-porte:hover{color:var(--encre)}
+.ep-porte[aria-current=page]{background:var(--carte2);color:var(--or)}
+.ep-outils{display:flex;align-items:center;gap:2px}
+.ep-espace{display:none}
+.ep-theme{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--doux);cursor:pointer}
+.ep-theme:hover{color:var(--encre)}
+.ep-theme svg{width:22px;height:22px}
+.ep-porte:focus-visible,.ep-tab:focus-visible,.ep-theme:focus-visible,.ep-marque:focus-visible,.ep-liens a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media (min-width:768px){.ep-portes{display:flex}.ep-espace{display:inline-flex}.ep-marque{margin-right:12px}.ep-outils{margin-left:auto}.ep-haut{padding:12px 32px}}
+@media (max-width:767px){.ep-haut{padding-bottom:6px}}
+.ep-pied{max-width:1200px;margin:0 auto;padding:8px 16px 40px;color:var(--doux);font-size:var(--t1,13px)}
+.ep-pied p{margin:0 0 10px}
+.ep-liens{display:flex;flex-wrap:wrap;row-gap:2px}
+.ep-liens a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;color:var(--doux)}
+@media (min-width:768px){.ep-pied{padding-left:32px;padding-right:32px}}
+.ep-barre{display:none}
+@media (max-width:767px){body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
+@media (display-mode:standalone){body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
+html.appli body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+html.appli .ep-barre{display:grid}
+.ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(4,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
+.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:11px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ep-tab svg{width:22px;height:22px}
+.ep-tab[aria-current=page]{color:var(--or)}
+
+/* Guides : ligne sous l'en-tete (retour a l'application et selecteur d'apparence propre aux guides). */
+.ep-apparence{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;max-width:76rem;margin:0 auto;padding:10px 24px;font-size:12.5px}.ep-apparence a{color:inherit;text-decoration:none;font-weight:800}.ep-appar-mot{margin-left:auto;opacity:.7}

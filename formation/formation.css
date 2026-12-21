@@ -1,7 +1,5 @@
 /* Le Parcours STONE : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
 [hidden]{display:none!important}
-.fo-nav a{margin-left:16px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
-.fo-nav a:hover{color:var(--encre)}
 .fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
 .chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
 .fo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
@@ -48,9 +46,7 @@
 .fo-score{padding:14px 16px;border:1px solid var(--or);border-radius:var(--rayon);background:var(--carte)}
 .fo-score p{margin:0 0 6px}
 .fo-score-chiffre{font-size:var(--t5);font-weight:800;color:var(--or)}
-.pied p:first-child{display:flex;flex-wrap:wrap;row-gap:6px}
-@media(max-width:380px){.haut{flex-wrap:wrap;row-gap:4px}.fo-nav{width:100%}.fo-nav a:first-child{margin-left:0}}
-@media(max-width:430px){h1{font-size:var(--t6)}.fo-nav a{margin-left:12px;font-size:var(--t2)}.haut .marque{font-size:var(--t2)}}
+@media(max-width:430px){h1{font-size:var(--t6)}}
 /* Mon espace et deblocage (20/12/2026) */
 .fo-verrou{border-left:3px solid var(--or)}
 .fo-verrou p{margin:6px 0}
@@ -63,7 +59,6 @@
 .fo-ok{color:var(--or);font-weight:800}
 .fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:var(--t2)}
 /* Zones a toucher d'au moins 44 px sur mobile (audit du 20/12/2026) */
-.fo-nav a,.pied p:first-child a{display:inline-block;min-height:44px;line-height:44px}
 /* ---------- Refonte du 20/12/2026 : accueil vivant, chemin de pierres, sceau, video dans la page, quiz pas a pas ---------- */
 .fo-hero{display:grid;gap:14px;align-items:center;margin:6px 0 8px}
 @media(min-width:760px){.fo-hero{grid-template-columns:1.6fr 1fr}}
@@ -145,7 +140,7 @@
 .fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:50}
 /* ---------- Grand ecran (demande de Stan, 20/12/2026) : telephone d'abord ; a partir de 1024 px la page prend l'ecran, jusqu'a 1200 px de contenu ---------- */
 @media(min-width:1024px){
-.fo-p .haut,.fo-p main,.fo-p .pied{max-width:1200px;padding-left:32px;padding-right:32px}
+.fo-p main{max-width:1200px;padding-left:32px;padding-right:32px}
 .fo-p h1{font-size:var(--t6)}
 .fo-hero{grid-template-columns:1.25fr 1fr;gap:48px;margin:18px 0 24px}
 .fo-hero-cote .fo-pierre{margin-top:0}
@@ -190,8 +185,6 @@
 .fo-effacer:hover{color:var(--baisse)}
 /* Zones a toucher de 44 px : fil d'Ariane et logo de l'en-tete */
 .fo-p .fil a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
-.fo-p .haut .marque{min-height:44px}
-.fo-p .haut .marque img{width:44px;height:44px;border-radius:11px}
 /* Lien d'evitement et focus visible partout */
 .fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}
 .fo-evite:focus{top:12px}
