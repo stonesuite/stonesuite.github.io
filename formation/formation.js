@@ -36,6 +36,7 @@
     if (!IDS.some(function (n) { return sceau(s, n); })) return;
     var c = cartePorte(true); if (c) fc.parentNode.insertBefore(c, fc);
   }
+  function vibre(fois) { try { var ms = D.gestes && D.gestes.vibrationMs; if (ms && navigator.vibrate && localStorage.getItem('stone_vibration') !== '0') navigator.vibrate(fois > 1 ? [ms, ms, ms * 2] : ms); } catch (e) {  } }
   function ecrire(v) { try { localStorage.setItem(CLE, JSON.stringify(v)); } catch (e) {  } }
   function reloger(s) {
     var O = D.ouverts || {}, change = false;
@@ -757,7 +758,7 @@
       z.appendChild(medaille(N, true));
       z.appendChild(h('p', 'fo-score-titre', ['Tu obtiens le sceau ' + nomNiveau(N) + '.']));
       var AT = (D.reglages && D.reglages.atelier) || {};
-      vientDeSceller = true;
+      vientDeSceller = true; vibre(2);
       var ps = h('p', 'fo-actions');
       var su = suite(etat(), '../');
       if (su.fin) ps.appendChild(AT.lien ? lien(AT.lien, 'btn fo-gros', AT.bouton) : h('span', 'fo-tag', [AT.bientot]));
@@ -819,6 +820,7 @@
       else { delete s.pierres[id]; for (var nx in s.faits) if (s.faits[nx]) delete s.faits[nx][id]; s.faits[N][id] = false; }
       s.dernier = { niveau: N, id: id, date: new Date().toISOString().slice(0, 16) };
       ecrire(s); progression();
+      if (s.faits[N][id]) vibre(1);
       return s.faits[N][id];
     };
     document.addEventListener('click', function (e) {
@@ -1015,6 +1017,11 @@
       var mbz = h('label', 'fo-lc fo-mb'), mbc = document.createElement('input'); mbc.type = 'checkbox'; mbc.checked = !!s.mb;
       mbc.addEventListener('change', function () { var s5 = etat(); s5.mb = mbc.checked; ecrire(s5); dessiner(); });
       mbz.appendChild(mbc); mbz.appendChild(txt(' ' + L('moinsBulles'))); colA.appendChild(mbz);
+      if (navigator.vibrate && D.gestes && D.gestes.vibrationMs) {
+        var vbz = h('label', 'fo-lc fo-mb'), vbc = document.createElement('input'); vbc.type = 'checkbox'; try { vbc.checked = localStorage.getItem('stone_vibration') !== '0'; } catch (e) { vbc.checked = true; }
+        vbc.addEventListener('change', function () { try { localStorage.setItem('stone_vibration', vbc.checked ? '1' : '0'); } catch (e) {  } if (vbc.checked) vibre(1); });
+        vbz.appendChild(vbc); vbz.appendChild(txt(' ' + L('vibrations'))); colA.appendChild(vbz);
+      }
       if (RL().modes.length) {
         var lz = h('div', 'fo-lecture-profil'), lid = 'fo-lec-titre'; lz.appendChild(h('p', 'fo-mode-q', [D.reglages.lecture.titreMode || '']));
         lz.firstChild.id = lid;

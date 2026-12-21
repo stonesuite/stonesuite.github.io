@@ -69,3 +69,5 @@ html,body{overscroll-behavior-y:contain}
 input,select,textarea{font-size:max(16px,1em)}
 @media (display-mode:standalone){[class~="ep-pied"],[class~="in-carte"]{display:none}}
 html.appli [class~="ep-pied"],html.appli [class~="in-carte"]{display:none}
+/* Passage d'un ecran a l'autre : fondu court quand le navigateur sait le faire (View Transitions), rien sinon ni si l'eleve limite les animations. Duree : gestes.transitionMs. */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:200ms}}

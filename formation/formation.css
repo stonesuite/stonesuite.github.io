@@ -2,6 +2,11 @@
 [hidden]{display:none!important}
 .fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
 .chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
+.fo-squelette{display:grid;gap:12px;margin:8px 0}
+.fo-squelette i{display:block;height:84px;border-radius:var(--rayon,14px);background:linear-gradient(90deg,var(--carte2) 25%,var(--carte) 50%,var(--carte2) 75%);background-size:200% 100%;animation:fo-sq 1.2s ease-in-out infinite}
+.fo-squelette i:first-child{height:120px}
+@keyframes fo-sq{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.fo-squelette i{animation:none}}
 .fo-porte-compte{margin:14px 0 4px}
 .fo-porte-compte b{display:block}
 .fo-porte-compte span{display:block;color:var(--doux);margin:4px 0 8px}
