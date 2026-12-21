@@ -2405,6 +2405,16 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var DEMO_DEMANDEE = /(?:^|[?&])demo=1(?:&|$)/.test(window.location.search) && !membreConnu();
   var PRESENTATION = window.STONE_PWA_PRESENTATION === true || /(?:^|[?&])accueil=1(?:&|$)/.test(window.location.search) || DEMO_DEMANDEE;
   if (!requested && MODE_ACCUEIL === "solo" && window.STONE_PWA_VITRINE === true && membreConnu() && !PRESENTATION) requested = UNIVERSES[0].key;
+  function visiteInvestConnue() {
+    try { for (var i = 0; i < localStorage.length; i += 1) { var k = localStorage.key(i) || ""; if (k.slice(-("::" + INSTANCE).length) === "::" + INSTANCE) return true; } } catch (e) { return true; }
+    return false;
+  }
+  if (window.STONE_PWA_VITRINE_VERS_ACCUEIL === true && typeof window.STONE_PWA_ACCUEIL_URL === "string" && /^\/[a-z0-9\/-]*$/.test(window.STONE_PWA_ACCUEIL_URL) &&
+      MODE_ACCUEIL === "solo" && !requested && !GO_TARGET && !PRESENTATION && !membreConnu() && !visiteInvestConnue() && navigator.onLine !== false &&
+      !window.location.search && !window.location.hash) {
+    window.location.replace(window.STONE_PWA_ACCUEIL_URL);
+    return;
+  }
   var GO_UNIVERSE = universe(requested) ? requested : "";
   if (universe(requested)) activate(requested, false);
   else showHome();

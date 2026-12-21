@@ -252,8 +252,9 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .puce small{margin-left:4px;font-weight:600;color:inherit;opacity:.85}
 .nb{margin:2px 0 6px;font-size:var(--t1);color:var(--doux)}
 .vide{margin:18px 0;padding:18px;border:1px dashed var(--ligne);border-radius:var(--rayon);text-align:center}
-@media(max-width:1023px){.filtres:not(.cherche) .recherche{display:none}.filtres:not(.actif) .nb{display:none}.filtres~[data-zone-filtre] .liste-titre{display:none}.filtres{margin:14px 0 4px}.puces{margin:0}.puce.loupe{border-style:dashed}}
-@media(min-width:1024px){.puce.loupe{display:none}.filtres{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.filtres .recherche{flex:0 0 340px}.filtres .puces{flex:1 1 0;margin:0;padding:0;flex-wrap:wrap;overflow:visible}.filtres .nb{flex:0 0 100%;margin:0}}
+@media(max-width:1023px){.filtres:not(.cherche) .recherche{display:none}.filtres:not(.actif) .nb{display:none}.filtres~[data-zone-filtre] .liste-titre{display:none}.filtres{margin:14px 0 4px}.puces{margin:0}.puce.loupe{border-style:dashed}.filtres:not(.ouvert):not(.actif) .puce:not(.loupe):not(.filtrer){display:none}.puce.filtrer[aria-expanded=true]{background:var(--bouton);border-color:var(--bouton);color:var(--surbouton)}}
+@media(max-width:767px){.rub-zone [class~="ep-sous"]{display:none}}
+@media(min-width:1024px){.puce.loupe,.puce.filtrer{display:none}.filtres{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.filtres .recherche{flex:0 0 340px}.filtres .puces{flex:1 1 0;margin:0;padding:0;flex-wrap:wrap;overflow:visible}.filtres .nb{flex:0 0 100%;margin:0}}
 /* Grand ecran (decision de Stan, 20/12/2026) : le telephone garde l'affichage ci-dessus ; a partir de 1024 px le blog prend l'ecran (contenu jusqu'a 1200 px, meme regle que /formation/). */
 .sommaire{display:none}
 @media(min-width:1024px){
