@@ -1,14 +1,46 @@
 {
  "version": 1,
- "empreinte": "2c0f1f50",
+ "empreinte": "a68244f2",
  "genere": "2026-12-22",
  "entrees": [
   {
-   "id": "maj:debutant:mots:9929361f",
+   "id": "maj:debutant:action:cc226072",
+   "type": "maj",
+   "titre": "Une action, c'est quoi, concrètement ?",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-action",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:cours:111629ed",
+   "type": "maj",
+   "titre": "Pourquoi les cours montent et descendent",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-cours",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:dividende:78db3b6a",
+   "type": "maj",
+   "titre": "Comment on gagne : le dividende et la plus-value",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-dividende",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:mots:c8a318fc",
    "type": "maj",
    "titre": "La Bourse, c'est quoi ? Est-ce pour moi ?",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-mots",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:ouverture:ea705590",
+   "type": "maj",
+   "titre": "Introduction : investir en bourse, la méthode",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-ouverture",
    "symbole": "bloc_ciseau"
   },
   {
@@ -36,6 +68,14 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "maj:debutant:prix-bas:f1e6b36a",
+   "type": "maj",
+   "titre": "Un petit prix n'est pas une bonne affaire",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-prix-bas",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:sgi-arnaques:0dd14846",
    "type": "maj",
    "titre": "Choisir ta SGI et reconnaître les arnaques",
@@ -58,46 +98,6 @@
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-action",
    "symbole": "blocs_maillet"
-  },
-  {
-   "id": "module:debutant:qui-fait-quoi",
-   "type": "module",
-   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-qui-fait-quoi",
-   "symbole": "blocs_maillet"
-  },
-  {
-   "id": "module:debutant:rendement",
-   "type": "module",
-   "titre": "Cher ou pas cher ? Le rendement et le PER",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-rendement",
-   "symbole": "blocs_maillet"
-  },
-  {
-   "id": "module:intermediaire:ratio-bpa-per",
-   "type": "module",
-   "titre": "Le PER : une part divisée par une part",
-   "date": "2026-12-21",
-   "lien": "/formation/sculpteur/#c-ratio-bpa-per",
-   "symbole": "blocs_maillet"
-  },
-  {
-   "id": "article:lire-les-comptes-dune-societe",
-   "type": "article",
-   "titre": "Lire les comptes d’une société : cinq lignes, avec la SGBC",
-   "date": "2026-12-20",
-   "lien": "/blog/lire-les-comptes-dune-societe/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:per-bonne-et-mauvaise-division",
-   "type": "article",
-   "titre": "Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société",
-   "date": "2026-12-20",
-   "lien": "/blog/per-bonne-et-mauvaise-division/",
-   "symbole": "bloc_ciseau"
   }
  ]
 }

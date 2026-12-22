@@ -842,7 +842,7 @@
       liens.parentNode.insertBefore(lecteur, liens);
       if (puces) lecteur.parentNode.insertBefore(puces, lecteur.nextSibling);
       vb.hidden = true;
-      if (cadre) marquer(cadre.getAttribute('data-id'), true);
+      if (cadre && !vb.hasAttribute('data-hors')) marquer(cadre.getAttribute('data-id'), true);
       var ap = h('p', 'fo-actions fo-apres'), bs2 = boutonSuivant(etapeApres(vb));
       if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lecteur.parentNode.insertBefore(ap, (puces || lecteur).nextSibling); }
       actif = { fr: fr, vb: vb, bouton: bs2, partie: k, parties: parties, choisir: choisir };

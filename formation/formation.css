@@ -514,3 +514,7 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 [data-chemin=pyramide] .fo-pas-lien:focus-visible .fo-rond{outline-offset:-1px;border-radius:8px}
 @media(prefers-reduced-motion:no-preference){[data-chemin=pyramide] .vient .fo-rond{animation:fo-tombe .7s cubic-bezier(.3,.9,.4,1) .35s backwards}}
 @keyframes fo-tombe{0%{transform:translateY(-140px) rotate(-5deg);opacity:0}65%{transform:translateY(3px) rotate(0);opacity:1}80%{transform:translateY(-3px)}100%{transform:none}}
+/* Hors-serie facultatif propose a la fin d'une lecon. */
+.fo-hors-serie{margin:14px 0 0;padding:12px 14px;border:1px solid var(--or);border-radius:12px;background:color-mix(in srgb,var(--bouton) 10%,var(--carte))}
+.fo-hors-serie small{display:block;color:var(--or);font-size:var(--t1);font-weight:800}
+.fo-hors-serie .fo-liens{margin:8px 0 0}

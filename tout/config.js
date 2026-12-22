@@ -18,7 +18,7 @@ window.STONE_PWA_UNIVERSES = [
       "titre": "La Bourse, pierre après pierre.",
       "apprendre": {
         "label": "Apprendre la Bourse en vidéo",
-        "url": "https://www.youtube.com/playlist?list=PLPTgJ2U4rGHY"
+        "url": "https://stoneinvest.ci/formation/"
       },
       "lead": "Suivre tes actions BRVM et ta performance réelle.",
       "points": [
