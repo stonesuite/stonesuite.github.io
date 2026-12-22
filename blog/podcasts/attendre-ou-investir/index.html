@@ -24,16 +24,16 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#12171C':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../../blog/style.css?v=f492f72a">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../../univers/jetons.css?v=6919d596">
-<link rel="stylesheet" href="../../../univers/entete_pied.css?v=6919d596">
+<link rel="stylesheet" href="../../../univers/jetons.css?v=29e18f4a">
+<link rel="stylesheet" href="../../../univers/entete_pied.css?v=29e18f4a">
 <link rel="stylesheet" href="../../../univers/nouveautes.css?v=8ef1f063">
-<script src="../../../univers/entete_pied.js?v=6919d596" defer></script>
+<script src="../../../univers/entete_pied.js?v=29e18f4a" defer></script>
 <script src="../../../univers/nouveautes.js?v=8ef1f063" defer></script>
 <link rel="stylesheet" href="../../../univers/installer.css?v=08653986">
 <script src="../../../univers/installer.js?v=08653986" defer></script>
-<script src="../../../blog/un-seul-lecteur.js?v=5c866ca7" defer></script>
-<script src="../../../blog/favoris.js?v=5c866ca7" defer></script>
-<script src="../../../blog/interactif.js?v=5c866ca7" defer></script>
+<script src="../../../blog/un-seul-lecteur.js?v=5129b75d" defer></script>
+<script src="../../../blog/favoris.js?v=5129b75d" defer></script>
+<script src="../../../blog/interactif.js?v=5129b75d" defer></script>
 <link rel="manifest" href="../../../manifest.webmanifest">
 <script src="../../../hors-ligne.js?v=1fc88ad2" defer data-sw="../../../blog/sw.js" data-portee="../../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>

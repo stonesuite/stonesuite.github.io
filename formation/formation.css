@@ -42,7 +42,6 @@
 .fo-chantier{padding:12px 14px;border-left:3px solid var(--or);background:var(--carte);border-radius:8px;color:var(--encre);font-size:var(--t3)}
 .fo-prog{margin:14px 0 4px;color:var(--doux);font-size:var(--t2)}
 .fo-contenus{list-style:none;padding:0;margin:0}
-.fo-contenu{padding:16px 0;border-bottom:1px solid var(--ligne)}
 .fo-contenu b{font-size:var(--t3)}
 .fo-contenu p{margin:6px 0;color:var(--doux);font-size:var(--t3)}
 .fo-contenu.bientot b{color:var(--doux)}
@@ -167,10 +166,6 @@
 .fo-niv-page{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:start}
 .fo-niv-cote{grid-column:2;grid-row:1;position:sticky;top:16px}
 .fo-niv-principal{grid-column:1;grid-row:1;min-width:0}
-.fo-contenus{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.fo-contenu{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);padding:16px 18px}
-.fo-contenu.fait{border-color:rgba(216,178,115,.5)}
-.fo-contenu:has(.fo-lecteur){grid-column:1/-1}
 .fo-quiz,.fo-score,#fo-quiz-zone>p{max-width:760px}
 .fo-quiz label{min-height:40px}
 /* Test : la question au centre, les choix sur deux colonnes */
@@ -236,9 +231,6 @@
 .fo-niv.conseille{border-color:var(--or)}
 .fo-conseille{margin-left:6px}
 /* Ordre guide sans blocage : le prochain ressort, les suivants s'effacent un peu mais restent ouverts */
-.fo-contenu.fo-prochain{border-color:var(--or);box-shadow:0 8px 24px rgba(0,0,0,.28);transform:translateY(-2px)}
-.fo-contenu.fo-ensuite{opacity:.72}
-.fo-contenu.fo-ensuite:hover,.fo-contenu.fo-ensuite:focus-within{opacity:1}
 .fo-guide{margin-right:8px}
 .fo-prochain .fo-guide{background:var(--or);color:#141414}
 .fo-mot,.fo-objectif{display:inline-block;margin:8px 8px 0 0}
@@ -256,7 +248,6 @@
 .fo-ailleurs .fo-niveaux{margin-top:12px}
 .fo-profil{margin:10px 0 0;padding-left:18px}
 .fo-profil li{margin:4px 0}
-@media (prefers-reduced-motion: reduce){.fo-contenu.fo-prochain{transform:none}}
 /* Cartes propres (E653) : un seul bouton principal, actions secondaires en liens texte, « Pierre posee » en pastille d'etat. */
 .fo-liens{align-items:center;gap:8px 16px}
 .fo-lien{color:var(--doux);font-size:var(--t2);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
@@ -265,10 +256,6 @@
 .fo-partie{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
 .fo-partie[aria-current=true]{border-color:var(--or);color:var(--or);font-weight:600}
 .fo-contenu{position:relative}
-.fo-contenu.fait .fo-fait{position:absolute;top:6px;right:6px;margin:0;min-height:44px;padding:0 10px;border:0;font-size:var(--t1);gap:6px}
-.fo-contenu.fait .fo-fait .fo-case{width:18px;height:18px;border-radius:50%}
-.fo-contenu.fait .fo-fait::before{content:"";position:absolute;inset:8px 0;border:1px solid var(--or);border-radius:999px;pointer-events:none}
-.fo-contenu.fait > div > b{padding-right:120px;display:block}
 .fo-quiz-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}.fo-quiz-nav .btn{white-space:nowrap;margin-left:auto}.fo-lien-bouton{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--t2);white-space:nowrap}
 .fo-pierre-action{display:inline-block;margin-left:4px;font-weight:600;color:var(--or);min-height:24px}.fo-mb{margin-top:8px;font-size:var(--t2);color:var(--doux)}
 
@@ -346,7 +333,6 @@
 /* Etape 4 (21/12/2026) : lecture en cartes, rapide ou lente, et question eclair. */
 .fo-lire{margin:10px 0 4px;min-width:0;max-width:680px}
 .fo-contenu,.fo-contenu>[data-usl-carte]{min-width:0}
-.fo-contenu:has(.fo-lire[open]){grid-column:1/-1}
 .fo-lire>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--encre);font-weight:600;cursor:pointer;list-style:none}
 .fo-lire>summary::-webkit-details-marker{display:none}
 .fo-lire[open]>summary{border-color:var(--or);color:var(--or)}
@@ -396,15 +382,96 @@
 .fo-mots dd{margin:0;color:var(--doux);font-size:var(--t2)}
 .fo-liseuse[data-mode=rapide] .fo-mots{display:none}
 /* Plan pedagogique du 22/12/2026 : chapitres, encadres, pierres d'angle et ouvrage de l'eleve. */
-.fo-chapitre{list-style:none;padding:24px 0 4px;grid-column:1/-1}
-.fo-chapitre h2{margin:0;font-size:var(--t4,1.3rem)}
-.fo-chapitre h2 small{display:block;color:var(--or);font-size:var(--t2);font-weight:700}
 .fo-encadre{display:block;margin:12px 0;padding:12px 14px;border-left:4px solid var(--or);border-radius:8px;background:var(--carte2)}
 .fo-contenu .fo-encadre b{display:block;font-size:var(--t3)}
 .fo-encadre span{display:block;margin-top:4px;color:var(--doux);font-size:var(--t3)}
 .fo-ouvrage{margin:14px 0;padding:14px;border:1px solid var(--ligne);border-radius:12px}
 .fo-ouvrage small{display:block;color:var(--or)}
-.fo-ouvrage label{display:block;margin-top:4px;font-weight:700;font-size:var(--t3)}
-.fo-ouvrage textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--ligne);border-radius:10px;background:var(--fond);color:inherit;font:inherit;font-size:16px;resize:vertical}
+.fo-ouvrage label{display:block;margin-top:4px;font-weight:800;font-size:var(--t3)}
+.fo-ouvrage textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--ligne);border-radius:10px;background:var(--fond);color:inherit;font:inherit;font-size:var(--t3);resize:vertical}
 .fo-ouvrage-etat{color:var(--doux)}
 .fo-ouvrage-moi p{overflow-wrap:anywhere}
+
+.fo-contenus,.fo-chap-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.fo-contenus{margin:12px 0}
+.fo-contenu,.fo-chap{min-width:0;scroll-margin-top:72px}
+.fo-contenu{border:1px solid var(--ligne);border-radius:14px;background:var(--carte)}
+.fo-contenu.fo-prochain{border-color:var(--or)}
+.fo-carte-tete,.fo-chapitre,.fo-plie>summary{list-style:none;cursor:pointer}
+.fo-carte-tete::-webkit-details-marker,.fo-chapitre::-webkit-details-marker,.fo-plie>summary::-webkit-details-marker{display:none}
+.fo-carte-tete{display:grid;grid-template-columns:36px minmax(0,1fr) 12px;gap:12px;align-items:center;min-height:56px;padding:8px 14px 8px 10px}
+.fo-carte-etat{position:relative;width:34px;height:32px;border-radius:9px 12px 10px 13px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--doux) 45%,var(--carte));background:linear-gradient(180deg,color-mix(in srgb,var(--doux) 10%,var(--carte)) 26%,color-mix(in srgb,var(--doux) 22%,var(--carte)) 27%);color:var(--encre);font-weight:800;font-size:var(--t2)}
+.fo-prochain .fo-carte-etat{border:2px solid var(--or);color:var(--or)}
+.fait .fo-carte-etat{border:1.5px solid var(--or);background:linear-gradient(180deg,color-mix(in srgb,var(--bouton) 60%,#fff) 26%,var(--bouton) 27%);color:transparent}
+.fait .fo-carte-etat::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:6px;margin:-4px 0 0 -7px;border:solid var(--surbouton);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.fo-carte-t{min-width:0;display:block;line-height:1.3}
+.fo-carte-t b{display:block;font-size:var(--t3);line-height:1.3}
+.fo-p .fo-contenu small.fo-num{display:inline;margin:0}
+.fo-carte-duree{color:var(--doux);font-size:var(--t1)}
+.fo-carte-duree::before{content:" · "}
+.fo-carte-t .fo-tag{margin:0 0 0 6px;padding:0 7px;font-size:var(--t1)}
+.fo-ensuite .fo-guide{display:none}
+.fo-carte-tete::after,.fo-chapitre::after,.fo-plie>summary::after{content:"";width:8px;height:8px;border:solid var(--doux);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);justify-self:end}
+.fo-carte-d[open]>.fo-carte-tete::after,.fo-chap-d[open]>.fo-chapitre::after,.fo-plie[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.fo-carte-corps{min-width:0;padding:0 14px 14px}
+.fo-chapitre{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;column-gap:12px;align-items:center;min-height:52px;padding:8px 14px 8px 2px}
+.fo-p .fo-chapitre h2{margin:0;font-size:var(--t3);line-height:1.3}
+.fo-chapitre h2 small{display:block;color:var(--or);font-size:var(--t1);font-weight:800}
+.fo-chap-n{color:var(--doux);font-size:var(--t2);font-weight:800;font-variant-numeric:tabular-nums}
+.complet .fo-chap-n{color:var(--or)}
+.fo-chapitre .fo-barre{grid-column:1/-1;grid-row:2;height:4px;margin:6px 0 0}
+.fo-chap-l{padding:4px 0 10px}
+.fo-encours{display:grid;gap:2px 16px;align-items:center;border-color:var(--or);padding:12px 14px;margin:12px 0}
+@media(min-width:560px){.fo-encours{grid-template-columns:minmax(0,1fr) auto}.fo-encours .btn{grid-column:2;grid-row:1/3}}
+.fo-encours small{color:var(--or);font-weight:800;margin:0}
+.fo-encours b{font-size:var(--t3);line-height:1.3}
+.fo-encours .btn{border:0;cursor:pointer;font:inherit;font-weight:800;min-height:44px;margin-top:6px;justify-content:center}
+.fo-options{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:4px 0 8px}
+.fo-plie>summary{display:grid;grid-template-columns:minmax(0,1fr) 12px;gap:12px;align-items:center;min-height:48px}
+.fo-p .fo-plie>summary h2{margin:0}
+@media(max-width:1023px){.fo-niv-cote .fo-illu{display:none}.fo-p-niveau h1{margin-bottom:0}}
+@media(max-width:699px){.fo-niv{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;padding:12px 14px}.fo-niv>*{grid-column:2}.fo-niv>.fo-illu{grid-column:1;grid-row:1/4;width:52px;height:40px;margin:4px 0}.fo-niv>span:not(.fo-illu):not(.fo-duree):not(.fo-barre):not(.fo-avance){display:none}.fo-niv .fo-duree{margin-top:2px}}
+
+.fo-caillou,[data-chemin=vertical] .fo-sentier{display:none}
+[data-chemin=parchemin] .fo-parchemin{--papier:color-mix(in srgb,var(--bouton) 17%,var(--carte));--papier-bord:color-mix(in srgb,var(--bouton) 42%,var(--carte));position:relative;margin:22px 6px 26px;padding:18px 10px 24px;background:linear-gradient(90deg,var(--papier-bord),var(--papier) 7%,var(--papier) 93%,var(--papier-bord));box-shadow:0 6px 18px #0002}
+[data-chemin=parchemin] .fo-parchemin::before,[data-chemin=parchemin] .fo-parchemin::after{content:"";position:absolute;left:-8px;right:-8px;height:18px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--bouton) 55%,#fff),var(--bouton) 45%,color-mix(in srgb,var(--bouton) 60%,#000));box-shadow:0 2px 5px #0004}
+[data-chemin=parchemin] .fo-parchemin::before{top:-9px}
+[data-chemin=parchemin] .fo-parchemin::after{bottom:-9px}
+html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(in srgb,var(--bouton) 20%,#16110a);--papier-bord:color-mix(in srgb,var(--bouton) 34%,#16110a)}
+[data-chemin=parchemin] .fo-sentier{position:absolute;left:10px;top:18px;width:calc(100% - 20px);overflow:visible;pointer-events:none}
+.fo-sentier path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.se-bord{stroke:color-mix(in srgb,var(--bouton) 58%,var(--carte));stroke-width:20px}
+.se-terre{stroke:color-mix(in srgb,var(--bouton) 34%,var(--carte));stroke-width:14px}
+.se-fait{stroke:var(--or);stroke-width:4px;stroke-dasharray:1 9}
+[data-chemin=parchemin] .fo-pas-liste{position:relative;margin:0;display:grid;grid-template-columns:repeat(var(--fo-colonnes,4),minmax(0,1fr));grid-auto-rows:92px}
+[data-chemin=parchemin] .fo-pas-liste.a-ici{padding-bottom:88px}
+[data-chemin=parchemin] .fo-pas-liste:before{display:none}
+[data-chemin=parchemin] .fo-pas{position:static;min-height:0}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas .fo-pas-lien{display:flex;justify-content:center;min-height:0;padding-top:31px}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas .fo-rond{flex:none;width:60px;height:58px;border:0;border-radius:0;background:none;box-shadow:none;animation:none;transform:translateY(var(--dy,0));color:var(--encre);font-size:var(--t3)}
+[data-chemin=parchemin] .fo-caillou{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 2px #0003)}
+[data-chemin=parchemin]{--roche:color-mix(in srgb,var(--doux) 58%,var(--bouton))}
+.ca-corps{fill:color-mix(in srgb,var(--roche) 36%,var(--carte));stroke:color-mix(in srgb,var(--doux) 60%,var(--carte));stroke-width:1.5}
+.ca-dessus{fill:color-mix(in srgb,var(--roche) 16%,var(--carte))}
+.ca-trait{fill:none;stroke:color-mix(in srgb,var(--doux) 60%,var(--carte));stroke-width:1.8;stroke-linecap:round}
+.posee .ca-corps,.actuelle .ca-corps{fill:var(--bouton);stroke:var(--or)}
+.posee .ca-dessus,.actuelle .ca-dessus{fill:color-mix(in srgb,var(--bouton) 55%,#fff)}
+.posee .ca-trait,.actuelle .ca-trait{stroke:color-mix(in srgb,var(--bouton) 55%,#000)}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas.posee .fo-rond,[data-chemin=parchemin] .fo-pas-liste .fo-pas.actuelle .fo-rond{color:var(--surbouton)}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas.actuelle .fo-rond{width:68px;height:66px;font-size:var(--t4)}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas.actuelle{min-height:0}
+[data-chemin=parchemin] .actuelle .ca-corps{stroke-width:3}
+[data-chemin=parchemin] .fo-pas-n{position:relative;top:7px}
+[data-chemin=parchemin] .fo-pas.posee .fo-pas-n:after{transform:translateY(-2px) rotate(-45deg)}
+.fo-pas-stone{position:absolute;left:50%;bottom:calc(100% - 10px);width:50px;height:48px;margin-left:-25px;z-index:2}
+.fo-pas-stone svg{display:block;width:100%;height:100%}
+.fo-pas-stone .pierre-trait{stroke-width:9}
+[data-chemin=parchemin] .fo-pas:not(.actuelle):not(.fo-pas-sceau) .fo-pas-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas.actuelle .fo-pas-t{grid-area:auto;position:absolute;left:0;right:0;bottom:0;min-height:58px;box-sizing:border-box;justify-content:center;padding:8px 14px;text-align:left;border:1px solid var(--or);border-radius:12px;background:var(--carte)}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas-sceau .fo-pas-lien{flex-direction:column;align-items:center;gap:2px;padding-top:20px}
+[data-chemin=parchemin] .fo-pas-liste .fo-pas-sceau.fo-pas .fo-rond,[data-chemin=parchemin] .fo-pas-sceau .fo-rond svg{width:70px;height:70px}
+[data-chemin=parchemin] .fo-pas-sceau .fo-pas-t{padding:0;text-align:center;line-height:1.2}
+[data-chemin=parchemin] .fo-pas-sceau.suivante .fo-rond{opacity:.8}
+[data-chemin=parchemin] .fo-pas-lien:focus-visible .fo-rond{outline-offset:0;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){[data-chemin=parchemin] .actuelle .fo-pas-stone{animation:fo-saute 2.4s ease-in-out infinite}}
+@keyframes fo-saute{0%,70%,100%{transform:none}80%{transform:translateY(-7px)}90%{transform:translateY(0)}}

@@ -76,3 +76,6 @@ html.appli [class~="ep-pied"],html.appli [class~="in-carte"]{display:none}
 .ep-sous{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .ep-sous-lien{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:600;text-decoration:none}
 .ep-sous-lien[aria-current=page]{background:var(--bouton);border-color:var(--bouton);color:var(--surbouton)}
+
+/* Pied de page retire partout (entete_pied.json, pied.visible) : ses liens sont dans Moi, « A propos ». */
+[class~="ep-pied"]{display:none}

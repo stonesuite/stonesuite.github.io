@@ -30,7 +30,7 @@
     (R.preconnexion.origines || []).forEach(function (o) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; l.crossOrigin = 'anonymous'; document.head.appendChild(l); });
   };
   var guetter = function () {
-    var aApproche = document.querySelectorAll('a[data-video]'), aSurvol = document.querySelectorAll('[data-video-lancer],a[data-video]'), i;
+    var aApproche = document.querySelectorAll('a[data-video],[data-video-approche]'), aSurvol = document.querySelectorAll('[data-video-lancer],a[data-video]'), i;
     for (i = 0; i < aSurvol.length; i++) { aSurvol[i].addEventListener('pointerenter', prechauffer); aSurvol[i].addEventListener('focus', prechauffer); }
     if (!aApproche.length) return;
     if (!('IntersectionObserver' in window)) return;
