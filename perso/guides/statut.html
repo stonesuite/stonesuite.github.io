@@ -12,21 +12,21 @@
 @font-face{font-family:Manrope;src:url(../manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
-  --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
+  --card:#fffdf7; --accent:#8a6526; --invest:#a8823f;
   --pos:#1c7a54; --neg:#a1402c;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="clair"]){
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
-  --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347; --pos:#4cc593; --neg:#e2846f;}}
+  --card:#111823; --accent:#d8b273; --invest:#c9a567; --pos:#4cc593; --neg:#e2846f;}}
 :root[data-theme="nuit"]{
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
-  --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347; --pos:#4cc593; --neg:#e2846f;}
+  --card:#111823; --accent:#d8b273; --invest:#c9a567; --pos:#4cc593; --neg:#e2846f;}
 :root[data-theme="clair"]{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
-  --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
+  --card:#fffdf7; --accent:#8a6526; --invest:#a8823f;
   --pos:#1c7a54; --neg:#a1402c;
 }
-:root[data-theme="sable"]{--paper:#120d06;--paper2:#1c150a;--ink:#f3e9d6;--ink2:#b9a480;--line:#3c2c14;--card:#1a1309;--accent:#d8b273;--money:#e0c18a;--invest:#c9a567;--estate:#a88347;--pos:#4cc593;--neg:#e2846f}
+:root[data-theme="sable"]{--paper:#120d06;--paper2:#1c150a;--ink:#f3e9d6;--ink2:#b9a480;--line:#3c2c14;--card:#1a1309;--accent:#d8b273;--invest:#c9a567;--pos:#4cc593;--neg:#e2846f}
 
 .theme-switch{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper2);margin-left:auto}
 .theme-choice{position:relative;display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:999px;background:transparent;color:var(--ink2);border:0;padding:0;cursor:pointer}

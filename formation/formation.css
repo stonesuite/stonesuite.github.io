@@ -225,16 +225,7 @@
 .fo-illu .fo-illu-trait{fill:none;stroke-opacity:.6;stroke-width:1.5}
 .fo-niv-cote .fo-illu{width:80px;height:60px}
 .fo-pierre-mi{margin-top:12px}
-/* Motif des marges (demande du proprietaire, accord de la mere) : pierres taillees et petites pyramides, tres pale, seulement dans les
-   marges laissees libres par le contenu (1200 px) et seulement des 1024 px. Rien derriere le texte, rien sur telephone. Aucune image chargee. */
-@media(min-width:1024px){
-.fo-p::before,.fo-p::after{content:"";position:fixed;top:0;bottom:0;z-index:-1;pointer-events:none;width:max(0px,calc((100vw - 1200px) / 2 - 12px));
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23d8b273' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M20 52 40 20l20 32Z M28 40h24'/%3E%3Cpath d='M92 30l22-9 22 9-22 9Z M92 30v18l22 9V39 M136 30v18l-22 9'/%3E%3Cpath d='M30 118l16-7 16 7-16 7Z M30 118v12l16 7v-12 M62 118v12l-16 7'/%3E%3Cpath d='M104 140l16-26 16 26Z'/%3E%3C/svg%3E");
-  background-size:160px 160px;opacity:.07}
-.fo-p::before{left:0;background-position:right 0 top 24px}
-.fo-p::after{right:0;background-position:left 80px top 104px}
-}
-@media(min-width:1024px) and (prefers-reduced-transparency:reduce){.fo-p::before,.fo-p::after{display:none}}
+/* Motif des marges (petites pyramides) retire le 22/12/2026 : plus aucune pyramide dans l'univers de marque. Retour arriere : git. */
 
 /* ---------- Lot premier ecran et utilisateur paresseux (20/12/2026) ---------- */
 /* Etapes du chemin cliquables (rapport v06) */

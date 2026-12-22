@@ -11,21 +11,21 @@
 @font-face{font-family:Manrope;src:url(../manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
-  --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
+  --card:#fffdf7; --accent:#8a6526; --invest:#a8823f;
   --pos:#1c7a54; --neg:#a1402c;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="clair"]){
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
-  --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347; --pos:#4cc593; --neg:#e2846f;}}
+  --card:#111823; --accent:#d8b273; --invest:#c9a567; --pos:#4cc593; --neg:#e2846f;}}
 :root[data-theme="nuit"]{
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
-  --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347; --pos:#4cc593; --neg:#e2846f;}
+  --card:#111823; --accent:#d8b273; --invest:#c9a567; --pos:#4cc593; --neg:#e2846f;}
 :root[data-theme="clair"]{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
-  --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
+  --card:#fffdf7; --accent:#8a6526; --invest:#a8823f;
   --pos:#1c7a54; --neg:#a1402c;
 }
-:root[data-theme="sable"]{--paper:#120d06;--paper2:#1c150a;--ink:#f3e9d6;--ink2:#b9a480;--line:#3c2c14;--card:#1a1309;--accent:#d8b273;--money:#e0c18a;--invest:#c9a567;--estate:#a88347;--pos:#4cc593;--neg:#e2846f}
+:root[data-theme="sable"]{--paper:#120d06;--paper2:#1c150a;--ink:#f3e9d6;--ink2:#b9a480;--line:#3c2c14;--card:#1a1309;--accent:#d8b273;--invest:#c9a567;--pos:#4cc593;--neg:#e2846f}
 
 .theme-switch{display:inline-flex;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper2);margin-left:auto}
 .theme-choice{position:relative;display:grid;place-items:center;min-width:36px;min-height:36px;border-radius:999px;background:transparent;color:var(--ink2);border:0;padding:0;cursor:pointer}
@@ -111,7 +111,7 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
   <main>
     <section>
       <h2>Le principe</h2>
-      <p class="lede">Stone (Money, Invest, Estate) n'a pas de serveur et pas de base de données. Chaque application
+      <p class="lede">Stone n'a pas de serveur et pas de base de données. L'application
       s'exécute sous ta propre identité Google, dans un classeur Google Sheets créé et détenu
       par toi, dans ton propre Google&nbsp;Drive. Stone n'a jamais de copie de tes données : il
       n'existe nulle part une base Stone à consulter, à perdre ou à faire fuiter.</p>
@@ -131,20 +131,13 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
         <table class="scopes">
           <thead><tr><th>Application</th><th>Autorisation demandée</th><th>À quoi elle sert dans Stone</th></tr></thead>
           <tbody>
-            <tr><td class="app">Money</td><td><code>spreadsheets</code></td><td>Lire et écrire ton propre classeur Money (comptes, mouvements, budgets).</td></tr>
-            <tr><td class="app">Money</td><td><code>userinfo.email</code></td><td>Te reconnaître d'une visite à l'autre, sans mot de passe. Ton adresse n'est jamais affichée en clair dans l'écran : seule une version masquée l'est.</td></tr>
             <tr><td class="app">Invest</td><td><code>spreadsheets</code></td><td>Lire et écrire ton propre classeur Invest (portefeuilles, opérations, favoris).</td></tr>
-            <tr><td class="app">Invest</td><td><code>userinfo.email</code></td><td>Même usage que pour Money.</td></tr>
+            <tr><td class="app">Invest</td><td><code>userinfo.email</code></td><td>Te reconnaître d'une visite à l'autre, sans mot de passe. Ton adresse n'est jamais affichée en clair dans l'écran : seule une version masquée l'est.</td></tr>
             <tr><td class="app">Invest</td><td><code>script.external_request</code></td><td>Aller chercher les cours de la Bourse Régionale des Valeurs Mobilières (BRVM) auprès de la source de marché. Aucune donnée te concernant n'est envoyée dans cet appel : seul un identifiant d'action est requis. La lecture assistée, facultative, utilise aussi cette autorisation pour envoyer la synthèse décrite plus bas, et seulement si tu l'as autorisée (voir plus bas).</td></tr>
-            <tr><td class="app">Estate</td><td><code>spreadsheets</code></td><td>Lire et écrire ton propre classeur Estate (biens, coûts, estimations).</td></tr>
-            <tr><td class="app">Estate</td><td><code>userinfo.email</code></td><td>Même usage que pour Money.</td></tr>
-            <tr><td class="app">Estate</td><td><code>drive.file</code></td><td>Stocker les photos et documents que tu ajoutes à un dossier de bien. Cette autorisation limite l'accès aux seuls fichiers créés par Stone lui-même, jamais à l'ensemble de ton Drive.</td></tr>
-            <tr><td class="app">Estate</td><td><code>script.external_request</code></td><td>Envoyer et relire ces mêmes photos/documents vers ton propre espace Drive via son adresse technique.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="lede" style="margin-top:16px">Google ne propose pas d'autorisation limitée à un seul fichier : l'autorisation <code>spreadsheets</code> couvre techniquement tous tes classeurs Google Sheets. Chaque application n'ouvre que le sien, c'est une règle du code de Stone et non une barrière posée par Google. Chaque application est un projet Google séparé : accepter Money ne donne aucun accès à
-      Invest ou à Estate, et réciproquement.</p>
+      <p class="lede" style="margin-top:16px">Google ne propose pas d'autorisation limitée à un seul fichier : l'autorisation <code>spreadsheets</code> couvre techniquement tous tes classeurs Google Sheets. L'application n'ouvre que le sien, c'est une règle du code de Stone et non une barrière posée par Google.</p>
     </section>
 
     <section>
@@ -226,7 +219,7 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
       <p class="lede">Puisque tes données vivent dans un classeur Google Sheets qui t'appartient, tu
       n'as besoin de personne pour les supprimer :</p>
       <ul class="plain">
-        <li>Ouvre <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">le gestionnaire d'accès de ton compte Google</a> et retire l'autorisation à Stone Money, Stone Invest ou Stone Estate.</li>
+        <li>Ouvre <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">le gestionnaire d'accès de ton compte Google</a> et retire l'autorisation à Stone Invest.</li>
         <li>Supprime le classeur correspondant dans ton Google Drive.</li>
       </ul>
       <p class="lede">Les deux gestes ensemble effacent tes données financières. Vide aussi la corbeille de Drive (sinon le classeur reste récupérable 30 jours) et supprime les éventuels classeurs de partage créés par Invest, qui sont indépendants. Restent seulement, côté Google, les réglages techniques et journaux d'exécution évoqués plus haut, sans aucun montant.</p>
@@ -236,7 +229,7 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
       <h2>Contact</h2>
       <div class="contact is-set">
         <p class="who">Stone Dev Corp</p>
-        <p class="what">Responsable des applications Stone Invest, Stone Money et Stone Estate.</p>
+        <p class="what">Responsable de l'application Stone Invest.</p>
         <p class="how">Pour toute question sur tes données, ou pour exercer un droit d’accès,
         de rectification ou d’effacement :<br>
         <a href="mailto:contact.stonedev@gmail.com">contact.stonedev@gmail.com</a></p>

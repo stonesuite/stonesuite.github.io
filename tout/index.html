@@ -1884,7 +1884,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         '<section><div class="mark" aria-hidden="true"><svg viewBox=\"0 0 553 544\" width=\"1em\" height=\"1em\" aria-hidden=\"true\"><path class=\"p2\" d=\"M133 544L420 544C508.67 544 553 499.67 553 411L553 133C553 44.33 508.67 0 420 0L133 0C44.33 0 0 44.33 0 133L0 411C0 499.67 44.33 544 133 544ZM403.5 282.88C403.5 366.83 346.64 434.88 276.5 434.88C206.36 434.88 149.5 366.83 149.5 282.88C149.5 198.93 206.36 130.88 276.5 130.88C346.64 130.88 403.5 198.93 403.5 282.88Z\" fill=\"currentColor\"/></svg></div>' +
         '<p class="eyebrow">La suite Stone</p>' +
         "<h1>Ta pyramide patrimoniale</h1>" +
-        '<div class="pyr-wrap"><svg class="pyr" viewBox="0 0 260 200" role="group" aria-label="Pyramide Stone : Money la base, Invest l’étage, Estate la pointe">' +
+        '<div class="pyr-wrap"><svg class="pyr" viewBox="0 0 260 200" role="group" aria-label="Pyramide : trois étages">' +
         '<defs>' +
           '<radialGradient id="stoneGlowGrad" cx="50%" cy="62%" r="52%">' +
             '<stop offset="0%" stop-color="#c9a567" stop-opacity=".30"/>' +
@@ -1907,7 +1907,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         '<path class="pyr-plinth" d="M22 188 H238" stroke="#c9a567" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" fill="none"/>' +
         '<g clip-path="url(#stonePyrClip)" aria-hidden="true"><rect class="pyr-sheen" x="-56" y="0" width="52" height="200" fill="url(#stoneSheenGrad)"/></g>' +
         "</svg></div>" +
-        '<p class="home-hint">Money soutient tout, Invest fait grandir, Estate couronne.</p>' +
+        '<p class="home-hint">Chaque étage ouvre son univers.</p>' +
         '<div class="home-rows">' + ["money", "invest", "estate"].map(function (key) {
           return homeRow(byKey[key]);
         }).join("") + "</div>" +
@@ -1978,11 +1978,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var TOUR_STEPS = [
     { sel: ".home-panel .pyr", titre: "Ta pyramide patrimoniale",
       texte: "Trois étages d'un même patrimoine. Chaque tranche porte la suivante : sans revenu maîtrisé, pas d'épargne ; sans capital, pas de pierre." },
-    { sel: '.home-panel .pyr [data-go="money"]', titre: "La base : Money",
+    { sel: '.home-panel .pyr [data-go="money"]', titre: "La base",
       texte: "Ce que ton revenu libère réellement chaque mois, une fois les dépenses et les remboursements comptés." },
     { sel: '.home-panel .pyr [data-go="invest"]', titre: "L'étage : Invest",
       texte: "Ce que ton épargne devient à la BRVM, et ce qu'elle rapporte vraiment une fois les frais payés." },
-    { sel: '.home-panel .pyr [data-go="estate"]', titre: "La pointe : Estate",
+    { sel: '.home-panel .pyr [data-go="estate"]', titre: "La pointe",
       texte: "Ce que ton capital devient en pierre : tes biens, leur coût réel et leurs papiers." },
     { sel: ".home-rows", titre: "Entrer dans un univers",
       texte: "Touche une tranche de la pyramide ou sa rangée ici : les deux mènent au même endroit." },
