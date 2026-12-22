@@ -391,7 +391,7 @@
 .fo-ouvrage textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--ligne);border-radius:10px;background:var(--fond);color:inherit;font:inherit;font-size:var(--t3);resize:vertical}
 .fo-ouvrage-etat{color:var(--doux)}
 .fo-ouvrage-moi p{overflow-wrap:anywhere}
-
+/* Cartes compactes (demande du proprietaire, 22/12/2026) : une lecon = une carte fermee, chapitres repliables, reglages.cartes. */
 .fo-contenus,.fo-chap-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
 .fo-contenus{margin:12px 0}
 .fo-contenu,.fo-chap{min-width:0;scroll-margin-top:72px}
@@ -431,8 +431,8 @@
 .fo-p .fo-plie>summary h2{margin:0}
 @media(max-width:1023px){.fo-niv-cote .fo-illu{display:none}.fo-p-niveau h1{margin-bottom:0}}
 @media(max-width:699px){.fo-niv{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;padding:12px 14px}.fo-niv>*{grid-column:2}.fo-niv>.fo-illu{grid-column:1;grid-row:1/4;width:52px;height:40px;margin:4px 0}.fo-niv>span:not(.fo-illu):not(.fo-duree):not(.fo-barre):not(.fo-avance){display:none}.fo-niv .fo-duree{margin-top:2px}}
-
-.fo-caillou,[data-chemin=vertical] .fo-sentier{display:none}
+/* Parchemin (demande du proprietaire, 22/12/2026) : un rouleau, un sentier en zigzag, des pierres taillees, le sceau au bout. */
+.fo-caillou,[data-chemin=vertical] .fo-sentier,[data-chemin=pyramide] .fo-sentier{display:none}
 [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(in srgb,var(--bouton) 17%,var(--carte));--papier-bord:color-mix(in srgb,var(--bouton) 42%,var(--carte));position:relative;margin:22px 6px 26px;padding:18px 10px 24px;background:linear-gradient(90deg,var(--papier-bord),var(--papier) 7%,var(--papier) 93%,var(--papier-bord));box-shadow:0 6px 18px #0002}
 [data-chemin=parchemin] .fo-parchemin::before,[data-chemin=parchemin] .fo-parchemin::after{content:"";position:absolute;left:-8px;right:-8px;height:18px;border-radius:9px;background:linear-gradient(180deg,color-mix(in srgb,var(--bouton) 55%,#fff),var(--bouton) 45%,color-mix(in srgb,var(--bouton) 60%,#000));box-shadow:0 2px 5px #0004}
 [data-chemin=parchemin] .fo-parchemin::before{top:-9px}
@@ -475,3 +475,42 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 [data-chemin=parchemin] .fo-pas-lien:focus-visible .fo-rond{outline-offset:0;border-radius:12px}
 @media(prefers-reduced-motion:no-preference){[data-chemin=parchemin] .actuelle .fo-pas-stone{animation:fo-saute 2.4s ease-in-out infinite}}
 @keyframes fo-saute{0%,70%,100%{transform:none}80%{transform:translateY(-7px)}90%{transform:translateY(0)}}
+/* Pyramide (choix du proprietaire, 22/12/2026) : les pierres montent rangee par rangee, le sceau au sommet. */
+[data-chemin=pyramide]{--roche:color-mix(in srgb,var(--doux) 58%,var(--bouton))}
+[data-chemin=pyramide] .fo-parchemin{position:relative;overflow:hidden;margin:12px 0 18px;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--bouton) 15%,var(--carte)),var(--carte) 72%);box-shadow:0 4px 14px #0002}
+[data-chemin=pyramide] .fo-pas-liste{position:relative;margin:0;padding-bottom:120px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:118px;grid-auto-rows:47px}
+[data-chemin=pyramide] .fo-pas-liste:before{display:none}
+[data-chemin=pyramide] .fo-pas-liste:after{content:"";position:absolute;grid-area:auto;left:-12px;right:-12px;bottom:92px;height:34px;border-radius:50% 50% 0 0/10px 10px 0 0;background:color-mix(in srgb,var(--bouton) 38%,var(--carte))}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas{position:static;min-height:0;z-index:1}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas .fo-pas-lien{display:block;box-sizing:border-box;min-height:47px;padding:1px 1.5px}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas .fo-rond{width:100%;height:45px;border:0;border-radius:0;background:none;box-shadow:none;animation:none;opacity:1;color:var(--encre);font-size:var(--t2);z-index:1}
+[data-chemin=pyramide] .fo-caillou{display:block;position:absolute;inset:0;width:100%;height:100%}
+[data-chemin=pyramide] .fo-caillou path{vector-effect:non-scaling-stroke}
+[data-chemin=pyramide] .fo-pas-n{position:relative;top:2px}
+[data-chemin=pyramide] .fo-pas-n.mot{font-size:var(--t1)}
+[data-chemin=pyramide] .suivante .ca-corps{fill:color-mix(in srgb,var(--roche) 7%,transparent);stroke-dasharray:4 4;stroke:color-mix(in srgb,var(--roche) 70%,var(--carte))}
+[data-chemin=pyramide] .suivante .ca-dessus,[data-chemin=pyramide] .suivante .ca-trait,[data-chemin=pyramide] .actuelle .ca-dessus,[data-chemin=pyramide] .actuelle .ca-trait{display:none}
+[data-chemin=pyramide] .posee .ca-corps{stroke-width:1.5}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas:nth-child(3n+2).posee .ca-corps{fill:color-mix(in srgb,var(--bouton) 92%,#000)}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas.posee .fo-rond{color:var(--surbouton)}
+[data-chemin=pyramide] .actuelle .ca-corps{fill:color-mix(in srgb,var(--bouton) 38%,var(--carte));stroke-width:3.5}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas.actuelle .fo-rond{font-size:var(--t4)}
+[data-chemin=pyramide] .fo-pas:not(.actuelle):not(.fo-pas-sceau) .fo-pas-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas.actuelle .fo-pas-t,[data-chemin=pyramide] .fo-pas-fini{grid-area:auto;position:absolute;left:0;right:0;bottom:0;height:80px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:8px 12px 8px 82px;text-align:left;text-decoration:none;color:var(--encre);border:1.5px solid var(--or);border-radius:12px;background:var(--carte)}
+[data-chemin=pyramide] .fo-pas-fini{left:12px;right:12px;bottom:12px}
+[data-chemin=pyramide] .fo-pas-t small::first-letter{text-transform:uppercase}
+.fo-pas-fini small{color:var(--or);font-size:var(--t1);font-weight:800}
+.fo-pas-fini small::first-letter{text-transform:uppercase}
+.fo-pas-fini b{font-size:var(--t2);line-height:1.25}
+[data-chemin=pyramide] .fo-pas-stone{left:12px;top:50%;bottom:auto;width:60px;height:57px;margin:-29px 0 0}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas-sceau .fo-pas-lien{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:4px;padding:0 0 2px}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas-sceau.fo-pas .fo-rond,[data-chemin=pyramide] .fo-pas-sceau .fo-rond svg{width:72px;height:72px}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas-sceau.suivante .fo-rond{opacity:.6}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas-sceau .fo-pas-t{padding:0;display:flex;flex-direction:row;gap:6px;align-items:baseline;text-align:center}
+[data-chemin=pyramide] .fo-pas-sceau .fo-pas-t small::before{content:"· "}
+[data-chemin=pyramide] .fo-pas-sceau.posee .fo-rond::before{content:"";position:absolute;inset:-20px;z-index:-1;background:repeating-conic-gradient(from -4deg,var(--bouton) 0 7deg,transparent 7deg 22.5deg);-webkit-mask:radial-gradient(circle,transparent 40px,#000 41px 51px,transparent 52px);mask:radial-gradient(circle,transparent 40px,#000 41px 51px,transparent 52px)}
+[data-chemin=pyramide] .fo-pas-liste .fo-pas-sceau.posee .fo-pas-lien{gap:14px;padding-bottom:12px}
+@media(max-width:350px){[data-chemin=pyramide] .fo-pas-liste .fo-pas.actuelle .fo-pas-t,[data-chemin=pyramide] .fo-pas-fini{padding-left:62px;padding-right:8px}[data-chemin=pyramide] .fo-pas-stone{left:8px;width:46px;height:44px;margin-top:-22px}}
+[data-chemin=pyramide] .fo-pas-lien:focus-visible .fo-rond{outline-offset:-1px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){[data-chemin=pyramide] .vient .fo-rond{animation:fo-tombe .7s cubic-bezier(.3,.9,.4,1) .35s backwards}}
+@keyframes fo-tombe{0%{transform:translateY(-140px) rotate(-5deg);opacity:0}65%{transform:translateY(3px) rotate(0);opacity:1}80%{transform:translateY(-3px)}100%{transform:none}}

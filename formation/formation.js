@@ -559,6 +559,42 @@
     if (ici >= 0 && P0 && window.Pierre) { var sp = h('span', 'fo-pas-stone'); sp.setAttribute('aria-hidden', 'true'); sp.setAttribute('data-pm', 'cheminIci'); sp.innerHTML = window.Pierre.dessin(P0.expression); pas[ici].querySelector('.fo-rond').appendChild(sp); }
   }
 
+  function rangees(n) {
+    var b = 2, t = 2; while (t < n) { b++; t += b; }
+    var l = [], x = t - n; for (var k = b; k >= 2; k--) l.push(k);
+    for (var j = l.length - 1; j >= 0 && x > 0; j--, x--) l[j]--;
+    return l.filter(function (v) { return v > 0; });
+  }
+  function dessinStone(cle, el) {
+    var r = (((D.reglages && D.reglages.pierre) || {}).portraits || {})[cle]; if (!r || !window.Pierre || !el) return;
+    var sp = h('span', 'fo-pas-stone'); sp.setAttribute('aria-hidden', 'true'); sp.setAttribute('data-pm', cle); sp.innerHTML = window.Pierre.dessin(r.expression); el.insertBefore(sp, el.firstChild);
+  }
+  function pyramide(ol, niv, s, C) {
+    var pas = [].slice.call(ol.querySelectorAll('.fo-pas:not(.fo-pas-sceau)')), sc = ol.querySelector('.fo-pas-sceau'); if (!pas.length) return;
+    var l = rangees(pas.length), N = Math.max(5, l[0]), i = 0, ici = null, hc = (D.horsCompte && D.horsCompte[niv]) || [], total = pas.length - pas.filter(function (li) { return hc.indexOf(li.getAttribute('data-id')) !== -1; }).length;
+    var vus = null, cle = 'stone_chemin_' + niv; try { vus = JSON.parse(sessionStorage.getItem(cle) || 'null'); } catch (e) { vus = null; }
+    ol.style.gridTemplateColumns = 'repeat(' + 2 * N + ',minmax(0,1fr))'; ol.style.gridTemplateRows = '118px repeat(' + l.length + ',47px)';
+    l.forEach(function (m, r) {
+      for (var k = 0; k < m; k++) { var li = pas[i++]; li.style.gridRow = 1 + l.length - r; li.style.gridColumn = (N - m + 2 * k + 1) + ' / span 2'; }
+    });
+    pas.forEach(function (li) {
+      var id = li.getAttribute('data-id'), pose = li.classList.contains('posee'), n = li.querySelector('.fo-pas-n');
+      if (n.textContent === '•') n.textContent = C.intro;
+      n.classList.toggle('mot', n.textContent === C.intro);
+      li.classList.toggle('vient', pose && Array.isArray(vus) && vus.indexOf(id) === -1);
+      if (li.classList.contains('actuelle')) { ici = li; if (hc.indexOf(id) === -1) li.querySelector('.fo-pas-t small').textContent = C.actuelle + ' · ' + String(C.rang).replace('{i}', n.textContent).replace('{n}', total); }
+    });
+    try { sessionStorage.setItem(cle, JSON.stringify(pas.filter(function (li) { return li.classList.contains('posee'); }).map(function (li) { return li.getAttribute('data-id'); }))); } catch (e) {  }
+    if (sc) { sc.style.gridRow = 1; sc.style.gridColumn = '1 / -1'; }
+    var cadre = ol.parentNode, vieux = cadre.querySelector('.fo-pas-fini'); if (vieux) vieux.remove();
+    [].forEach.call(ol.querySelectorAll('.fo-pas-stone'), function (x) { x.remove(); });
+    if (ici) dessinStone('cheminIci', ici.querySelector('.fo-pas-t'));
+    else if (sc) {
+      var g = sceau(s, niv), a = lien(sc.querySelector('a').getAttribute('href'), 'fo-pas-fini', '');
+      a.appendChild(h('small', '', [g ? C.fini : C.aGagner])); a.appendChild(h('b', '', [g ? C.finiTexte : C.resteQuiz])); dessinStone(g ? 'cheminFini' : 'cheminIci', a); cadre.appendChild(a);
+    }
+  }
+
   function cheminPierres(s, su) {
     var V = document.getElementById('fo-voie'); if (!V) return;
     var C = (D.reglages && D.reglages.chemin) || {}, tous = V.getAttribute('data-titres') === 'tous';
@@ -579,6 +615,7 @@
       });
       if (sc) { var g = sceau(s, niv); sc.className = 'fo-pas fo-pas-sceau ' + (g ? 'posee' : 'suivante'); sc.querySelector('[data-sceau-etat]').textContent = g ? C.gagne : C.aGagner; }
       if (V.getAttribute('data-chemin') === 'parchemin') parchemin(ol);
+      if (V.getAttribute('data-chemin') === 'pyramide') pyramide(ol, niv, s, C);
     });
     var choisir = function (niv, focus) {
       onglets.forEach(function (o) { var oui = o.getAttribute('data-niv') === niv; o.setAttribute('aria-selected', oui ? 'true' : 'false'); o.tabIndex = oui ? 0 : -1; if (oui && focus) o.focus(); });
