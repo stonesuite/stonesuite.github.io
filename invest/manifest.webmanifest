@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Invest",
-  "short_name": "Invest",
+  "name": "Stone Invest",
+  "short_name": "Stone",
   "description": "Invest : ta performance réelle sur la BRVM, dans une application installable.",
   "lang": "fr",
   "dir": "ltr",
@@ -58,7 +58,7 @@
       "sizes": "360x780",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Marché : tes favoris et leur cours du jour"
+      "label": "Comparer : tes titres côte à côte sur 3 ou 6 mois"
     }
   ],
   "shortcuts": [

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "BATISTE",
-  "short_name": "BATISTE",
+  "name": "Batiste",
+  "short_name": "Batiste",
   "description": "La suite Batiste : tes univers patrimoniaux dans une seule application installable.",
   "lang": "fr",
   "dir": "ltr",
@@ -43,22 +43,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "icons/screenshot-1.png",
-      "sizes": "375x812",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Portefeuille : la synthèse de ton portefeuille BRVM, gains, dividendes et frais"
-    },
-    {
-      "src": "icons/screenshot-2.png",
-      "sizes": "360x780",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "Marché : tes favoris et leur cours du jour"
     }
   ],
   "shortcuts": [

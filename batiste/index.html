@@ -11,12 +11,12 @@
 <meta name="description" content="La suite Batiste : tes univers patrimoniaux dans une seule application installable.">
 <link rel="canonical" href="https://stoneinvest.ci/batiste/">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/stone-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/stone-maskable-192.png">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="BATISTE">
+<meta name="apple-mobile-web-app-title" content="Batiste">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Batiste">
 <meta property="og:title" content="Accueil · Batiste">
@@ -28,10 +28,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="univers/jetons.css?v=1b1c84f5">
-<link rel="stylesheet" href="univers/entete_pied.css?v=1b1c84f5">
+<link rel="stylesheet" href="univers/jetons.css?v=50e1638e">
+<link rel="stylesheet" href="univers/entete_pied.css?v=50e1638e">
 <link rel="stylesheet" href="univers/nouveautes.css?v=8ef1f063">
-<script src="univers/entete_pied.js?v=1b1c84f5" defer></script>
+<script src="univers/entete_pied.js?v=50e1638e" defer></script>
 <script src="univers/nouveautes.js?v=8ef1f063" defer></script>
 <link rel="stylesheet" href="univers/installer.css?v=08653986">
 <script src="univers/installer.js?v=08653986" defer></script>
@@ -46,9 +46,9 @@ body.ac-page{margin:0;background:var(--fond);color:var(--encre);font-family:var(
 .ac-marque{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .ac h1{margin:0;color:var(--encre);font-size:var(--t4,20px);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance;max-width:640px}
 .ac-ouv{align-items:center;text-align:center;gap:10px}
-.ac-mascotte{width:56px;height:56px;margin:0 auto 2px;object-fit:contain}
-.ac-ouv .ac-nom{font-family:var(--ac-police-nom,Georgia,serif);font-size:var(--t6,36px);font-weight:800;letter-spacing:-.01em;line-height:1.05;max-width:none}
-.ac-produit{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
+.ac-mascotte{width:var(--ac-mascotte-l,56px);height:var(--ac-mascotte-h,56px);max-width:100%;margin:0 auto 2px;object-fit:contain}
+.ac-ouv .ac-nom{font-family:var(--ac-police-nom,Georgia,serif);font-size:var(--ac-nom,var(--t6,36px));font-weight:800;letter-spacing:-.01em;line-height:1.05;max-width:none}
+.ac-ouv .ac-lien{align-self:center;text-align:center}.ac-ouv .ac-mot{display:block;margin:6px 0 2px;line-height:0}.ac-mot img{width:min(var(--ac-mot-l,240px),72vw);height:auto;max-width:100%}.ac-mot .ac-mot-sombre{display:none}html[data-theme=nuit] .ac-mot .ac-mot-clair{display:none}html[data-theme=nuit] .ac-mot .ac-mot-sombre{display:inline}.ac-produit{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
 .ac-accroche{margin:4px 0 0;color:var(--doux);font-size:var(--t2,15px)}
 .ac-histoire{margin:0;max-width:34ch;color:var(--encre);font-size:var(--t2,15px);line-height:1.5;text-wrap:balance}
 .ac-pastille{margin:2px 0;display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border:1px solid var(--or);border-radius:999px;color:var(--or);font-size:var(--t1,13px);font-weight:700;letter-spacing:.08em}
@@ -91,18 +91,18 @@ html.appli .ep-pied,html.appli .in-carte{display:none}
 </head>
 <body class="ac-page">
 <header class="ep-haut">
-<a class="ep-marque" href="./"><img src="icons/stone-192.png" width="32" height="32" alt="">BATISTE</a>
+<a class="ep-marque ep-marque-mot" href="./" aria-label="Batiste"><img class="ep-mot ep-mot-clair" src="icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="icons/logo-mot-sombre.svg" height="30" alt=""></a>
 <nav class="ep-portes" aria-label="Les portes de Batiste"><a class="ep-porte" data-porte="accueil" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a><a class="ep-porte" data-porte="parcours" href="formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><span>Apprendre</span></a><a class="ep-porte" data-porte="portefeuille" href="?u=invest&go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a1 1 0 0 1 1-1h11"/><circle cx="16" cy="13.5" r="1"/></svg><span>Portefeuille</span></a><a class="ep-porte" data-porte="marche" href="?u=invest&go=market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Marché</span></a></nav>
 <div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </header>
 <main class="ac" id="contenu" data-vue="nouveau">
-<section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif">
-<img class="ac-mascotte" src="univers/pierre/salue.svg" width="64" height="64" alt="">
-<h1 id="ac-titre" class="ac-nom">Batiste</h1>
+<section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif;--ac-mascotte-l:260px;--ac-mascotte-h:198px;--ac-nom:56px">
+<img class="ac-mascotte" src="univers/jeu/mascotte-accueille.svg" width="64" height="64" alt="">
+<h1 id="ac-titre" class="ac-nom ac-mot"><img class="ac-mot-clair" src="icons/logo-mot-clair.svg" alt="Batiste"><img class="ac-mot-sombre" src="icons/logo-mot-sombre.svg" alt="Batiste"></h1>
 <p class="ac-produit">Invest</p>
+
 <p class="ac-accroche">La Bourse, pierre après pierre</p>
-<p class="ac-histoire">Batiste vient de bâtir : ici, on construit son patrimoine pierre après pierre. La pierre qui sourit est ton guide.</p>
-<p class="ac-pastille">BRVM · FCFA</p>
+
 <a class="ac-bouton" data-ac="commencer" data-vu href="formation/">Commencer</a>
 <p class="ac-lien"><a href="decouvrir/">Comment ça marche ?</a></p>
 </section>
@@ -113,11 +113,10 @@ html.appli .ep-pied,html.appli .in-carte{display:none}
 </section>
 </main>
 <footer class="ep-pied">
-<p class="ep-liens"><a href="formation/">Le Parcours</a><a href="blog/">Blog</a><a href="invest/">Application</a><a href="blog/lexique/">Lexique</a><a href="blog/a-propos/">Qui écrit ce blog</a><a href="blog/feed.xml">Flux RSS</a><a href="invest/guides/confidentialite.html">Confidentialité</a></p>
 <p>Ces textes expliquent, ils ne te disent pas quoi acheter ni quoi vendre.</p>
 </footer>
 <nav class="ep-barre" data-fond data-fixe aria-label="Navigation de Batiste"><a class="ep-tab" data-porte="accueil" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg><span>Accueil</span></a><a class="ep-tab" data-porte="parcours" href="formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><span>Apprendre</span></a><a class="ep-tab" data-porte="portefeuille" href="?u=invest&go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a1 1 0 0 1 1-1h11"/><circle cx="16" cy="13.5" r="1"/></svg><span>Portefeuille</span></a><a class="ep-tab" data-porte="marche" href="?u=invest&go=market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Marché</span></a><a class="ep-tab" data-porte="espace" data-ep-avatar href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a></nav>
-<script>(function(){var C={"vu":"STONE_ACCUEIL_VU","parcours":"stone_parcours_v1","membre":"STONE_PWA_MEMBRE","seuil":1,"t":{"parcoursSuite":"Continuer le Parcours","parcoursDebut":"Commencer le Parcours","parcoursSousDebut":"Un test de départ, puis ton chemin","pierreUne":"1 pierre posée","pierresN":"{n} pierres posées"}};function lire(k){try{return localStorage.getItem(k)}catch(x){return null}}
+<script>(function(){var C={"vu":"STONE_ACCUEIL_VU_batiste","parcours":"stone_parcours_v1","membre":"STONE_PWA_MEMBRE","seuil":1,"t":{"parcoursSuite":"Continuer le Parcours","parcoursDebut":"Commencer le Parcours","parcoursSousDebut":"Un test de départ, puis ton chemin","pierreUne":"1 pierre posée","pierresN":"{n} pierres posées"}};function lire(k){try{return localStorage.getItem(k)}catch(x){return null}}
 var main=document.querySelector('main.ac');if(!main)return;var pierres=0;
 try{var s=JSON.parse(lire(C.parcours)||'{}');if(s&&typeof s==='object'){var p=s.pierres&&typeof s.pierres==='object'?Object.keys(s.pierres).length:0;if(!p&&s.faits){for(var n in s.faits)for(var i in s.faits[n])if(s.faits[n][i]===true)p++}pierres=p}}catch(x){}
 var membre=lire(C.membre)==='1';var vu=lire(C.vu)==='1';

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "Invest (nouveau)",
-  "short_name": "Invest next",
+  "name": "Stone Invest (nouveau)",
+  "short_name": "Stone next",
   "description": "Invest (nouveau) : la prochaine version de Invest, sur son nouveau moteur.",
   "lang": "fr",
   "dir": "ltr",
@@ -58,7 +58,7 @@
       "sizes": "360x780",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Marché : tes favoris et leur cours du jour"
+      "label": "Comparer : tes titres côte à côte sur 3 ou 6 mois"
     }
   ],
   "shortcuts": [

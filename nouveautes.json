@@ -1,8 +1,80 @@
 {
  "version": 1,
- "empreinte": "67bc5078",
- "genere": "2026-12-21",
+ "empreinte": "2c0f1f50",
+ "genere": "2026-12-22",
  "entrees": [
+  {
+   "id": "maj:debutant:mots:9929361f",
+   "type": "maj",
+   "titre": "La Bourse, c'est quoi ? Est-ce pour moi ?",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-mots",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:perdre:786bf35c",
+   "type": "maj",
+   "titre": "Peut-on perdre son argent ?",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-perdre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premier-ordre:6e4497e0",
+   "type": "maj",
+   "titre": "Ton premier ordre",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-premier-ordre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premiere-semaine:0f44f9de",
+   "type": "maj",
+   "titre": "Ta première semaine",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-premiere-semaine",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:sgi-arnaques:0dd14846",
+   "type": "maj",
+   "titre": "Choisir ta SGI et reconnaître les arnaques",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-sgi-arnaques",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:tout-ou-petit:39f6b7eb",
+   "type": "maj",
+   "titre": "Tout d'un coup ou petit à petit ?",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-tout-ou-petit",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "module:debutant:action",
+   "type": "module",
+   "titre": "Une action, c'est quoi, concrètement ?",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-action",
+   "symbole": "blocs_maillet"
+  },
+  {
+   "id": "module:debutant:qui-fait-quoi",
+   "type": "module",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "blocs_maillet"
+  },
+  {
+   "id": "module:debutant:rendement",
+   "type": "module",
+   "titre": "Cher ou pas cher ? Le rendement et le PER",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-rendement",
+   "symbole": "blocs_maillet"
+  },
   {
    "id": "module:intermediaire:ratio-bpa-per",
    "type": "module",
@@ -25,78 +97,6 @@
    "titre": "Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société",
    "date": "2026-12-20",
    "lien": "/blog/per-bonne-et-mauvaise-division/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "episode:mois-brvm-2026-06",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : juin 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-06/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:mois-brvm-2026-07",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : juillet 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-07/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:mois-brvm-2026-08",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : août 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-08/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:mois-brvm-2026-09",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : septembre 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-09/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:mois-brvm-2026-10",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : octobre 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-10/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:mois-brvm-2026-11",
-   "type": "episode",
-   "titre": "Le mois à la BRVM : novembre 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/mois-brvm-2026-11/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "episode:semaine-brvm-2026-12-18",
-   "type": "episode",
-   "titre": "Pierre par pierre : la BRVM du 14 au 18 décembre 2026",
-   "date": "2026-12-19",
-   "lien": "/blog/podcasts/semaine-brvm-2026-12-18/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "article:premier-ordre-brvm",
-   "type": "article",
-   "titre": "Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité",
-   "date": "2026-12-18",
-   "lien": "/blog/premier-ordre-brvm/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:prix-bas-nest-pas-bon-marche",
-   "type": "article",
-   "titre": "Erreur n° 1 : croire qu’une action à 500 FCFA est moins chère qu’une action à 5 000",
-   "date": "2026-12-18",
-   "lien": "/blog/prix-bas-nest-pas-bon-marche/",
    "symbole": "bloc_ciseau"
   }
  ]

@@ -156,7 +156,7 @@ body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:v
 .pierre{display:flex;gap:12px;align-items:flex-end;margin:22px 0}
 .pierre svg{flex:0 0 58px;width:58px;height:58px}
 .pierre p{position:relative;margin:0 0 10px;padding:12px 15px;border:1px solid var(--ligne);border-radius:var(--rayon) 16px 16px 4px;background:var(--carte);font-size:var(--t3);line-height:1.5}
-.pierre p b:first-child{display:block;font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--or);margin-bottom:2px}
+.pierre p b:first-child{display:block;font-size:var(--t1);letter-spacing:.06em;color:var(--or);margin-bottom:2px}
 .pierre-grande{align-items:center;margin:8px 0 26px}
 .pierre-grande svg{flex-basis:96px;width:96px;height:96px}
 .pierre-grande p{font-size:var(--t3);margin:0}

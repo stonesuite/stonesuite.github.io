@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1119">
-<link rel="icon" href="../icons/stone-192.png" type="image/png">
+<link rel="icon" href="../icons/favicon.ico" sizes="32x32"><link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icons/stone-maskable-192.png">
-<meta name="apple-mobile-web-app-title" content="STONE">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Stone">
 <title>Installer Stone</title>
-<meta name="description" content="Ton argent, tes placements, tes biens. Trois applications dans une seule, installables depuis le navigateur.">
+<meta name="description" content="Ta Bourse régionale, en clair. La Bourse, pierre après pierre, installable depuis le navigateur.">
 <meta property="og:title" content="Installer Stone">
 <meta property="og:description" content="Ton argent, tes placements, tes biens. Rien à télécharger sur un store.">
 <meta property="og:image" content="https://stoneinvest.ci/guides/qr-stone.png">
@@ -22,20 +22,20 @@
 :root{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
   --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
-  --cta-ink:#fffdf7;
+  --cta-bg:#c9a567; --cta-ink:#08090c;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="clair"]){
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
   --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347;
-  --cta-ink:#120d04;}}
+  --cta-bg:#c9a567; --cta-ink:#08090c;}}
 :root[data-theme="nuit"]{
   --paper:#090d15; --paper2:#0f1521; --ink:#eef1f7; --ink2:#98a3b6; --line:#212b3e;
   --card:#111823; --accent:#d8b273; --money:#e0c18a; --invest:#c9a567; --estate:#a88347;
-  --cta-ink:#120d04;}
+  --cta-bg:#c9a567; --cta-ink:#08090c;}
 :root[data-theme="clair"]{
   --paper:#f4f1e9; --paper2:#eae4d7; --ink:#13161d; --ink2:#525a68; --line:#dad2c0;
   --card:#fffdf7; --accent:#8a6526; --money:#c8a05a; --invest:#a8823f; --estate:#7a5b2a;
-  --cta-ink:#fffdf7;}
+  --cta-bg:#c9a567; --cta-ink:#08090c;}
 
 *{margin:0;padding:0;box-sizing:border-box}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
@@ -57,13 +57,13 @@ main{width:100%;max-width:540px;display:grid;gap:clamp(30px,6vw,44px);justify-it
 .marque svg{width:30px;height:30px;color:var(--accent)}
 .marque b{font-family:Sora,system-ui,sans-serif;font-size:19px;font-weight:800;letter-spacing:.2em}
 .eyebrow{font-family:Sora,system-ui,sans-serif;font-size:10.5px;font-weight:700;
-  letter-spacing:.19em;text-transform:uppercase;color:var(--accent)}
+  letter-spacing:.19em;color:var(--accent)}
 h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-weight:800;
   line-height:1.16;letter-spacing:-.02em;text-wrap:balance;margin-top:9px}
 .lede{margin-top:13px;color:var(--ink2);font-size:clamp(15px,3.9vw,17px);max-width:30ch;
   margin-inline:auto;text-wrap:pretty}
 
-.pyr{width:min(268px,72vw);height:auto;display:block}
+.pyr{width:min(220px,64vw);height:auto;display:block}
 .pyr text{font-family:Sora,system-ui,sans-serif;font-weight:800;letter-spacing:.13em;
   fill:#141008;pointer-events:none}
 .pyr .detail{stroke:rgba(18,13,4,.45);stroke-width:1.4;fill:none;stroke-linecap:round}
@@ -74,7 +74,7 @@ h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-w
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   min-height:56px;width:100%;max-width:340px;padding:0 26px;
   border:0;border-radius:16px;cursor:pointer;
-  background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 94%, #fff) 0%, var(--accent) 100%);
+  background:var(--cta-bg);
   color:var(--cta-ink,#120d04);
   font-family:Sora,system-ui,sans-serif;font-size:16px;font-weight:800;letter-spacing:.01em;
   box-shadow:0 12px 30px color-mix(in srgb, var(--accent) 34%, transparent);
@@ -135,30 +135,18 @@ main>*:nth-child(7){animation-delay:.50s}
 
   <header>
     <div class="marque">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L14.55 7.39 H9.45 Z" fill="currentColor"/><path d="M9.12 8.09 H14.89 L18.12 14.91 H5.88 Z" fill="currentColor"/><path d="M5.55 15.61 H18.45 L21 21 H3 Z" fill="currentColor"/></svg>
+      <svg viewBox="0 0 553 544" aria-hidden="true"><path class="p2" d="M133 544L420 544C508.67 544 553 499.67 553 411L553 133C553 44.33 508.67 0 420 0L133 0C44.33 0 0 44.33 0 133L0 411C0 499.67 44.33 544 133 544ZM403.5 282.88C403.5 366.83 346.64 434.88 276.5 434.88C206.36 434.88 149.5 366.83 149.5 282.88C149.5 198.93 206.36 130.88 276.5 130.88C346.64 130.88 403.5 198.93 403.5 282.88Z" fill="currentColor"/></svg>
       <b>Stone</b>
     </div>
   </header>
 
   <section>
-    <p class="eyebrow">La suite Stone</p>
-    <h1>Ton argent, tes placements, tes biens.</h1>
-    <p class="lede">Trois applications qui se répondent, dans une seule. Tes chiffres restent chez toi.</p>
+    <p class="eyebrow">Stone Invest</p>
+    <h1>Ta Bourse régionale, en clair.</h1>
+    <p class="lede">La Bourse, pierre après pierre. Tes chiffres restent chez toi.</p>
   </section>
 
-  <svg class="pyr" viewBox="0 0 260 200" role="img" aria-label="La pyramide Stone : Money la base, Invest l’étage, Estate la pointe">
-    <g><path d="M130 10 L162 62 H98 Z" fill="var(--estate)"/>
-       <path class="detail" d="M124 62 V51 H136 V62"/>
-       <text x="130" y="48" text-anchor="middle" font-size="7">ESTATE</text></g>
-    <g><path d="M93 70 H167 L199 122 H61 Z" fill="var(--invest)"/>
-       <path class="detail" d="M84 116 L110 106 L130 112 L154 101"/>
-       <circle class="detail" cx="154" cy="101" r="2" fill="rgba(18,13,4,.45)" stroke="none"/>
-       <text x="130" y="97" text-anchor="middle" font-size="12">INVEST</text></g>
-    <g><path d="M56 130 H204 L236 182 H24 Z" fill="var(--money)"/>
-       <path class="detail" d="M60 166 H200"/>
-       <text x="130" y="160" text-anchor="middle" font-size="13">MONEY</text></g>
-    <path class="pyr-plinth" d="M22 188 H238"/>
-  </svg>
+  <img class="pyr" src="../univers/stone/mascotte-salue.svg" alt="Stone, la pierre qui te guide" width="220" height="172">
 
   <div class="agir">
     <button class="cta" id="installer" type="button">
@@ -179,24 +167,16 @@ main>*:nth-child(7){animation-delay:.50s}
   </div>
 
   <div class="etages">
-    <div class="etage" style="--u:var(--money)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4.75 17.5 H19.25 L21 21 H3 Z"/><path d="M6.4 19.3 H17.6"/></svg>
-      <span class="n">Money<span class="s">Savoir où part ton argent, et ce qu’il t’en reste.</span></span>
-    </div>
     <div class="etage" style="--u:var(--invest)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7.75 11.5 H16.25 L18.5 16 H5.5 Z"/><path d="M8.8 14.3 L11.3 12.9 L13.1 13.6 L15.4 12.4"/><circle cx="15.4" cy="12.4" r=".85" fill="currentColor" stroke="none"/></svg>
-      <span class="n">Invest<span class="s">Tes actions à la BRVM et ta performance réelle.</span></span>
-    </div>
-    <div class="etage" style="--u:var(--estate)">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 L15.5 10 H8.5 Z"/><path d="M10.9 10 V7.9 H13.1 V10"/></svg>
-      <span class="n">Estate<span class="s">Le registre de ce que tu possèdes, poste par poste.</span></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18 L9 12 L13 15 L20 6"/><path d="M15 6 H20 V11"/></svg>
+      <span class="n">Stone Invest<span class="s">Tes actions à la BRVM et ta performance réelle.</span></span>
     </div>
   </div>
 
   <p class="socle">Tes données vivent dans <b>ton propre compte Google</b>. Stone n’en garde aucune copie, et ne peut pas les lire.</p>
 
   <footer>
-    <a href="../guides/">Découvrir la suite</a>
+    <a href="../guides/">Découvrir Stone</a>
     <a href="../guides/confidentialite.html">Confidentialité</a>
   </footer>
 

@@ -1,6 +1,6 @@
 /* Le Parcours Stone : complements a la feuille du blog (memes variables de theme). Telephone d'abord, zones de toucher de 44 px. */
 [hidden]{display:none!important}
-.fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;margin:18px 0 0}
+.fo-devise{color:var(--or);font-size:var(--t1);letter-spacing:.08em;margin:18px 0 0}
 .chapo{font-size:var(--t4);color:var(--doux);margin:0 0 14px}
 .fo-squelette{display:grid;gap:12px;margin:8px 0}
 .fo-squelette i{display:block;height:84px;border-radius:var(--rayon,14px);background:linear-gradient(90deg,var(--carte2) 25%,var(--carte) 50%,var(--carte2) 75%);background-size:200% 100%;animation:fo-sq 1.2s ease-in-out infinite}
@@ -80,7 +80,7 @@
 .fo-pierre-dessin{flex:0 0 64px;width:64px;height:68px;display:block}
 .fo-pierre-dessin svg{width:100%;height:100%;display:block}
 .fo-pierre p{position:relative;margin:0;padding:12px 14px;background:var(--carte);border:1px solid var(--ligne);border-radius:16px 16px 16px 4px;font-size:var(--t3);color:var(--encre)}
-.fo-pierre p b{display:block;color:var(--or);font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.fo-pierre p b{display:block;color:var(--or);font-size:var(--t1);letter-spacing:.06em;text-transform:var(--casse-nom-guide,none);margin-bottom:2px}
 /* La Pierre entre legerement, une fois ; aucune autre animation (fiche LA_PIERRE.md). */
 [data-pierre-bulle]{animation:fo-entre .35s ease-out}
 @keyframes fo-flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -386,7 +386,7 @@
 @media(min-width:700px){.fo-fiche{flex-basis:calc(100% - 40px)}}
 .fo-lecture-profil{margin:14px 0 0;max-width:420px}
 .fo-lecture-profil .fo-segment{margin:4px 0}
-/* Mister Stone en petit, sans bulle (etats vides, sceaux, aides ; reglage univers.json pierre.portraits, E687). En 32 et 48 px,
+/* Stone en petit, sans bulle (etats vides, sceaux, aides ; reglage univers.json pierre.portraits, E687). En 32 et 48 px,
    les traits du visage (classe pierre-trait des dessins) sont epaissis pour rester lisibles sur un telephone. */
 .fo-avec-pm{display:flow-root}
 .fo-pm{float:left;margin:0 10px 2px 0}
@@ -404,3 +404,16 @@
 .fo-mots dt{font-weight:800;margin:6px 0 0}
 .fo-mots dd{margin:0;color:var(--doux);font-size:var(--t2)}
 .fo-liseuse[data-mode=rapide] .fo-mots{display:none}
+/* Plan pedagogique du 22/12/2026 : chapitres, encadres, pierres d'angle et ouvrage de l'eleve. */
+.fo-chapitre{list-style:none;padding:24px 0 4px;grid-column:1/-1}
+.fo-chapitre h2{margin:0;font-size:var(--t4,1.3rem)}
+.fo-chapitre h2 small{display:block;color:var(--or);font-size:var(--t2);font-weight:700}
+.fo-encadre{display:block;margin:12px 0;padding:12px 14px;border-left:4px solid var(--or);border-radius:8px;background:var(--carte2)}
+.fo-contenu .fo-encadre b{display:block;font-size:var(--t3)}
+.fo-encadre span{display:block;margin-top:4px;color:var(--doux);font-size:var(--t3)}
+.fo-ouvrage{margin:14px 0;padding:14px;border:1px solid var(--ligne);border-radius:12px}
+.fo-ouvrage small{display:block;color:var(--or)}
+.fo-ouvrage label{display:block;margin-top:4px;font-weight:700;font-size:var(--t3)}
+.fo-ouvrage textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid var(--ligne);border-radius:10px;background:var(--fond);color:inherit;font:inherit;font-size:16px;resize:vertical}
+.fo-ouvrage-etat{color:var(--doux)}
+.fo-ouvrage-moi p{overflow-wrap:anywhere}
