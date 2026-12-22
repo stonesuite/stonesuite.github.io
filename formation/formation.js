@@ -757,23 +757,23 @@
     var enchaine = function () { var v = etat().lc; return v === true || v === false ? v : !!D.reglages.lectureContinue; };
     if (lcBox) { lcBox.checked = enchaine(); lcBox.addEventListener('change', function () { var s0 = etat(); s0.lc = lcBox.checked; ecrire(s0); }); }
     var prochain = function (s) { return prochainDe(s, N); };
-    var RC = (D.reglages && D.reglages.cartes) || {}, cartes = [].slice.call(document.querySelectorAll('.fo-carte-d'));
+    var RC = (D.reglages && D.reglages.cartes) || {}, cartes = [].slice.call(document.querySelectorAll('.fo-carte-d')), chapitres = [].slice.call(document.querySelectorAll('.fo-chap-d'));
     var fermerCarte = function (d) { if (actif && d.contains(actif.fr) && window.UnSeulLecteur && window.UnSeulLecteur.replier) window.UnSeulLecteur.replier(); d.open = false; };
+    var fermerChapitre = function (c) { cartes.forEach(function (x) { if (x.open && c.contains(x)) fermerCarte(x); }); c.open = false; };
+    var ouvrirChapitre = function (c) { if (RC.unChapitre) chapitres.forEach(function (x) { if (x !== c && x.open) fermerChapitre(x); }); c.open = true; };
+    var toucher = function (tete, geste) {
+      tete.addEventListener('click', function (e) { e.preventDefault(); var y = tete.getBoundingClientRect().top; geste(); window.scrollBy({ top: tete.getBoundingClientRect().top - Math.max(72, y), behavior: 'instant' }); });
+    };
     var ouvrirCarte = function (li) {
       var d = li && li.querySelector('.fo-carte-d'); if (!d) return;
-      var ch = li.closest('.fo-chap-d'); if (ch) ch.open = true;
+      var ch = li.closest('.fo-chap-d'); if (ch) ouvrirChapitre(ch);
       if (RC.uneSeule) cartes.forEach(function (x) { if (x !== d && x.open) fermerCarte(x); });
       d.open = true;
     };
     cartes.forEach(function (d) {
-      var tete = d.querySelector('summary');
-      tete.addEventListener('click', function (e) {
-        e.preventDefault();
-        var y = tete.getBoundingClientRect().top;
-        if (d.open) fermerCarte(d); else ouvrirCarte(d.parentNode);
-        var y2 = tete.getBoundingClientRect().top; window.scrollBy({ top: y2 - Math.max(72, y), behavior: 'instant' });
-      });
+      toucher(d.querySelector('summary'), function () { if (d.open) fermerCarte(d); else ouvrirCarte(d.parentNode); });
     });
+    chapitres.forEach(function (c) { toucher(c.querySelector('summary'), function () { if (c.open) fermerChapitre(c); else ouvrirChapitre(c); }); });
     var etapeApres = function (vb) {
       var s1 = etat(), pc = prochain(s1);
       if (pc) return { contenu: pc, titre: pc.titre };
