@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "a68244f2",
+ "empreinte": "2437d554",
  "genere": "2026-12-22",
  "entrees": [
   {
@@ -20,7 +20,7 @@
    "symbole": "bloc_ciseau"
   },
   {
-   "id": "maj:debutant:dividende:78db3b6a",
+   "id": "maj:debutant:dividende:1801a147",
    "type": "maj",
    "titre": "Comment on gagne : le dividende et la plus-value",
    "date": "2026-12-22",
@@ -76,6 +76,14 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "maj:debutant:rendement:e57e19d2",
+   "type": "maj",
+   "titre": "Cher ou pas cher ? Le rendement et le PER",
+   "date": "2026-12-22",
+   "lien": "/formation/apprenti/#c-rendement",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:sgi-arnaques:0dd14846",
    "type": "maj",
    "titre": "Choisir ta SGI et reconnaître les arnaques",
@@ -90,14 +98,6 @@
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-tout-ou-petit",
    "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "module:debutant:action",
-   "type": "module",
-   "titre": "Une action, c'est quoi, concrètement ?",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-action",
-   "symbole": "blocs_maillet"
   }
  ]
 }

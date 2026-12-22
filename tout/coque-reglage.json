@@ -31,7 +31,7 @@
     "clesMiroir": ["STONE_GUIDE_THEME"],
     "clesAnciennes": ["STONE_VIT_THEME"],
     "valeurs": { "clair": "clair", "nuit": "nuit" },
-    "barre": { "clair": "#f5f2ea", "nuit": "#08090c" },
+    "barre": { "clair": "#f5f2ea", "nuit": "#0b1220" },
     "libelles": { "versClair": "Passer au thème clair", "versNuit": "Passer au thème sombre" },
     "messages": { "recu": "_THEME_SET", "envoi": "_THEME" }
   },
