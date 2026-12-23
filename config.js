@@ -44,9 +44,10 @@ window.STONE_PWA_UNIVERSES = [
   } catch (e) {  }
   var GARDE = "STONE_PWA_RACINE_VERS_INVEST";
   try {
-    var dernier = Number(w.sessionStorage.getItem(GARDE) || 0);
-    if (dernier && Date.now() - dernier < 10000) return;
-    w.sessionStorage.setItem(GARDE, String(Date.now()));
+    var MAX = 4, FENETRE = 10000, ici = Date.now();
+    var departs = String(w.sessionStorage.getItem(GARDE) || "").split(",").map(Number).filter(function (t) { return t > 0 && ici - t < FENETRE; });
+    if (departs.length >= MAX) return;
+    w.sessionStorage.setItem(GARDE, departs.concat(ici).join(","));
   } catch (e) {  }
   try {
     var ls = w.localStorage;
