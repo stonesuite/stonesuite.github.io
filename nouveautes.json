@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "9aa55454",
+ "empreinte": "11a62baf",
  "genere": "2026-12-23",
  "entrees": [
   {
@@ -12,11 +12,27 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "maj:debutant:perdre:40bb212c",
+   "type": "maj",
+   "titre": "Peut-on perdre son argent ?",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-perdre",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:premier-ordre:e1135bd8",
    "type": "maj",
    "titre": "Ton premier ordre",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-premier-ordre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premiere-semaine:0f780738",
+   "type": "maj",
+   "titre": "Ta première semaine",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-premiere-semaine",
    "symbole": "bloc_ciseau"
   },
   {
@@ -33,6 +49,14 @@
    "titre": "Choisir ta SGI et reconnaître les arnaques",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-sgi-arnaques",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:tout-ou-petit:53436945",
+   "type": "maj",
+   "titre": "Tout d'un coup ou petit à petit ?",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-tout-ou-petit",
    "symbole": "bloc_ciseau"
   },
   {
@@ -73,30 +97,6 @@
    "titre": "Introduction : investir en bourse, la méthode",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-ouverture",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:perdre:786bf35c",
-   "type": "maj",
-   "titre": "Peut-on perdre son argent ?",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-perdre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:premiere-semaine:0f44f9de",
-   "type": "maj",
-   "titre": "Ta première semaine",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-premiere-semaine",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:prix-bas:f1e6b36a",
-   "type": "maj",
-   "titre": "Un petit prix n'est pas une bonne affaire",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-prix-bas",
    "symbole": "bloc_ciseau"
   }
  ]
