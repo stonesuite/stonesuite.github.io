@@ -110,14 +110,26 @@
       return { nouveau: !(s.niveau || IDS.some(function (x) { return nbFaits(s, x) > 0 || sceau(s, x); })), niveau: n, faits: Math.min(nbFaits(s, n), total(n)), total: total(n), phrase: phrase(s, n), suite: su,
         niveaux: NIV.map(function (x) { return { id: x.id, nom: x.nom, adresse: x.adresse, faits: Math.min(nbFaits(s, x.id), total(x.id)), total: total(x.id), sceau: sceau(s, x.id), phrase: phrase(s, x.id), aRelire: aRelire(s, x.id) }; }) };
     }
-    return { total: total, nbFaits: nbFaits, quizOuvert: quizOuvert, quizOk: quizOk, anglesReste: anglesReste, reste: reste, sceau: sceau,
+    function cles(niv) { return ((D.questions || {})[niv]) || []; }
+    function questionExiste(k) { for (var i = 0; i < IDS.length; i++) { var l = cles(IDS[i]); for (var j = 0; j < l.length; j++) if (l[j].c === k) return true; } return false; }
+    function questionDispo(brut, aujourdhui) {
+      var s = {}; try { s = JSON.parse(JSON.stringify(brut || {})) || {}; } catch (e) { s = {}; }
+      if (typeof s !== 'object' || Array.isArray(s)) s = {};
+      if (s.qj && s.qj.d === aujourdhui) return false;
+      for (var k in (s.rev || {})) if (s.rev[k] && s.rev[k][0] <= aujourdhui && questionExiste(k)) return true;
+      return IDS.some(function (niv) {
+        var entame = ((s.sceaux || {})[niv] || 0) > 0 || (s.essais && s.essais[niv]) || (s.acquis || {})[niv] === true;
+        return entame && cles(niv).some(function (q) { return q.j; });
+      });
+    }
+    return { questionDispo: questionDispo, total: total, nbFaits: nbFaits, quizOuvert: quizOuvert, quizOk: quizOk, anglesReste: anglesReste, reste: reste, sceau: sceau,
       poser: poser, syncPierres: syncPierres, reloger: reloger, garderSceaux: garderSceaux, normaliser: normaliser,
       avance: avance, ordre: ordre, prochainDe: prochainDe, aRelire: aRelire, prochainSceau: prochainSceau, suite: suite, phrase: phrase, resume: resume };
   }
   function extraire(D) {
     var R = D.reglages || {}, L = R.libelles || {}, S = R.sceau || {};
     return { niveaux: D.niveaux.map(function (n) { return { id: n.id, nom: n.nom, adresse: n.adresse }; }), ouverts: D.ouverts, horsCompte: D.horsCompte, totaux: D.totaux, angles: D.angles, contenus: D.contenus,
-      reglesPassees: D.reglesPassees, test: (D.test || []).map(function (q) { return q.id === 'baisse' ? { id: q.id, effets: (q.effets || []).map(function (e) { return { avance: (e && e.avance) || '' }; }) } : { id: q.id }; }),
+      reglesPassees: D.reglesPassees, questions: D.questions, test: (D.test || []).map(function (q) { return q.id === 'baisse' ? { id: q.id, effets: (q.effets || []).map(function (e) { return { avance: (e && e.avance) || '' }; }) } : { id: q.id }; }),
       reglages: { sceau: { bonnes: S.bonnes, questions: S.questions, part: S.part, contenusPourQuiz: S.contenusPourQuiz }, libelles: { niveauCompte: L.niveauCompte, niveauTermine: L.niveauTermine } } };
   }
   w.StoneProgression = { creer: creer, extraire: extraire };

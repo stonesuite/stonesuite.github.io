@@ -1,6 +1,6 @@
 (function (w, d) {
   'use strict';
-  var R = {"_lisez_moi":"Reglage de la carte « Installer Stone sur ton telephone » (piece « installer »). Changer une valeur ici suffit : le module la lit, rien n'est ecrit en dur. Aucune carte a la premiere visite, jamais dans l'appli deja installee.","cle":"STONE_INSTALLER","visitesMini":2,"declencheurs":{"sceau":true,"pierres":3,"donnees":true},"delaiRefusJours":14,"refusMax":3,"sondageMs":4000,"textes":{"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","installer":"Installer","plusTard":"Plus tard","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"}};
+  var R = {"_lisez_moi":"Reglage de la carte « Installer Stone sur ton telephone » (piece « installer »). Changer une valeur ici suffit : le module la lit, rien n'est ecrit en dur. Aucune carte a la premiere visite, jamais dans l'appli deja installee.","cle":"STONE_INSTALLER","visitesMini":2,"declencheurs":{"sceau":true,"pierres":3,"donnees":true},"delaiRefusJours":14,"refusMax":3,"sondageMs":4000,"bureauPx":1000,"hautBureauPx":84,"textes":{"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","titreBureau":"Installer Stone sur cet ordinateur","bureau":"Ouvre ta Bourse et ton Parcours dans leur propre fenêtre, sans passer par le navigateur.","installer":"Installer","plusTard":"Plus tard","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"}};
   if (!R) return;
   var T = R.textes;
   function lis() { try { var o = JSON.parse(w.localStorage.getItem(R.cle) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
@@ -31,10 +31,10 @@
   function bouton(texte, cls, f) { var b = d.createElement('button'); b.type = 'button'; b.className = 'in-bouton ' + cls; b.textContent = texte; b.addEventListener('click', f); return b; }
   function montre() {
     if (carte || (!evt && !ios)) return;
-    carte = d.createElement('section'); carte.className = 'in-carte'; carte.setAttribute('role', 'dialog'); carte.setAttribute('aria-label', T.titre); carte.setAttribute('data-installer', '');
-    var t = d.createElement('p'); t.className = 'in-titre'; t.textContent = T.titre; carte.appendChild(t);
+    carte = d.createElement('section'); carte.className = 'in-carte'; carte.setAttribute('role', 'dialog'); var bureau = w.innerWidth >= R.bureauPx; if (bureau) carte.className += ' in-bureau'; carte.style.setProperty('--in-haut', R.hautBureauPx + 'px'); carte.setAttribute('aria-label', bureau ? T.titreBureau : T.titre); carte.setAttribute('data-installer', '');
+    var t = d.createElement('p'); t.className = 'in-titre'; t.textContent = bureau ? T.titreBureau : T.titre; carte.appendChild(t);
     var corps = d.createElement('div'); corps.className = 'in-corps';
-    if (evt) { var a = d.createElement('p'); a.textContent = T.android; corps.appendChild(a); }
+    if (evt) { var a = d.createElement('p'); a.textContent = bureau ? T.bureau : T.android; corps.appendChild(a); }
     else { [T.iphone1, T.iphone2].forEach(function (l) { var p = d.createElement('p'); p.textContent = l; corps.appendChild(p); }); }
     carte.appendChild(corps);
     var act = d.createElement('div'); act.className = 'in-actions';

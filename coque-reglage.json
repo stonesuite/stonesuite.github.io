@@ -16,6 +16,8 @@
         "connexion": "Connexion sécurisée vérifiée",
         "affichage": "Tes données arrivent"
       },
+      "titreOuverture": "Ouverture de Stone",
+      "texteOuverture": "Connexion à ton espace…",
       "astucesTitre": "Le mot de Stone",
       "astuces": [
         "Un portefeuille se lit sur la durée : une seule séance ne dit presque rien.",
@@ -46,13 +48,19 @@
     ]
   },
   "reveil": { "parametre": "ping", "valeur": "1" },
+  "demo": {
+    "_lisez_moi": "L'exemple sans compte (/decouvrir/ et ?demo=1). largeurMaxPx : largeur de l'exemple sur ordinateur (a partir de seuilPx de large) ; porte : la porte de la barre allumee pendant l'exemple.",
+    "seuilPx": 1000,
+    "largeurMaxPx": 1100,
+    "porte": "portefeuille"
+  },
   "barreCoque": {
     "_lisez_moi": "Une seule appli (23/12/2026) : la barre du site (Apprendre, Marche, Stone, Portefeuille, Moi) dessinee HORS du cadre d'Invest. actif=false : la coque reste comme avant. A mettre a true le jour ou le moteur en production connait barre=coque (sinon deux barres). univers : le moteur concerne. ecrans : ce que le moteur annonce (ECRAN) vers la porte a allumer. departs : ecran demande par la barre vers le parametre go du moteur quand il n'est pas encore ouvert (operation vaut go=ajouter).",
     "actif": true,
     "univers": "invest",
     "fragment": "/univers/barre_coque.txt",
-    "feuilles": ["/univers/jetons.css", "/univers/entete_pied.css", "/univers/stone_centre.css"],
-    "script": "/univers/stone_centre.js",
+    "feuilles": ["/univers/jetons.css", "/univers/entete_pied.css", "/univers/stone_centre.css", "/univers/nouveautes.css"],
+    "scripts": ["/univers/stone_centre.js", "/univers/nouveautes.js"],
     "ecrans": { "portfolio": "portefeuille", "market": "marche" },
     "departs": { "portfolio": "portfolio", "market": "market", "operation": "ajouter" }
   }

@@ -41,7 +41,7 @@ html.appli .ep-haut .ep-espace{display:none}
 html.appli body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 html.appli .ep-barre{display:grid}
 .ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
-.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:12px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:13px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
 
