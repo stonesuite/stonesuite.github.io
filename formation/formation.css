@@ -73,8 +73,9 @@
 .fo-info{padding:10px 14px;border-radius:8px;background:var(--carte2);font-size:var(--t2)}
 /* Zones a toucher d'au moins 44 px sur mobile (audit du 20/12/2026) */
 /* ---------- Refonte du 20/12/2026 : accueil vivant, chemin de pierres, sceau, video dans la page, quiz pas a pas ---------- */
-.fo-hero{display:grid;gap:14px;align-items:center;margin:6px 0 8px}
-@media(min-width:760px){.fo-hero{grid-template-columns:1.6fr 1fr}}
+/* Grand ecran : titre en haut a gauche, question du jour dessous, « Continuer » a droite. Aligne en haut : une question longue ne pousse plus le titre au milieu (testeur v41). */
+.fo-hero{display:grid;gap:14px;align-items:start;margin:6px 0 8px}
+@media(min-width:760px){.fo-hero{grid-template-columns:1.6fr 1fr;grid-template-rows:auto 1fr}.fo-hero-cote{grid-column:2;grid-row:1/3}.fo-hero>.fo-jour{grid-column:1;margin-top:0}}
 .fo-pierre{display:flex;gap:12px;align-items:flex-end;margin:12px 0}
 .fo-pierre-dessin{flex:0 0 64px;width:64px;height:68px;display:block}
 .fo-pierre-dessin svg{width:100%;height:100%;display:block}
@@ -159,7 +160,7 @@
 @media(min-width:1024px){
 .fo-p main{max-width:1200px;padding-left:32px;padding-right:32px}
 .fo-p h1{font-size:var(--t6)}
-.fo-hero{grid-template-columns:1.25fr 1fr;gap:48px;margin:18px 0 24px}
+.fo-hero{grid-template-columns:1.25fr 1fr;gap:16px 48px;margin:18px 0 24px}
 .fo-hero-cote .fo-pierre{margin-top:0}
 .fo-deux{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;gap:56px;align-items:start}
 .fo-col-chemin{position:sticky;top:16px}
