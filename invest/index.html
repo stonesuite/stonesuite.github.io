@@ -1235,6 +1235,45 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     }).catch(function () { repondre({ state: "error" }); });
   }
 
+  var PARCOURS = { progression: "stone_parcours_v1", retour: "stone_parcours_retour_v1", marque: "stone_parcours_marque", refus: "stone_parcours_refus", delie: "stone_parcours_delie", avant: "stone_parcours_avant_v1" };
+  var MARQUE_RE = /^[A-Za-z0-9_-]{8,64}$/, PARCOURS_MAX = 20000;
+  function parcoursLis(cle) { try { return localStorage.getItem(PARCOURS[cle]) || ""; } catch (e) { return ""; } }
+  function parcoursPose(cle, v) { try { if (v) localStorage.setItem(PARCOURS[cle], v); else localStorage.removeItem(PARCOURS[cle]); } catch (e) {} }
+  function parcoursObjet(o) { return !!o && typeof o === "object" && !Array.isArray(o); }
+  function parcoursJson(t) { try { var o = JSON.parse(t); return parcoursObjet(o) ? o : null; } catch (e) { return null; } }
+  function parcoursVide(p) {
+    return !p || !(p.niveau || p.date || p.profil || ["faits", "pierres", "sceaux", "acquis", "essais", "rev", "relire", "fav"].some(function (k) { return parcoursObjet(p[k]) && Object.keys(p[k]).length > 0; }));
+  }
+  function traiterParcours(state, data) {
+    var op = String(data.op || ""), attente = parcoursJson(parcoursLis("retour"));
+    if (op === "demande") {
+      var p = attente && attente.mode === "remplacer" ? attente.progression : parcoursJson(parcoursLis("progression"));
+      state.trustedSource.postMessage({ type: state.universe.msgPrefix + "_PARCOURS_ETAT", nonce: state.nonce, progression: parcoursVide(p) ? null : p,
+        marque: (attente ? attente.marque : parcoursLis("marque")) || null, refus: parcoursLis("refus") || null }, state.trustedOrigin);
+      return;
+    }
+    if (!MARQUE_RE.test(String(data.marque || ""))) return;
+    if (op === "retour") {
+      var mode = data.mode === undefined ? "fusionner" : data.mode;
+      if ((mode !== "fusionner" && mode !== "remplacer") || !parcoursObjet(data.progression) || !parcoursObjet(data.progression.faits)) return;
+      var retour = { mode: attente && attente.mode === "remplacer" ? "remplacer" : mode, marque: String(data.marque), progression: data.progression };
+      if (attente && (attente.mode === "remplacer" || (attente.marque === retour.marque && mode === "fusionner"))) { if (typeof attente.de === "string") retour.de = attente.de; }
+      else if (attente) retour.de = String(attente.marque);
+      var brut = JSON.stringify(retour); if (brut.length > PARCOURS_MAX) return;
+      parcoursPose("retour", brut); parcoursPose("refus", ""); parcoursPose("delie", "");
+      return;
+    }
+    if (op === "refus") {
+      if (data.annule === true) {
+        var ancienne = attente ? String(attente.marque) : parcoursLis("marque");
+        if (attente) parcoursPose("retour", "");
+        else { var c = parcoursJson(parcoursLis("avant")); if (c && typeof c.avant === "string" && c.apres === parcoursLis("progression")) parcoursPose("progression", c.avant); }
+        parcoursPose("avant", ""); parcoursPose("marque", ancienne); parcoursPose("delie", ancienne);
+      }
+      parcoursPose("refus", String(data.marque));
+    }
+  }
+
   function membreRetenir(u) {
     if (window.STONE_PWA_VITRINE !== true || !u || u.key !== "invest") return;
     try { localStorage.setItem("STONE_PWA_MEMBRE", "1"); } catch (e) {}
@@ -1288,6 +1327,11 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       if (data.type === prefix + "_PUSH") {
         if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
         traiterPush(key, state, data);
+        return;
+      }
+      if (data.type === prefix + "_PARCOURS") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded || key !== "invest") return;
+        traiterParcours(state, data);
         return;
       }
       if (data.type === prefix + "_WEALTH") {

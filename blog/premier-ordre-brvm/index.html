@@ -24,11 +24,11 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=f492f72a">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=29e18f4a">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=29e18f4a">
-<link rel="stylesheet" href="../../univers/nouveautes.css?v=8ef1f063">
-<script src="../../univers/entete_pied.js?v=29e18f4a" defer></script>
-<script src="../../univers/nouveautes.js?v=8ef1f063" defer></script>
+<link rel="stylesheet" href="../../univers/jetons.css?v=9a7845b3">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=9a7845b3">
+<link rel="stylesheet" href="../../univers/nouveautes.css?v=1bb03667">
+<script src="../../univers/entete_pied.js?v=9a7845b3" defer></script>
+<script src="../../univers/nouveautes.js?v=1bb03667" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=08653986">
 <script src="../../univers/installer.js?v=08653986" defer></script>
 <script src="../../blog/un-seul-lecteur.js?v=5129b75d" defer></script>
@@ -61,7 +61,7 @@
 <aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 46 244 190" width="244" height="190"><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="82" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="118" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="84.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="120.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q14 146 12 176" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="12" cy="178" r="10" fill="#a8843f"/><path d="M160 132Q198 128 196 88" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="196" cy="80" r="10" fill="#a8843f"/><path d="M212 66Q221 80 214 95M220 59Q234 80 222 101" stroke-width="3.2" fill="none" stroke-linecap="round" stroke="#c9a567"/></svg><p><b>Stone</b> Bonjour, c’est Stone. La première pierre est la plus intimidante : je te montre le chemin, étape par étape.</p></aside>
 
 <h2 id="s1">La Bourse régionale en deux mots</h2>
-<p>La Bourse Régionale des Valeurs Mobilières (<a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>) est la Bourse commune aux huit pays de l’UEMOA : Bénin, Burkina Faso, Côte d’Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo. Son siège est à Abidjan. On y négocie des actions et des obligations, sur deux compartiments distincts.</p>
+<p>La Bourse Régionale des Valeurs Mobilières (<a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>) est la Bourse commune aux huit pays de l’UEMOA : Bénin, Burkina Faso, Côte d’Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo. Son siège est à Abidjan. On y négocie des actions et des obligations, chacune sur son propre marché.</p>
 
 <h2 id="s2">Tu ne peux pas acheter seul : il faut une SGI</h2>
 <p>Sur la BRVM, les achats et ventes de titres cotés passent par un intermédiaire agréé : la <b><a class="mot" href="../../blog/lexique/#sgi" data-terme="SGI" data-def="Société de gestion et d’intermédiation : l’intermédiaire agréé qui tient ton compte-titres et transmet tes ordres au marché.">SGI</a></b>, société de gestion et d’intermédiation. Tu ne vas pas sur la place de marché toi-même. C’est ta SGI qui :</p>
@@ -70,7 +70,7 @@
 <li>reçoit tes ordres d’achat et de vente et les transmet au marché ;</li>
 <li>te verse les <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividendes</a> que les sociétés paient.</li>
 </ul>
-<p>La liste des SGI est publiée sur le site de la BRVM. Elles ne se valent pas toutes pour toi : les frais, le montant minimum demandé, la qualité du suivi et la facilité d’utilisation changent d’une SGI à l’autre.</p>
+<p>La liste des SGI est publiée par le régulateur du marché (l’AMF-UMOA) et sur le site de la BRVM. Elles ne se valent pas toutes pour toi : les frais, le montant minimum demandé, la qualité du suivi et la facilité d’utilisation changent d’une SGI à l’autre.</p>
 
 <figure class="fig">
 <svg viewBox="0 0 360 120" role="img" aria-labelledby="ch-t ch-d">
@@ -89,7 +89,7 @@
 <ul>
 <li>une pièce d’identité et un justificatif de domicile ;</li>
 <li>un dossier d’ouverture rempli auprès de la SGI (sur place ou à distance, selon la SGI) ;</li>
-<li>un premier dépôt d’argent, dont le minimum varie selon la SGI. Un guide publié en ligne cite des minimums allant d’environ 100 000 à 1 000 000 FCFA : demande le chiffre exact à la SGI qui t’intéresse.</li>
+<li>un premier dépôt d’argent. Certaines SGI n’en demandent pas, d’autres fixent un minimum : demande le chiffre exact à la SGI qui t’intéresse.</li>
 </ul>
 <p>L’ouverture du compte est souvent gratuite. Le délai d’activation se compte en jours ouvrables, parfois plus d’une semaine. Compte avec ça avant de te dire que tu veux acheter « demain ».</p>
 
@@ -123,7 +123,7 @@
 </ul>
 <p>Deux types d’ordres sont à connaître :</p>
 <ul>
-<li><b>L’<a class="mot" href="../../blog/lexique/#cours-limite" data-terme="Ordre à cours limité" data-def="Un ordre où tu fixes ton prix : le maximum à l’achat, le minimum à la vente. Il peut ne pas être exécuté.">ordre à cours limité</a>.</b> Tu fixes ton prix. Pour un achat, ce prix est le <b>maximum</b> que tu acceptes de payer. Pour une vente, c’est le <b>minimum</b> que tu acceptes de recevoir. Si le marché n’atteint pas ton prix, rien ne se passe. Tu es sûr de ne pas payer plus cher que prévu, mais l’ordre peut ne pas être exécuté.</li>
+<li><b>L’<a class="mot" href="../../blog/lexique/#cours-limite" data-terme="Ordre à cours limité" data-def="Un ordre où tu fixes ton prix : le maximum à l’achat, le minimum à la vente. Il peut ne pas être exécuté.">ordre à cours limité</a>.</b> Tu fixes ton prix. Pour un achat, ce prix est le <b>maximum</b> que tu acceptes de payer. Pour une vente, c’est le <b>minimum</b> que tu acceptes de recevoir. Si le marché n’atteint pas ton prix, rien ne se passe. Tu es sûr de ne pas payer l’action plus cher que prévu (hors frais), mais l’ordre peut ne pas être exécuté.</li>
 <li><b>L’ordre au mieux.</b> Tu ne fixes pas de prix : ton ordre suit la meilleure offre disponible. Il s’exécute plus facilement, mais tu ne sais pas à l’avance à quel prix exactement.</li>
 </ul>
 <p>Sur un titre peu échangé, la différence peut être sensible : il peut y avoir peu de vendeurs à un moment donné, et l’écart entre le prix demandé et le prix offert est parfois large. L’ordre à <a class="mot" href="../../blog/lexique/#cours" data-terme="Cours" data-def="Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.">cours</a> limité te protège de ce piège. Demande à ta SGI quels types d’ordres elle accepte et comment les saisir : les modalités se précisent avec elle.</p>

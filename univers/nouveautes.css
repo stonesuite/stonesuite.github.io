@@ -4,7 +4,7 @@
 .sn-cloche:hover,.sn-cloche[aria-expanded="true"]{color:var(--encre,#eef1f7)}
 .sn-cloche:focus-visible,.sn-lien:focus-visible,.sn-entree:focus-visible{outline:2px solid var(--or,#d8b273);outline-offset:2px}
 .sn-icone{width:24px;height:24px}
-.sn-pastille{position:absolute;top:0;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--or,#d8b273);color:var(--surbouton,#14110a);font-size:11px;font-weight:800;line-height:16px;text-align:center;box-sizing:border-box}
+.sn-pastille{position:absolute;top:0;right:-6px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--or,#d8b273);color:var(--surbouton,#14110a);font-size:var(--t1,13px);font-weight:800;line-height:18px;text-align:center;box-sizing:border-box}
 .sn-panneau{position:fixed;z-index:1000;width:min(24rem,calc(100vw - 16px));max-height:min(70vh,32rem);overflow:auto;background:var(--carte,#111c2e);color:var(--encre,#eef1f7);border:1px solid var(--ligne,#2a3a58);border-radius:var(--rayon,16px);box-shadow:0 12px 32px rgba(0,0,0,.45);padding:6px 6px 8px;font-family:var(--police-texte,system-ui,sans-serif)}
 .sn-panneau[hidden]{display:none}
 .sn-tete{padding:10px 12px 4px}

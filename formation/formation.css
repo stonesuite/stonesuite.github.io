@@ -518,3 +518,19 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-hors-serie{margin:14px 0 0;padding:12px 14px;border:1px solid var(--or);border-radius:12px;background:color-mix(in srgb,var(--bouton) 10%,var(--carte))}
 .fo-hors-serie small{display:block;color:var(--or);font-size:var(--t1);font-weight:800}
 .fo-hors-serie .fo-liens{margin:8px 0 0}
+/* Moi : quatre parties repliables. */
+.fo-moi-bloc{border-top:1px solid var(--ligne)}
+.fo-moi-bloc>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
+.fo-moi-bloc>summary::-webkit-details-marker{display:none}
+.fo-moi-bloc>summary h2{margin:0;font-size:var(--t4)}
+.fo-moi-bloc>summary::after{content:"";flex:0 0 auto;width:9px;height:9px;margin-right:6px;border:solid var(--or);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.fo-moi-bloc[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
+.fo-moi-corps{padding:4px 0 24px}
+.fo-moi-corps>.carte{margin:0 0 16px;max-width:none}
+.fo-moi-corps h3,.fo-moi-corps .fo-apropos h2{margin:0 0 4px;font-size:var(--t3)}
+.fo-moi-corps #fo-espace h3{margin:16px 0 8px}
+.fo-moi-raccourcis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.fo-moi-raccourcis a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--ligne);border-radius:12px;background:var(--carte);color:var(--encre);font-size:var(--t2);font-weight:600;text-align:center;text-decoration:none}
+.fo-moi-raccourcis a:hover{border-color:var(--or)}
+@media(min-width:700px){.fo-moi-raccourcis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fo-moi-bloc{scroll-margin-top:12px}
