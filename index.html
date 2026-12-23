@@ -46,6 +46,12 @@ body.ac-page{margin:0;background:var(--fond);color:var(--encre);font-family:var(
 .ac h1{margin:0;color:var(--encre);font-size:var(--t4,20px);font-weight:800;line-height:1.2;letter-spacing:-.02em;text-wrap:balance;max-width:640px}
 .ac-ouv{align-items:center;text-align:center;gap:10px}
 .ac-mascotte{width:var(--ac-mascotte-l,56px);height:var(--ac-mascotte-h,56px);max-width:100%;margin:0 auto 2px;object-fit:contain}
+.ac-mascotte[data-anim]{transform-origin:50% 90%;will-change:transform}
+.ac-mascotte[data-anim=flotte],.ac-mascotte[data-anim=rebond]{animation:ac-flotte var(--anim-duree,4s) ease-in-out infinite}
+.ac-mascotte[data-anim=rebond],.ac-mascotte[data-anim][data-rebond="1"]{animation:ac-saut .9s cubic-bezier(.3,1.6,.5,1) 1,ac-flotte var(--anim-duree,4s) ease-in-out .9s infinite}
+@keyframes ac-flotte{0%,100%{transform:translateY(0) rotate(calc(var(--anim-incl,3deg)*-1))}50%{transform:translateY(calc(var(--anim-amp,8px)*-1)) rotate(var(--anim-incl,3deg))}}
+@keyframes ac-saut{0%{transform:translateY(24px) scale(.92,1.06);opacity:0}55%{transform:translateY(-14px) scale(1.04,.97);opacity:1}100%{transform:translateY(0) scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.ac-mascotte[data-anim]{animation:none!important;will-change:auto}}
 .ac-ouv .ac-nom{font-family:var(--ac-police-nom,Georgia,serif);font-size:var(--ac-nom,var(--t6,36px));font-weight:800;letter-spacing:-.01em;line-height:1.05;max-width:none}
 .ac-ouv .ac-lien{align-self:center;text-align:center}.ac-ouv .ac-mot{display:block;margin:6px 0 2px;line-height:0}.ac-mot img{width:min(var(--ac-mot-l,240px),72vw);height:auto;max-width:100%}.ac-mot .ac-mot-sombre{display:none}html[data-theme=nuit] .ac-mot .ac-mot-clair{display:none}html[data-theme=nuit] .ac-mot .ac-mot-sombre{display:inline}.ac-produit{margin:0;color:var(--or);font-size:var(--t1,13px);font-weight:800;letter-spacing:.4em;text-indent:.4em;text-transform:uppercase}
 .ac-accroche{margin:4px 0 0;color:var(--doux);font-size:var(--t2,15px)}
@@ -95,8 +101,19 @@ html.appli .ep-pied,html.appli .in-carte{display:none}
 <div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8l-2 8h-4z"/><path d="M3 21v-6a9 9 0 0 1 5.5-8.3M21 21v-6a9 9 0 0 0-5.5-8.3"/><path d="M2 21h5M17 21h5"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
 </header>
 <main class="ac" id="contenu" data-vue="nouveau">
-<section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif;--ac-mascotte-l:220px;--ac-mascotte-h:172px;--ac-nom:56px;--ac-mot-l:240px">
-<img class="ac-mascotte" src="univers/stone/mascotte-salue.svg" width="64" height="64" alt="">
+<section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif;--st-duree:2.4s;--st-angle:16deg;--st-clignement:4.8s;--ac-mascotte-l:220px;--ac-mascotte-h:172px;--ac-nom:56px;--ac-mot-l:240px">
+<svg class="ac-mascotte st-anime" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 46 244 190" width="244" height="190"><style>
+.st-bras,.st-yeux,.st-ondes{transform-box:view-box}
+.st-bras{transform-origin:160px 132px}
+.st-yeux{transform-origin:100px 124px}
+.st-anime .st-bras{animation:st-salue var(--st-duree,2.4s) ease-in-out var(--st-retard,0s) infinite}
+.st-anime .st-ondes{animation:st-ondes var(--st-duree,2.4s) ease-in-out var(--st-retard,0s) infinite}
+.st-anime .st-yeux{animation:st-cligne var(--st-clignement,4.8s) ease-in-out var(--st-retard,0s) infinite}
+@keyframes st-salue{0%,62%,100%{transform:rotate(0)}8%{transform:rotate(calc(var(--st-angle,16deg)*-1))}20%{transform:rotate(var(--st-angle,16deg))}32%{transform:rotate(calc(var(--st-angle,16deg)*-1))}44%{transform:rotate(var(--st-angle,16deg))}54%{transform:rotate(calc(var(--st-angle,16deg)*-.5))}}
+@keyframes st-ondes{0%,62%,100%{opacity:.35}10%,50%{opacity:1}}
+@keyframes st-cligne{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.st-anime .st-bras,.st-anime .st-ondes,.st-anime .st-yeux{animation:none}}
+</style><g class="st-corps"><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><g class="st-yeux"><ellipse cx="82" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="118" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="84.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="120.5" cy="120.5" r="2.6" fill="#fff"/></g><path d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/></g><g class="st-bras-gauche"><path d="M44 132Q14 146 12 176" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="12" cy="178" r="10" fill="#a8843f"/></g><g class="st-bras"><path d="M160 132Q198 128 196 88" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="196" cy="80" r="10" fill="#a8843f"/><g class="st-ondes"><path d="M212 66Q221 80 214 95M220 59Q234 80 222 101" stroke-width="3.2" fill="none" stroke-linecap="round" stroke="#c9a567"/></g></g></svg>
 <h1 id="ac-titre" class="ac-nom ac-mot"><img class="ac-mot-clair" src="icons/logo-mot-clair.svg" alt="Stone"><img class="ac-mot-sombre" src="icons/logo-mot-sombre.svg" alt="Stone"></h1>
 
 <p class="ac-accroche">La Bourse, pierre après pierre</p>
