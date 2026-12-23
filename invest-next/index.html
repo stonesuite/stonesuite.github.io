@@ -933,9 +933,9 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         '<section><div class="mark" aria-hidden="true">' + marqueEtat(u) + "</div>" +
         '<p class="eyebrow">Avant de commencer</p>' +
         "<h1>Avant d’ouvrir Stone " + u.label + "</h1>" +
-        "<p>Google va t’afficher un écran d’avertissement. C’est normal : Stone est une petite application qui n’a pas encore fait la démarche de vérification auprès de Google. Ce n’est pas un piratage.</p>" +
-        '<p class="warn-hint"><b>Ce que Stone demande</b> : voir ton adresse e-mail pour savoir que c’est toi, créer et modifier TON classeur « Invest » dans ton Google Sheets (où sont gardés tes portefeuilles), et appeler des services de cours et de lecture assistée sur internet. Tes données restent dans ton propre compte Google. Tu peux retirer l’accès à tout moment dans ton compte Google.</p>' +
-        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à Stone ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Cette étape n’a lieu qu’à la première ouverture.</p>' +
+        "<p>Google va t’afficher un écran d’avertissement. C’est normal : Stone n’a pas encore fait la démarche de vérification. Ce n’est pas un piratage.</p>" +
+        '<p class="warn-hint"><b>Ce que Stone demande</b> : voir ton adresse e-mail, créer et modifier TON classeur « Invest » dans ton Google Sheets (tes portefeuilles), et appeler des services de cours sur internet. Tes données restent dans ton compte Google ; tu peux retirer l’accès à tout moment.</p>' +
+        '<p class="warn-hint"><b>Ce que tu vas voir</b> : 1. « Google n’a pas validé cette application » : touche <b>Paramètres avancés</b>. 2. Puis le lien <b>Accéder à Stone ' + u.label + '</b> en bas. 3. Puis <b>Autoriser</b>. Une seule fois.</p>' +
         '<button class="primary-button" type="button" data-intro-ok="' + u.key + '">J’ai compris, ouvrir Stone ' + u.label + "</button>" +
         (window.STONE_PWA_VITRINE === true ? '<div style="height:10px"></div><button class="quiet-button" type="button" data-att-exemple data-intro-exemple hidden></button>' : "") + "</section>";
       var poserExemple = function (R) { var bx = el.querySelector("[data-intro-exemple]"); if (bx && R && R.attente) { bx.textContent = R.attente.textes.exemple; bx.hidden = false; } };

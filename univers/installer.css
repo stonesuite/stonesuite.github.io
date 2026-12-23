@@ -10,3 +10,7 @@
 .in-pri{background:var(--bouton,#d8b273);color:var(--surbouton,#14110a);border-color:transparent}
 .in-sec{background:transparent;color:var(--encre,#eef1f7)}
 .in-bouton:focus-visible{outline:2px solid var(--or,#d8b273);outline-offset:2px}
+/* Ordinateur, dans l'en-tete : une seule ligne fine, rien du contenu n'est couvert. */
+.in-carte.in-ligne{position:static;display:flex;align-items:center;gap:14px;max-width:none;margin:0 16px 0 auto;padding:4px 6px 4px 14px;border-radius:999px;box-shadow:none;flex:0 1 auto;min-width:0}
+.in-ligne .in-titre{display:none}.in-ligne .in-corps p{margin:0;font-size:var(--t1,13px);line-height:1.3}.in-ligne .in-actions{margin:0;flex:none}.in-ligne .in-bouton{min-height:36px;padding:0 14px;font-size:var(--t1,13px)}
+.in-ligne + .ep-outils{margin-left:0}

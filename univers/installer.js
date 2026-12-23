@@ -1,6 +1,6 @@
 (function (w, d) {
   'use strict';
-  var R = {"_lisez_moi":"Reglage de la carte « Installer Stone sur ton telephone » (piece « installer »). Changer une valeur ici suffit : le module la lit, rien n'est ecrit en dur. Aucune carte a la premiere visite, jamais dans l'appli deja installee.","cle":"STONE_INSTALLER","visitesMini":2,"declencheurs":{"sceau":true,"pierres":3,"donnees":true},"delaiRefusJours":14,"refusMax":3,"sondageMs":4000,"bureauPx":1000,"hautBureauPx":84,"textes":{"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","titreBureau":"Installer Stone sur cet ordinateur","bureau":"Ouvre ta Bourse et ton Parcours dans leur propre fenêtre, sans passer par le navigateur.","installer":"Installer","plusTard":"Plus tard","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"}};
+  var R = {"_lisez_moi":"Reglage de la carte « Installer Stone sur ton telephone » (piece « installer »). Changer une valeur ici suffit : le module la lit, rien n'est ecrit en dur. Aucune carte a la premiere visite, jamais dans l'appli deja installee.","cle":"STONE_INSTALLER","visitesMini":2,"declencheurs":{"sceau":true,"pierres":3,"donnees":true},"delaiRefusJours":14,"refusMax":3,"sondageMs":4000,"bureauPx":1000,"hautBureauPx":84,"bureauDans":"header.ep-haut","textes":{"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","titreBureau":"Installer Stone sur cet ordinateur","bureau":"Ouvre ta Bourse et ton Parcours dans leur propre fenêtre, sans passer par le navigateur.","installer":"Installer","plusTard":"Plus tard","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"}};
   if (!R) return;
   var T = R.textes;
   function lis() { try { var o = JSON.parse(w.localStorage.getItem(R.cle) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
@@ -45,7 +45,9 @@
         try { e.prompt(); (e.userChoice || Promise.resolve({})).then(function (c) { var o = lis(); if (c.outcome === 'accepted') o.i = 1; else { o.r = (o.r || 0) + 1; o.t = Date.now(); } ecris(o); }); } catch (x) {  }
       }));
     } else { act.appendChild(bouton(T.compris, 'in-pri', refuse)); }
-    carte.appendChild(act); d.body.appendChild(carte);
+    carte.appendChild(act);
+    var haut = bureau && R.bureauDans ? d.querySelector(R.bureauDans) : null, outils = haut && haut.querySelector('.ep-outils');
+    if (haut && outils) { carte.className += ' in-ligne'; haut.insertBefore(carte, outils); } else d.body.appendChild(carte);
   }
   function evalue() { if (!carte && permis() && declenche()) montre(); }
   w.StoneInstaller = { signal: function (nom) { signaux[nom] = true; evalue(); }, evalue: evalue };

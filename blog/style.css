@@ -97,15 +97,15 @@ body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:v
 .etiq.or{border-color:var(--or);color:var(--or)}
 
 .une{--u-fond:var(--carte);--u-bord:var(--ligne);--u-encre:var(--encre);--u-doux:var(--doux);--u-or:var(--or);--u-h:var(--hausse);--u-b:var(--baisse);display:block;margin:10px 0 16px;padding:12px 16px;border-radius:14px;background:var(--u-fond);border:1px solid var(--u-bord);color:var(--u-encre);text-decoration:none}
-.une small{display:block;color:var(--u-or);font-weight:700;font-size:var(--t1);margin-bottom:2px}
+.une small{display:block;color:var(--u-or);font-weight:600;font-size:var(--t1);margin-bottom:2px}
 .une b{display:block;font-size:var(--t3);line-height:1.3;color:var(--u-encre)}
 .une span{display:block;color:var(--u-doux);font-size:var(--t1);line-height:1.45;margin-top:4px}
 @media(max-width:699px){.une span:not(.chiffres){display:none}}
 .une .chiffres{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px}
-.une .chiffres i{font-style:normal;color:var(--u-encre);font-size:var(--t1);font-weight:700}
+.une .chiffres i{font-style:normal;color:var(--u-encre);font-size:var(--t1);font-weight:600}
 .une .chiffres i.h{color:var(--u-h)}
 .une .chiffres i.b{color:var(--u-b)}
-.une em{display:inline-block;margin-top:6px;color:var(--u-or);font-style:normal;font-weight:700;font-size:var(--t2)}
+.une em{display:inline-block;margin-top:6px;color:var(--u-or);font-style:normal;font-weight:600;font-size:var(--t2)}
 .une em::after{content:' ›'}
 .titre-section{font-size:var(--t5);margin:36px 0 6px}
 .sous{color:var(--doux);font-size:var(--t2);margin:0 0 14px}
