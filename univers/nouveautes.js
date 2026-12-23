@@ -41,9 +41,9 @@
     var p = b.querySelector('.sn-pastille'), R = etat.reglage ? etat.reglage.cloche : null;
     if (!p) return;
     p.hidden = !n;
-    p.textContent = n ? (R && n > R.pastilleMax ? R.pastilleAuDela : String(n)) : '';
+    p.setAttribute('data-n', String(n)); p.textContent = '';
     var lib = R ? R.libelleBouton : '';
-    b.setAttribute('aria-label', lib + (n ? ' (' + n + ')' : ''));
+    b.setAttribute('aria-label', lib + (n && R && R.libelleNouveau ? ' : ' + R.libelleNouveau : ''));
   }
   function changer() {
     var n = nonLues().length;

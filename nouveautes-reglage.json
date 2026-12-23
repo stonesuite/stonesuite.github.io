@@ -11,6 +11,7 @@
  "cloche": {
   "titre": "Nouveautés",
   "libelleBouton": "Voir les nouveautés",
+  "libelleNouveau": "il y en a de nouvelles",
   "vide": "Rien de nouveau pour l'instant.",
   "toutLu": "Tout marquer comme lu",
   "fermer": "Fermer",

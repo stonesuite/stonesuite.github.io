@@ -1,5 +1,5 @@
 /* Piece « entete_pied » : en-tete, pied et barre du bas communs. Lit les jetons (--fond, --encre, --or...) ; telephone d'abord ; zones de toucher de 44 px (48 px dans la barre). */
-.ep-haut{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:10px 16px}
+.ep-haut{box-sizing:border-box;display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;padding:10px 16px}
 .ep-marque{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--encre);font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap;margin-right:auto}
 .ep-marque img{border-radius:9px}
 .ep-marque-mot{min-height:44px}.ep-mot{width:auto;border-radius:0;display:block}.ep-mot-sombre{display:none}html[data-theme=nuit] .ep-mot-clair{display:none}html[data-theme=nuit] .ep-mot-sombre{display:block}
@@ -25,38 +25,41 @@
 .ep-theme:hover{color:var(--encre)}
 .ep-theme svg{width:22px;height:22px}
 .ep-porte:focus-visible,.ep-tab:focus-visible,.ep-theme:focus-visible,.ep-marque:focus-visible,.ep-liens a:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-@media (min-width:768px){.ep-portes{display:flex}.ep-espace{display:inline-flex;padding:0 14px 0 6px}.ep-marque{margin-right:12px}.ep-outils{margin-left:auto}.ep-haut{padding:12px 32px}}
-@media (max-width:767px){.ep-haut{padding-bottom:6px}}
+@media (min-width:1000px){.ep-portes{display:flex}.ep-espace{display:inline-flex;padding:0 14px 0 6px}.ep-marque{margin-right:12px}.ep-outils{margin-left:auto}.ep-haut{padding:12px 32px}}
+@media (max-width:999px){.ep-haut{padding-bottom:6px}}
+/* Un seul Moi par ecran : des que la barre du bas (ou le rail) est la, Moi n'est plus dans l'en-tete (appli installee comprise). */
+@media (display-mode:standalone){.ep-haut .ep-espace{display:none}}
+html.appli .ep-haut .ep-espace{display:none}
 .ep-pied{max-width:1200px;margin:0 auto;padding:8px 16px 40px;color:var(--doux);font-size:var(--t1,13px)}
 .ep-pied p{margin:0 0 10px}
 .ep-liens{display:flex;flex-wrap:wrap;row-gap:2px}
 .ep-liens a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;color:var(--doux)}
-@media (min-width:768px){.ep-pied{padding-left:32px;padding-right:32px}}
+@media (min-width:1000px){.ep-pied{padding-left:32px;padding-right:32px}}
 .ep-barre{display:none}
-@media (max-width:767px){body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
-@media (display-mode:standalone){body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
-html.appli body{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+@media (max-width:999px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
+@media (display-mode:standalone){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
+html.appli body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 html.appli .ep-barre{display:grid}
 .ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
-.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:4px 0;color:var(--doux);font-size:var(--t1,13px);font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:12px;font-weight:700;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
 
 /* Rail (Parcours facon appli) : sur ordinateur, les pages marquees ep-rail portent la barre du bas a gauche, en colonne, a la place des portes de l'en-tete. */
 @media (min-width:1000px){
 body.ep-rail{padding-left:96px;padding-bottom:0}
-body.ep-rail .ep-portes{display:none}
+body.ep-rail .ep-portes,body.ep-rail .ep-espace{display:none}
 /* L'en-tete ne bouge pas d'un pixel (marque, cloche, theme au meme endroit que sur les pages sans rail) : seul le contenu laisse la place au rail.
    Meme boite que sans rail (1200 px au plus, centree sur toute la fenetre), recalculee depuis la largeur laissee par le rail ; il passe au-dessus du rail. */
-body.ep-rail .ep-haut{position:relative;z-index:31;max-width:none;width:min(1200px,calc(100% + 96px));margin-left:max(calc(-1 * 96px),calc((100% - 96px - 1200px) / 2));margin-right:0}
-body.ep-rail .ep-barre{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;top:0;right:auto;width:96px;padding:84px 0 16px;border-top:0;border-right:1px solid var(--ligne)}
-body.ep-rail .ep-tab{min-height:64px;margin:0 8px;border-radius:14px;font-size:var(--t1,13px)}
+body.ep-rail .ep-haut{position:relative;z-index:31}
+body.ep-rail .ep-barre{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;top:0;right:auto;width:96px;padding:16px 0;border-top:0;border-right:1px solid var(--ligne)}
+body.ep-rail .ep-tab{justify-content:center;gap:2px;padding:0;min-height:64px;margin:0 8px;border-radius:14px;font-size:var(--t1,13px)}
 body.ep-rail .ep-tab svg{width:26px;height:26px}
 body.ep-rail .ep-tab:hover{background:var(--carte2);color:var(--encre)}
 body.ep-rail .ep-tab[aria-current=page]{background:var(--carte2)}
 }
 @media (min-width:1000px) and (display-mode:standalone){body.ep-rail{padding-bottom:0}}
-html.appli body.ep-rail{padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+html.appli body.ep-rail{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 
 /* Guides : ligne sous l'en-tete (retour a l'application et selecteur d'apparence propre aux guides). */
 .ep-apparence{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;max-width:76rem;margin:0 auto;padding:10px 24px;font-size:12.5px}.ep-apparence a{color:inherit;text-decoration:none;font-weight:800}.ep-appar-mot{margin-left:auto;opacity:.7}
