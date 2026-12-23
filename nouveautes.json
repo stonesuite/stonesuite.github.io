@@ -1,8 +1,24 @@
 {
  "version": 1,
- "empreinte": "9eaf4ab1",
+ "empreinte": "9aa55454",
  "genere": "2026-12-23",
  "entrees": [
+  {
+   "id": "maj:debutant:les-frais:ff3fa92f",
+   "type": "maj",
+   "titre": "Combien ça coûte : les frais",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-les-frais",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premier-ordre:e1135bd8",
+   "type": "maj",
+   "titre": "Ton premier ordre",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-premier-ordre",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "maj:debutant:qui-fait-quoi:a5adca48",
    "type": "maj",
@@ -68,14 +84,6 @@
    "symbole": "bloc_ciseau"
   },
   {
-   "id": "maj:debutant:premier-ordre:6e4497e0",
-   "type": "maj",
-   "titre": "Ton premier ordre",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-premier-ordre",
-   "symbole": "bloc_ciseau"
-  },
-  {
    "id": "maj:debutant:premiere-semaine:0f44f9de",
    "type": "maj",
    "titre": "Ta première semaine",
@@ -89,14 +97,6 @@
    "titre": "Un petit prix n'est pas une bonne affaire",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-prix-bas",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:rendement:e57e19d2",
-   "type": "maj",
-   "titre": "Cher ou pas cher ? Le rendement et le PER",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-rendement",
    "symbole": "bloc_ciseau"
   }
  ]
