@@ -203,7 +203,8 @@
   function repere(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].repere || ''; return ''; }
   function adresseNiveau(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].adresse; return id; }
   function nomNiveau(id) { for (var i = 0; i < D.niveaux.length; i++) if (D.niveaux[i].id === id) return D.niveaux[i].nom; return ''; }
-  function txt(t) { return document.createTextNode(t); }
+  function insec(t) { return String(t).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }
+  function txt(t) { return document.createTextNode(insec(t)); }
   function h(tag, cls, enfants) {
     var e = document.createElement(tag); if (cls) e.className = cls;
     (enfants || []).forEach(function (c) { e.appendChild(typeof c === 'string' ? txt(c) : c); });
@@ -426,7 +427,7 @@
         var ok = j === x.q.bonne, bs = l.querySelectorAll('button');
         for (var t = 0; t < bs.length; t++) { bs[t].disabled = true; if (Number(bs[t].getAttribute('data-j')) === x.q.bonne) bs[t].classList.add('juste'); }
         if (!ok) b.classList.add('faux');
-        ex.textContent = (ok ? 'Juste. ' : 'Pas tout à fait. ' + pourquoiPas(x.q, j)) + x.q.explication;
+        ex.textContent = insec((ok ? 'Juste. ' : 'Pas tout à fait. ' + pourquoiPas(x.q, j)) + x.q.explication);
         if (x.q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien(rel + 'blog/' + x.q.article + '/', '', 'Relire l’article')); }
         ex.hidden = false; fini(ok);
       });
@@ -1167,7 +1168,7 @@
           if (!coche) { vides++; ex.hidden = true; return; }
           var ok = Number(coche.value) === q.bonne; if (ok) bon++;
           fs.classList.add(ok ? 'juste' : 'faux');
-          ex.textContent = (ok ? 'Juste. ' : 'Pas tout à fait. ' + pourquoiPas(q, Number(coche.value))) + q.explication;
+          ex.textContent = insec((ok ? 'Juste. ' : 'Pas tout à fait. ' + pourquoiPas(q, Number(coche.value))) + q.explication);
           if (q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien('../../blog/' + q.article + '/', '', 'Relire l’article')); }
           ex.hidden = false;
         });

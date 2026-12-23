@@ -53,7 +53,7 @@ window.STONE_PIERRE_DESSINS = {"salue":"<svg aria-hidden=\"true\" focusable=\"fa
     if (!rep || !conteneur) return null;
     var a = document.createElement('aside'); a.className = 'fo-pierre' + (opts.classe ? ' ' + opts.classe : ''); a.setAttribute('data-pierre-bulle', rep.id);
     var sp = document.createElement('span'); sp.className = 'fo-pierre-dessin'; sp.innerHTML = dessin(rep.expression); a.appendChild(sp);
-    var p = document.createElement('p'), b = document.createElement('b'); b.textContent = opts.nom || ''; p.appendChild(b); p.appendChild(document.createTextNode(' ' + rep.texte));
+    var p = document.createElement('p'), b = document.createElement('b'); b.textContent = opts.nom || ''; p.appendChild(b); p.appendChild(document.createTextNode(' ' + String(rep.texte).replace(/ ([?!:;»%])/g, '\u00a0$1').replace(/« /g, '«\u00a0')));
     if (rep.action && opts.liens && opts.liens[rep.action.cible]) {
       var l = document.createElement('a'); l.className = 'fo-pierre-action'; l.href = opts.liens[rep.action.cible]; l.textContent = rep.action.libelle; p.appendChild(document.createTextNode(' ')); p.appendChild(l);
     }

@@ -1,11 +1,11 @@
-const VERSION = '2ad9df56';
+const VERSION = '6c42afac';
 const PORTEE = new URL('./', self.location.href).pathname;
 const ETIQUETTE = PORTEE.replace(/^\/+|\/+$/g, '').replace(/[^a-z0-9]+/gi, '-').toLowerCase() || 'racine';
 const CACHE = 'stone-contenu-' + ETIQUETTE + '-' + VERSION;
 const ANCIEN = new RegExp('^stone-contenu-' + ETIQUETTE + '-');
 const PAGE_HORS_LIGNE = new URL('./offline.html', self.location.href).href;
 const MAX_ENTREES = 250;
-const PRECACHE = [["/formation/apprenti/",true],["/icons/favicon.ico",false],["/icons/favicon.svg",false],["/blog/style.css?v=87f64d13",false],["/formation/formation.css?v=5c75ebac",false],["/univers/jetons.css?v=6b6587f5",false],["/univers/entete_pied.css?v=6b6587f5",false],["/univers/stone_centre.css?v=6b6587f5",false],["/univers/nouveautes.css?v=1acac3a9",false],["/univers/entete_pied.js?v=6b6587f5",false],["/univers/stone_centre.js?v=6b6587f5",false],["/univers/nouveautes.js?v=1acac3a9",false],["/univers/installer.css?v=9d067b28",false],["/univers/installer.js?v=9d067b28",false],["/blog/un-seul-lecteur.js?v=f5eedfbd",false],["/blog/favoris.js?v=f5eedfbd",false],["/formation/pierre.js?v=d3bbd7ac",false],["/formation/formation.js?v=d3bbd7ac",false],["/formation/batisseur/",true],["/formation/",true],["/formation/sculpteur/",true],["/formation/test/",true],["/blog/manrope-latin.woff2",false],["/hors-ligne.js?v=89ba7c48",false],["/formation/manifest.webmanifest",false]];
+const PRECACHE = [["/formation/apprenti/",true],["/icons/favicon.ico",false],["/icons/favicon.svg",false],["/blog/style.css?v=87f64d13",false],["/formation/formation.css?v=5c75ebac",false],["/univers/jetons.css?v=6b6587f5",false],["/univers/entete_pied.css?v=6b6587f5",false],["/univers/stone_centre.css?v=6b6587f5",false],["/univers/nouveautes.css?v=1acac3a9",false],["/univers/entete_pied.js?v=6b6587f5",false],["/univers/stone_centre.js?v=6b6587f5",false],["/univers/nouveautes.js?v=1acac3a9",false],["/univers/installer.css?v=e69b1590",false],["/univers/installer.js?v=e69b1590",false],["/blog/un-seul-lecteur.js?v=f5eedfbd",false],["/blog/favoris.js?v=f5eedfbd",false],["/formation/pierre.js?v=818a3b45",false],["/formation/formation.js?v=818a3b45",false],["/formation/batisseur/",true],["/formation/",true],["/formation/sculpteur/",true],["/formation/test/",true],["/blog/manrope-latin.woff2",false],["/hors-ligne.js?v=89ba7c48",false],["/formation/manifest.webmanifest",false]];
 const ORIGINE = self.location.origin;
 const CLE_PRECACHE = (u, page) => (page ? ORIGINE + new URL(u, self.location.href).pathname : new URL(u, self.location.href).href);
 const PROTEGES = new Set(PRECACHE.map(([u, page]) => CLE_PRECACHE(u, page)));
