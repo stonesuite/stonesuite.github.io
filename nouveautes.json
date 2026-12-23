@@ -1,8 +1,24 @@
 {
  "version": 1,
- "empreinte": "2437d554",
+ "empreinte": "9eaf4ab1",
  "genere": "2026-12-23",
  "entrees": [
+  {
+   "id": "maj:debutant:qui-fait-quoi:a5adca48",
+   "type": "maj",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:sgi-arnaques:10aa12d1",
+   "type": "maj",
+   "titre": "Choisir ta SGI et reconnaître les arnaques",
+   "date": "2026-12-23",
+   "lien": "/formation/apprenti/#c-sgi-arnaques",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "maj:debutant:action:cc226072",
    "type": "maj",
@@ -81,22 +97,6 @@
    "titre": "Cher ou pas cher ? Le rendement et le PER",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-rendement",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:sgi-arnaques:0dd14846",
-   "type": "maj",
-   "titre": "Choisir ta SGI et reconnaître les arnaques",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-sgi-arnaques",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:tout-ou-petit:39f6b7eb",
-   "type": "maj",
-   "titre": "Tout d'un coup ou petit à petit ?",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-tout-ou-petit",
    "symbole": "bloc_ciseau"
   }
  ]

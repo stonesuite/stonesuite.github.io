@@ -143,8 +143,12 @@
 /* Barre du bas, collante : retour au Parcours et suite */
 .fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--fond) 94%,transparent);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
 .fo-bas a,.fo-bas button{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
-.fo-bas .fo-bas-suite{color:var(--or);font-weight:800;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
-.fo-bas button{background:none;border:0;padding:0;font:inherit;font-size:var(--t2);cursor:pointer;display:inline-block;line-height:44px}
+.fo-bas .fo-bas-retour{flex:0 0 auto;white-space:nowrap}
+/* Sous la barre du bas du site (jusqu'a 999 px, entete_pied : rail.seuilPx), une bande collante serait cachee derriere elle (E722) : elle reste a sa place, en fin de page. */
+@media(max-width:999px){.fo-bas{position:static}}
+.fo-bas .fo-bas-suite{flex:0 1 auto;min-width:0;color:var(--or);font-weight:800;text-align:right;justify-content:flex-end}
+.fo-bas-suite span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.fo-bas button{background:none;border:0;padding:0;font:inherit;font-size:var(--t2);cursor:pointer;line-height:1.3}
 /* Page introuvable */
 .fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
@@ -173,6 +177,7 @@
 .fo-test{max-width:900px;margin:0 auto}
 .fo-choix-liste{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:12px 0}
 .fo-choix-liste .fo-choix{margin:0}
+.fo-eclair .fo-choix-liste{grid-template-columns:1fr;gap:8px}
 /* Mon espace : cartes sur deux colonnes */
 #fo-espace{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
 #fo-espace>*{margin:0}

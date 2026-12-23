@@ -31,6 +31,14 @@
       IDS.forEach(function (niv) { de(D.ouverts, niv).forEach(function (id) { if (pi[id] && !(s.faits[niv] && s.faits[niv][id])) { s.faits[niv] = s.faits[niv] || {}; s.faits[niv][id] = true; change = true; } }); });
       return change;
     }
+    function poser(s, id, aujourdhui) {
+      var ici = IDS.filter(function (n) { return de(D.ouverts, n).indexOf(id) !== -1; }); if (!ici.length) return false;
+      s.faits = s.faits || {}; syncPierres(s, aujourdhui);
+      var neuve = ici.some(function (n) { return !(s.faits[n] && s.faits[n][id]); });
+      if (!s.pierres[id]) s.pierres[id] = aujourdhui;
+      ici.forEach(function (n) { s.faits[n] = s.faits[n] || {}; s.faits[n][id] = true; });
+      return neuve;
+    }
     function reloger(s) {
       var O = D.ouverts || {}, change = false;
       for (var x in s.faits) {
@@ -103,7 +111,7 @@
         niveaux: NIV.map(function (x) { return { id: x.id, nom: x.nom, adresse: x.adresse, faits: Math.min(nbFaits(s, x.id), total(x.id)), total: total(x.id), sceau: sceau(s, x.id), phrase: phrase(s, x.id), aRelire: aRelire(s, x.id) }; }) };
     }
     return { total: total, nbFaits: nbFaits, quizOuvert: quizOuvert, quizOk: quizOk, anglesReste: anglesReste, reste: reste, sceau: sceau,
-      syncPierres: syncPierres, reloger: reloger, garderSceaux: garderSceaux, normaliser: normaliser,
+      poser: poser, syncPierres: syncPierres, reloger: reloger, garderSceaux: garderSceaux, normaliser: normaliser,
       avance: avance, ordre: ordre, prochainDe: prochainDe, aRelire: aRelire, prochainSceau: prochainSceau, suite: suite, phrase: phrase, resume: resume };
   }
   function extraire(D) {
