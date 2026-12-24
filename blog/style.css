@@ -92,6 +92,7 @@ body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:v
 .tx-hausse{fill:var(--hausse);font:700 14px system-ui,sans-serif}
 .tx-baisse{fill:var(--baisse);font:700 14px system-ui,sans-serif}
 .fil{color:var(--doux);font-size:var(--t2);margin:0 0 6px}
+.versions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}.version{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--ligne);border-radius:999px;color:var(--encre);background:var(--carte);font-size:var(--t2);text-decoration:none}.version b{font-weight:600}.version i{font-style:normal;color:var(--doux);font-size:var(--t1)}.version[aria-current=page]{background:var(--bouton);border-color:var(--bouton);color:var(--surbouton)}.version[aria-current=page] i{color:inherit;opacity:.85}
 .fil a{color:var(--doux)}
 .etiq{display:inline-block;padding:2px 10px;border-radius:999px;border:1px solid var(--ligne);color:var(--doux);font-size:var(--t1);font-weight:600;margin:0 6px 6px 0;text-decoration:none}
 .etiq.or{border-color:var(--or);color:var(--or)}
