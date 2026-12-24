@@ -4,7 +4,8 @@
   var CLE = 'STONE_NOUVEAUTES_LUES', MAX_LUES = 120;
   var script = d.currentScript;
   var base = script && script.src ? new URL('../', script.src).href : new URL('/', w.location.href).href;
-  var etat = { fil: null, reglage: null, boutons: [], panneau: null, ouvert: null };
+  var etat = { fil: null, reglage: null, boutons: [], panneau: null, ouvert: null, relais: null };
+  function relais() { var r = etat.relais; return r && r.actif() ? r : null; }
 
   function lire() { try { var v = JSON.parse(w.localStorage.getItem(CLE) || '{}'); return Array.isArray(v.lues) ? v.lues.filter(function (x) { return typeof x === 'string'; }) : []; } catch (e) { return []; } }
   function ecrire(l) { try { w.localStorage.setItem(CLE, JSON.stringify({ v: 1, lues: l.slice(-MAX_LUES) })); } catch (e) {  } }
@@ -46,8 +47,8 @@
     b.setAttribute('aria-label', lib + (n && R && R.libelleNouveau ? ' : ' + R.libelleNouveau : ''));
   }
   function changer() {
-    var n = nonLues().length;
-    etat.boutons.forEach(function (b) { pastille(b, n); });
+    var n = nonLues().length, r = relais();
+    etat.boutons.forEach(function (b) { pastille(b, r && r.nonLues !== null ? (r.nonLues ? 1 : 0) : n); });
     if (etat.ouvert) dessiner();
     try { w.dispatchEvent(new CustomEvent('stone:nouveautes', { detail: { nonLues: n } })); } catch (e) {  }
   }
@@ -99,7 +100,7 @@
     if (b.getAttribute('data-sn') === '1') return;
     b.setAttribute('data-sn', '1'); b.classList.add('sn-cloche'); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
     b.appendChild(svg(CLOCHE, 'sn-icone')); var p = noeud('span', 'sn-pastille'); p.setAttribute('data-badge', ''); p.hidden = true; b.appendChild(p);
-    b.addEventListener('click', function () { if (etat.ouvert === b) fermer(); else ouvrir(b); });
+    b.addEventListener('click', function () { var r = relais(); if (etat.ouvert === b) fermer(); else if (r) { etat.relaye = b; r.ouvrir(); } else ouvrir(b); });
     etat.boutons.push(b); pastille(b, nonLues().length);
   }
   function monterTous() { Array.prototype.forEach.call(d.querySelectorAll('[data-stone-cloche]'), monter); }
@@ -113,6 +114,6 @@
     }).catch(function () {  });
   }
   w.addEventListener('storage', function (ev) { if (ev.key === CLE) changer(); });
-  w.StoneNouveautes = { lues: lire, fusionner: ajouter, nonLues: function () { return nonLues().map(function (e) { return e.id; }); }, ouvrir: function () { var b = etat.boutons[0]; if (b) ouvrir(b); } };
+  w.StoneNouveautes = { relayer: function (r) { etat.relais = r || null; changer(); }, visible: function () { return !!etat.fil && !!etat.reglage && etat.boutons.some(function (b) { return b.getClientRects().length > 0; }); }, rendreFocus: function () { if (etat.relaye) etat.relaye.focus(); etat.relaye = null; }, lues: lire, fusionner: function (ids) { return ajouter(ids); }, connues: function (ids) { return etat.fil ? ids.filter(function (id) { return etat.fil.entrees.some(function (e) { return e.id === id; }); }) : []; }, nonLues: function () { return nonLues().map(function (e) { return e.id; }); }, ouvrir: function () { var b = etat.boutons[0]; if (b) ouvrir(b); } };
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', charger); else charger();
 })(window, document);

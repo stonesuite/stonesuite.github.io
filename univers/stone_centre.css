@@ -1,4 +1,4 @@
-:root{--sc-stone:46px;--sc-stone-rail:56px;--sc-perche:128px;--sc-salut:136px;--sc-titre:13px;--sc-panneau-ms:340ms;--sc-voile-ms:220ms;--sc-saut:520ms;--sc-cligne:5200ms;--ep-barre:72px}
+:root{--sc-stone:26px;--sc-stone-rail:56px;--sc-perche:128px;--sc-salut:136px;--sc-titre:13px;--sc-panneau-ms:340ms;--sc-voile-ms:220ms;--sc-saut:520ms;--sc-cligne:5200ms;--ep-barre:72px}
 /* Stone au centre de la barre : la pierre, son panneau, le point, la bulle, « Aujourd'hui ». Tailles, durees et seuils viennent de stone_centre.json et de
    entete_pied.json (jetons --sc-* generes en tete de fichier par la fabrication). Telephone d'abord ; ordinateur a partir de 1000 px. */
 .ep-barre .ep-stone{position:relative;overflow:visible;color:var(--encre);text-decoration:none}
@@ -15,6 +15,10 @@ html.sc-ouvert .ep-stone .sc-pierre,html.sc-ouvert .ep-stone .sc-point{opacity:0
 @keyframes sc-hop{30%{transform:translateY(-13px) scale(.97,1.05)}65%{transform:scale(1.06,.92)}}
 .sc-pierre .st-yeux{transform-box:view-box;transform-origin:100px 124px;animation:sc-cligne var(--sc-cligne) infinite}
 @keyframes sc-cligne{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+/* Sans socle (reglage taille.socle = false) : la pierre tient dans la place d'une icone, sur la meme ligne que les autres (telephone ; le rail garde sa mesure). */
+@media (max-width:999px){.ep-stone .sc-socle{display:none}.ep-stone .sc-pierre{bottom:31px}.ep-stone .sc-point{bottom:calc(31px + var(--sc-stone) * 1.07 - 9px);margin-left:calc(var(--sc-stone) / 2 - 5px)}}
+/* Ecrans d'argent (animation.sansAnimation) : la pierre reste immobile. */
+html.sc-fixe .ep-stone .sc-pierre,html.sc-fixe .ep-stone.hop .sc-pierre,html.sc-fixe .ep-stone .st-yeux{animation:none!important}
 /* Rail d'ordinateur : la pierre est la premiere entree, plus grande, sans socle. */
 .ep-voile-moteur,html.sc-voile-moteur .ep-barre{opacity:.5;pointer-events:none}
 /* Boites : les pages sans reset global (l'accueil) mesuraient un bouton de 98 px au lieu de 64. */
