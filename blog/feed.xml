@@ -6,7 +6,14 @@
 <atom:link href="https://stoneinvest.ci/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>La Bourse régionale expliquée simplement, à lire ou à écouter.</description>
 <language>fr</language>
-<lastBuildDate>Sun, 20 Dec 2026 08:00:00 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 08:00:00 +0000</lastBuildDate>
+<item>
+<title>Pierre par pierre : la BRVM du 21 au 24 décembre 2026</title>
+<link>https://stoneinvest.ci/blog/semaine-brvm-2026-12-24/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/semaine-brvm-2026-12-24/</guid>
+<pubDate>Fri, 25 Dec 2026 08:00:00 +0000</pubDate>
+<description>La semaine à la Bourse régionale du 21 au 24 décembre 2026 : le BRVM Composite recule de 0,19 %, 19 titres en hausse, 26 en baisse, et les titres les plus échangés.</description>
+</item>
 <item>
 <title>Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société</title>
 <link>https://stoneinvest.ci/blog/per-bonne-et-mauvaise-division/</link>

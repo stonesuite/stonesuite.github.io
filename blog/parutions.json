@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "pod:semaine-brvm-2026-12-24",
+   "type": "podcast",
+   "titre": "Pierre par pierre : la BRVM du 21 au 24 décembre 2026",
+   "date": "2026-12-25",
+   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-24/"
+  },
+  {
    "id": "art:per-bonne-et-mauvaise-division",
    "type": "article",
    "titre": "Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société",

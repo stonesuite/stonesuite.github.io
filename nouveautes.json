@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "11a62baf",
+ "empreinte": "f1c36e90",
  "genere": "2026-12-25",
  "entrees": [
+  {
+   "id": "episode:semaine-brvm-2026-12-24",
+   "type": "episode",
+   "titre": "Pierre par pierre : la BRVM du 21 au 24 décembre 2026",
+   "date": "2026-12-25",
+   "lien": "/blog/podcasts/semaine-brvm-2026-12-24/",
+   "symbole": "pierre"
+  },
   {
    "id": "maj:debutant:les-frais:ff3fa92f",
    "type": "maj",
@@ -89,14 +97,6 @@
    "titre": "La Bourse, c'est quoi ? Est-ce pour moi ?",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-mots",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:ouverture:ea705590",
-   "type": "maj",
-   "titre": "Introduction : investir en bourse, la méthode",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-ouverture",
    "symbole": "bloc_ciseau"
   }
  ]
