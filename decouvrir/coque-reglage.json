@@ -6,6 +6,11 @@
     "etapesMs": 10000,
     "reessayerMs": 30000,
     "aideMs": 90000,
+    "_donnees": "Un seul ecran d'attente (25/12/2026) : sur un appareil qui a deja vu son portefeuille (cleVu), le panneau reste jusqu'aux donnees, donneesMs au plus apres la reponse du moteur (0 : le moteur se montre tout de suite, comme avant). directs : adresses qui ouvrent l'application sans rien demander ; le panneau y est affiche avec la page. place : marges (haut, droite, bas, gauche) de l'en-tete et de la barre du site, pour que le panneau ne saute pas quand ils arrivent.",
+    "donneesMs": 9000,
+    "cleVu": "stone_situation_v1",
+    "directs": ["/invest/"],
+    "place": { "seuilPx": 1000, "telephone": "60px 0 calc(73px + env(safe-area-inset-bottom,0px)) 0", "ordinateur": "68px 0 0 96px" },
     "textes": {
       "reveilTitre": "On réveille ton espace…",
       "reveilTexte": "La 1re ouverture peut prendre jusqu’à 2 min. Ensuite, c’est beaucoup plus rapide.",
@@ -47,6 +52,12 @@
       { "id": "blog", "nom": "Le Blog", "phrase": "Comprendre la Bourse", "chemin": "/blog/" }
     ]
   },
+  "retour": {
+    "_lisez_moi": "Retour instantane vers l'application (25/12/2026) : depuis Moi, Apprendre ou le Blog, toucher Portefeuille ou Marche revient sur la page de l'application encore ouverte dans l'historique, au lieu de la rouvrir. actif=false : comme avant. pas : jusqu'a combien de pages en arriere.",
+    "actif": true,
+    "chemin": "/invest/",
+    "pas": 4
+  },
   "reveil": { "parametre": "ping", "valeur": "1" },
   "demo": {
     "_lisez_moi": "L'exemple sans compte (/decouvrir/ et ?demo=1). largeurMaxPx : largeur de l'exemple sur ordinateur (a partir de seuilPx de large) ; porte : la porte de la barre allumee pendant l'exemple.",
@@ -55,8 +66,9 @@
     "porte": "portefeuille"
   },
   "barreCoque": {
-    "_lisez_moi": "Une seule appli (23/12/2026) : la barre du site (Apprendre, Marche, Stone, Portefeuille, Moi) dessinee HORS du cadre d'Invest. actif=false : la coque reste comme avant. A mettre a true le jour ou le moteur en production connait barre=coque (sinon deux barres). univers : le moteur concerne. ecrans : ce que le moteur annonce (ECRAN) vers la porte a allumer. departs : ecran demande par la barre vers le parametre go du moteur quand il n'est pas encore ouvert (operation vaut go=ajouter).",
+    "_lisez_moi": "Une seule appli (23/12/2026) : la barre du site (Apprendre, Marche, Stone, Portefeuille, Moi) dessinee HORS du cadre d'Invest. actif=false : la coque reste comme avant. A mettre a true le jour ou le moteur en production connait barre=coque (sinon deux barres). univers : le moteur concerne. ecrans : ce que le moteur annonce (ECRAN) vers la porte a allumer. departs : ecran demande par la barre vers le parametre go du moteur quand il n'est pas encore ouvert (operation vaut go=ajouter). delaiMs : attente maximale de la barre a l'ouverture (plus de 0) ; au-dela, le bandeau de la coque redevient visible et Invest s'ouvre sans elle.",
     "actif": true,
+    "delaiMs": 5000,
     "univers": "invest",
     "fragment": "/univers/barre_coque.txt",
     "feuilles": ["/univers/jetons.css", "/univers/entete_pied.css", "/univers/stone_centre.css", "/univers/nouveautes.css"],

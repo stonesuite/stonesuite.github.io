@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v109';
-const SHELL_BUILD = 'iehbgaadiega';
+const SHELL_VERSION = 'v110';
+const SHELL_BUILD = 'opaaonmngkol';
 
 function scopeTag(scope) {
   let chemin = '/';

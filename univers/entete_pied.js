@@ -29,6 +29,29 @@
     });
   }
   w.STONE_EP_AVATAR = avatar;
+  var RETOUR = {"chemin":"/invest/","pas":4,"departs":{"portfolio":"portfolio","market":"market","ajouter":"operation"}};
+  var racine = d.currentScript && d.currentScript.src ? new URL('../', d.currentScript.src).pathname : '/';
+  function revenir(adresse) {
+    var N = w.navigation, u, vers, i, l;
+    if (!RETOUR || !N || !N.entries || !N.currentEntry || !N.traverseTo) return false;
+    try { u = new URL(adresse, w.location.href); } catch (e) { return false; }
+    var chemin = racine + RETOUR.chemin.slice(1); vers = RETOUR.departs[u.searchParams.get('go')];
+    if (!vers || u.origin !== w.location.origin || u.pathname !== chemin || w.location.pathname === chemin) return false;
+    l = N.entries();
+    for (i = N.currentEntry.index - 1; i >= 0 && i >= N.currentEntry.index - RETOUR.pas; i -= 1) {
+      if (!l[i].url || new URL(l[i].url).pathname !== chemin) continue;
+      try { w.sessionStorage.setItem('STONE_RETOUR_VERS', JSON.stringify({ go: u.searchParams.get('go'), ecran: vers, t: Date.now() })); } catch (e) { return false; }
+      N.traverseTo(l[i].key).committed.catch(function () { w.location.assign(u.href); });
+      return true;
+    }
+    return false;
+  }
+  w.STONE_EP_ALLER = function (adresse) { if (!revenir(adresse)) w.location.assign(adresse); };
+  d.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    if (revenir(a.href)) ev.preventDefault();
+  });
   function tout() { monte(); avatar(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tout); else tout();
 })(window, document);

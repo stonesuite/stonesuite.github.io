@@ -155,7 +155,7 @@
     panneau.appendChild(perche); panneau.appendChild(int); panneau.setAttribute('aria-labelledby', 'sc-titre sc-phrase');
     d.body.appendChild(voile); d.body.appendChild(panneau);
     voile.addEventListener('click', fermer);
-    panneau.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[data-action]'); if (!a) return; if (a.getAttribute('data-reseau') === '1' && w.navigator.onLine === false) { ev.preventDefault(); note(C.textes.horsLigne); return; } if (etat.poussee && !ev.defaultPrevented && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0 && a.href) { ev.preventDefault(); var vers = a.href; retirerEntree(function () { w.location.assign(vers); }); fermer(true); return; } fermer(true); });
+    panneau.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[data-action]'); if (!a) return; if (a.getAttribute('data-reseau') === '1' && w.navigator.onLine === false) { ev.preventDefault(); note(C.textes.horsLigne); return; } if (etat.poussee && !ev.defaultPrevented && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && ev.button === 0 && a.href) { ev.preventDefault(); var vers = a.href; retirerEntree(function () { if (typeof w.STONE_EP_ALLER === 'function') w.STONE_EP_ALLER(vers); else w.location.assign(vers); }); fermer(true); return; } fermer(true); });
     glisser(); piege();
   }
   function remplit() { panneau.querySelector('#sc-phrase').textContent = phrase(); dessineActions(panneau.querySelector('.sc-actions')); }
