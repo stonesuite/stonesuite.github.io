@@ -905,7 +905,10 @@
     var etapeApres = function (depuis) {
       var s1 = etat(), pc = prochain(s1), carte = depuis && depuis.closest ? depuis.closest('.fo-contenu') : null;
       if (carte && sceau(s1, N)) { var l = ordre(s1, N); for (var k = 0; k < l.length - 1; k++) if (l[k].id === carte.getAttribute('data-id')) return { contenu: l[k + 1], titre: l[k + 1].titre }; }
-      if (carte) { var s2 = etat(), ic = carte.getAttribute('data-id'); s2.faits[N] = s2.faits[N] || {}; s2.faits[N][ic] = true; pc = prochain(s2); }
+      if (carte) { var s2 = etat(), ic = carte.getAttribute('data-id'); s2.faits[N] = s2.faits[N] || {}; s2.faits[N][ic] = true; pc = prochain(s2);
+        var lo = ordre(s2, N), dedans = false, apres = null; for (var m = 0; m < lo.length; m++) { if (dedans && lo[m].ouvert !== false && !s2.faits[N][lo[m].id]) { apres = lo[m]; break; } if (lo[m].id === ic) dedans = true; }
+        if (apres && pc && apres.id !== pc.id) return { contenu: apres, titre: apres.titre, aussi: { contenu: pc, titre: pc.titre } };
+      }
       if (pc) return { contenu: pc, titre: pc.titre };
       if (quizOuvert(N) && !quizOk(s1, N)) return { quiz: true, titre: L('quiz') + ' ' + nomNiveau(N) };
       if (D.suivant && sceau(s1, N)) return { niveau: D.suivant, titre: L('niveauSuivant') + ' : ' + nomNiveau(D.suivant) };
@@ -933,9 +936,16 @@
       if (!et) return null;
       var b = h('button', 'btn fo-gros fo-suivant-gros', [(et.quiz || et.niveau ? '' : L('suivant') + ' : ') + et.titre + ' ›']); b.type = 'button';
       b.addEventListener('click', function () { aller(etapeApres(b.__vb || null)); });
+      b.__aussi = et.aussi || null;
       return b;
     };
-    var proposerSuite = function (lb) { var dj = lb && lb.querySelector('.fo-apres'); if (lb && !dj) { var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lb.appendChild(ap); } } };
+    var proposerSuite = function (lb) { var dj = lb && lb.querySelector('.fo-apres'); if (lb && !dj) { var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lienAussi(ap, bsv.__aussi); lb.appendChild(ap); } } };
+    var lienAussi = function (ap, et) {
+      if (!et) return;
+      var a = h('button', 'fo-aussi', [L('reprendre').replace('{titre}', et.titre)]); a.type = 'button';
+      a.addEventListener('click', function () { aller(et); });
+      ap.appendChild(a);
+    };
     var vues = {};
     var regarder = function (id, info) {
       var v = vues[id] = vues[id] || { s: {}, n: 0, d: 0, t: -1, fini: false };
@@ -985,7 +995,7 @@
       vb.hidden = true;
       if (cadre && !vb.hasAttribute('data-hors')) tracer(cadre.getAttribute('data-id'));
       var ap = h('p', 'fo-actions fo-apres'), bs2 = boutonSuivant(etapeApres(vb));
-      if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lecteur.parentNode.insertBefore(ap, (puces || lecteur).nextSibling); }
+      if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lienAussi(ap, bs2.__aussi); lecteur.parentNode.insertBefore(ap, (puces || lecteur).nextSibling); }
       actif = { fr: fr, vb: vb, bouton: bs2, partie: k, parties: parties, choisir: choisir }; barreBas(etat());
       var replier = function () { if (puces) puces.remove(); var ap0 = lecteur.nextSibling; lecteur.remove(); if (ap0 && ap0.classList && ap0.classList.contains('fo-apres')) ap0.remove(); vb.hidden = false; if (actif && actif.fr === fr) { actif = null; barreBas(etat()); } };
       if (window.UnSeulLecteur && window.UnSeulLecteur.ouvrir) window.UnSeulLecteur.ouvrir(lecteur, replier, vb);

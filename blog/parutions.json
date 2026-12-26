@@ -114,6 +114,13 @@
    "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-18/"
   },
   {
+   "id": "pod:semaine-brvm-2026-12-11",
+   "type": "podcast",
+   "titre": "Pierre par pierre : la BRVM du 7 au 11 décembre 2026",
+   "date": "2026-12-19",
+   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-11/"
+  },
+  {
    "id": "pod:dividende-detachement",
    "type": "podcast",
    "titre": "Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement",
@@ -168,13 +175,6 @@
    "titre": "FCP ou achat en direct : ce que coûtent vraiment les frais",
    "date": "2026-12-18",
    "url": "https://stoneinvest.ci/blog/podcasts/fcp-ou-direct-les-frais/"
-  },
-  {
-   "id": "pod:semaine-brvm-2026-12-11",
-   "type": "podcast",
-   "titre": "Pierre par pierre : la BRVM du 7 au 11 décembre 2026",
-   "date": "2026-12-12",
-   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-11/"
   }
  ]
 }

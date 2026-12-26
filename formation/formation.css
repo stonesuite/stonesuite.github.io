@@ -541,4 +541,5 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-moi-raccourcis a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--ligne);border-radius:12px;background:var(--carte);color:var(--encre);font-size:var(--t2);font-weight:600;text-align:center;text-decoration:none}
 .fo-moi-raccourcis a:hover{border-color:var(--or)}
 @media(min-width:700px){.fo-moi-raccourcis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-
+/* Lien discret sous « Suivant » : la premiere lecon non faite (rapport v119). */
+.fo-aussi{display:block;margin:6px auto 0;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;opacity:.85}
