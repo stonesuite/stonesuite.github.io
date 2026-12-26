@@ -17,6 +17,8 @@
   function sortie(racine, nom, texte) {
     var o = racine.querySelector('[data-out="' + nom + '"]');
     if (o) o.textContent = texte;
+    var i = racine.querySelector('[data-in="' + nom.replace(/^v-/, '') + '"]');
+    if (i && i.type === 'range') i.setAttribute('aria-valuetext', texte);
   }
   function entree(racine, nom) {
     var i = racine.querySelector('[data-in="' + nom + '"]');

@@ -31,12 +31,8 @@
     (R.preconnexion.origines || []).forEach(function (o) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = o; l.crossOrigin = 'anonymous'; document.head.appendChild(l); });
   };
   var guetter = function () {
-    var aApproche = document.querySelectorAll('a[data-video],[data-video-approche]'), aSurvol = document.querySelectorAll('[data-video-lancer],a[data-video]'), i;
-    for (i = 0; i < aSurvol.length; i++) { aSurvol[i].addEventListener('pointerenter', prechauffer); aSurvol[i].addEventListener('focus', prechauffer); }
-    if (!aApproche.length) return;
-    if (!('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (es) { for (var k = 0; k < es.length; k++) if (es[k].isIntersecting) { prechauffer(); io.disconnect(); return; } }, { rootMargin: (+R.preconnexion.margePx || 0) + 'px 0px' });
-    for (i = 0; i < aApproche.length; i++) io.observe(aApproche[i]);
+    var geste = function (e) { if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; var t = e.target && e.target.closest ? e.target.closest('[data-video],[data-video-lancer]') : null; if (t) prechauffer(); };
+    document.addEventListener('pointerdown', geste, true); document.addEventListener('keydown', geste, true);
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', guetter); else guetter();
 

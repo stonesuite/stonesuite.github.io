@@ -153,6 +153,8 @@
 /* Page introuvable */
 .fo-404{max-width:640px;margin:0 auto;padding:40px 16px}
 .fo-404 .fo-pierre-dessin{flex-basis:96px;width:96px;height:100px}
+/* petit ecran : la grande pierre ne fait pas defiler la page de cote (v157) */
+@media (max-width:420px){.fo-404 .fo-pierre-dessin{flex-basis:64px;width:64px;height:68px}body.fo-p-404{overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){[data-pierre-bulle],.fo-chemin li.ici .fo-galet,.fo-celebre .fo-sceau svg,.fo-quiz.pas-a-pas .fo-q,.fo-fait .fo-case::after{animation:none}.fo-niv:hover{transform:none}}
 .fo-voir-video span{margin-right:6px}
 .fo-eclats{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;pointer-events:none;z-index:50}
@@ -543,3 +545,10 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 @media(min-width:700px){.fo-moi-raccourcis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Lien discret sous « Suivant » : la premiere lecon non faite (rapport v119). */
 .fo-aussi{display:block;margin:6px auto 0;min-height:44px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;opacity:.85}
+/* consigne en haut d’une lecon, reprise apres une erreur, invitation au test sous la lecon en cours (26/12/2026) */
+.fo-consigne{font-weight:800;margin:0 0 8px}.fo-rate{margin-top:8px}.fo-rate .btn{min-height:44px}.fo-invite-li{list-style:none;padding:0}
+/* reglages de Moi : une case par ligne (rapport v175) */
+.fo-lc.fo-mb{display:flex;align-items:center;gap:8px;min-height:44px}
+/* la page des lecons ne saute pas : place reservee a la bulle et a la lecon en cours */
+.fo-tete{min-height:272px}.fo-niv-cote .fo-prog{min-height:66px}@media (min-width:900px){.fo-tete{min-height:215px}}
+.fo-prochain .fo-guide{color:var(--fond,#fff)}
