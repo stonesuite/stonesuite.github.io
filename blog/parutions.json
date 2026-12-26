@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:entree-en-bourse",
+   "type": "article",
+   "titre": "Une société entre en Bourse : comment faire, et quoi lire",
+   "date": "2026-12-26",
+   "url": "https://stoneinvest.ci/blog/entree-en-bourse/"
+  },
+  {
    "id": "pod:semaine-brvm-2026-12-24",
    "type": "podcast",
    "titre": "Pierre par pierre : la BRVM du 21 au 24 décembre 2026",

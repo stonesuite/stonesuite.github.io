@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "f1c36e90",
- "genere": "2026-12-25",
+ "empreinte": "e7cd26ad",
+ "genere": "2026-12-26",
  "entrees": [
+  {
+   "id": "article:entree-en-bourse",
+   "type": "article",
+   "titre": "Une société entre en Bourse : comment faire, et quoi lire",
+   "date": "2026-12-26",
+   "lien": "/blog/entree-en-bourse/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "episode:semaine-brvm-2026-12-24",
    "type": "episode",
@@ -89,14 +97,6 @@
    "titre": "Comment on gagne : le dividende et la plus-value",
    "date": "2026-12-22",
    "lien": "/formation/apprenti/#c-dividende",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:mots:c8a318fc",
-   "type": "maj",
-   "titre": "La Bourse, c'est quoi ? Est-ce pour moi ?",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-mots",
    "symbole": "bloc_ciseau"
   }
  ]
