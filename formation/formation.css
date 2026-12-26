@@ -41,7 +41,7 @@
 .fo-retour{margin-top:8px;border:1px solid var(--ligne);cursor:pointer;font-family:inherit}
 .fo-chantier{padding:12px 14px;border-left:3px solid var(--or);background:var(--carte);border-radius:8px;color:var(--encre);font-size:var(--t3)}
 .fo-prog{margin:14px 0 4px;color:var(--doux);font-size:var(--t2)}
-.fo-contenus{list-style:none;padding:0;margin:0}
+
 .fo-contenu b{font-size:var(--t3)}
 .fo-contenu p{margin:6px 0;color:var(--doux);font-size:var(--t3)}
 .fo-contenu.bientot b{color:var(--doux)}
@@ -111,7 +111,7 @@
 .fo-niv .fo-barre{margin:8px 0 0}
 .fo-tag{border-style:solid;border-color:var(--or);color:var(--or);font-weight:800}
 /* Contenus : case a cocher, contenu fait, video dans la page */
-.fo-contenu{transition:background .3s}
+
 .fo-contenu.fait b{color:var(--doux)}
 .fo-fait{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;padding:0 16px 0 10px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
 .fo-case{width:22px;height:22px;border-radius:7px;border:2px solid var(--doux);display:grid;place-items:center;transition:background .25s,border-color .25s}
@@ -261,7 +261,7 @@
 .fo-parties{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .fo-partie{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--doux);font:inherit;font-size:var(--t2);cursor:pointer}
 .fo-partie[aria-current=true]{border-color:var(--or);color:var(--or);font-weight:600}
-.fo-contenu{position:relative}
+
 .fo-quiz-nav{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px}.fo-quiz-nav .btn{white-space:nowrap;margin-left:auto}.fo-lien-bouton{background:none;border:0;padding:0;cursor:pointer;font:inherit;font-size:var(--t2);white-space:nowrap}
 .fo-pierre-action{display:inline-block;margin-left:4px;font-weight:600;color:var(--or);min-height:24px}.fo-mb{margin-top:8px;font-size:var(--t2);color:var(--doux)}
 
@@ -338,7 +338,7 @@
 @keyframes fo-pouls{50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--bouton) 20%,transparent)}}
 /* Etape 4 (21/12/2026) : lecture en cartes, rapide ou lente, et question eclair. */
 .fo-lire{margin:10px 0 4px;min-width:0;max-width:680px}
-.fo-contenu,.fo-contenu>[data-usl-carte]{min-width:0}
+.fo-contenu>[data-usl-carte]{min-width:0}
 .fo-lire>summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--encre);font-weight:600;cursor:pointer;list-style:none}
 .fo-lire>summary::-webkit-details-marker{display:none}
 .fo-lire[open]>summary{border-color:var(--or);color:var(--or)}
@@ -398,14 +398,14 @@
 .fo-ouvrage-etat{color:var(--doux)}
 .fo-ouvrage-moi p{overflow-wrap:anywhere}
 /* Cartes compactes (demande du proprietaire, 22/12/2026) : une lecon = une carte fermee, chapitres repliables, reglages.cartes. */
-.fo-contenus,.fo-chap-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;min-width:0}
-.fo-contenus{margin:12px 0}
-.fo-contenu,.fo-chap{min-width:0;scroll-margin-top:72px}
-.fo-contenu{border:1px solid var(--ligne);border-radius:14px;background:var(--carte)}
+.fo-contenus{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;min-width:0}
+.fo-chap-l{list-style:none;margin:0;padding:4px 0 10px;display:grid;gap:8px;min-width:0}
+.fo-chap{min-width:0;scroll-margin-top:72px}
+.fo-contenu{position:relative;min-width:0;scroll-margin-top:72px;border:1px solid var(--ligne);border-radius:14px;background:var(--carte);transition:background .3s}
 .fo-contenu.fo-prochain{border-color:var(--or)}
-.fo-carte-tete,.fo-chapitre,.fo-plie>summary{list-style:none;cursor:pointer}
+.fo-plie>summary{list-style:none;cursor:pointer}
 .fo-carte-tete::-webkit-details-marker,.fo-chapitre::-webkit-details-marker,.fo-plie>summary::-webkit-details-marker{display:none}
-.fo-carte-tete{display:grid;grid-template-columns:36px minmax(0,1fr) 12px;gap:12px;align-items:center;min-height:56px;padding:8px 14px 8px 10px}
+.fo-carte-tete{list-style:none;cursor:pointer;display:grid;grid-template-columns:36px minmax(0,1fr) 12px;gap:12px;align-items:center;min-height:56px;padding:8px 14px 8px 10px}
 .fo-carte-etat{position:relative;width:34px;height:32px;border-radius:9px 12px 10px 13px;display:grid;place-items:center;border:1.5px solid color-mix(in srgb,var(--doux) 45%,var(--carte));background:linear-gradient(180deg,color-mix(in srgb,var(--doux) 10%,var(--carte)) 26%,color-mix(in srgb,var(--doux) 22%,var(--carte)) 27%);color:var(--encre);font-weight:800;font-size:var(--t2)}
 .fo-prochain .fo-carte-etat{border:2px solid var(--or);color:var(--or)}
 .fait .fo-carte-etat{border:1.5px solid var(--or);background:linear-gradient(180deg,color-mix(in srgb,var(--bouton) 60%,#fff) 26%,var(--bouton) 27%);color:transparent}
@@ -420,13 +420,12 @@
 .fo-carte-tete::after,.fo-chapitre::after,.fo-plie>summary::after{content:"";width:8px;height:8px;border:solid var(--doux);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);justify-self:end}
 .fo-carte-d[open]>.fo-carte-tete::after,.fo-chap-d[open]>.fo-chapitre::after,.fo-plie[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 .fo-carte-corps{min-width:0;padding:0 14px 14px}
-.fo-chapitre{display:grid;grid-template-columns:minmax(0,1fr) auto 12px;column-gap:12px;align-items:center;min-height:52px;padding:8px 14px 8px 2px}
+.fo-chapitre{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;column-gap:12px;align-items:center;min-height:52px;padding:8px 14px 8px 2px}
 .fo-p .fo-chapitre h2{margin:0;font-size:var(--t3);line-height:1.3}
 .fo-chapitre h2 small{display:block;color:var(--or);font-size:var(--t1);font-weight:800}
 .fo-chap-n{color:var(--doux);font-size:var(--t2);font-weight:800;font-variant-numeric:tabular-nums}
 .complet .fo-chap-n{color:var(--or)}
 .fo-chapitre .fo-barre{grid-column:1/-1;grid-row:2;height:4px;margin:6px 0 0}
-.fo-chap-l{padding:4px 0 10px}
 .fo-encours{display:grid;gap:2px 16px;align-items:center;border-color:var(--or);padding:12px 14px;margin:12px 0}
 @media(min-width:560px){.fo-encours{grid-template-columns:minmax(0,1fr) auto}.fo-encours .btn{grid-column:2;grid-row:1/3}}
 .fo-encours small{color:var(--or);font-weight:800;margin:0}
@@ -525,7 +524,7 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-hors-serie small{display:block;color:var(--or);font-size:var(--t1);font-weight:800}
 .fo-hors-serie .fo-liens{margin:8px 0 0}
 /* Moi : quatre parties repliables. */
-.fo-moi-bloc{border-top:1px solid var(--ligne)}
+.fo-moi-bloc{border-top:1px solid var(--ligne);scroll-margin-top:12px}
 .fo-moi-bloc>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer;list-style:none}
 .fo-moi-bloc>summary::-webkit-details-marker{display:none}
 .fo-moi-bloc>summary h2{margin:0;font-size:var(--t4)}
@@ -539,4 +538,4 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-moi-raccourcis a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1px solid var(--ligne);border-radius:12px;background:var(--carte);color:var(--encre);font-size:var(--t2);font-weight:600;text-align:center;text-decoration:none}
 .fo-moi-raccourcis a:hover{border-color:var(--or)}
 @media(min-width:700px){.fo-moi-raccourcis{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fo-moi-bloc{scroll-margin-top:12px}
+

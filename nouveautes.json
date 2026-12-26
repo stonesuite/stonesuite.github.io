@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "e7cd26ad",
+ "empreinte": "cec5ca89",
  "genere": "2026-12-26",
  "entrees": [
   {
@@ -9,6 +9,14 @@
    "titre": "Une société entre en Bourse : comment faire, et quoi lire",
    "date": "2026-12-26",
    "lien": "/blog/entree-en-bourse/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
+   "type": "maj",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2026-12-26",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   },
   {
@@ -49,14 +57,6 @@
    "titre": "Ta première semaine",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-premiere-semaine",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:qui-fait-quoi:a5adca48",
-   "type": "maj",
-   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   },
   {

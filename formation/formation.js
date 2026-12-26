@@ -250,6 +250,10 @@
   function Lr(k, v) { var t = String(RE()[k] || ''); for (var x in (v || {})) t = t.split('{' + x + '}').join(v[x]); return t; }
   function testFait(s) { return !!(s.date || (s.profil && Array.isArray(s.profil.r))); }
   function poseesTotal(s) { return IDS.reduce(function (t, n) { return t + Math.min(nbFaits(s, n), D.totaux[n] || 0); }, 0); }
+  function compte(s, niv, f, total) {
+    var intro = ((D.horsCompte || {})[niv] || []).some(function (id) { return (s.faits[niv] || {})[id]; });
+    return (!f && intro ? L('introductionFaite') + ' · ' : '') + fait(f) + sur(total, niv);
+  }
   function pasFaits(s) { return poseesTotal(s) + IDS.filter(function (x) { return ((D.horsCompte || {})[x] || []).some(function (id) { return (s.faits[x] || {})[id]; }); }).length; }
   function inviteTest(s) {
     var I = RE().invitation || {}, it = s.it || [0, 0], n = pasFaits(s);
@@ -416,7 +420,7 @@
     return o;
   }
   function pourquoiPas(q, j) { return q.pourquoi && q.pourquoi[j] ? L('pourquoiPas') + ' ' + q.pourquoi[j] + ' ' : ''; }
-  function carteQuestion(k, rel, fini) {
+  function carteQuestion(k, rel, fini, rate) {
     var x = questionDe(k), box = h('div', 'fo-qj-q'); if (!x) return box;
     box.appendChild(h('p', 'fo-qj-texte', [x.q.question]));
     box.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(x.niv)]));
@@ -427,7 +431,7 @@
         var ok = j === x.q.bonne, bs = l.querySelectorAll('button');
         for (var t = 0; t < bs.length; t++) { bs[t].disabled = true; if (Number(bs[t].getAttribute('data-j')) === x.q.bonne) bs[t].classList.add('juste'); }
         if (!ok) b.classList.add('faux');
-        ex.textContent = insec((ok ? 'Juste. ' : 'Pas tout à fait. ' + pourquoiPas(x.q, j)) + x.q.explication);
+        ex.textContent = insec((ok ? 'Juste. ' : rate ? rate(x.q) + ' ' : 'Pas tout à fait. ' + pourquoiPas(x.q, j)) + x.q.explication);
         if (x.q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien(rel + 'blog/' + x.q.article + '/', '', 'Relire l’article')); }
         ex.hidden = false; fini(ok);
       });
@@ -639,7 +643,8 @@
   function questionsEclair(repondue) {
     [].forEach.call(document.querySelectorAll('.fo-eclair[data-eclair]'), function (z) {
       var k = z.getAttribute('data-eclair'); if (!questionDe(k)) return;
-      z.appendChild(carteQuestion(k, '../../', function (ok) { var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok }); if (repondue) repondue(z); }));
+      z.appendChild(carteQuestion(k, '../../', function (ok) { var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok }); if (repondue) { repondue(z); if (!ok) z.appendChild(h('p', 'fo-expl', [L('eclairPosee')])); } },
+        function (q) { return Lf('eclairRate', { bonne: q.choix[q.bonne] }); }));
       z.hidden = false;
     });
   }
@@ -773,7 +778,7 @@
       } else {
         var p = h('p', 'fo-actions fo-cta'); p.appendChild(lien(su.href, 'btn fo-gros', su.fin ? su.bouton : su.bouton + ' : ' + su.texte)); bloc.appendChild(p);
         var mr = minutes(su.niveau, s);
-        bloc.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(su.niveau) + ' · ' + fait(faits) + sur(total, su.niveau) + (mr ? ' · ' + duree(mr) + ' restantes' : '')]));
+        bloc.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(su.niveau) + ' · ' + compte(s, su.niveau, faits, total) + (mr ? ' · ' + duree(mr) + ' restantes' : '')]));
       }
       bloc.hidden = false;
       var st = document.querySelectorAll('[data-sans-test]'); for (var k = 0; k < st.length; k++) st[k].hidden = true;
@@ -796,9 +801,9 @@
     for (var i = 0; i < marques.length; i++) {
       var niv = marques[i].getAttribute('data-niveau'), t = D.totaux[niv] || 0, f = Math.min(nbFaits(s, niv), t), carte = marques[i].closest ? marques[i].closest('.fo-niv') : null;
       if (carte && s.niveau === niv) { carte.classList.add('conseille'); var tg = carte.querySelector('small'); if (tg && !carte.querySelector('.fo-conseille')) tg.appendChild(h('i', 'fo-tag fo-conseille', [L('conseille')])); }
-      if (f || s.sceaux[niv]) {
+      if (f || s.sceaux[niv] || compte(s, niv, f, t) !== fait(f) + sur(t, niv)) {
         var mn = minutes(niv, s);
-        marques[i].textContent = fait(f) + sur(t, niv) + marque(s, niv) + (mn ? ' · ' + duree(mn) + ' restantes' : ''); marques[i].hidden = false;
+        marques[i].textContent = compte(s, niv, f, t) + marque(s, niv) + (mn ? ' · ' + duree(mn) + ' restantes' : ''); marques[i].hidden = false;
         var b2 = carte && carte.querySelector('.fo-barre'); if (b2) { b2.hidden = false; b2.firstChild.style.width = (t ? Math.round(f / t * 100) : 0) + '%'; }
         if (carte && sceau(s, niv)) carte.classList.add('scelle');
       }
@@ -1065,8 +1070,9 @@
       var s = etat(), total = D.totaux[N] || 0, f = Math.min(nbFaits(s, N), total);
       var tx = document.getElementById('fo-prog-texte'), br = document.getElementById('fo-prog-barre');
       var m = minutes(N, s);
-      if (tx) tx.textContent = fait(f) + sur(total, N) + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '');
+      if (tx) tx.textContent = compte(s, N, f, total) + marque(s, N) + (m ? ' · ' + duree(m) + ' restantes' : '');
       if (br) br.style.width = (total ? Math.round(f / total * 100) : 0) + '%';
+      var debutant = !poseesTotal(s); [].forEach.call(document.querySelectorAll('.fo-aide-poser'), function (e) { e.hidden = !debutant; });
       var bs = document.querySelectorAll('[data-fait]');
       for (var i = 0; i < bs.length; i++) {
         var on = !!(s.faits[N] && s.faits[N][bs[i].getAttribute('data-fait')]);
