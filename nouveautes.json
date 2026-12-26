@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "198aae50",
+ "empreinte": "7f7b2881",
  "genere": "2026-12-26",
  "entrees": [
   {
@@ -52,6 +52,14 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:lire-le-bulletin",
+   "type": "article",
+   "titre": "Lire le bulletin de la BRVM : trois endroits suffisent",
+   "date": "2026-12-26",
+   "lien": "/blog/lire-le-bulletin/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
    "type": "maj",
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
@@ -89,14 +97,6 @@
    "titre": "Combien ça coûte : les frais",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-les-frais",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:perdre:40bb212c",
-   "type": "maj",
-   "titre": "Peut-on perdre son argent ?",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-perdre",
    "symbole": "bloc_ciseau"
   }
  ]

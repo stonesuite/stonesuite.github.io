@@ -4,7 +4,7 @@
 <title>Le blog Stone</title>
 <link>https://stoneinvest.ci/blog/</link>
 <atom:link href="https://stoneinvest.ci/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<description>La Bourse régionale expliquée simplement, à lire ou à écouter.</description>
+<description>La Bourse régionale expliquée simplement, à lire, écouter, regarder.</description>
 <language>fr</language>
 <lastBuildDate>Sat, 26 Dec 2026 08:00:00 +0000</lastBuildDate>
 <item>
@@ -48,6 +48,13 @@
 <guid isPermaLink="true">https://stoneinvest.ci/blog/dividende-brut-net/</guid>
 <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
 <description>Pourquoi le dividende qui arrive sur ton compte est plus petit que celui annoncé, avec un exemple par action et les bons mots.</description>
+</item>
+<item>
+<title>Lire le bulletin de la BRVM : trois endroits suffisent</title>
+<link>https://stoneinvest.ci/blog/lire-le-bulletin/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/lire-le-bulletin/</guid>
+<pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
+<description>Le bulletin officiel de la cote expliqué à un débutant, avec des extraits : tableau des actions, calendrier des dividendes, avis.</description>
 </item>
 <item>
 <title>Pierre par pierre : la BRVM du 21 au 24 décembre 2026</title>
