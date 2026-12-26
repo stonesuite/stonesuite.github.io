@@ -6,8 +6,8 @@
 <script src="config.js"></script>
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<title>Accueil · Stone</title>
-<meta name="description" content="La suite Stone : tes univers patrimoniaux dans une seule application installable.">
+<title>Stone : apprendre la Bourse, pierre après pierre</title>
+<meta name="description" content="Apprends la Bourse de nos huit pays, pierre après pierre.">
 <link rel="canonical" href="https://stoneinvest.ci/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.ico" sizes="32x32"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
@@ -18,8 +18,8 @@
 <meta name="apple-mobile-web-app-title" content="Stone">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stone">
-<meta property="og:title" content="Accueil · Stone">
-<meta property="og:description" content="La suite Stone : tes univers patrimoniaux dans une seule application installable.">
+<meta property="og:title" content="Stone : apprendre la Bourse, pierre après pierre">
+<meta property="og:description" content="Apprends la Bourse de nos huit pays, pierre après pierre.">
 <meta property="og:url" content="https://stoneinvest.ci/">
 <meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
 <meta property="og:image:width" content="1200">
@@ -27,12 +27,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="univers/jetons.css?v=70930fd6">
-<link rel="stylesheet" href="univers/entete_pied.css?v=70930fd6">
-<link rel="stylesheet" href="univers/stone_centre.css?v=70930fd6">
+<link rel="stylesheet" href="univers/jetons.css?v=80062115">
+<link rel="stylesheet" href="univers/entete_pied.css?v=80062115">
+<link rel="stylesheet" href="univers/stone_centre.css?v=80062115">
 <link rel="stylesheet" href="univers/nouveautes.css?v=299a3423">
-<script src="univers/entete_pied.js?v=70930fd6" defer></script>
-<script src="univers/stone_centre.js?v=70930fd6" defer></script>
+<script src="univers/entete_pied.js?v=80062115" defer></script>
+<script src="univers/stone_centre.js?v=80062115" defer></script>
 <script src="univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="univers/installer.css?v=e69b1590">
 <script src="univers/installer.js?v=e69b1590" defer></script>
@@ -40,6 +40,7 @@
 @font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 :root{--t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:26px;--t6:36px}
 html{-webkit-text-size-adjust:100%}
+.ac-evite{position:absolute;left:12px;top:-80px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}.ac-evite:focus{top:12px}
 body.ac-page{margin:0;background:var(--fond);color:var(--encre);font-family:var(--police-texte,Manrope,system-ui,sans-serif);font-size:var(--t2,15px);line-height:1.45}
 .ac{max-width:1100px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;justify-content:center;min-height:calc(100dvh - 140px - var(--ep-barre,48px) - env(safe-area-inset-bottom,0px))}
 .ac-vue{display:none;flex-direction:column;gap:14px;padding:6px 0 18px}
@@ -98,10 +99,11 @@ html.appli .ep-pied,html.appli .in-carte{display:none}
 </style>
 </head>
 <body class="ac-page ep-rail">
+<a class="ac-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="./" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="icons/logo-mot-sombre.svg" height="30" alt=""></a>
 <nav class="ep-portes" aria-label="Les portes de Stone"><a class="ep-porte" data-porte="parcours" href="formation/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><rect x="5.5" y="10" width="6" height="5" rx="1"/><rect x="12.5" y="10" width="6" height="5" rx="1"/><rect x="9" y="4" width="6" height="5" rx="1"/></svg><span>Apprendre</span></a><a class="ep-porte" data-porte="marche" href="invest/?u=invest&go=market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 20V11M12 20V5M19 20v-7"/></svg><span>Marché</span></a><a class="ep-porte" data-porte="stone" data-stone-centre data-mot="Guide" aria-haspopup="dialog" href="./" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.2 20c-1.7 0-2.8-1.2-2.7-2.8l.6-8.4C5.3 6.3 6.8 4.5 9 4.2l3.6-.4c2.1-.2 3.9 1.2 4.3 3.3l1.5 9.5c.3 1.8-.8 3.2-2.6 3.4z"/><path d="M9.8 11.2v1.1M14.2 11.2v1.1M10.2 15c1.1.7 2.5.7 3.6 0"/></svg><span>Guide</span></a><a class="ep-porte" data-porte="portefeuille" href="invest/?u=invest&go=portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a1 1 0 0 1 1-1h11"/><circle cx="16" cy="13.5" r="1"/></svg><span>Portefeuille</span></a></nav>
-<div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.6 20c.8-4 3.7-6.1 7.4-6.1s6.6 2.1 7.4 6.1"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+<div class="ep-outils"><a class="ep-porte ep-espace" data-ep-avatar aria-label="Moi" data-porte="espace" href="moi/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.4" r="3.7"/><path d="M4.6 20c.8-4 3.7-6.1 7.4-6.1s6.6 2.1 7.4 6.1"/></svg><span>Moi</span></a><button type="button" data-stone-cloche></button><button type="button" class="ep-theme" data-ep-theme aria-label="Changer de thème"><span class="ep-lune"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></span><span class="ep-soleil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></span></button></div>
 </header>
 <main class="ac" id="contenu" data-vue="nouveau">
 <section class="ac-vue ac-nouveau ac-ouv" aria-labelledby="ac-titre" style="--ac-police-nom:Georgia, 'Times New Roman', serif;--st-duree:2.4s;--st-angle:16deg;--st-clignement:4.8s;--ac-mascotte-l:220px;--ac-mascotte-h:172px;--ac-nom:56px;--ac-mot-l:240px">

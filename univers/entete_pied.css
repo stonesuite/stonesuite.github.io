@@ -9,6 +9,9 @@
 .ep-porte:hover{color:var(--encre)}
 .ep-porte[aria-current=page]{background:var(--carte2);color:var(--or)}
 .ep-outils{display:flex;align-items:center;gap:2px}
+/* Lune en theme clair, soleil en theme sombre : l'icone dit vers quoi on passe. */
+[data-ep-theme] .ep-lune,[data-ep-theme] .ep-soleil{display:inline-flex}[data-ep-theme] .ep-soleil{display:none}
+html[data-theme=nuit] [data-ep-theme] .ep-lune{display:none}html[data-theme=nuit] [data-ep-theme] .ep-soleil{display:inline-flex}
 /* Mon espace : dans l'en-tete a partir de la tablette, dans la barre du bas sur telephone (jamais deux fois). L'avatar de l'eleve, s'il en a
    choisi un, remplace la cle de voute aux deux endroits. */
 .ep-espace{display:none}

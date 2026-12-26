@@ -12,7 +12,10 @@
 <meta name="description" content="Ta Bourse régionale, en clair. La Bourse, pierre après pierre, installable depuis le navigateur.">
 <meta property="og:title" content="Installer Stone">
 <meta property="og:description" content="Ton argent, tes placements, tes biens. Rien à télécharger sur un store.">
-<meta property="og:image" content="https://stoneinvest.ci/guides/qr-stone.png">
+<meta property="og:image" content="https://stoneinvest.ci/icons/stone-og-1200.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap"
@@ -153,7 +156,7 @@ main>*:nth-child(7){animation-delay:.50s}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
       <span id="ctaTexte">Installer Stone</span>
     </button>
-    <p class="note" id="ctaNote">Aucun store, aucun compte à créer. Ton compte Google suffit.</p>
+    <p class="note" id="ctaNote">Aucun store à ouvrir : ça s’ajoute depuis ton navigateur.</p>
     <a class="quiet" href="https://stoneinvest.ci/invest/">Ouvrir sans installer</a>
   </div>
 
@@ -191,6 +194,26 @@ main>*:nth-child(7){animation-delay:.50s}
   var pas = document.getElementById("pasIphone");
   var invite = null;
 
+  var PARCOURS = { noel: {
+    titre: "Apprends la Bourse, pas à pas.",
+    accroche: "Des leçons courtes, avec Stone. Ajoute-le à ton téléphone pour les retrouver d’un geste.",
+    surtitre: "Stone, pour apprendre",
+    etage: "Le Parcours",
+    etageSous: "Une idée à la fois, avec des mots simples.",
+    bouton: "Installer sur mon téléphone",
+    sansInstaller: "../formation/apprenti/#c-ouverture"
+  } };
+  var cas = PARCOURS[(new URLSearchParams(location.search)).get("de")] || null;
+  var suite = cas ? cas.sansInstaller : "https://stoneinvest.ci/invest/";
+  if (cas) {
+    var mot = function (sel, t) { var x = document.querySelector(sel); if (x) x.textContent = t; };
+    mot(".eyebrow", cas.surtitre); mot("h1", cas.titre); mot(".lede", cas.accroche);
+    var n = document.querySelector(".etage .n"); if (n) { n.textContent = cas.etage; var sous = document.createElement("span"); sous.className = "s"; sous.textContent = cas.etageSous; n.appendChild(sous); }
+    var socle = document.querySelector(".socle"); if (socle) socle.hidden = true;
+    var sans = document.querySelector(".quiet"); if (sans) sans.href = cas.sansInstaller;
+    texte.textContent = cas.bouton;
+  }
+
   var estIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
     || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var dejaInstallee = window.matchMedia("(display-mode: standalone)").matches
@@ -199,14 +222,14 @@ main>*:nth-child(7){animation-delay:.50s}
   if (dejaInstallee) {
     texte.textContent = "Ouvrir Stone";
     note.textContent = "Stone est déjà installée sur cet appareil.";
-    bouton.addEventListener("click", function () { location.href = "https://stoneinvest.ci/invest/"; });
+    bouton.addEventListener("click", function () { location.href = suite; });
     return;
   }
 
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault();
     invite = e;
-    note.textContent = "Aucun store, aucun compte à créer. Ton compte Google suffit.";
+    note.textContent = "Aucun store à ouvrir : ça s’ajoute depuis ton navigateur.";
   });
 
   window.addEventListener("appinstalled", function () {
@@ -233,7 +256,7 @@ main>*:nth-child(7){animation-delay:.50s}
       return;
     }
     if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    location.href = "https://stoneinvest.ci/invest/";
+    location.href = suite;
   });
 })();
 </script>

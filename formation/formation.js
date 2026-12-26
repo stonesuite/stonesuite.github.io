@@ -419,7 +419,7 @@
     for (var j = n - 1; j > 0; j--) { x = (x * 48271) % 2147483647; var r = x % (j + 1), v = o[j]; o[j] = o[r]; o[r] = v; }
     return o;
   }
-  function pourquoiPas(q, j) { return q.pourquoi && q.pourquoi[j] ? L('pourquoiPas') + ' ' + q.pourquoi[j] + ' ' : ''; }
+  function pourquoiPas(q, j) { var p = q.pourquoi && q.pourquoi[j]; return p ? p.charAt(0).toUpperCase() + p.slice(1) + ' ' : ''; }
   function carteQuestion(k, rel, fini, rate) {
     var x = questionDe(k), box = h('div', 'fo-qj-q'); if (!x) return box;
     box.appendChild(h('p', 'fo-qj-texte', [x.q.question]));
@@ -643,7 +643,7 @@
   function questionsEclair(repondue) {
     [].forEach.call(document.querySelectorAll('.fo-eclair[data-eclair]'), function (z) {
       var k = z.getAttribute('data-eclair'); if (!questionDe(k)) return;
-      z.appendChild(carteQuestion(k, '../../', function (ok) { var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok }); if (repondue) { repondue(z); if (!ok) z.appendChild(h('p', 'fo-expl', [L('eclairPosee')])); } },
+      z.appendChild(carteQuestion(k, '../../', function (ok) { var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok }); if (repondue) { repondue(z, !ok);  if (!ok) z.appendChild(h('p', 'fo-expl', [L('eclairPosee')])); } },
         function (q) { return Lf('eclairRate', { bonne: q.choix[q.bonne] }); }));
       z.hidden = false;
     });
@@ -874,9 +874,9 @@
   if (window.matchMedia && window.matchMedia('(min-width:1024px)').matches) [].forEach.call(document.querySelectorAll('details[data-ouvert-large]'), function (d) { d.open = true; });
   if (D.page === 'niveau') {
     var N = D.niveau, PO = (D.reglages && D.reglages.pose) || { videoVue: 0.8, eclair: true, cartes: true };
-    var poserVue = function (el) {
+    var poserVue = function (el, calme) {
       var li = el && el.closest && el.closest('.fo-contenu'), id = li && li.getAttribute('data-id'), s = etat(); if (!id || (s.faits[N] && s.faits[N][id])) return;
-      marquer(id, true); var b = li.querySelector('[data-fait]'); if (b) eclats(N, b, 26);
+      marquer(id, true); var b = li.querySelector('[data-fait]'); if (b && !calme) eclats(N, b, 26); proposerSuite(li);
     };
     lecteursCartes(PO.cartes ? poserVue : null); questionsEclair(PO.eclair ? poserVue : null); vitesseLecture();
     var scelleAvant = sceau(etat(), N);
@@ -935,6 +935,7 @@
       b.addEventListener('click', function () { aller(etapeApres(b.__vb || null)); });
       return b;
     };
+    var proposerSuite = function (lb) { var dj = lb && lb.querySelector('.fo-apres'); if (lb && !dj) { var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lb.appendChild(ap); } } };
     var vues = {};
     var regarder = function (id, info) {
       var v = vues[id] = vues[id] || { s: {}, n: 0, d: 0, t: -1, fini: false };
@@ -1109,7 +1110,7 @@
       if (b) {
         var on = marquer(b.getAttribute('data-fait'));
         if (on) eclats(N, b, 26);
-        if (on) { var lb = b.closest('.fo-contenu'), dj = lb && lb.querySelector('.fo-apres'); if (lb && !dj) { var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lb.appendChild(ap); } } }
+        if (on) proposerSuite(b.closest('.fo-contenu'));
         return;
       }
       var vb = cible.closest('[data-video]');

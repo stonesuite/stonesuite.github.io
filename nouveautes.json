@@ -1,8 +1,24 @@
 {
  "version": 1,
- "empreinte": "cec5ca89",
+ "empreinte": "6d4967d8",
  "genere": "2026-12-26",
  "entrees": [
+  {
+   "id": "article:choisir-sa-sgi",
+   "type": "article",
+   "titre": "Choisir sa SGI : les questions à poser",
+   "date": "2026-12-26",
+   "lien": "/blog/choisir-sa-sgi/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:combien-pour-commencer",
+   "type": "article",
+   "titre": "Combien faut-il vraiment pour commencer en Bourse ?",
+   "date": "2026-12-26",
+   "lien": "/blog/combien-pour-commencer/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "article:entree-en-bourse",
    "type": "article",
@@ -12,11 +28,35 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:la-bourse-baisse",
+   "type": "article",
+   "titre": "La Bourse baisse : les questions à te poser avant de vendre",
+   "date": "2026-12-26",
+   "lien": "/blog/la-bourse-baisse/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
    "type": "maj",
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
    "date": "2026-12-26",
    "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:attendre:e162b278",
+   "type": "maj",
+   "titre": "Investir tout de suite ou attendre une baisse ?",
+   "date": "2026-12-26",
+   "lien": "/formation/sculpteur/#c-attendre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:lissage:cf45c0d3",
+   "type": "maj",
+   "titre": "Petit à petit ou d'un coup",
+   "date": "2026-12-26",
+   "lien": "/formation/sculpteur/#c-lissage",
    "symbole": "bloc_ciseau"
   },
   {
@@ -57,46 +97,6 @@
    "titre": "Ta première semaine",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-premiere-semaine",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:sgi-arnaques:10aa12d1",
-   "type": "maj",
-   "titre": "Choisir ta SGI et reconnaître les arnaques",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-sgi-arnaques",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:tout-ou-petit:53436945",
-   "type": "maj",
-   "titre": "Tout d'un coup ou petit à petit ?",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-tout-ou-petit",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:action:cc226072",
-   "type": "maj",
-   "titre": "Une action, c'est quoi, concrètement ?",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-action",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:cours:111629ed",
-   "type": "maj",
-   "titre": "Pourquoi les cours montent et descendent",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-cours",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:dividende:1801a147",
-   "type": "maj",
-   "titre": "Comment on gagne : le dividende et la plus-value",
-   "date": "2026-12-22",
-   "lien": "/formation/apprenti/#c-dividende",
    "symbole": "bloc_ciseau"
   }
  ]

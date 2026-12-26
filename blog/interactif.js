@@ -30,8 +30,22 @@
     racine.hidden = false;
   }
 
+  function borner(racine, nom, plafond) {
+    var i = racine.querySelector('[data-in="' + nom + '"]');
+    if (!i || !isFinite(plafond)) return;
+    if (!i.getAttribute('data-max0')) i.setAttribute('data-max0', i.max);
+    var pas = Number(i.step) || 1, haut = Math.max(Number(i.min), Math.min(Number(i.getAttribute('data-max0')), Math.floor(plafond / pas) * pas));
+    i.max = String(haut);
+    var p = racine.querySelector('.borne');
+    if (!p) { p = document.createElement('p'); p.className = 'borne petit'; p.setAttribute('role', 'status'); i.parentNode.parentNode.insertBefore(p, i.parentNode.nextSibling); }
+    var touche = Number(i.value) >= haut && haut < Number(i.getAttribute('data-max0'));
+    p.textContent = touche ? racine.getAttribute('data-note') : ''; p.hidden = !touche;
+  }
+  var reglee = function (racine) { var v = Number(racine.getAttribute('data-part')); return v > 0 ? v : NaN; };
+
   function dividende(racine) {
     brancher(racine, function () {
+      borner(racine, 'dividende', entree(racine, 'cours') * reglee(racine));
       var cours = entree(racine, 'cours'), div = entree(racine, 'dividende'), n = entree(racine, 'actions');
       sortie(racine, 'v-cours', fcfa(cours));
       sortie(racine, 'v-dividende', fcfa(div));
@@ -112,16 +126,18 @@
       prix.forEach(function (p) { var t = Math.floor(m / p); tit += t; depense += t * p; });
       var moyen = tit > 0 ? depense / tit : prix[0];
       var coup = Math.floor((3 * m) / prix[0]);
-      sortie(racine, 'petit', tit + ' titres');
+      var titres = function (n) { return n + (n > 1 ? ' titres' : ' titre'); };
+      sortie(racine, 'petit', titres(tit));
       sortie(racine, 'moyen', tit > 0 ? fcfa(moyen) : 'aucun titre');
-      sortie(racine, 'coup', coup + ' titres');
-      sortie(racine, 'phrase', 'Avec ' + fcfa(m) + ' par mois pendant trois mois, achetés au prix du mois, tu obtiens ' + tit + ' titres. En investissant ' + fcfa(3 * m) + ' d’un coup au mois 1, tu en obtiens ' + coup + '. Seuls des titres entiers s’achètent : un peu d’argent peut rester.');
+      sortie(racine, 'coup', titres(coup));
+      sortie(racine, 'phrase', 'Avec ' + fcfa(m) + ' par mois pendant trois mois, achetés au prix du mois, tu obtiens ' + titres(tit) + '. En investissant ' + fcfa(3 * m) + ' d’un coup au mois 1, tu en obtiens ' + coup + '. Seuls des titres entiers s’achètent : un peu d’argent peut rester.');
       courbe(svg, prix, moyen);
     });
   }
 
   function frais(racine) {
     brancher(racine, function () {
+      borner(racine, 'frais', entree(racine, 'montant') * reglee(racine));
       var montant = entree(racine, 'montant'), f = entree(racine, 'frais');
       sortie(racine, 'v-montant', fcfa(montant));
       sortie(racine, 'v-frais', fcfa(f));
@@ -138,6 +154,7 @@
     var rep = function (t, v) { return String(t).replace(/\{([a-z_]+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); };
     var zone = racine.querySelector('[data-out="resultats"]');
     brancher(racine, function () {
+      borner(racine, 'lignes', Math.floor(entree(racine, 'montant') / reglee(racine)));
       var montant = entree(racine, 'montant'), n = Math.max(1, Math.round(entree(racine, 'lignes'))), ordre = montant / n, v = {}, html = '';
       sortie(racine, 'v-montant', fcfa(montant));
       sortie(racine, 'v-lignes', String(n));

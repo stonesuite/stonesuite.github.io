@@ -1495,7 +1495,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function majBoutonTheme() {
     var b = document.getElementById("vitThemeButton"); if (!b) return;
     var c = themeCourant() === "clair", L = REGLAGE && REGLAGE.theme && REGLAGE.theme.libelles;
-    Array.prototype.forEach.call(document.querySelectorAll("[data-ep-theme]"), function (x) { x.setAttribute("aria-pressed", String(c)); if (L) x.setAttribute("aria-label", c ? L.versNuit : L.versClair); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-ep-theme]"), function (x) { x.removeAttribute("aria-pressed"); if (L) x.setAttribute("aria-label", c ? L.versNuit : L.versClair); });
     b.setAttribute("aria-pressed", String(c));
     if (L) { var l = c ? L.versNuit : L.versClair; b.setAttribute("aria-label", l); b.title = l; }
   }
