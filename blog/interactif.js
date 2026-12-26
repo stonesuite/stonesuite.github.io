@@ -52,9 +52,11 @@
       sortie(racine, 'v-actions', nf.format(n));
       var rend = cours > 0 ? (div / cours) * 100 : 0;
       sortie(racine, 'rendement', nf1.format(rend) + ' %');
+      var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), ref = Math.max(Math.round((cours - net) / 5) * 5, 0), taux = nf.format(Math.round(impot * 100)) + ' %';
       sortie(racine, 'brut', fcfa(div * n));
-      sortie(racine, 'apres', fcfa(Math.max(cours - div, 0)));
-      sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. Le jour du détachement, elle repartirait autour de ' + fcfa(Math.max(cours - div, 0)) + ', et tu aurais ' + fcfa(div) + ' de dividende brut à recevoir par action.');
+      sortie(racine, 'net', fcfa(net * n));
+      sortie(racine, 'apres', fcfa(ref));
+      sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. La Bourse repart d’un cours de référence d’environ ' + fcfa(ref) + ', et tu recevrais ' + fcfa(net) + ' net par action, après un impôt de ' + taux + '. Ce taux dépend de la société : lis l’avis de paiement.');
     });
   }
 

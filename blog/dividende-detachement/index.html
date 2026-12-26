@@ -23,18 +23,18 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=ad1fc55b">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=80062115">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=80062115">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=80062115">
+<link rel="stylesheet" href="../../univers/jetons.css?v=104be470">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=104be470">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=104be470">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=80062115" defer></script>
-<script src="../../univers/stone_centre.js?v=80062115" defer></script>
+<script src="../../univers/entete_pied.js?v=104be470" defer></script>
+<script src="../../univers/stone_centre.js?v=104be470" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=ee98a562" defer></script>
-<script src="../../blog/favoris.js?v=ee98a562" defer></script>
-<script src="../../blog/interactif.js?v=ee98a562" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=b15dcc15" defer></script>
+<script src="../../blog/favoris.js?v=b15dcc15" defer></script>
+<script src="../../blog/interactif.js?v=b15dcc15" defer></script>
 <script src="../../formation/article-lu.js?v=5524d264" defer data-modules="detachement" data-minutes="5"></script>
 <link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
@@ -100,12 +100,13 @@
 <p>Ces dates sont parfois ajustées. La Bourse régionale publie chaque année un calendrier de paiement des dividendes : c’est la référence à consulter, plutôt qu’un message transféré.</p>
 
 <h2 id="s4">Pourquoi le cours baisse au détachement</h2>
-<p>C’est la question qui surprend le plus les débutants. En principe, le cours de l’action est <b>ajusté à la baisse du montant du dividende</b> à partir du détachement.</p>
+<p>C’est la question qui surprend le plus les débutants. En principe, le cours de l’action est <b>ajusté à la baisse du montant du dividende net</b> à partir du détachement.</p>
 <p>L’idée est simple : avant le détachement, le prix de l’action « contient » le dividende à venir. Le jour où ce droit est détaché, il sort de l’action et part vers les actionnaires. Le cours doit donc baisser d’environ ce montant.</p>
-<p>Si une action cote 2 000 FCFA la veille du détachement et que le dividende est de 100 FCFA, elle repartira en théorie autour de 1 900 FCFA. Tu n’as rien perdu : tu as 1 900 FCFA de valeur d’action, plus 100 FCFA de dividende à recevoir. Le total est resté le même.</p>
+<p>Si une action cote 2 000 FCFA la veille du détachement et que le dividende net est de 100 FCFA, elle repartira en théorie autour de 1 900 FCFA. Tu n’as rien perdu : tu as 1 900 FCFA de valeur d’action, plus 100 FCFA de dividende à recevoir. Le total est resté le même.</p>
+<p>À la <a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>, la Bourse publie la veille un <b>cours de référence</b> : la clôture moins le dividende net, arrondie à 5 FCFA. Nous l’avons vérifié dans les bulletins officiels sur sept détachements de 2026. Exemple : le 20 août 2026, Société Générale Côte d’Ivoire clôture à 40 000 FCFA, son dividende net est de 2 298,75 FCFA, et le cours de référence affiché est 37 705 FCFA. Le cours du jour, lui, peut finir plus haut ou plus bas.</p>
 <figure class="fig">
 <svg viewBox="0 0 360 150" role="img" aria-labelledby="ba-t ba-d">
-<title id="ba-t">Le cours baisse, mais la valeur totale ne change pas</title><desc id="ba-d">La veille du détachement l’action cote 2 000 FCFA. Le jour du détachement elle cote environ 1 900 FCFA, et 100 FCFA de dividende sont à recevoir.</desc>
+<title id="ba-t">Le cours baisse, mais la valeur totale ne change pas</title><desc id="ba-d">La veille du détachement l’action cote 2 000 FCFA. Le jour du détachement elle cote environ 1 900 FCFA, et 100 FCFA de dividende net sont à recevoir.</desc>
 <rect fill="#d8b273" class="f-or" x="16" y="30" width="70" height="90" rx="6"/>
 <rect fill="#d8b273" class="f-or" x="116" y="48" width="70" height="72" rx="6"/>
 <rect fill="#eef1f7" class="f-encre" x="116" y="30" width="70" height="18" rx="6"/>
@@ -114,21 +115,21 @@
 <text fill="#eef1f7" font-size="14" class="tx" x="151" y="22" text-anchor="middle">1 900 + 100</text>
 <text fill="#b3bdd0" font-size="14" class="tx-doux" x="51" y="140" text-anchor="middle">La veille</text>
 <text fill="#b3bdd0" font-size="14" class="tx-doux" x="151" y="140" text-anchor="middle">Détachement</text>
-<text fill="#eef1f7" font-size="14" class="tx" x="204" y="44">100 FCFA</text><text fill="#b3bdd0" font-size="14" class="tx-doux" x="204" y="62">de dividende à recevoir</text>
+<text fill="#eef1f7" font-size="14" class="tx" x="204" y="44">100 FCFA</text><text fill="#b3bdd0" font-size="14" class="tx-doux" x="204" y="62">de dividende net à recevoir</text>
 <text fill="#eef1f7" font-size="14" class="tx" x="204" y="96">1 900 FCFA</text><text fill="#b3bdd0" font-size="14" class="tx-doux" x="204" y="114">valeur de l’action</text>
 </svg>
-<figcaption>Schéma de principe, pas à l’échelle. Si une action cote 2 000 FCFA et que le dividende est de 100 FCFA, le total reste le même.</figcaption>
+<figcaption>Schéma de principe, pas à l’échelle. Si une action cote 2 000 FCFA et que le dividende net est de 100 FCFA, le total reste le même.</figcaption>
 </figure>
-<p><b>Dans les faits, à la <a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>, l’ajustement ne se fait pas toujours en un seul jour.</b> Sur les détachements observés depuis 2020, la baisse du jour du détachement n’a souvent été que d’environ la moitié du dividende. Le reste est arrivé dans les semaines suivantes : la plus grande partie en une semaine environ, la totalité en trois à quatre semaines. Ce sont des ordres de grandeur, observés en moyenne sur une période courte : chaque société et chaque année peuvent différer. Ensuite, le cours vit sa vie : il peut remonter ou baisser, comme n’importe quel autre jour.</p>
+<p><b>Dans les faits, à la BRVM, l’ajustement ne se fait pas toujours en un seul jour.</b> Sur les détachements observés depuis 2020, la baisse du jour du détachement n’a souvent été que d’environ la moitié du dividende net. Le reste est arrivé dans les semaines suivantes : la plus grande partie en une semaine environ, la totalité en trois à quatre semaines. Ce sont des ordres de grandeur, observés en moyenne sur une période courte : chaque société et chaque année peuvent différer. Ensuite, le cours vit sa vie : il peut remonter ou baisser, comme n’importe quel autre jour.</p>
 
 <h2 id="s5">Un piège classique : acheter juste avant « pour toucher le dividende »</h2>
-<p>On entend parfois qu’il suffit d’acheter la veille du détachement pour empocher le dividende. Mais le cours finit par être ajusté du même montant, même si c’est parfois en plusieurs temps : tu reçois d’un côté ce que tu perds de l’autre. Tu paies en plus des frais d’achat et, souvent, de l’impôt sur le dividende. Ce n’est donc pas une astuce, et le gain n’est pas automatique : sur dix ans de détachements à la BRVM, aucun avantage n’a été prouvé à acheter juste avant le dividende.</p>
+<p>On entend parfois qu’il suffit d’acheter la veille du détachement pour empocher le dividende. Mais le cours de référence est abaissé de ce que tu vas recevoir, même si c’est parfois en plusieurs temps : tu reçois d’un côté ce que tu perds de l’autre. Tu paies en plus des frais d’achat. Ce n’est donc pas une astuce, et le gain n’est pas automatique : sur dix ans de détachements à la BRVM, aucun avantage n’a été prouvé à acheter juste avant le dividende.</p>
 
 <h2 id="s6">Net, brut : de quel montant parle-t-on ?</h2>
 <p>Le montant <b>brut</b>, c’est le dividende avant impôt. Ce que tu reçois est <b>net</b> : un impôt est généralement prélevé à la source avant le versement. Dans une annonce, vérifie duquel on parle. Même sur le site de la Bourse, certains montants affichés comme nets sont bruts : le <a href="https://www.brvm.org/sites/default/files/20260721_-_calendrier_de_paiement_des_dividendes_-_exercice_2025.pdf" rel="noopener">calendrier officiel en PDF</a> les marque d’un astérisque. Le taux de cet impôt dépend du pays de la société et de ta situation. Quand tu compares deux sociétés, compare toujours des montants de même nature, tous bruts ou tous nets.</p>
 <p>En Côte d’Ivoire, l’impôt retenu est de 12 % pour un particulier. Un exemple vrai : Société Générale Côte d’Ivoire a annoncé 2 606 F brut par action, payés le 24 août 2026. Après 12 % d’impôt, un particulier touche environ 2 293 F. Le taux dépend du pays de la société : regarde l’avis de paiement.</p>
 
-<section class="calc" data-calc="dividende" data-part="0.2" data-note="Un dividende plus grand que ça, par rapport au cours, est très rare : la calculette s’arrête là." hidden aria-labelledby="c1">
+<section class="calc" data-calc="dividende" data-part="0.2" data-note="Un dividende plus grand que ça, par rapport au cours, est très rare : la calculette s’arrête là." data-impot="0.12" hidden aria-labelledby="c1">
 <h3 id="c1">Calcule ton dividende</h3>
 <p class="petit">Les valeurs de départ sont de simples exemples : change-les pour voir l’effet.</p>
 <label>Cours de l’action : <output data-out="v-cours"></output><input type="range" data-in="cours" min="500" max="20000" step="100" value="2000"></label>
@@ -136,8 +137,9 @@
 <label>Nombre d’actions détenues : <output data-out="v-actions"></output><input type="range" data-in="actions" min="1" max="500" step="1" value="50"></label>
 <div class="res" aria-live="polite">
 <div><span>Rendement du dividende</span><b data-out="rendement"></b></div>
-<div><span>Dividende brut reçu</span><b data-out="brut"></b></div>
-<div><span>Cours après détachement</span><b data-out="apres"></b></div>
+<div><span>Dividende brut</span><b data-out="brut"></b></div>
+<div><span>Dividende net reçu</span><b data-out="net"></b></div>
+<div><span>Cours de référence au détachement</span><b data-out="apres"></b></div>
 </div>
 <p class="phrase" data-out="phrase"></p>
 </section>
@@ -145,7 +147,7 @@
 <ul>
 <li>Le dividende est une part des bénéfices, jamais une promesse.</li>
 <li>Il faut détenir l’action avant la date de détachement pour y avoir droit.</li>
-<li>En principe, le cours est ajusté du montant du dividende : ce n’est pas une perte. À la BRVM, l’ajustement se fait souvent en plusieurs temps (environ la moitié le jour même, le reste en quelques semaines).</li>
+<li>Au détachement, le cours de référence baisse du dividende net : ce n’est pas une perte. À la BRVM, l’ajustement se fait souvent en plusieurs temps (environ la moitié le jour même, le reste en quelques semaines).</li>
 <li>Le rendement est un repère qui regarde en arrière.</li>
 <li>Brut et net ne se mélangent pas.</li>
 </ul>
@@ -153,6 +155,7 @@
 
 <h2 id="s8">Sources</h2>
 <ul>
+<li>BRVM, Bulletins officiels de la cote des 21 mai, 28 et 29 juillet, 11, 20 et 26 août et 16 septembre 2026 : colonne « cours de référence » la veille de sept détachements.</li>
 <li>BRVM, <a href="https://www.brvm.org/fr/esv/paiement-de-dividendes" rel="noopener">paiements de dividendes</a> : les avis publiés par la Bourse, société par société.</li>
 <li>Bourse Régionale des Valeurs Mobilières (BRVM), calendriers de paiement des dividendes : <a href="https://www.brvm.org/sites/default/files/20240916_-_calendrier_de_paiement_des_dividendes_-_exercice_2023.pdf" rel="noopener">exemple de calendrier publié (exercice 2023)</a>.</li>
 <li>Stone Invest, observation de plus de 300 détachements de dividendes à la BRVM, de 2017 à 2026 : baisse du jour du détachement d’environ la moitié du dividende depuis 2020, ajustement complet en trois à quatre semaines, aucun avantage prouvé à acheter juste avant.</li>

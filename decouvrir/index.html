@@ -737,12 +737,12 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     .push-ask [data-push-yes]{border-color:var(--gold);background:var(--gold);color:var(--bg)}
 </style>
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../univers/jetons.css?v=80062115">
-<link rel="stylesheet" href="../univers/entete_pied.css?v=80062115">
-<link rel="stylesheet" href="../univers/stone_centre.css?v=80062115">
+<link rel="stylesheet" href="../univers/jetons.css?v=104be470">
+<link rel="stylesheet" href="../univers/entete_pied.css?v=104be470">
+<link rel="stylesheet" href="../univers/stone_centre.css?v=104be470">
 <link rel="stylesheet" href="../univers/nouveautes.css?v=299a3423">
-<script src="../univers/entete_pied.js?v=80062115" defer></script>
-<script src="../univers/stone_centre.js?v=80062115" defer></script>
+<script src="../univers/entete_pied.js?v=104be470" defer></script>
+<script src="../univers/stone_centre.js?v=104be470" defer></script>
 <script src="../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../univers/installer.css?v=e69b1590">
 <script src="../univers/installer.js?v=e69b1590" defer></script>
@@ -1834,13 +1834,15 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var VIT_EXEMPLE_COMPTE = { verse: "2\u202f300\u202f000", liquidites: "356\u202f762", frais: "6\u202f000" };
   function vitApprendre(u) {
     var a = u.preview.apprendre || {};
-    var externe = /^https:\/\//.test(String(a.url || ""));
-    var lien = externe ? a.url : "guides/" + u.key + ".html";
+    var adresse = String(a.url || ""), absolue = /^https:\/\//.test(adresse);
+    var externe = absolue && adresse.indexOf(location.origin + "/") !== 0;
+    var ou = /^https:\/\/([a-z]+\.)?(youtube\.com|youtu\.be)\//.test(adresse) ? "sur YouTube, " : "";
+    var lien = absolue ? adresse : "guides/" + u.key + ".html";
     return '<a class="vit-apprendre" href="' + vitTexte(lien) + '"' + (externe ? ' target="_blank" rel="noopener"' : "") + ">" +
       '<span class="vit-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>' +
       "<span>" + vitTexte(a.label || "Apprendre la Bourse") + "</span>" +
       (externe ? '<span class="vit-ext" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></span>' +
-        '<span class="vit-sr"> (s\u2019ouvre sur YouTube, dans un nouvel onglet)</span>' : "") + "</a>";
+        '<span class="vit-sr"> (s\u2019ouvre ' + ou + 'dans un nouvel onglet)</span>' : "") + "</a>";
   }
   function vitAccueilB2(u) {
     return "\n<header class=\"hero\"><div><p class=\"eyebrow\">La Bourse, pierre après pierre</p><h1 style=\"margin-top:10px\">Ce que tu as versé. Ce que ça vaut.</h1><p class=\"lead\">Suis tes actions à la BRVM, dividendes et frais compris.</p><div class=\"actions\"><button class=\"btn btn-or\" type=\"button\" data-demo-open>Voir l’exemple sans compte</button><button class=\"btn btn-ligne\" type=\"button\" data-go=\"" +

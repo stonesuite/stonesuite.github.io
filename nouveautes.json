@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "6d4967d8",
+ "empreinte": "198aae50",
  "genere": "2026-12-26",
  "entrees": [
   {
@@ -20,11 +20,27 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:dividende-brut-net",
+   "type": "article",
+   "titre": "Le dividende, du brut au net",
+   "date": "2026-12-26",
+   "lien": "/blog/dividende-brut-net/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "article:entree-en-bourse",
    "type": "article",
    "titre": "Une société entre en Bourse : comment faire, et quoi lire",
    "date": "2026-12-26",
    "lien": "/blog/entree-en-bourse/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:investir-depuis-letranger",
+   "type": "article",
+   "titre": "Investir à la BRVM depuis l’étranger",
+   "date": "2026-12-26",
+   "lien": "/blog/investir-depuis-letranger/",
    "symbole": "bloc_ciseau"
   },
   {
@@ -81,22 +97,6 @@
    "titre": "Peut-on perdre son argent ?",
    "date": "2026-12-23",
    "lien": "/formation/apprenti/#c-perdre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:premier-ordre:e1135bd8",
-   "type": "maj",
-   "titre": "Ton premier ordre",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-premier-ordre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:premiere-semaine:0f780738",
-   "type": "maj",
-   "titre": "Ta première semaine",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-premiere-semaine",
    "symbole": "bloc_ciseau"
   }
  ]

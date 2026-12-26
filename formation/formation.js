@@ -988,7 +988,7 @@
       if (bs2) { bs2.__vb = vb; ap.appendChild(bs2); lecteur.parentNode.insertBefore(ap, (puces || lecteur).nextSibling); }
       actif = { fr: fr, vb: vb, bouton: bs2, partie: k, parties: parties, choisir: choisir }; barreBas(etat());
       var replier = function () { if (puces) puces.remove(); var ap0 = lecteur.nextSibling; lecteur.remove(); if (ap0 && ap0.classList && ap0.classList.contains('fo-apres')) ap0.remove(); vb.hidden = false; if (actif && actif.fr === fr) { actif = null; barreBas(etat()); } };
-      if (window.UnSeulLecteur && window.UnSeulLecteur.ouvrir) window.UnSeulLecteur.ouvrir(lecteur, replier);
+      if (window.UnSeulLecteur && window.UnSeulLecteur.ouvrir) window.UnSeulLecteur.ouvrir(lecteur, replier, vb);
       lecteur.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
     };
     window.addEventListener('message', function (e) {
