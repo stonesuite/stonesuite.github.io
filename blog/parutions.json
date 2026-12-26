@@ -51,6 +51,27 @@
    "url": "https://stoneinvest.ci/blog/lire-le-bulletin/"
   },
   {
+   "id": "art:jai-trois-actions",
+   "type": "article",
+   "titre": "J’ai 3 actions, je fais quoi maintenant ?",
+   "date": "2026-12-26",
+   "url": "https://stoneinvest.ci/blog/jai-trois-actions/"
+  },
+  {
+   "id": "art:offre-douteuse",
+   "type": "article",
+   "titre": "Comment reconnaître une offre douteuse ?",
+   "date": "2026-12-26",
+   "url": "https://stoneinvest.ci/blog/offre-douteuse/"
+  },
+  {
+   "id": "art:revendre-ses-actions",
+   "type": "article",
+   "titre": "Peux-tu revendre tes actions quand tu veux ?",
+   "date": "2026-12-26",
+   "url": "https://stoneinvest.ci/blog/revendre-ses-actions/"
+  },
+  {
    "id": "pod:semaine-brvm-2026-12-24",
    "type": "podcast",
    "titre": "Pierre par pierre : la BRVM du 21 au 24 décembre 2026",

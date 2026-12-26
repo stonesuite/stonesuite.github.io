@@ -215,7 +215,7 @@
   function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
   function fait(n) { return n + ' fait' + (n > 1 ? 's' : ''); }
   function nouveaux(s, niv) { var n = Math.max(0, (D.totaux[niv] || 0) - nbFaits(s, niv)); return n ? ' · ' + (n > 1 ? Lf('nouveauN', { n: n }) : L('nouveau1')) : ''; }
-  function sur(total, niv) { var v = (D.aVenir || {})[niv] || 0; return ' sur ' + total + (v ? (total > 1 ? ' disponibles' : ' disponible') + ' · ' + v + ' à venir' : ''); }
+  function sur(total, niv) { var v = (D.aVenir || {})[niv] || 0; return ' sur ' + total + (v ? ' · ' + v + ' à venir' : ''); }
 
   function minutes(niv, s) {
     var d = (D.durees && D.durees[niv]) || {}, f = (s && s.faits[niv]) || {}, m = 0;
@@ -282,7 +282,7 @@
       nouveau: !(s.niveau || IDS.some(function (n) { return nbFaits(s, n) > 0; })),
       fini: !!suite(s, '').fin, tousSceaux: ouverts.length > 0 && scel.length === ouverts.length, auMoinsUnSceau: scel.length > 0,
       nbSceaux: scel.length, manquants: listeNoms(ouverts.filter(function (n) { return !sceau(s, n); })),
-      resteDetail: (function (l) { var t = l.map(function (n) { return nomNiveau(n) + ' ' + Math.min(nbFaits(s, n), D.totaux[n] || 0) + '/' + (D.totaux[n] || 0); }); return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : (t[0] || ''); })(ouverts.filter(function (n) { return !sceau(s, n); })),
+      resteDetail: (function (l) { var t = l.map(function (n) { var k = Math.min(nbFaits(s, n), D.totaux[n] || 0); return Lf(k > 1 ? 'resteNiveauPlusieurs' : 'resteNiveauUn', { niveau: nomNiveau(n), n: k, total: D.totaux[n] || 0 }); }); return t.length > 1 ? t.slice(0, -1).join(', ') + ' et ' + t[t.length - 1] : (t[0] || ''); })(ouverts.filter(function (n) { return !sceau(s, n); })),
       dernierScelle: scel.length ? nomNiveau(scel[scel.length - 1]) : '',
       joursAbsence: s.dernier ? joursDepuis(s.dernier.date) : 0, atelierOuvert: !!(D.reglages && D.reglages.atelier && D.reglages.atelier.lien),
       nbRevisions: aConsolider(s).length, revisionsDues: pluriel(aConsolider(s).length, 'question'), aRelire: Object.keys(s.relire || {}).length,
@@ -1184,7 +1184,7 @@
         var act = h('p', 'fo-actions');
         act.className = 'fo-actions fo-quiz-nav';
         if (q0 > 0) { var r = h('button', 'fo-lien fo-lien-bouton', [L('questionPrecedente')]); r.type = 'button'; r.addEventListener('click', function () { q0--; montrer(); }); act.appendChild(r); }
-        if (q0 < qs.length - 1 && qs[q0].querySelector('input:checked')) { var va = h('button', 'btn second', [L('quizValider')]); va.type = 'button'; va.addEventListener('click', function () { q0++; montrer(); var l = qs[q0].querySelector('legend'); if (l) { l.tabIndex = -1; l.focus(); } }); act.appendChild(va); }
+        if (q0 < qs.length - 1 && qs[q0].querySelector('input:checked')) { var va = h('button', 'btn', [L('quizValider')]); va.type = 'button'; va.addEventListener('click', function () { q0++; montrer(); var l = qs[q0].querySelector('legend'); if (l) { l.tabIndex = -1; l.focus(); } }); act.appendChild(va); }
         if (q0 === qs.length - 1 && qs[q0].querySelector('input:checked')) { var vr = h('button', 'btn', [L('voirReponses')]); vr.type = 'button'; vr.addEventListener('click', function () { if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true })); }); act.appendChild(vr); }
         pied.appendChild(act);
         if (voir) voir.hidden = true;
@@ -1192,24 +1192,12 @@
       var pasAPas = !!(pied && qs.length);
       if (pasAPas) {
         form.classList.add('pas-a-pas'); montrer();
-        var touche = '', avancer = function () {
-          setTimeout(function () {
-            if (q0 < qs.length - 1) { q0++; montrer(); var l = qs[q0].querySelector('legend'); if (l) { l.tabIndex = -1; l.focus(); } }
-            else if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
-          }, calme ? 0 : 280);
+        var avancer = function () {
+          if (q0 < qs.length - 1) { q0++; montrer(); var l = qs[q0].querySelector('legend'); if (l) { l.tabIndex = -1; l.focus(); } }
+          else if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event('submit', { cancelable: true }));
         };
-        form.addEventListener('keydown', function (ev) {
-          touche = ev.key; var t = ev.target;
-          if (ev.key === 'Enter' && t && t.type === 'radio' && form.classList.contains('pas-a-pas')) { ev.preventDefault(); t.checked = true; avancer(); }
-        });
-        form.addEventListener('pointerdown', function () { touche = ''; });
+        form.addEventListener('keydown', function (ev) { var t = ev.target; if (ev.key === 'Enter' && t && t.type === 'radio' && form.classList.contains('pas-a-pas')) { ev.preventDefault(); t.checked = true; avancer(); } });
         form.addEventListener('change', function () { if (form.classList.contains('pas-a-pas')) montrer(); });
-        form.addEventListener('click', function (ev) {
-          var t = ev.target; if (!t || t.tagName !== 'INPUT' || t.type !== 'radio') return;
-          if (!form.classList.contains('pas-a-pas')) return;
-          if (ev.detail === 0 && /^Arrow/.test(touche)) return;
-          avancer();
-        });
       }
       form.addEventListener('submit', function (e) {
         e.preventDefault();

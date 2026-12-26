@@ -185,6 +185,8 @@ a.mot{color:inherit;text-decoration:underline dotted var(--or);text-underline-of
 details.chiffres{margin:0 0 16px}
 details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-height:40px;display:flex;align-items:center}
 .lex dt{font-weight:800;margin-top:18px;scroll-margin-top:16px}
+.div-liste{list-style:none;padding:0}.carte-div{border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin:10px 0}.carte-div h2{font-size:var(--t3);margin:0}.carte-div p{margin:4px 0 0}.carte-div .pays,.carte-div .avant,.carte-div small{color:var(--doux)}
+.lex dd{text-wrap:pretty}
 .lex dd{margin:4px 0 0;color:var(--doux)}
 @media(min-width:700px){.series{grid-template-columns:1fr 1fr}.une{padding:14px 20px}}
 .parcours b{color:var(--encre)}

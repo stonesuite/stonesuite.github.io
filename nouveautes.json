@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "7f7b2881",
+ "empreinte": "802c931d",
  "genere": "2026-12-26",
  "entrees": [
   {
@@ -44,6 +44,14 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:jai-trois-actions",
+   "type": "article",
+   "titre": "J’ai 3 actions, je fais quoi maintenant ?",
+   "date": "2026-12-26",
+   "lien": "/blog/jai-trois-actions/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "article:la-bourse-baisse",
    "type": "article",
    "titre": "La Bourse baisse : les questions à te poser avant de vendre",
@@ -60,43 +68,35 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:offre-douteuse",
+   "type": "article",
+   "titre": "Comment reconnaître une offre douteuse ?",
+   "date": "2026-12-26",
+   "lien": "/blog/offre-douteuse/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:revendre-ses-actions",
+   "type": "article",
+   "titre": "Peux-tu revendre tes actions quand tu veux ?",
+   "date": "2026-12-26",
+   "lien": "/blog/revendre-ses-actions/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:avance:mois-extremes:02c33113",
+   "type": "maj",
+   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
+   "date": "2026-12-26",
+   "lien": "/formation/batisseur/#c-mois-extremes",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
    "type": "maj",
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
    "date": "2026-12-26",
    "lien": "/formation/apprenti/#c-qui-fait-quoi",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:attendre:e162b278",
-   "type": "maj",
-   "titre": "Investir tout de suite ou attendre une baisse ?",
-   "date": "2026-12-26",
-   "lien": "/formation/sculpteur/#c-attendre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:lissage:cf45c0d3",
-   "type": "maj",
-   "titre": "Petit à petit ou d'un coup",
-   "date": "2026-12-26",
-   "lien": "/formation/sculpteur/#c-lissage",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "episode:semaine-brvm-2026-12-24",
-   "type": "episode",
-   "titre": "Pierre par pierre : la BRVM du 21 au 24 décembre 2026",
-   "date": "2026-12-25",
-   "lien": "/blog/podcasts/semaine-brvm-2026-12-24/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "maj:debutant:les-frais:ff3fa92f",
-   "type": "maj",
-   "titre": "Combien ça coûte : les frais",
-   "date": "2026-12-23",
-   "lien": "/formation/apprenti/#c-les-frais",
    "symbole": "bloc_ciseau"
   }
  ]
