@@ -40,23 +40,24 @@
   "avantGoogle": {
     "surtitre": "Avant de commencer",
     "titre": "Avant d’ouvrir Stone {univers}",
-    "phrase": "Tu peux d’abord regarder un exemple, sans compte.",
+    "phrase": "Tu peux d’abord regarder un portefeuille d’exemple, pas le tien, sans compte.",
     "phraseSansExemple": "Ton portefeuille, tes dividendes et les cours de la BRVM, au même endroit.",
-    "google": "Me connecter avec Google",
+    "google": "Ouvrir mon espace, avec Google",
+    "googleDetail": "Le prix des actions du jour, tes actions, ton gain et ce qu’elles te versent (les dividendes). Cet espace est à toi seul.",
     "voir": "Voir ce que fait Stone",
     "voirAdresse": "/decouvrir/",
     "exempleMarche": "Voir un portefeuille d’exemple, sans compte",
     "ligneMarche": "Le Marché s’ouvre avec ton compte Google.",
     "suiteTitre": "Ce que Google va te demander",
-    "alerte": "Google affiche d’abord un avertissement. C’est normal : Stone n’a pas encore fait la démarche de vérification. Ce n’est pas un piratage.",
+    "alerte": "Google affiche d’abord un avertissement. C’est normal : Google n’a pas encore vérifié Stone.",
     "demandeTitre": "Stone demande",
     "demande": [
       "Voir ton adresse e-mail.",
       "Voir et modifier tes tableaux Google Sheets (Stone s’en sert pour tes portefeuilles).",
-      "Aller chercher les cours sur internet."
+      "Aller chercher le prix des actions sur internet."
     ],
     "garde": "Tes portefeuilles restent dans ton Google Drive. Tu peux retirer l’accès quand tu veux.",
-    "gardeLien": "Ce que Stone garde",
+    "gardeLien": "Où sont tes données",
     "gardeAdresse": "guides/confidentialite.html#garde",
     "pages": [
       {

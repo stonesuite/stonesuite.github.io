@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script> ["pageswap","pagereveal"].forEach(function(n){addEventListener(n,function(e){var v=e.viewTransition;if(v)["ready","finished"].forEach(function(k){if(v[k]&&v[k].catch)v[k].catch(function(){})})})});</script>
   <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
   <meta name="theme-color" content="#faf8f4">
   <title>Découvrir Stone : ta performance réelle à la BRVM</title>
@@ -979,7 +980,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
           '<div data-intro-choix><h1>' + mot(T.titre) + "</h1><p>" + mot(exemple ? T.phrase : T.phraseSansExemple) + "</p>" +
           (exemple ? '<button class="primary-button grand" type="button" data-att-exemple data-intro-exemple data-mot="' + exemple + '" data-mot-marche="' + mot(T.exempleMarche) + '">' + exemple + "</button>" +
             '<p data-intro-marche hidden>' + mot(T.ligneMarche) + "</p>" : "") +
-          '<button class="' + (exemple ? "quiet-button" : "primary-button") + ' grand" type="button" data-intro-google>' + mot(T.google) + '</button><p><a class="voir" href="' + T.voirAdresse + '">' + mot(T.voir) + "</a></p></div>" +
+          '<button class="' + (exemple ? "quiet-button" : "primary-button") + ' grand" type="button" data-intro-google>' + mot(T.google) + '</button><p>' + mot(T.googleDetail) + '</p><p><a class="voir" href="' + T.voirAdresse + '">' + mot(T.voir) + "</a></p></div>" +
           '<div data-intro-suite hidden><h1>' + mot(T.suiteTitre) + "</h1><p>" + mot(T.alerte) + "</p>" +
           '<div class="warn-hint"><b>' + mot(T.demandeTitre) + "</b>" + liste("ul", T.demande) + "<p>" + mot(T.garde) + ' <a href="' + T.gardeAdresse + '" target="_blank" rel="noopener">' + mot(T.gardeLien) + "</a></p></div>" +
           '<div class="warn-hint"><b>' + mot(T.etapesTitre) + "</b>" + liste("ol", T.etapes) + "</div>" +

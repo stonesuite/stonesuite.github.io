@@ -47,6 +47,8 @@
 .fo-contenu.bientot b{color:var(--doux)}
 .fo-avenir{font-size:var(--t1)!important;color:var(--doux)}
 .fo-liens{display:flex;flex-wrap:wrap;gap:8px}
+.fo-enquete{margin:0 0 16px}.fo-enquete h2{margin:4px 0 8px}.fo-enquete summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.fo-enquete-suite{color:var(--doux)}
+.fo-courte{margin:8px 0 4px}.fo-courte p{margin:6px 0 0;font-size:var(--t2);color:var(--doux)}
 .fo-liens .btn{font-size:var(--t2)}
 .fo-quiz fieldset{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);margin:12px 0;padding:12px 16px}
 .fo-quiz legend{font-weight:800;padding:0 4px;font-size:var(--t3);float:left;width:100%;margin-bottom:8px}.fo-quiz legend+*{clear:both}
