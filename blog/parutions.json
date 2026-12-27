@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:questions-pratiques-brvm",
+   "type": "article",
+   "titre": "Horaires, retrait, compte d’un enfant : tes questions pratiques",
+   "date": "2026-12-27",
+   "url": "https://stoneinvest.ci/blog/questions-pratiques-brvm/"
+  },
+  {
    "id": "art:entree-en-bourse",
    "type": "article",
    "titre": "Une société entre en Bourse : comment faire, et quoi lire",
@@ -25,7 +32,7 @@
   {
    "id": "art:choisir-sa-sgi",
    "type": "article",
-   "titre": "Choisir sa SGI : les questions à poser",
+   "titre": "Choisir une SGI à Abidjan : les questions à poser",
    "date": "2026-12-26",
    "url": "https://stoneinvest.ci/blog/choisir-sa-sgi/"
   },
@@ -165,7 +172,7 @@
   {
    "id": "art:premier-ordre-brvm",
    "type": "article",
-   "titre": "Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité",
+   "titre": "Comment investir à la BRVM : ton premier achat",
    "date": "2026-12-18",
    "url": "https://stoneinvest.ci/blog/premier-ordre-brvm/"
   },

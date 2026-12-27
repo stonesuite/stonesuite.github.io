@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "0d6dbdac",
+ "empreinte": "72fc91c3",
  "genere": "2026-12-27",
  "entrees": [
+  {
+   "id": "article:questions-pratiques-brvm",
+   "type": "article",
+   "titre": "Horaires, retrait, compte d’un enfant : tes questions pratiques",
+   "date": "2026-12-27",
+   "lien": "/blog/questions-pratiques-brvm/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "maj:avance:mois-extremes:02c33113",
    "type": "maj",
@@ -38,7 +46,7 @@
   {
    "id": "article:choisir-sa-sgi",
    "type": "article",
-   "titre": "Choisir sa SGI : les questions à poser",
+   "titre": "Choisir une SGI à Abidjan : les questions à poser",
    "date": "2026-12-26",
    "lien": "/blog/choisir-sa-sgi/",
    "symbole": "bloc_ciseau"
@@ -89,14 +97,6 @@
    "titre": "La Bourse baisse : les questions à te poser avant de vendre",
    "date": "2026-12-26",
    "lien": "/blog/la-bourse-baisse/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:lire-le-bulletin",
-   "type": "article",
-   "titre": "Lire le bulletin de la BRVM : trois endroits suffisent",
-   "date": "2026-12-26",
-   "lien": "/blog/lire-le-bulletin/",
    "symbole": "bloc_ciseau"
   }
  ]

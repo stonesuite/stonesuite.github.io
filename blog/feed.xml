@@ -6,7 +6,14 @@
 <atom:link href="https://stoneinvest.ci/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>La Bourse régionale expliquée simplement, à lire, écouter, regarder.</description>
 <language>fr</language>
-<lastBuildDate>Sat, 26 Dec 2026 08:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 08:00:00 +0000</lastBuildDate>
+<item>
+<title>Horaires, retrait, compte d’un enfant : tes questions pratiques</title>
+<link>https://stoneinvest.ci/blog/questions-pratiques-brvm/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/questions-pratiques-brvm/</guid>
+<pubDate>Sun, 27 Dec 2026 08:00:00 +0000</pubDate>
+<description>À quelle heure la BRVM est ouverte, comment retirer ton argent de ta SGI, et comment ouvrir un compte pour un enfant ou à deux.</description>
+</item>
 <item>
 <title>Une société entre en Bourse : comment faire, et quoi lire</title>
 <link>https://stoneinvest.ci/blog/entree-en-bourse/</link>
@@ -29,11 +36,11 @@
 <description>Il n’y a pas un montant unique. Le dépôt de ta SGI, le prix d’une action et les frais minimum : comment calculer le tien.</description>
 </item>
 <item>
-<title>Choisir sa SGI : les questions à poser</title>
+<title>Choisir une SGI à Abidjan : les questions à poser</title>
 <link>https://stoneinvest.ci/blog/choisir-sa-sgi/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/choisir-sa-sgi/</guid>
 <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
-<description>Comment comparer des sociétés de gestion et d’intermédiation sans classement : vérifier l’agrément, demander les frais, l’ouverture et le suivi.</description>
+<description>Sans classement ni publicité : vérifier l’agrément, comparer les frais sur ta somme, savoir ce que coûte un changement de SGI. Avec la liste officielle.</description>
 </item>
 <item>
 <title>Investir à la BRVM depuis l’étranger</title>
@@ -169,11 +176,11 @@
 <description>Acheter en une fois ou en plusieurs fois : ce que change le lissage du prix d’achat, ses limites, et le rôle des frais.</description>
 </item>
 <item>
-<title>Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité</title>
+<title>Comment investir à la BRVM : ton premier achat</title>
 <link>https://stoneinvest.ci/blog/premier-ordre-brvm/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/premier-ordre-brvm/</guid>
 <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
-<description>Comment acheter ta première action sur la Bourse régionale : le rôle de la SGI, l’ouverture du compte-titres, les frais à demander et les deux types d’ordres à connaître.</description>
+<description>Choisir une SGI, ouvrir ton compte-titres, passer ton premier ordre : les étapes pour acheter une action à la Bourse d’Abidjan, et les frais à demander.</description>
 </item>
 <item>
 <title>Erreur n° 1 : croire qu’une action à 500 FCFA est moins chère qu’une action à 5 000</title>

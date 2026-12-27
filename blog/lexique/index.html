@@ -33,7 +33,7 @@
 <meta property="og:image:alt" content="Lexique de la Bourse · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
+<link rel="stylesheet" href="../../blog/style.css?v=19cd8e23">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
@@ -44,9 +44,9 @@
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
-<script src="../../blog/favoris.js?v=cfae8293" defer></script>
-<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=13dd931e" defer></script>
+<script src="../../blog/favoris.js?v=13dd931e" defer></script>
+<script src="../../blog/interactif.js?v=13dd931e" defer></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>
@@ -66,52 +66,55 @@
 <dt id="agrement">Agrément</dt><dd>L’autorisation d’exercer, donnée par le régulateur qui surveille la Bourse, l’AMF-UMOA.</dd>
 <dt id="amf-umoa">AMF-UMOA</dt><dd>L’autorité qui surveille le marché financier de l’Union, les SGI et les sociétés cotées. Elle donne les agréments et publie des mises en garde.</dd>
 <dt id="assemblee-des-actionnaires">Assemblée des actionnaires</dt><dd>La réunion, au moins une fois par an, où les actionnaires votent, par exemple sur le dividende.</dd>
-<dt id="avis-d-opere">Avis d’opéré</dt><dd>Le reçu de ton achat ou de ta vente : quantité, prix et frais.</dd>
-<dt id="avis-officiel">Avis officiel</dt><dd>Une annonce numérotée de la BRVM : suspension d’un titre, reprise, paiement d’un dividende.</dd>
+<dt id="avis-d-opere">Avis d’opéré</dt><dd>Le reçu de ton achat ou de ta vente : quantité, prix et frais.</dd>
+<dt id="avis-officiel">Avis officiel</dt><dd>Une annonce numérotée de la BRVM : suspension d’un titre, reprise, paiement d’un dividende.</dd>
 <dt id="benefice-par-action">Bénéfice par action</dt><dd>Le bénéfice de la société divisé par le nombre de ses actions.</dd>
-<dt id="brut-et-net">Brut et net</dt><dd>Le brut est le montant avant impôt ; le net est ce qui te reste après la retenue.</dd>
-<dt id="brvm">BRVM</dt><dd>Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.</dd>
+<dt id="brut-et-net">Brut et net</dt><dd>Le brut est le montant avant impôt ; le net est ce qui te reste après la retenue.</dd>
+<dt id="brvm">BRVM</dt><dd>Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, l’union de pays d’Afrique de l’Ouest qui partagent le franc CFA. Son siège est à Abidjan.</dd>
 <dt id="brvm-30">BRVM-30</dt><dd>Un indice qui suit trente actions choisies parmi les plus échangées de la Bourse régionale.</dd>
+<dt id="bulletin-de-souscription">Bulletin de souscription</dt><dd>Le formulaire que tu remplis pour demander des actions pendant une offre : combien tu en veux, et qui tu es. Tu le remets à une SGI.</dd>
 <dt id="bulletin-officiel">Bulletin officiel de la cote</dt><dd>Le document que la BRVM publie chaque jour de séance, avec les cours, les volumes et les annonces des sociétés.</dd>
-<dt id="capitalisation">Capitalisation boursière</dt><dd>La valeur de toute la société en Bourse : le cours multiplié par le nombre d’actions. Exemple inventé : 1 million d’actions à 5 000 F, la société vaut 5 milliards.</dd>
+<dt id="capitalisation">Capitalisation boursière</dt><dd>La valeur de toute la société en Bourse : le cours multiplié par le nombre d’actions. Exemple inventé : 1 million d’actions à 5 000 F, la société vaut 5 milliards.</dd>
 <dt id="capitaux-propres">Capitaux propres</dt><dd>D’après les comptes, ce qui resterait aux actionnaires si la société vendait tout ce qu’elle possède et remboursait toutes ses dettes.</dd>
 <dt id="cloture">Clôture</dt><dd>Le dernier cours de la journée de Bourse.</dd>
 <dt id="compte-titres">Compte-titres</dt><dd>Le compte, tenu par ta SGI, où sont enregistrés les titres que tu possèdes.</dd>
-<dt id="cote">Cote</dt><dd>La liste officielle des titres qui s’échangent à la Bourse, avec leurs prix. Une société « cotée » est sur cette liste.</dd>
+<dt id="comptes">Comptes d’une société</dt><dd>Les documents chiffrés que la société publie chaque année : ce qu’elle a vendu, gagné, ce qu’elle possède et ce qu’elle doit.</dd>
+<dt id="cote">Cote</dt><dd>La liste officielle des titres qui s’échangent à la Bourse, avec leurs prix. Une société « cotée » est sur cette liste.</dd>
 <dt id="cours">Cours</dt><dd>Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.</dd>
 <dt id="courtage">Courtage</dt><dd>La commission que ta SGI prend quand elle achète ou vend pour toi.</dd>
 <dt id="cout-du-risque">Coût du risque</dt><dd>Ce que la banque retire de son bénéfice pour les crédits qui risquent de ne pas être remboursés.</dd>
 <dt id="depositaire-central">Dépositaire central</dt><dd>L’organisme qui enregistre, pour tout le marché, qui possède quels titres.</dd>
-<dt id="detachement">Détachement</dt><dd>Le jour à partir duquel l’action s’achète sans droit au dividende. En principe, le cours baisse d’environ le dividende net à partir de ce jour-là. Acheté avant ce jour, tu as le dividende. Acheté ce jour ou après, non.</dd>
+<dt id="detachement">Détachement</dt><dd>Le jour à partir duquel l’action s’achète sans droit au dividende. En principe, le cours baisse de l’ordre du dividende net à partir de ce jour-là, souvent en plusieurs temps. Acheté avant ce jour, tu as le dividende. Acheté ce jour ou après, non.</dd>
 <dt id="dividende">Dividende</dt><dd>La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.</dd>
 <dt id="droits-de-garde">Droits de garde</dt><dd>Les frais payés pour que tes titres soient conservés sur ton compte.</dd>
-<dt id="fcp">FCP</dt><dd>Fonds commun de placement : une épargne mise en commun et placée par des professionnels. Tu détiens des parts, avec des frais.</dd>
+<dt id="fcp">FCP</dt><dd>Fonds commun de placement : une épargne mise en commun et placée par des professionnels. Tu détiens des parts, avec des frais.</dd>
 <dt id="fractionnement">Fractionnement</dt><dd>Une action coupée en plusieurs. Tu en as davantage, chacune vaut moins, et le total ne change pas ce jour-là.</dd>
 <dt id="frais-conservation">Frais de conservation</dt><dd>Ce que la SGI prend, souvent chaque année, pour garder tes titres.</dd>
 <dt id="indice">Indice</dt><dd>Un chiffre qui résume l’évolution d’un groupe d’actions. Le BRVM Composite suit toutes les actions cotées, le BRVM-30 les trente plus actives.</dd>
 <dt id="introduction-en-bourse">Introduction en Bourse</dt><dd>Le moment où les actions d’une société commencent à s’échanger à la Bourse.</dd>
 <dt id="irvm">IRVM</dt><dd>L’impôt sur les revenus des valeurs mobilières, retenu sur le dividende avant qu’il arrive sur ton compte. En clair, l’impôt sur ton dividende.</dd>
-<dt id="jours-ouvres">Jours ouvrés</dt><dd>Les jours de travail : ni le samedi, ni le dimanche, ni les jours fériés.</dd>
+<dt id="jours-ouvres">Jours ouvrés</dt><dd>Les jours de travail : ni le samedi, ni le dimanche, ni les jours fériés.</dd>
 <dt id="liquidite">Liquidité</dt><dd>La facilité avec laquelle un titre s’achète et se revend. Un titre échangé chaque jour est plus liquide.</dd>
 <dt id="lissage">Lissage</dt><dd>Acheter en plusieurs fois, à intervalles réguliers, pour ne pas dépendre du prix d’un seul jour.</dd>
 <dt id="minimum-de-garde">Minimum de garde</dt><dd>Le montant le plus bas que la SGI prend pour garder tes titres, même si tu en as peu.</dd>
-<dt id="note-d-information">Note d’information</dt><dd>Le document officiel qui décrit les actions qu’une société propose au public : prix, dates et risques. À lire avant de souscrire.</dd>
+<dt id="note-d-information">Note d’information</dt><dd>Le document officiel qui décrit les actions qu’une société propose au public : prix, dates et risques. À lire avant de souscrire.</dd>
 <dt id="obligation">Obligation</dt><dd>Un prêt à un État ou à une société, qui le rembourse avec des intérêts. Ce n’est pas une part de la société.</dd>
 <dt id="opv">Offre publique de vente</dt><dd>Le moment où des actions sont proposées au public à un prix annoncé, avant ou hors des échanges habituels en Bourse.</dd>
-<dt id="ordre">Ordre</dt><dd>L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.</dd>
-<dt id="cours-limite">Ordre à cours limité</dt><dd>Un ordre où tu fixes ton prix : le maximum à l’achat, le minimum à la vente. Il peut ne pas être exécuté.</dd>
-<dt id="per">PER</dt><dd>Le PER compare le prix de l’entreprise à ce qu’elle gagne en un an : capitalisation divisée par le bénéfice annuel. Exemple : un PER de 10, c’est payer 10 fois le bénéfice d’une année : dix ans, si le bénéfice reste le même.</dd>
+<dt id="ordre">Ordre</dt><dd>L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.</dd>
+<dt id="cours-limite">Ordre à cours limité</dt><dd>Un ordre où tu fixes ton prix : le maximum à l’achat, le minimum à la vente. Il peut ne pas être exécuté.</dd>
+<dt id="ordre-au-mieux">Ordre au mieux</dt><dd>Un ordre qui achète ou vend tout de suite, au prix disponible. Tu ne choisis pas le prix.</dd>
+<dt id="per">PER</dt><dd>Le PER compare le prix de l’entreprise à ce qu’elle gagne en un an : capitalisation divisée par le bénéfice annuel. Exemple : un PER de 10, il faudrait dix ans de ce bénéfice pour égaler le prix payé, si le bénéfice restait le même.</dd>
 <dt id="plus-value">Plus-value</dt><dd>Le gain quand tu revends un titre plus cher que tu ne l’as payé, frais compris. Il n’est jamais garanti.</dd>
 <dt id="produit-net-bancaire">Produit net bancaire</dt><dd>Ce qu’une banque gagne avec ses crédits et ses services, après les intérêts qu’elle paie, et avant les salaires, les loyers et les impayés.</dd>
-<dt id="provisions-reglementees">Provisions réglementées</dt><dd>Une somme comptée dans les capitaux propres parce que la loi, surtout fiscale, le permet : par exemple pour amortir un bien plus vite que son usure.</dd>
+<dt id="provisions-reglementees">Provisions réglementées</dt><dd>Une somme comptée dans les capitaux propres parce que la loi, surtout fiscale, le permet : par exemple pour amortir un bien, c’est-à-dire étaler son coût sur plusieurs années, plus vite que son usure.</dd>
 <dt id="reglement-livraison">Règlement-livraison</dt><dd>Le moment, quelques jours ouvrés après un ordre exécuté, où l’argent et les titres changent vraiment de mains.</dd>
 <dt id="rendement">Rendement du dividende</dt><dd>Le dividende net par action (après impôt, ce que tu reçois) divisé par le cours. Un repère qui regarde en arrière, pas une promesse.</dd>
 <dt id="resultat-net">Résultat net</dt><dd>Ce que la société a gagné ou perdu sur l’année, toutes charges et impôts comptés.</dd>
 <dt id="saisonnalite">Saisonnalité</dt><dd>L’idée que certains mois seraient souvent meilleurs ou moins bons que d’autres. Le passé ne promet rien.</dd>
 <dt id="seance">Séance</dt><dd>Une journée de cotation à la Bourse. La BRVM cote du lundi au vendredi, hors jours fériés.</dd>
-<dt id="sgi">SGI</dt><dd>Société de gestion et d’intermédiation : l’entreprise autorisée qui tient ton compte-titres et transmet tes ordres au marché.</dd>
+<dt id="sgi">SGI</dt><dd>Société de gestion et d’intermédiation : l’entreprise autorisée qui tient ton compte-titres et transmet tes ordres au marché.</dd>
 <dt id="souscrire">Souscrire</dt><dd>Demander à acheter des actions au moment où elles sont proposées au public.</dd>
-<dt id="suspension">Suspension</dt><dd>La Bourse arrête pour un temps les échanges d’un titre : on ne peut ni l’acheter ni le vendre jusqu’à la reprise.</dd>
+<dt id="suspension">Suspension</dt><dd>La Bourse arrête pour un temps les échanges d’un titre : on ne peut ni l’acheter ni le vendre jusqu’à la reprise.</dd>
 <dt id="tenue-de-compte">Tenue de compte</dt><dd>Ce que la SGI prend, souvent chaque année, pour gérer ton compte.</dd>
 <dt id="titre">Titre</dt><dd>Un produit financier que tu peux détenir sur un compte-titres, par exemple une action ou une obligation.</dd>
 <dt id="volume">Volume</dt><dd>Le nombre de titres échangés sur une période. La valeur échangée est ce volume compté en FCFA.</dd>

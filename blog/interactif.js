@@ -57,6 +57,8 @@
       sortie(racine, 'brut', fcfa(div * n));
       sortie(racine, 'net', fcfa(net * n));
       sortie(racine, 'apres', fcfa(ref));
+      sortie(racine, 'prix-evo', cours > 0 && ref < cours ? '−' + nf1.format((1 - ref / cours) * 100) + ' %' : '0 %');
+      sortie(racine, 'valeur-evo', '0 %');
       sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. La Bourse repart d’un cours de référence d’environ ' + fcfa(ref) + ', et tu recevrais ' + fcfa(net) + ' net par action, après un impôt de ' + taux + '. Ce taux dépend de la société : lis l’avis de paiement.');
     });
   }
@@ -116,6 +118,7 @@
       var ep = etiquettesPoints[i];
       svg.appendChild(el('text', { x: ep.x, y: ep.y, 'text-anchor': ep.ancre, class: 'tx' }, ep.t));
       svg.appendChild(el('text', { x: pts[i][0], y: H - b + 22, 'text-anchor': 'middle', class: 'tx-doux' }, 'Mois ' + (i + 1)));
+      if (i > 0) { var ev = Math.round((prix[i] / prix[i - 1] - 1) * 100); svg.appendChild(el('text', { x: pts[i][0], y: H - b + 40, 'text-anchor': 'middle', class: ev < 0 ? 'tx-baisse' : ev > 0 ? 'tx-hausse' : 'tx-doux' }, (ev > 0 ? '+' : ev < 0 ? '−' : '') + Math.abs(ev) + ' %')); }
     });
   }
   function lissage(racine) {

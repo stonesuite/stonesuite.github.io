@@ -35,6 +35,7 @@ li{margin-bottom:6px}
 .carte small{display:block;color:var(--doux);margin-top:8px}
 table{width:100%;border-collapse:collapse;font-size:var(--t2)}
 .tableau{max-width:100%;overflow-x:auto}
+.v-h{color:var(--hausse);font-weight:700}.v-b{color:var(--baisse);font-weight:700}
 th,td{padding:8px 10px;border-bottom:1px solid var(--ligne);text-align:left}
 th{color:var(--doux);font-weight:600}
 .bloc{margin:34px 0;padding:18px;border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte)}
@@ -186,7 +187,7 @@ a.mot{color:inherit;text-decoration:underline dotted var(--or);text-underline-of
 details.chiffres{margin:0 0 16px}
 details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-height:40px;display:flex;align-items:center}
 .lex dt{font-weight:800;margin-top:18px;scroll-margin-top:16px}
-.div-liste{list-style:none;padding:0}.carte-div{border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin:10px 0}.carte-div h2{font-size:var(--t3);margin:0}.carte-div p{margin:4px 0 0}.carte-div .pays,.carte-div .avant,.carte-div small{color:var(--doux)}
+.div-liste{list-style:none;padding:0}.carte-div{border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin:10px 0}.carte-div h2{font-size:var(--t3);margin:0}.statut{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:var(--t1);border:1px solid currentColor}.statut.paye{color:var(--hausse)}.statut.avenir{color:var(--or)}.carte-div p{margin:4px 0 0}.carte-div .pays,.carte-div .avant,.carte-div small{color:var(--doux)}
 .lex dd{text-wrap:pretty}
 .lex dd{margin:4px 0 0;color:var(--doux)}
 @media(min-width:700px){.series{grid-template-columns:1fr 1fr}.une{padding:14px 20px}}
