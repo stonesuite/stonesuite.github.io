@@ -1,8 +1,40 @@
 {
  "version": 1,
- "empreinte": "802c931d",
- "genere": "2026-12-26",
+ "empreinte": "0d6dbdac",
+ "genere": "2026-12-27",
  "entrees": [
+  {
+   "id": "maj:avance:mois-extremes:02c33113",
+   "type": "maj",
+   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
+   "date": "2026-12-27",
+   "lien": "/formation/batisseur/#c-mois-extremes",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
+   "type": "maj",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2026-12-27",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:attendre:e162b278",
+   "type": "maj",
+   "titre": "Investir tout de suite ou attendre une baisse ?",
+   "date": "2026-12-27",
+   "lien": "/formation/sculpteur/#c-attendre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:lissage:b4d290b0",
+   "type": "maj",
+   "titre": "Acheter en plusieurs fois : ce que ça change",
+   "date": "2026-12-27",
+   "lien": "/formation/sculpteur/#c-lissage",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "article:choisir-sa-sgi",
    "type": "article",
@@ -65,38 +97,6 @@
    "titre": "Lire le bulletin de la BRVM : trois endroits suffisent",
    "date": "2026-12-26",
    "lien": "/blog/lire-le-bulletin/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:offre-douteuse",
-   "type": "article",
-   "titre": "Comment reconnaître une offre douteuse ?",
-   "date": "2026-12-26",
-   "lien": "/blog/offre-douteuse/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:revendre-ses-actions",
-   "type": "article",
-   "titre": "Peux-tu revendre tes actions quand tu veux ?",
-   "date": "2026-12-26",
-   "lien": "/blog/revendre-ses-actions/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:avance:mois-extremes:02c33113",
-   "type": "maj",
-   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
-   "date": "2026-12-26",
-   "lien": "/formation/batisseur/#c-mois-extremes",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
-   "type": "maj",
-   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
-   "date": "2026-12-26",
-   "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   }
  ]

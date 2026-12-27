@@ -23,12 +23,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=822a7858">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=104be470">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=104be470">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=104be470">
+<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=104be470" defer></script>
-<script src="../../univers/stone_centre.js?v=104be470" defer></script>
+<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
+<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
@@ -69,13 +69,13 @@
 <p>La Bourse Régionale des Valeurs Mobilières (BRVM) est la Bourse commune aux huit pays de l’UEMOA : Bénin, Burkina Faso, Côte d’Ivoire, Guinée-Bissau, Mali, Niger, Sénégal et Togo. Son siège est à Abidjan. On y négocie des actions et des <a class="mot" href="../../blog/lexique/#obligation" data-terme="Obligation" data-def="Un prêt à un État ou à une société, qui le rembourse avec des intérêts. Ce n’est pas une part de la société.">obligations</a>, chacune sur son propre marché.</p>
 
 <h2 id="s2">Tu ne peux pas acheter seul : il faut une SGI</h2>
-<p>Sur la BRVM, les achats et ventes de <a class="mot" href="../../blog/lexique/#titre" data-terme="Titre" data-def="Un produit financier que tu peux détenir sur un compte-titres, par exemple une action ou une obligation.">titres</a> cotés passent par un intermédiaire agréé : la <b>SGI</b>, société de gestion et d’intermédiation. Tu ne vas pas sur la place de marché toi-même. C’est ta SGI qui :</p>
+<p>Sur la BRVM, les achats et ventes de <a class="mot" href="../../blog/lexique/#titre" data-terme="Titre" data-def="Un produit financier que tu peux détenir sur un compte-titres, par exemple une action ou une obligation.">titres</a> cotés passent par un intermédiaire <a class="mot" href="../../blog/lexique/#agrement" data-terme="Agrément" data-def="L’autorisation d’exercer, donnée par le régulateur qui surveille la Bourse, l’AMF-UMOA.">agréé</a> : la <b>SGI</b>, société de gestion et d’intermédiation. Tu ne vas pas sur la place de marché toi-même. C’est ta SGI qui :</p>
 <ul>
 <li>ouvre et tient ton <b><a class="mot" href="../../blog/lexique/#compte-titres" data-terme="Compte-titres" data-def="Le compte, tenu par ta SGI, où sont enregistrés les titres que tu possèdes.">compte-titres</a></b>, où sont enregistrées les actions que tu possèdes ;</li>
 <li>reçoit tes ordres d’achat et de vente et les transmet au marché ;</li>
 <li>te verse les <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividendes</a> que les sociétés paient.</li>
 </ul>
-<p>La liste des SGI est publiée par le régulateur du marché (l’AMF-UMOA) et sur le site de la BRVM. Elles ne se valent pas toutes pour toi : les frais, le montant minimum demandé, la qualité du suivi et la facilité d’utilisation changent d’une SGI à l’autre.</p>
+<p>La liste des SGI est publiée par le régulateur du marché (l’<a class="mot" href="../../blog/lexique/#amf-umoa" data-terme="AMF-UMOA" data-def="L’autorité qui surveille le marché financier de l’Union, les SGI et les sociétés cotées. Elle donne les agréments et publie des mises en garde.">AMF-UMOA</a>) et sur le site de la BRVM. Elles ne se valent pas toutes pour toi : les frais, le montant minimum demandé, la qualité du suivi et la facilité d’utilisation changent d’une SGI à l’autre.</p>
 
 <figure class="fig">
 <svg viewBox="0 0 360 120" role="img" aria-labelledby="ch-t ch-d">

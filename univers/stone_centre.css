@@ -81,3 +81,5 @@ html.sc-ouvert .sc-panneau{opacity:1;transform:none;transition:transform .2s,opa
 .fo-lc input[type=checkbox]:checked,.fo-mb input[type=checkbox]:checked{background:var(--bouton);border-color:var(--bouton)}
 .fo-lc input[type=checkbox]:checked::after,.fo-mb input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid var(--surbouton);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .fo-lc input[type=checkbox]:focus-visible,.fo-mb input[type=checkbox]:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* la bulle ne couvre jamais le bouton de l’ecran d’avant connexion */
+body:has(.stage-panel.is-visible[data-kind="intro"]) .sc-bulle,body:has(.vit[data-vue="demo"]) .sc-bulle{display:none}

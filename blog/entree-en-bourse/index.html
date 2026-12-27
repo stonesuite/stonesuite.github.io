@@ -23,12 +23,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=822a7858">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=104be470">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=104be470">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=104be470">
+<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=104be470" defer></script>
-<script src="../../univers/stone_centre.js?v=104be470" defer></script>
+<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
+<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
@@ -69,7 +69,7 @@
 <ol>
 <li><b>Tu as un <a class="mot" href="../../blog/lexique/#compte-titres" data-terme="Compte-titres" data-def="Le compte, tenu par ta SGI, où sont enregistrés les titres que tu possèdes.">compte-titres</a>.</b> Il s’ouvre dans une <a class="mot" href="../../blog/lexique/#sgi" data-terme="SGI" data-def="Société de gestion et d’intermédiation : l’entreprise autorisée qui tient ton compte-titres et transmet tes ordres au marché.">SGI</a>, la société qui passe tes <a class="mot" href="../../blog/lexique/#ordre" data-terme="Ordre" data-def="L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.">ordres</a>. L’ouverture peut prendre plus d’une semaine : <a href="../premier-ordre-brvm/">voici comment faire</a>.</li>
 <li><b>Tu lis la <a class="mot" href="../../blog/lexique/#note-d-information" data-terme="Note d’information" data-def="Le document officiel qui décrit les actions qu’une société propose au public : prix, dates et risques. À lire avant de souscrire.">note d’information</a>.</b> C’est le document officiel de l’offre.</li>
-<li><b>Tu remplis un bulletin</b>, avec le nombre d’actions que tu veux. On appelle ça <a class="mot" href="../../blog/lexique/#souscrire" data-terme="Souscrire" data-def="Demander à acheter des actions au moment où elles sont proposées au public.">souscrire</a>.</li>
+<li><b>Tu remplis un <a class="mot" href="../../blog/lexique/#bulletin-officiel" data-terme="Bulletin officiel de la cote" data-def="Le document que la BRVM publie chaque jour de séance, avec les cours, les volumes et les annonces des sociétés.">bulletin</a></b>, avec le nombre d’actions que tu veux. On appelle ça <a class="mot" href="../../blog/lexique/#souscrire" data-terme="Souscrire" data-def="Demander à acheter des actions au moment où elles sont proposées au public.">souscrire</a>.</li>
 <li><b>Tu paies par ta SGI.</b> L’argent peut être demandé tout de suite.</li>
 <li><b>Tu attends le partage.</b> On te dit combien d’actions tu as reçues, et l’argent qui n’a pas servi t’est rendu.</li>
 <li><b>Vient la première cotation.</b> Ce jour-là, l’action commence à s’échanger. Avant, tu ne peux pas la revendre en Bourse.</li>
@@ -114,7 +114,7 @@
 <li><b>Quelles sont les règles pour toi ?</b> Le minimum, les dates, ta catégorie, l’ordre de passage. La date de la première cotation est indicative : elle peut reculer.</li>
 </ol>
 <p>Garde en tête qui a écrit cette note : la société elle-même. Elle parle souvent de ses qualités avant ses risques.</p>
-<p>Tu vois écrit « visa de l’AMF-UMOA » ? L’autorité du marché a vérifié que la note est complète et compréhensible. Elle ne dit pas que l’offre est une bonne affaire, et elle ne garantit pas les chiffres.</p>
+<p>Tu vois écrit « visa de l’<a class="mot" href="../../blog/lexique/#amf-umoa" data-terme="AMF-UMOA" data-def="L’autorité qui surveille le marché financier de l’Union, les SGI et les sociétés cotées. Elle donne les agréments et publie des mises en garde.">AMF-UMOA</a> » ? L’autorité du marché a vérifié que la note est complète et compréhensible. Elle ne dit pas que l’offre est une bonne affaire, et elle ne garantit pas les chiffres.</p>
 
 <h2 id="s7">Et le dividende ?</h2>
 <p>Une action peut te verser un <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividende</a>, une part du bénéfice. Il n’est jamais garanti. La note dit ce que la société a versé, et ce qu’elle prévoit.</p>

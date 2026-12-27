@@ -33,6 +33,35 @@
       "reessayer": "Ça bloque ? Réessayer"
     }
   },
+  "avantGoogle": {
+    "surtitre": "Avant de commencer",
+    "titre": "Avant d’ouvrir Stone {univers}",
+    "phrase": "Tu peux d’abord regarder un exemple, sans compte.",
+    "phraseSansExemple": "Ton portefeuille, tes dividendes et les cours de la BRVM, au même endroit.",
+    "google": "Me connecter avec Google",
+    "voir": "Voir ce que fait Stone",
+    "voirAdresse": "/decouvrir/",
+    "exempleMarche": "Voir un portefeuille d’exemple, sans compte",
+    "ligneMarche": "Le Marché s’ouvre avec ton compte Google.",
+    "suiteTitre": "Ce que Google va te demander",
+    "alerte": "Google affiche d’abord un avertissement. C’est normal : Stone n’a pas encore fait la démarche de vérification. Ce n’est pas un piratage.",
+    "demandeTitre": "Stone demande",
+    "demande": [
+      "Voir ton adresse e-mail.",
+      "Voir et modifier tes tableaux Google Sheets (Stone s’en sert pour tes portefeuilles).",
+      "Aller chercher les cours sur internet."
+    ],
+    "garde": "Tes portefeuilles restent dans ton Google Drive. Tu peux retirer l’accès quand tu veux.",
+    "gardeLien": "Ce que Stone garde",
+    "gardeAdresse": "guides/confidentialite.html#garde",
+    "etapesTitre": "Les trois gestes",
+    "etapes": [
+      "Touche « Paramètres avancés ».",
+      "Puis « Accéder à Stone {univers} », tout en bas.",
+      "Puis « Autoriser ». Une seule fois."
+    ],
+    "continuer": "J’ai compris, continuer"
+  },
   "theme": {
     "cleSite": "STONE_THEME_SITE",
     "clesMiroir": ["STONE_GUIDE_THEME"],
@@ -60,10 +89,15 @@
   },
   "reveil": { "parametre": "ping", "valeur": "1" },
   "demo": {
-    "_lisez_moi": "L'exemple sans compte (/decouvrir/ et ?demo=1). largeurMaxPx : largeur de l'exemple sur ordinateur (a partir de seuilPx de large) ; porte : la porte de la barre allumee pendant l'exemple.",
+    "_lisez_moi": "L'exemple sans compte. public : false = ni montre ni servi (le code reste dans le depot, la fabrication le retire) ; true = il revient partout (retire le 26/12/2026). largeurMaxPx : largeur de l'exemple sur ordinateur (a partir de seuilPx de large) ; porte : la porte de la barre allumee pendant l'exemple.",
     "seuilPx": 1000,
     "largeurMaxPx": 1100,
-    "porte": "portefeuille"
+    "public": false,
+    "porte": "portefeuille",
+    "bandeau": "Exemple, chiffres inventés",
+    "titre": "Un portefeuille d’exemple",
+    "phrase": "Voilà ce que Stone t’affiche quand tu notes tes achats.",
+    "regles": "Règles"
   },
   "barreCoque": {
     "_lisez_moi": "Une seule appli (23/12/2026) : la barre du site (Apprendre, Marche, Stone, Portefeuille, Moi) dessinee HORS du cadre d'Invest. actif=false : la coque reste comme avant. A mettre a true le jour ou le moteur en production connait barre=coque (sinon deux barres). univers : le moteur concerne. ecrans : ce que le moteur annonce (ECRAN) vers la porte a allumer. departs : ecran demande par la barre vers le parametre go du moteur quand il n'est pas encore ouvert (operation vaut go=ajouter). delaiMs : attente maximale de la barre a l'ouverture (plus de 0) ; au-dela, le bandeau de la coque redevient visible et Invest s'ouvre sans elle.",

@@ -67,6 +67,7 @@ section{padding-top:40px;border-top:1px solid var(--line);margin-top:40px}
 section:first-of-type{border-top:0;margin-top:0;padding-top:0}
 section h2{font-size:22px;letter-spacing:-.01em}
 section .lede{color:var(--ink2);margin-top:10px}
+ol.plain{margin:16px 0 0;padding-left:22px;display:grid;gap:14px}
 ul.plain{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:14px}
 ul.plain li{padding-left:22px;position:relative}
 ul.plain li::before{content:"•";position:absolute;left:0;color:var(--accent);font-weight:700}
@@ -92,12 +93,12 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
 @media(max-width:560px){header.hero{padding:36px 0 4px}main{padding:32px 0 70px}}
 </style>
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../univers/jetons.css?v=104be470">
-<link rel="stylesheet" href="../univers/entete_pied.css?v=104be470">
-<link rel="stylesheet" href="../univers/stone_centre.css?v=104be470">
+<link rel="stylesheet" href="../univers/jetons.css?v=23ef93ec">
+<link rel="stylesheet" href="../univers/entete_pied.css?v=23ef93ec">
+<link rel="stylesheet" href="../univers/stone_centre.css?v=23ef93ec">
 <link rel="stylesheet" href="../univers/nouveautes.css?v=299a3423">
-<script src="../univers/entete_pied.js?v=104be470" defer></script>
-<script src="../univers/stone_centre.js?v=104be470" defer></script>
+<script src="../univers/entete_pied.js?v=23ef93ec" defer></script>
+<script src="../univers/stone_centre.js?v=23ef93ec" defer></script>
 <script src="../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../univers/installer.css?v=e69b1590">
 <script src="../univers/installer.js?v=e69b1590" defer></script>
@@ -112,94 +113,119 @@ table.scopes td:last-child,table.scopes th:last-child{width:44%}
 
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Confidentialité · Invest</p>
-    <h1>Tes placements restent chez toi.</h1>
-    <p class="updated">Dernière mise à jour : 23 décembre 2026. Cette page décrit Stone Invest, et chaque phrase a été relue contre le code de l'application.</p>
+    <p class="eyebrow">Confidentialité</p>
+    <h1>Tes données, simplement.</h1>
+    <p class="updated">Dernière mise à jour : 26 décembre 2026. Chaque phrase a été relue contre le code de l'application.</p>
   </header>
 
   <main id="contenu">
     <section>
       <div class="card">
         <h3>En une minute</h3>
-        <p>Tu te connectes avec ton compte Google. Tes portefeuilles vivent dans un classeur Google Sheets à toi, dans ton Drive : Stone n'en garde pas de copie.</p>
-        <p>Pas de publicité, pas de revente de données, aucun mouvement d'argent. Les notifications et la lecture par IA sont facultatives, et ne se font qu'avec ton accord.</p>
-        <p>Tu peux tout effacer toi-même, depuis l'application.</p>
+        <p>Tes portefeuilles sont dans un tableau Google Sheets à toi, dans ton Google Drive.</p>
+        <p>Stone garde de son côté le strict nécessaire. Ton adresse e-mail n'y est écrite que si tu demandes à recevoir des e-mails.</p>
+        <p>Pas de publicité, pas de revente de données, aucun mouvement d'argent. Et tu peux tout effacer : la marche à suivre est <a href="#supprimer">plus bas</a>.</p>
       </div>
     </section>
 
-    <section>
-      <h2>Ce que Stone Invest garde</h2>
-      <p class="lede">Ton compte Google sert à te reconnaître d'une visite à l'autre, sans mot de passe. Ton adresse ne s'écrit jamais en clair dans tes feuilles : Stone n'en garde qu'une empreinte.</p>
-      <p>Tes portefeuilles, tes opérations, tes valeurs suivies, tes objectifs et tes alertes de prix sont dans ton classeur. Un journal technique y note aussi tes actions (créer, annuler, exporter), sans jamais un montant.</p>
-      <p>Le prénom ou nom que tu choisis à l'inscription est écrit tel quel : il sert à titrer ton classeur. Ne mets pas ton adresse e-mail dedans. Tes chiffres ne sont pas gardés dans ton navigateur : ils sont relus dans ton classeur à chaque ouverture. La cloche de l'application garde, dans tes réglages privés chez Google, la liste de ce que tu y as déjà lu (200 repères au plus) et tes choix de cloche ; ils sont effacés avec ton espace.</p>
+    <section id="garde">
+      <h2>Ce qui est gardé, et où</h2>
+      <p class="lede">Quatre endroits, du plus personnel au plus petit.</p>
+      <ul class="plain">
+        <li><strong>Ton Google Drive.</strong> Un tableau Google Sheets créé à ton nom : ton prénom, tes portefeuilles, tes opérations et leurs notes, tes sociétés suivies, tes objectifs, tes alertes et le journal de tes actions dans l'application. Une opération annulée y reste, marquée comme annulée. Ton adresse e-mail n'y est pas recopiée : Stone y met une empreinte (une suite de caractères qui te reconnaît sans montrer l'adresse).</li>
+        <li><strong>Ton compte dans l'application.</strong> Des réglages gardés chez Google et rattachés à toi seul : ton plan de versements, tes règles, tes simulations, ton portefeuille d'entraînement, ta progression dans le Parcours, ce que tu as déjà lu et tes choix.</li>
+        <li><strong>Ton appareil.</strong> Le thème, les sociétés regardées récemment, ta progression et les notes que tu écris dans certains écrans. La valeur de ton portefeuille n'y est pas enregistrée.</li>
+        <li><strong>Chez Stone.</strong> Ton adresse e-mail si tu demandes des e-mails, l'adresse technique de ton appareil si tu actives les notifications, et de courtes empreintes pour compter les visites et les documents lus.</li>
+      </ul>
+      <p>L'application n'a aucun écran qui nous montre ton portefeuille. En revanche, nous voyons les adresses des personnes qui ont demandé des e-mails.</p>
+      <p>Tout cela reste jusqu'à ce que tu l'effaces. Les empreintes de visite, elles, sont gardées 14 jours, et les résultats de calcul quelques heures.</p>
     </section>
 
-    <section id="progression">
-      <h2>Ta progression dans le Parcours</h2>
-      <p class="lede">Ta progression dans le Parcours (leçons faites, sceaux, réponses au test de départ, révisions, favoris et avatar) est gardée sur ton appareil. Quand tu te connectes à Stone Invest, elle rejoint ton compte, dans tes réglages privés chez Google, pour te suivre d'un appareil à l'autre. Elle ne contient aucun montant.</p>
-      <p>Tu peux annuler ce lien juste après, dans l'application, ou effacer ta progression sur l'appareil et dans ton compte. Si deux comptes servent sur le même appareil, leurs progressions ne se mélangent que si tu le demandes : celle de l'autre compte est mise de côté sur l'appareil et lui revient à sa prochaine connexion.</p>
+    <section id="emails">
+      <h2>Les e-mails, si tu les demandes</h2>
+      <p class="lede">L'application n'envoie aucun e-mail sans ta case cochée.</p>
+      <ul class="plain">
+        <li><strong>Les nouvelles leçons.</strong> Stone garde ton adresse et la date où tu as coché la case. Tu décoches quand tu veux, et l'adresse est retirée.</li>
+        <li><strong>Les alertes de cours.</strong> Stone garde ton adresse et tes alertes de cours : la société, le prix ou la variation que tu as choisis. Jamais ton nombre d'actions, ni la valeur de ton portefeuille. Le message part par un service d'envoi (Resend), qui reçoit ton adresse et le texte. Pour arrêter, décoche la case dans l'application ; si tu passes par le lien du message, décoche aussi la case.</li>
+      </ul>
+    </section>
+
+    <section id="ia">
+      <h2>L'intelligence artificielle, avec ton accord</h2>
+      <p class="lede">Elle sert à lire un relevé à ta place. Rien ne part sans ton accord et une case cochée pour chaque document.</p>
+      <p>Une photo ou un PDF peut partir en entier chez un prestataire (Anthropic), qui le transforme en lignes. Le document peut contenir ton nom ou ton numéro de compte : sur une photo, tu peux cacher ces zones avant l'envoi. Un relevé CSV ou Excel est lu sur ton appareil, sans rien envoyer.</p>
+      <p>Stone ne garde pas le document. Il écrit seulement les opérations que tu valides.</p>
+      <p>La lecture de ton portefeuille, dans l'application, est calculée par Stone : aucun chiffre ne part. Un outil en essai, le Conseiller, est réservé à quelques comptes ; il demande un accord à part avant d'envoyer des chiffres de portefeuille à ce même prestataire.</p>
+      <p>Tu peux retirer ton accord quand tu veux. Ce que le prestataire a déjà reçu suit ses propres règles, et ses serveurs peuvent se trouver hors de la zone UEMOA.</p>
     </section>
 
     <section id="google">
       <h2>Les autorisations Google</h2>
-      <p class="lede">Au premier lancement, Google te demande ton accord pour trois choses : <code>spreadsheets</code>, pour lire et écrire ton classeur Invest ; <code>userinfo.email</code>, pour te reconnaître sans mot de passe ; et <code>script.external_request</code>, pour aller chercher les cours de la BRVM auprès du service de cours de Stone (la demande ne contient que des symboles boursiers, jamais tes montants ni ton identité).</p>
-      <p>Google ne propose pas d'autorisation limitée à un seul fichier : techniquement, elle couvre tes classeurs Google Sheets. Le code d'Invest n'ouvre que le tien, et les classeurs de partage qu'il crée pour toi. Il n'accède ni à tes autres fichiers Drive, ni à ta messagerie.</p>
+      <p class="lede">Au premier lancement, Google te demande ton accord pour trois choses : <code>userinfo.email</code>, pour te reconnaître sans mot de passe ; <code>spreadsheets</code>, pour lire et écrire ton tableau ; <code>script.external_request</code>, pour aller chercher les cours de la Bourse.</p>
+      <p>Google ne propose pas d'autorisation limitée à un seul fichier : celle-ci couvre techniquement tous tes tableaux Google Sheets. L'application n'ouvre que ceux qu'elle a créés et ceux qu'on partage avec toi.</p>
+      <p>Pour les cours, elle envoie des codes de sociétés et une durée. Jamais une quantité, un montant, ni ton nom.</p>
     </section>
 
     <section id="notifications">
-      <h2>Notifications sur le téléphone</h2>
-      <p class="lede">Elles sont facultatives : rien ne part tant que tu ne les actives pas sur un appareil.</p>
-      <p>Si tu les actives, l'application garde l'adresse d'abonnement de ton appareil que te remet ton navigateur (trois appareils au plus), avec la date d'abonnement et le choix de messages de cet appareil, rangée sous une empreinte technique et jamais sous ton adresse e-mail. Le message envoyé est vide : le texte que tu vois est publié avec l'application installée sur ton appareil.</p>
-      <p>Pour arrêter, touche « Couper sur cet appareil » dans les notifications : l'adresse est effacée. L'administrateur de Stone Invest peut voir ces adresses d'abonnement, sans pouvoir en lire un texte ou un montant. Une adresse que le service de notification refuse est retirée automatiquement.</p>
+      <h2>Les notifications sur le téléphone</h2>
+      <p class="lede">Elles sont facultatives, appareil par appareil.</p>
+      <p>Si tu les actives, Stone garde l'adresse technique que te donne ton navigateur, pour trois appareils au plus, avec la date et tes choix. Elle est rangée sous une empreinte, sans ton adresse e-mail. Le message envoyé est vide : le texte que tu lis est déjà dans l'application.</p>
+      <p>Pour arrêter, touche « Couper sur cet appareil » : l'adresse est effacée.</p>
     </section>
 
     <section id="mesure">
-      <h2>Une mesure d'usage anonyme</h2>
-      <p class="lede">Pour savoir si l'application sert, Stone compte, depuis le 16 décembre 2026, combien de personnes différentes viennent chaque jour, si l'application a été installée ou est ouverte, quels grands écrans sont ouverts, si une annonce a été vue ou fermée, et si la carte des alertes par e-mail a été vue, cochée ou décochée.</p>
-      <p>Chaque personne n'est comptée que par une courte empreinte de 8 caractères, qui ne contient ni ton nom ni ton adresse. Cette empreinte est un pseudonyme : celle d'ouverture reste la même d'un jour à l'autre pour compter les personnes différentes sur 14 jours. Jamais un montant, un titre détenu, un texte saisi ou une durée. Seul le propriétaire voit des totaux. Tout est effacé au bout de 14 jours, et avec ton espace si tu le supprimes.</p>
+      <h2>Une mesure d'usage, sans ton nom</h2>
+      <p class="lede">Stone peut compter les visites, les installations et les grands écrans ouverts, pour savoir si l'application sert.</p>
+      <p>Chaque personne est comptée par une empreinte de 8 caractères, effacée au bout de 14 jours. Jamais un montant, une société détenue ou un texte saisi. Nous ne voyons que des totaux, et aucun service extérieur n'est utilisé pour cela.</p>
     </section>
 
-    <section>
-      <h2>La lecture par IA, si tu la veux</h2>
-      <p class="lede">Par défaut, la lecture assistée de ton portefeuille se fait dans ton espace Google, sans rien envoyer à personne.</p>
-      <p>Si le service est réglé pour utiliser un prestataire d'intelligence artificielle (Anthropic), une synthèse chiffrée de ton portefeuille ne part qu'après ton autorisation dans l'application : les codes de tes titres avec leurs quantités, des montants arrondis, des totaux et des répartitions. Jamais ton nom, ton e-mail, le nom de ton portefeuille, tes notes, ni tes opérations une à une.</p>
-      <p>Pour importer un relevé en photo ou en PDF, c'est le document lui-même qui part chez Anthropic, et seulement après ton autorisation et ta case cochée pour ce fichier. Il peut contenir ton nom ou ton numéro de compte. Les relevés CSV et Excel sont lus sur ton appareil, sans rien envoyer. Stone ne garde pas le document.</p>
-      <p>Tu peux retirer ton autorisation quand tu veux, avec le lien « Retirer mon autorisation » dans Analyse : les lectures conservées sont alors supprimées. Ce qu'Anthropic garde ensuite relève de ses propres règles, et ses serveurs peuvent se trouver hors de la zone UEMOA.</p>
+    <section id="progression">
+      <h2>Ta progression dans le Parcours</h2>
+      <p>Ta progression (leçons, sceaux, révisions, favoris, avatar) est gardée sur ton appareil. Quand tu te connectes à Stone Invest, elle rejoint ton compte, pour te suivre d'un appareil à l'autre. Elle ne contient aucun montant. Tu peux annuler ce lien, ou effacer la progression sur l'appareil et dans ton compte.</p>
     </section>
 
-    <section>
-      <h2>Partager un portefeuille (facultatif)</h2>
-      <p class="lede">Tu peux montrer un portefeuille à un proche, en lecture seule.</p>
-      <p>Le partage crée dans ton Drive un classeur séparé qui ne contient que ce portefeuille, ses opérations non annulées avec leurs notes, et ton nom d'affichage. Donne l'accès à la personne concernée seulement, et n'active jamais le partage par lien. Pour arrêter, utilise l'application, puis retire l'accès dans Google Drive.</p>
+    <section id="partage">
+      <h2>Partager un portefeuille</h2>
+      <p>C'est facultatif. Stone crée alors dans ton Drive un second tableau, avec ce portefeuille, ses opérations, leurs notes et ton prénom. Tu donnes toi-même l'accès à ton proche dans Google Drive, et c'est là aussi que tu le retires.</p>
     </section>
 
-    <section>
-      <h2>Ce que Stone ne fait pas</h2>
-      <p class="lede">Aucune publicité, aucune revente de données, aucun cookie de suivi, aucun accès à un compte bancaire ou de titres.</p>
-      <p>Pour fonctionner, l'application s'appuie sur Google (ton classeur, l'exécution du code, les polices de caractères) et sur GitHub (l'hébergement des pages). Ils gardent leurs propres journaux d'accès, selon leurs règles.</p>
+    <section id="services">
+      <h2>Les services qui nous aident</h2>
+      <ul class="plain">
+        <li><strong>Google</strong> fait tourner l'application, garde ton tableau et fournit des polices de caractères.</li>
+        <li><strong>GitHub</strong> héberge les pages du site.</li>
+        <li><strong>YouTube</strong> diffuse les vidéos.</li>
+        <li><strong>Resend</strong> envoie les alertes par e-mail, si tu les demandes.</li>
+        <li><strong>Anthropic</strong> lit un document, si tu l'acceptes.</li>
+      </ul>
+      <p>Chacun tient ses propres journaux techniques, selon ses règles. Stone n'ajoute aucune publicité et aucun cookie de suivi, et ne se connecte à aucun compte bancaire ou de titres.</p>
     </section>
 
     <section id="supprimer">
       <h2>Tout effacer</h2>
-      <p class="lede">Dans l'application : Moi › Aide et données › « Supprimer mon espace ». Tu confirmes, et Stone efface tout ce qu'il tient pour toi : le contenu de ton classeur, tes partages (les classeurs de partage sont vidés, mais pas supprimés), tes lectures IA, l'abonnement de tes appareils aux notifications, tes empreintes de mesure et tes réglages.</p>
-      <p>Il reste deux gestes à faire chez Google, car Invest n'a pas accès à ton Drive pour le faire à ta place : supprimer le classeur « Stone Invest » et les éventuels classeurs de partage dans ton Drive, retirer l'accès de ton proche et vider la corbeille (sinon il reste récupérable 30 jours), puis retirer l'autorisation dans <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">le gestionnaire d'accès de ton compte Google</a>.</p>
-      <p>Combien de temps : ton classeur et son journal restent tant que tu ne les supprimes pas. Une lecture assistée réaffichée reste 6 heures au plus en mémoire temporaire chez Google. Les journaux techniques de Google (nom de la fonction, heure, code d'erreur, jamais un montant) restent aussi longtemps que Google les garde.</p>
-      <p>Ne dépendent pas de nous : les journaux techniques que Google garde de son côté, sans montant, et ce qu'Anthropic aurait reçu si tu avais autorisé un envoi.</p>
+      <p class="lede">Quatre gestes, dans cet ordre.</p>
+      <ol class="plain">
+        <li><strong>Les nouvelles leçons.</strong> Si tu avais coché la case dans ton espace du Parcours, décoche-la : ton adresse est retirée.</li>
+        <li><strong>L'application.</strong> Moi › Réglages › Mes données › « Supprimer mon espace ». Stone vide ton tableau et tes tableaux partagés, efface tes réglages et ta progression du compte, tes empreintes de visite et l'abonnement de tes appareils, et demande le retrait de ton adresse des alertes. Si une partie de ton tableau n'a pas pu être vidée, l'application te le dit. Pour ton adresse, tes notifications ou un ancien partage, tu peux <a href="#contact">nous écrire</a> pour vérifier.</li>
+        <li><strong>Google Drive.</strong> Supprime le fichier vidé et les tableaux partagés, puis vide la corbeille. L'application n'a pas le droit de le faire à ta place.</li>
+        <li><strong>L'autorisation.</strong> Retire-la dans <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">le gestionnaire d'accès de ton compte Google</a>.</li>
+      </ol>
+      <p>Ce qui est sur ton appareil s'efface avec les données du site, dans ton navigateur. Il reste ensuite des traces techniques : les journaux de Google et, si tu as fait lire un document, un compteur sous une empreinte.</p>
+      <p>Tu veux garder tes opérations avant ? « Exporter mes opérations » est au même endroit.</p>
     </section>
 
-    <section>
+    <section id="contact">
       <h2>Une question ?</h2>
       <div class="contact is-set">
         <p class="who">Stone Dev Corp</p>
         <p class="what">Responsable de l'application Stone Invest.</p>
-        <p class="how">Pour récupérer tes données (l'écran Activité propose aussi « Exporter » en fichier CSV), avoir une explication ou faire effacer ce que tu ne peux pas effacer toi-même, écris-nous depuis l'adresse Google que tu utilises dans Invest :<br>
+        <p class="how">Pour voir, corriger ou faire effacer tes données, ou pour vérifier que ton adresse n'est plus dans nos listes, écris-nous depuis l'adresse Google que tu utilises dans Invest :<br>
         <a href="mailto:contact.stonedev@gmail.com">contact.stonedev@gmail.com</a></p>
-        <p class="note">Tu peux demander à corriger tes données (rectification) ou t'opposer à un traitement : écris-nous. Réponse sous 7 jours. Tes fichiers vivent dans ton propre compte Google : tu peux les récupérer ou les supprimer à tout moment, sans passer par nous. En Côte d'Ivoire, tu peux aussi saisir l'ARTCI.</p>
+        <p class="note">Réponse sous 7 jours. En Côte d'Ivoire, tu peux aussi saisir l'ARTCI.</p>
       </div>
     </section>
 
-    <p class="foot">Stone est un projet indépendant, sans investisseur ni modèle publicitaire. Cette page est mise à jour, avec sa date en haut, à chaque changement qui touche tes données. Voir aussi la
-    <a href="confidentialite-suite.html">confidentialité de la suite Stone</a>, les
+    <p class="foot">Cette page est relue, et sa date change en haut, à chaque changement qui touche tes données. Voir aussi les
     <a href="conditions-invest.html">conditions d'utilisation</a> et l'<a href="statut.html">état du service</a>.</p>
   </main>
 </div>

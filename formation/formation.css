@@ -553,3 +553,7 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-tete{min-height:272px}.fo-niv-cote .fo-prog{min-height:66px}@media (min-width:900px){.fo-tete{min-height:215px}}
 .fo-prochain .fo-guide{color:var(--fond,#fff)}
 .fo-mots-lecon{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 14px}.fo-mots-lecon a{display:inline-block;min-height:44px;line-height:44px}
+/* titres des lecons sous la pyramide (chemin.titres = tous) */
+.fo-pas-titres{list-style:none;margin:10px 0 0;padding:0}.fo-pas-titres a{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:44px;padding:4px 0;color:inherit;text-decoration:none;font-size:15px;line-height:1.3;border-bottom:1px solid var(--ligne,rgba(127,127,127,.2))}.fo-pas-titres span{font-weight:800;font-size:13px;color:var(--or)}
+.fo-fait[aria-disabled=true]{cursor:default}
+.fo-retirer{display:block;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:inherit;font-size:var(--t1);text-decoration:underline;cursor:pointer}.fo-retirer[hidden],.fo-ferme .fo-retirer{display:none}
