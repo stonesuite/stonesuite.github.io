@@ -710,6 +710,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     .stage-panel .warn-hint{margin-top:14px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;
       background:var(--panel2);text-align:left}
     .stage-panel .warn-hint b{color:var(--text)}
+    .stage-panel .intro-legal{margin-top:10px;font-size:13px;color:var(--muted)}.stage-panel .intro-legal a{display:inline-block;min-height:44px;line-height:44px;padding:0 6px;color:var(--muted);text-decoration:underline}
     .stage-panel a.voir{display:inline-block;min-height:44px;line-height:44px;color:var(--u-accent,var(--gold));font-size:14px}
     .stage-panel .warn-hint ul,.stage-panel .warn-hint ol{margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.55;color:var(--muted)}
     .stage-panel .warn-hint li{margin-top:4px}
@@ -968,7 +969,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
           '<div data-intro-suite hidden><h1>' + mot(T.suiteTitre) + "</h1><p>" + mot(T.alerte) + "</p>" +
           '<div class="warn-hint"><b>' + mot(T.demandeTitre) + "</b>" + liste("ul", T.demande) + "<p>" + mot(T.garde) + ' <a href="' + T.gardeAdresse + '" target="_blank" rel="noopener">' + mot(T.gardeLien) + "</a></p></div>" +
           '<div class="warn-hint"><b>' + mot(T.etapesTitre) + "</b>" + liste("ol", T.etapes) + "</div>" +
-          '<button class="primary-button grand" type="button" data-intro-ok="' + u.key + '">' + mot(T.continuer) + "</button></div>";
+          '<button class="primary-button grand" type="button" data-intro-ok="' + u.key + '">' + mot(T.continuer) + "</button></div>" +
+          '<p class="intro-legal">' + T.pages.map(function (l) { return '<a href="' + l.adresse.split("{univers}").join(u.key) + '" target="_blank" rel="noopener">' + mot(l.mot) + "</a>"; }).join(" · ") + "</p>";
         majIntroPorte(el);
       });
     } else if (kind === "disabled") {
@@ -1383,6 +1385,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         requestWealth(state);
         envoyerTheme(state);
         clocheSite();
+        if (clocheDemandee && key === REGLAGE_CLOCHE) { clocheDemandee = false; ouvrirCloche(); }
         if (allerEnAttente && BARRE_COQUE && key === REGLAGE.barreCoque.univers) { var e0 = allerEnAttente; allerEnAttente = ""; allerMoteur(e0); }
         return;
       }
@@ -1424,6 +1427,22 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       }
     }
   });
+
+  var REGLAGE_CLOCHE = "invest", clocheDemandee = false;
+  function ouvrirCloche() {
+    var st = frames[REGLAGE_CLOCHE];
+    if (!st || !st.loaded || !st.trustedSource || !st.trustedOrigin) { clocheDemandee = true; return; }
+    if (activeKey !== REGLAGE_CLOCHE) activate(REGLAGE_CLOCHE, true);
+    if (st.iframe) st.iframe.focus();
+    st.trustedSource.postMessage({ type: st.universe.msgPrefix + "_ALLER", nonce: st.nonce, ecran: "notifs" }, st.trustedOrigin);
+  }
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("message", function (event) {
+      var d = event.data || {};
+      if (d.type === "STONE_OUVRIR" && d.go === "notifs") ouvrirCloche();
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+  }
 
   var BARRE_COQUE = false, departCoque = "", allerEnAttente = "", etatBarre = {};
   var reglageFixe = false, cadresEnAttente = [];
@@ -1883,6 +1902,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     var page = vitAccueilC(u);
     if (!DEMO_PUBLIQUE) page = page.replace(/<button[^>]*data-demo-open[^>]*>[^<]*<\/button>/g, "")
       .replace(/<p class="vc-sous-cta">[^<]*<\/p>/g, "").replace(/<li>L’exemple, sans compte<\/li>/g, "")
+      .replace("Oui. L’exemple et le guide montrent tout, pas à pas.", "Oui. Le guide montre tout, pas à pas.")
+      .replace("Non pour regarder l’exemple. Oui, avec Google, pour suivre ton propre portefeuille.", "Le guide et le blog se lisent sans compte. Pour suivre ton portefeuille, connecte-toi avec Google.")
       .replace(/class="btn btn-(ligne|lien)" type="button" data-go=/g, 'class="btn btn-or" type="button" data-go=');
     return '<section class="vit" data-vue="accueil">' +
       '<div class="vit-accueil vb2">' + page + "</div>" +

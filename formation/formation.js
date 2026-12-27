@@ -617,6 +617,7 @@
       L._i = i; if (v[i]) { ol.style.height = (v[i].offsetHeight + 4) + 'px'; }
       var n = L.querySelector('.fo-fiche-n'); if (n) n.textContent = String(RL().carteN).replace('{i}', i + 1).replace('{n}', v.length);
       var bs = L.querySelectorAll('[data-carte]'); if (bs.length === 2) { bs[0].disabled = i <= 0; bs[1].disabled = i >= v.length - 1; }
+      if (n) n.hidden = v.length < 2; [].forEach.call(bs, function (b) { b.hidden = v.length < 2; });
       if (finie && v.length > 1 && i === v.length - 1 && !L._finie && L.closest('details').open) { L._finie = true; finie(L); }
       return v;
     };
@@ -1442,9 +1443,14 @@
     var eff = document.getElementById('fo-effacer');
     if (eff) eff.addEventListener('click', function () {
       if (!window.confirm(D.reglages.compte.effacerConfirme)) return;
-      try { localStorage.removeItem(CLE); localStorage.removeItem(CLE_OUVRAGES); [LIEN.retour, LIEN.marque, LIEN.delie, LIEN.avant].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {  }
+      effacerAppareil(D.reglages.compte);
       revenu = false; dessiner(); if (avs.length) montreAv(); favDessin();
     });
   }
-  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, migrerCles: migrerCles, questionDe: questionDe, questionDuJour: questionDuJour, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };
+  function effacerAppareil(C) {
+    try { C.clesEffacees.forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {  }
+    try { C.sessionEffacees.forEach(function (k) { sessionStorage.removeItem(k); });
+      for (var i = sessionStorage.length - 1; i >= 0; i--) { var k = sessionStorage.key(i); if (C.sessionPrefixes.some(function (p) { return k.indexOf(p) === 0; })) sessionStorage.removeItem(k); } } catch (e) {  }
+  }
+  if (window.__STONE_BANC__) window.__STONE_BANC__.regles = { syncPierres: syncPierres, migrerCles: migrerCles, questionDe: questionDe, questionDuJour: questionDuJour, faitsNiveau: faitsNiveau, faitsPierre: faitsPierre, imageSceau: imageSceau, effacerAppareil: effacerAppareil, etat: etat, nbFaits: nbFaits, reloger: reloger, nouveaux: nouveaux, sceau: sceau, debloque: debloque, marque: marque, fusion: fusion, revue: revue, aConsolider: aConsolider, entretienRevisions: entretienRevisions, placer: placer, ordre: ordre, quizPret: quizPret, suite: suite, questionDuJour: questionDuJour, jour: jour };
 })();

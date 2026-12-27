@@ -198,11 +198,11 @@
    "url": "https://stoneinvest.ci/blog/podcasts/mois-extremes-vrai-ou-faux/"
   },
   {
-   "id": "pod:fcp-ou-direct-les-frais",
-   "type": "podcast",
+   "id": "art:fcp-ou-direct-les-frais",
+   "type": "article",
    "titre": "FCP ou achat en direct : ce que coûtent vraiment les frais",
    "date": "2026-12-18",
-   "url": "https://stoneinvest.ci/blog/podcasts/fcp-ou-direct-les-frais/"
+   "url": "https://stoneinvest.ci/blog/fcp-ou-direct-les-frais/"
   }
  ]
 }

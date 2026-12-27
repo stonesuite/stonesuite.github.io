@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>J’ai 3 actions, je fais quoi maintenant ? · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="J’ai 3 actions, je fais quoi maintenant ? · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -54,8 +66,8 @@
 <p class="date">26 décembre 2026 · 2 min de lecture</p>
 
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=J%E2%80%99ai%203%20actions%2C%20je%20fais%20quoi%20maintenant%C2%A0%3F%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fjai-trois-actions%2F" rel="noopener" target="_blank" data-partage data-titre="J’ai 3 actions, je fais quoi maintenant ?" data-lien="https://stoneinvest.ci/blog/jai-trois-actions/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/jai-trois-actions/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Vérifie ce qui est noté sur ton compte.</li><li>Sache ce que fait ta société, et ses dates.</li><li>Une question n’est pas une décision : lis les comptes.</li></ul></section>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>Ton action a baissé ce matin. Que fais-tu d’abord ?</p><button type="button" data-bon>Je lis l’avis officiel et les comptes</button><button type="button">Je vends sans regarder</button><p class="reponse" hidden>On cherche la cause avant de décider.</p></section>
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Vérifie ce qui est noté sur ton compte.</li><li>Sache ce que fait ta société, et ses dates.</li><li>Une question n’est pas une décision : lis les comptes.</li></ul></section>
 
 <div class="corps" data-corps>
 <p>Ton premier achat est passé : tu as trois <a class="mot" href="../../blog/lexique/#action" data-terme="Action" data-def="Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.">actions</a>. Et maintenant ? Pas besoin de regarder le <a class="mot" href="../../blog/lexique/#cours" data-terme="Cours" data-def="Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.">cours</a> toutes les heures. Voici ce qu’il faut suivre.</p>
@@ -108,11 +120,11 @@
 </div>
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">1. Vérifie que tout est bien noté</a></li><li><a href="#s2">2. Sache ce que fait la société</a></li><li><a href="#s3">3. Comprends le dividende et le détachement</a></li><li><a href="#s4">4. Note trois dates</a></li><li><a href="#s5">5. Quand te poser des questions</a></li><li><a href="#s6">Sources</a></li></ol></nav>
-
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<a class="suite" href="../dividende-detachement/"><small>La suite du parcours</small><b>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</b></a>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../premier-ordre-brvm/">Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité</a></li>
+<li><a href="../dividende-brut-net/">Le dividende, du brut au net</a></li>
+<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
+<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -124,8 +136,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

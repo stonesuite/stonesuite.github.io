@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investir petit à petit ou d’un coup · Podcast · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="Investir petit à petit ou d’un coup : comprendre le lissage · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../../univers/nouveautes.css?v=299a3423">
-<script src="../../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../../univers/installer.css?v=e69b1590">
 <script src="../../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../../manifest.webmanifest">
+<script src="../../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../../manifest.webmanifest">
 <script src="../../../hors-ligne.js?v=75fe0edd" defer data-sw="../../../blog/sw.js" data-portee="../../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../../icons/logo-mot-sombre.svg" height="30" alt=""></a>

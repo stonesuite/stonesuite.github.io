@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le mois à la BRVM : septembre 2026 · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="Le mois à la BRVM : septembre 2026 · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -54,8 +66,8 @@
 <p class="date">19 décembre 2026 · 5 min de lecture</p>
 <nav class="versions" aria-label="Les versions de ce sujet"><span class="version" aria-current="page"><b>Lire</b><i>5 min</i></span><a class="version" href="../podcasts/mois-brvm-2026-09/"><b>Écouter</b><i>2:20</i></a><a class="version" href="../videos/mois-brvm-2026-09/"><b>Regarder</b><i>2:20</i></a></nav>
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Le%20mois%20%C3%A0%20la%20BRVM%C2%A0%3A%20septembre%202026%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fmois-brvm-2026-09%2F" rel="noopener" target="_blank" data-partage data-titre="Le mois à la BRVM : septembre 2026" data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-09/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-09/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le BRVM Composite progresse de 3,29 % en septembre et finit à 548,38 points.</li><li>28 titres baissent, 10 montent.</li><li>Plus forte hausse : SONATEL (+22,95 %). Plus forte baisse : SAFCA (-22,12 %).</li><li>71 milliards de FCFA échangés, contre 47 le mois d’avant.</li></ul></section>
 
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le BRVM Composite progresse de 3,29 % en septembre et finit à 548,38 points.</li><li>28 titres baissent, 10 montent.</li><li>Plus forte hausse : Sonatel (+22,95 %). Plus forte baisse : Safca (-22,12 %).</li><li>71 milliards de FCFA échangés, contre 47 le mois d’avant.</li></ul></section>
 <section class="bloc" aria-label="La vidéo du mois"><h2>Le mois en vidéo</h2><div class="lecteur-video"><div class="video" data-vertical data-video="JMwhnXvCx0Y" data-titre="Le mois à la BRVM : septembre 2026"><span class="affiche"><svg class="vig" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--carte2)"/><path d="M10 44l12-10 10 6 12-18 10 8" fill="none" stroke="var(--or)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="30" r="4" fill="var(--or)"/></svg></span><button type="button" class="principal jouer-grand" data-video-lancer aria-label="Lancer la vidéo"><span aria-hidden="true">▶</span></button><p class="discret">Lancer la vidéo · 2:20</p></div></div><p><a href="https://www.youtube.com/playlist?list=PLJFzPtwSkAIQ" rel="noopener" target="_blank">Tous les récaps mensuels</a></p></section>
 <div class="corps" data-corps>
 <aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 46 244 190" width="244" height="190"><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="82" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="118" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="84.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="120.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q14 146 12 176" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="12" cy="178" r="10" fill="#a8843f"/><path d="M160 132Q198 128 196 88" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="196" cy="80" r="10" fill="#a8843f"/><path d="M212 66Q221 80 214 95M220 59Q234 80 222 101" stroke-width="3.2" fill="none" stroke-linecap="round" stroke="#c9a567"/></svg><p><b>Stone</b> Bonjour. Une fois par mois, je prends du recul avec toi : un mois de Bourse régionale, chiffres en main, sans rien te vendre.</p></aside>
@@ -100,59 +112,59 @@
 <p>Sur 45 <a class="mot" href="../../blog/lexique/#titre" data-terme="Titre" data-def="Un produit financier que tu peux détenir sur un compte-titres, par exemple une action ou une obligation.">titres</a> suivis, <b>10 montent</b> et <b>28 baissent</b>, 1 ne bouge pas. 6 autres sont mis à part : ils ont détaché un <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividende</a> (ou fait une autre opération) pendant le mois, et leur variation serait trompeuse. En tout, environ 71 milliards de FCFA ont changé de mains.</p>
 
 <h2 id="s2">Le fait du mois</h2>
-<p><b>BRIDGE BANK GROUP est entrée à la cote</b> le 24 septembre 2026, première cotation à 7 255 FCFA.</p>
+<p><b>Bridge Bank CI est entrée à la cote</b> le 24 septembre 2026, première cotation à 7 255 FCFA.</p>
 
 <h2 id="s3">Ce qui a le plus monté</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 178" role="img" aria-labelledby="ha-t ha-d">
-<title id="ha-t">Les plus fortes hausses du mois</title><desc id="ha-d">SONATEL +22,95 %, BICI +9,05 %, AFRICA GLOBAL LOGISTICS +7,68 %, SOCIETE GENERALE COTE D'IVOIRE +2,61 %, ORANGE COTE D'IVOIRE +2,36 %.</desc>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">SONATEL</text><rect fill="#4cc38a" class="f-hausse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="280" y="26">+22,95 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">BICI</text><rect fill="#4cc38a" class="f-hausse" x="176" y="46" width="37.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="221.9" y="60">+9,05 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">AFRICA GLOBAL LOGI…</text><rect fill="#4cc38a" class="f-hausse" x="176" y="80" width="32.1" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="216.1" y="94">+7,68 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">SOCIETE GENERALE C…</text><rect fill="#4cc38a" class="f-hausse" x="176" y="114" width="10.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="194.9" y="128">+2,61 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="161">ORANGE COTE D'IVOI…</text><rect fill="#4cc38a" class="f-hausse" x="176" y="148" width="9.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="193.9" y="162">+2,36 %</text>
+<title id="ha-t">Les plus fortes hausses du mois</title><desc id="ha-d">Sonatel +22,95 %, BICI CI +9,05 %, AGL Côte d’Ivoire +7,68 %, Société Générale CI +2,61 %, Orange CI +2,36 %.</desc>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">Sonatel</text><rect fill="#4cc38a" class="f-hausse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="280" y="26">+22,95 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">BICI CI</text><rect fill="#4cc38a" class="f-hausse" x="176" y="46" width="37.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="221.9" y="60">+9,05 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">AGL Côte d’Ivoire</text><rect fill="#4cc38a" class="f-hausse" x="176" y="80" width="32.1" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="216.1" y="94">+7,68 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">Société Générale CI</text><rect fill="#4cc38a" class="f-hausse" x="176" y="114" width="10.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="194.9" y="128">+2,61 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="161">Orange CI</text><rect fill="#4cc38a" class="f-hausse" x="176" y="148" width="9.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="193.9" y="162">+2,36 %</text>
 </svg>
 </figure>
 <details class="chiffres"><summary>Voir les chiffres</summary>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>SONATEL</td><td>36 600</td><td>45 000</td><td>+22,95 %</td></tr>
-<tr><td>BICI</td><td>29 900</td><td>32 605</td><td>+9,05 %</td></tr>
-<tr><td>AFRICA GLOBAL LOGISTICS</td><td>2 800</td><td>3 015</td><td>+7,68 %</td></tr>
-<tr><td>SOCIETE GENERALE COTE D'IVOIRE</td><td>38 000</td><td>38 990</td><td>+2,61 %</td></tr>
-<tr><td>ORANGE COTE D'IVOIRE</td><td>21 005</td><td>21 500</td><td>+2,36 %</td></tr>
-</tbody></table></details>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>Sonatel</td><td>36 600</td><td>45 000</td><td>+22,95 %</td></tr>
+<tr><td>BICI CI</td><td>29 900</td><td>32 605</td><td>+9,05 %</td></tr>
+<tr><td>AGL Côte d’Ivoire</td><td>2 800</td><td>3 015</td><td>+7,68 %</td></tr>
+<tr><td>Société Générale CI</td><td>38 000</td><td>38 990</td><td>+2,61 %</td></tr>
+<tr><td>Orange CI</td><td>21 005</td><td>21 500</td><td>+2,36 %</td></tr>
+</tbody></table></div></details>
 
 <h2 id="s4">Ce qui a le plus baissé</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 178" role="img" aria-labelledby="ba-t ba-d">
-<title id="ba-t">Les plus fortes baisses du mois</title><desc id="ba-d">SAFCA -22,12 %, SUCRIVOIRE -21,79 %, BERNABE -18,3 %, SETAO -16,06 %, SAPH -15,84 %.</desc>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">SAFCA</text><rect fill="#f08a7c" class="f-baisse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="280" y="26">-22,12 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">SUCRIVOIRE</text><rect fill="#f08a7c" class="f-baisse" x="176" y="46" width="94.6" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="278.6" y="60">-21,79 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">BERNABE</text><rect fill="#f08a7c" class="f-baisse" x="176" y="80" width="79.4" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="263.4" y="94">-18,3 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">SETAO</text><rect fill="#f08a7c" class="f-baisse" x="176" y="114" width="69.7" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="253.7" y="128">-16,06 %</text>
+<title id="ba-t">Les plus fortes baisses du mois</title><desc id="ba-d">Safca -22,12 %, Sucrivoire -21,79 %, Bernabé CI -18,3 %, Setao -16,06 %, SAPH -15,84 %.</desc>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">Safca</text><rect fill="#f08a7c" class="f-baisse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="280" y="26">-22,12 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">Sucrivoire</text><rect fill="#f08a7c" class="f-baisse" x="176" y="46" width="94.6" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="278.6" y="60">-21,79 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">Bernabé CI</text><rect fill="#f08a7c" class="f-baisse" x="176" y="80" width="79.4" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="263.4" y="94">-18,3 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">Setao</text><rect fill="#f08a7c" class="f-baisse" x="176" y="114" width="69.7" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="253.7" y="128">-16,06 %</text>
 <text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="161">SAPH</text><rect fill="#f08a7c" class="f-baisse" x="176" y="148" width="68.7" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="252.7" y="162">-15,84 %</text>
 </svg>
 </figure>
 <details class="chiffres"><summary>Voir les chiffres</summary>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>SAFCA</td><td>5 900</td><td>4 595</td><td>-22,12 %</td></tr>
-<tr><td>SUCRIVOIRE</td><td>3 625</td><td>2 835</td><td>-21,79 %</td></tr>
-<tr><td>BERNABE</td><td>2 295</td><td>1 875</td><td>-18,3 %</td></tr>
-<tr><td>SETAO</td><td>2 740</td><td>2 300</td><td>-16,06 %</td></tr>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>Safca</td><td>5 900</td><td>4 595</td><td>-22,12 %</td></tr>
+<tr><td>Sucrivoire</td><td>3 625</td><td>2 835</td><td>-21,79 %</td></tr>
+<tr><td>Bernabé CI</td><td>2 295</td><td>1 875</td><td>-18,3 %</td></tr>
+<tr><td>Setao</td><td>2 740</td><td>2 300</td><td>-16,06 %</td></tr>
 <tr><td>SAPH</td><td>9 500</td><td>7 995</td><td>-15,84 %</td></tr>
-</tbody></table></details>
+</tbody></table></div></details>
 <p>Une forte baisse n’est pas toujours une mauvaise nouvelle, et ce point ne dit pas pourquoi un titre bouge. Avant d’en tirer une idée, cherche l’information de la société elle-même, et regarde si le titre s’est beaucoup échangé : un petit titre peu échangé peut bouger fortement avec très peu d’argent.</p>
 
 <h2 id="s5">Là où l’argent a circulé</h2>
 <p>Les titres les plus échangés du mois, en valeur :</p>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Échangé (millions de FCFA)</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>SONATEL</td><td>20 974</td><td>+22,95 %</td></tr>
-<tr><td>SOCIETE GENERALE COTE D'IVOIRE</td><td>5 574</td><td>+2,61 %</td></tr>
-<tr><td>BANK OF AFRICA Côte d’Ivoire</td><td>3 143</td><td>-6,47 %</td></tr>
-<tr><td>SOCIETE IVOIRIENNE DE BANQUE</td><td>3 042</td><td>+1,78 %</td></tr>
-<tr><td>ECOBANK TRANS. INCORP.</td><td>2 914</td><td>0 %</td></tr>
-</tbody></table>
-<p>SONATEL concentre à lui seul 30 % des échanges du mois.</p>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Échangé (millions de FCFA)</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>Sonatel</td><td>20 974</td><td>+22,95 %</td></tr>
+<tr><td>Société Générale CI</td><td>5 574</td><td>+2,61 %</td></tr>
+<tr><td>BOA Côte d’Ivoire</td><td>3 143</td><td>-6,47 %</td></tr>
+<tr><td>SIB</td><td>3 042</td><td>+1,78 %</td></tr>
+<tr><td>ETI (Ecobank)</td><td>2 914</td><td>0 %</td></tr>
+</tbody></table></div>
+<p>Sonatel concentre à lui seul 30 % des échanges du mois.</p>
 
 <h2 id="s6">Les dividendes</h2>
 <p>Dividendes détachés en septembre :</p>
@@ -175,21 +187,20 @@
 <ul>
 <li>La variation compare la dernière <a class="mot" href="../../blog/lexique/#cloture" data-terme="Clôture" data-def="Le dernier cours de la journée de Bourse.">clôture</a> du mois à la dernière clôture du mois précédent (31 août).</li>
 <li>Un titre dont la référence a été ajustée en cours de mois (dividende détaché, opération sur le capital) n’est pas classé : sa variation brute serait trompeuse.</li>
-<li>Les échanges d’un titre sont comparés à sa moyenne des six mois d’avant, en valeur, pour ne pas être trompé par un <a class="mot" href="../../blog/lexique/#fractionnement" data-terme="Fractionnement" data-def="Une action coupée en plusieurs. Tu en as davantage, chacune vaut moins, et le total ne change pas ce jour-là.">fractionnement</a>.</li>
 </ul>
 
 <h2 id="s9">À retenir</h2>
 <ul>
 <li>Le BRVM Composite progresse de 3,29 % en septembre et finit à 548,38 points.</li>
 <li>28 titres baissent, 10 montent.</li>
-<li>Plus forte hausse : SONATEL (+22,95 %). Plus forte baisse : SAFCA (-22,12 %).</li>
+<li>Plus forte hausse : Sonatel (+22,95 %). Plus forte baisse : Safca (-22,12 %).</li>
 <li>71 milliards de FCFA échangés, contre 47 le mois d’avant.</li>
 </ul>
 
 <h2 id="s10">Sources</h2>
 <ul>
-<li>BRVM, bulletins officiels de la cote des séances du mois : <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260901.pdf" rel="noopener">1er septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260902.pdf" rel="noopener">2 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260903.pdf" rel="noopener">3 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260904.pdf" rel="noopener">4 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260907.pdf" rel="noopener">7 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260908.pdf" rel="noopener">8 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260909.pdf" rel="noopener">9 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260910.pdf" rel="noopener">10 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260911.pdf" rel="noopener">11 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260914.pdf" rel="noopener">14 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260915.pdf" rel="noopener">15 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260916.pdf" rel="noopener">16 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260917.pdf" rel="noopener">17 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260918.pdf" rel="noopener">18 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260921.pdf" rel="noopener">21 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260922.pdf" rel="noopener">22 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260923.pdf" rel="noopener">23 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260924.pdf" rel="noopener">24 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260925.pdf" rel="noopener">25 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260928.pdf" rel="noopener">28 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260929.pdf" rel="noopener">29 septembre</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260930.pdf" rel="noopener">30 septembre</a>.</li>
-<li>Clôtures de départ : bulletin officiel du <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260831.pdf" rel="noopener">31 août</a>.</li>
+<li>BRVM, bulletins officiels de la cote des séances du mois : <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260901.pdf" rel="noopener">1er septembre</a> <small class="poids">(2,2 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260902.pdf" rel="noopener">2 septembre</a> <small class="poids">(2,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260903.pdf" rel="noopener">3 septembre</a> <small class="poids">(1,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260904.pdf" rel="noopener">4 septembre</a> <small class="poids">(4,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260907.pdf" rel="noopener">7 septembre</a> <small class="poids">(1,6 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260908.pdf" rel="noopener">8 septembre</a> <small class="poids">(4,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260909.pdf" rel="noopener">9 septembre</a> <small class="poids">(2,2 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260910.pdf" rel="noopener">10 septembre</a> <small class="poids">(1,6 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260911.pdf" rel="noopener">11 septembre</a> <small class="poids">(1,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260914.pdf" rel="noopener">14 septembre</a> <small class="poids">(1,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260915.pdf" rel="noopener">15 septembre</a> <small class="poids">(1,2 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260916.pdf" rel="noopener">16 septembre</a> <small class="poids">(4,0 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260917.pdf" rel="noopener">17 septembre</a> <small class="poids">(6,4 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260918.pdf" rel="noopener">18 septembre</a> <small class="poids">(3,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260921.pdf" rel="noopener">21 septembre</a> <small class="poids">(7,0 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260922.pdf" rel="noopener">22 septembre</a> <small class="poids">(2,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260923.pdf" rel="noopener">23 septembre</a> <small class="poids">(2,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260924.pdf" rel="noopener">24 septembre</a> <small class="poids">(19,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260925.pdf" rel="noopener">25 septembre</a> <small class="poids">(7,1 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260928.pdf" rel="noopener">28 septembre</a> <small class="poids">(3,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260929.pdf" rel="noopener">29 septembre</a> <small class="poids">(1,4 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260930.pdf" rel="noopener">30 septembre</a> <small class="poids">(2,2 Mo)</small>.</li>
+<li>Clôtures de départ : bulletin officiel du <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260831.pdf" rel="noopener">31 août</a> <small class="poids">(7,3 Mo)</small>.</li>
 <li>Tableau des dividendes : bulletin officiel du 30 septembre.</li>
 <li>Chaque clôture, chaque <a class="mot" href="../../blog/lexique/#volume" data-terme="Volume" data-def="Le nombre de titres échangés sur une période. La valeur échangée est ce volume compté en FCFA.">volume</a> et chaque indice de ce numéro a été comparé au bulletin officiel de sa séance (1106 contrôles, aucun écart). Les variations du mois sont calculées par Stone.</li>
 </ul>
@@ -206,10 +217,10 @@
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">L’indice du mois</a></li><li><a href="#s2">Le fait du mois</a></li><li><a href="#s3">Ce qui a le plus monté</a></li><li><a href="#s4">Ce qui a le plus baissé</a></li><li><a href="#s5">Là où l’argent a circulé</a></li><li><a href="#s6">Les dividendes</a></li><li><a href="#s7">Et le mois d’avant ?</a></li><li><a href="#s8">Comment lire ces chiffres</a></li><li><a href="#s9">À retenir</a></li><li><a href="#s10">Sources</a></li></ol></nav>
 
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
+<li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
+<li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li>
+<li><a href="../mois-brvm-2026-07/">Le mois à la BRVM : juillet 2026</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -221,8 +232,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

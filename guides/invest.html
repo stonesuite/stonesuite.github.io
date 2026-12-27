@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#080b10">
@@ -136,12 +148,12 @@ p{margin:.55em 0 0;max-width:36em}
 @media(max-width:760px){.feat{gap:34px;padding:44px 0}.phone{width:252px}.screen{height:512px}.hero{padding:52px 0 36px}.band{padding:48px 0}.c{padding:20px}}
 </style>
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../univers/nouveautes.css?v=299a3423">
-<script src="../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../univers/installer.css?v=e69b1590">
 <script src="../univers/installer.js?v=e69b1590" defer></script>
@@ -412,18 +424,13 @@ p{margin:.55em 0 0;max-width:36em}
       <p>Invest s'ouvre dans le navigateur, sans rien télécharger. Le premier démarrage peut prendre
         jusqu'à deux minutes ; ensuite c'est beaucoup plus rapide. Une courte animation « Commence avec ce que tu as » :
         touche l'écran pour la passer.</p></div></div>
-    <div class="step"><div class="n">2</div><div><h3>Écris ton prénom et nomme ton portefeuille</h3>
-      <p>L'accueil « Bienvenue · Créer mon portefeuille » te demande <em>Mon prénom ou nom</em> et le
-        <em>Nom du portefeuille</em> (« Mon portefeuille » par défaut). Le nom compte : c'est ton projet,
-        pas un numéro de compte.</p></div></div>
-    <div class="step"><div class="n">3</div><div><h3>« Créer mon portefeuille vide » ou « Voir avec un portefeuille d'exemple »</h3>
-      <p>Pas encore d'opération à saisir ? Le portefeuille d'exemple montre l'application avec des chiffres
-        fictifs : neuf lignes BRVM, valorisées aux cours du jour quand ils sont chargés. Rien n'est enregistré, un bandeau le rappelle, et
-        « Créer mon vrai portefeuille » te ramène à l'accueil.</p></div></div>
-    <div class="step"><div class="n">4</div><div><h3>Suis la visite guidée</h3>
+    <div class="step"><div class="n">2</div><div><h3>« Envoie ton relevé », ou « Je n’ai pas mon relevé »</h3>
+      <p>À la première ouverture, Invest crée ton espace privé : cela peut prendre une minute. Tu peux partir du relevé de ta SGI
+        (PDF, photo ou tableau), ou commencer sans et ajouter tes opérations ensuite.</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Suis la visite guidée</h3>
       <p>Huit étapes, de l'apparence aux règles. Elle démarre d'elle-même la première fois ; tu la
         retrouves avec le bouton <em>Visite guidée</em> en haut, ou dans Moi › Aide et données.</p></div></div>
-    <div class="step"><div class="n">5</div><div><h3>Enregistre ton apport puis tes achats</h3>
+    <div class="step"><div class="n">4</div><div><h3>Enregistre ton apport puis tes achats</h3>
       <p>D'abord ce que tu as versé, ensuite les titres achetés. L'ordre importe : c'est ce
         qui rend la performance juste. Ou importe d'un coup ton relevé de SGI (voir plus bas).</p></div></div>
   </div>

@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>

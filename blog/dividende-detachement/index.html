@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le dividende : ce que tu touches · Stone</title>
@@ -21,24 +33,24 @@
 <meta property="og:image:alt" content="Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
 <script src="../../formation/article-lu.js?v=4c8abd34" defer data-modules="detachement" data-minutes="5"></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -55,8 +67,8 @@
 <p class="date">18 décembre 2026 · 5 min de lecture</p>
 <nav class="versions" aria-label="Les versions de ce sujet"><span class="version" aria-current="page"><b>Lire</b><i>5 min</i></span><a class="version" href="../podcasts/dividende-detachement/"><b>Écouter</b><i>1:51</i></a><a class="version" href="../videos/dividende-detachement/"><b>Regarder</b><i>1:51</i></a></nav>
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Le%20dividende%20%3A%20ce%20que%20tu%20touches%2C%20et%20pourquoi%20le%20cours%20baisse%20au%20d%C3%A9tachement%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fdividende-detachement%2F" rel="noopener" target="_blank" data-partage data-titre="Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement" data-lien="https://stoneinvest.ci/blog/dividende-detachement/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/dividende-detachement/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le dividende est une part des bénéfices versée aux actionnaires, jamais garantie.</li><li>Pour y avoir droit, il faut détenir l’action avant la date de détachement.</li><li>En principe, le cours est ajusté du montant du dividende net : ce n’est pas une perte, mais à la BRVM cela se fait souvent en plusieurs temps.</li></ul></section>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>À partir du détachement du dividende, que doit faire le cours de l’action ?</p><button type="button">Il monte du montant du dividende</button><button type="button" data-bon>Il est ajusté à la baisse, d’environ le dividende net</button><button type="button">Il ne bouge pas</button><p class="reponse" hidden>Le dividende sort de l’action pour aller vers les actionnaires : en principe, le cours est ajusté à la baisse d’environ le dividende net, celui que tu reçois. À la BRVM, depuis 2020, la baisse du jour n’a souvent été que d’environ la moitié, le reste venant dans les semaines suivantes.</p></section>
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le dividende est une part des bénéfices versée aux actionnaires, jamais garantie.</li><li>Pour y avoir droit, il faut détenir l’action avant la date de détachement.</li><li>En principe, le cours est ajusté du montant du dividende net : ce n’est pas une perte, mais à la BRVM cela se fait souvent en plusieurs temps.</li></ul></section>
 
 <div class="corps" data-corps>
 <p>Tu as sûrement déjà entendu : « cette société verse un <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividende</a> de tant de FCFA par <a class="mot" href="../../blog/lexique/#action" data-terme="Action" data-def="Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.">action</a> ». Mais que se passe-t-il vraiment ? Quand l’argent arrive-t-il ? Et pourquoi le <a class="mot" href="../../blog/lexique/#cours" data-terme="Cours" data-def="Le prix auquel une action s’échange à un moment donné. Le cours de clôture est le dernier prix de la séance.">cours</a> d’une action baisse-t-il parfois d’un coup, sans mauvaise nouvelle ? Voici les bases, sans jargon inutile.</p>
@@ -73,8 +85,8 @@
 </ul>
 
 <h2 id="s2">Le rendement : un repère, pas une promesse</h2>
-<p>On compare souvent le dividende au prix de l’action. C’est le <b><a class="mot" href="../../blog/lexique/#rendement" data-terme="Rendement du dividende" data-def="Le dividende par action divisé par le cours. Un repère qui regarde en arrière, pas une promesse.">rendement du dividende</a></b> : dividende par action divisé par le cours.</p>
-<p>Si une action cote 2 000 FCFA et verse 100 FCFA, le rendement est de 100 ÷ 2 000 = 5 %.</p>
+<p>On compare souvent le dividende au prix de l’action. C’est le <b><a class="mot" href="../../blog/lexique/#rendement" data-terme="Rendement du dividende" data-def="Le dividende net par action (après impôt, ce que tu reçois) divisé par le cours. Un repère qui regarde en arrière, pas une promesse.">rendement du dividende</a></b> : ce que tu reçois par action, après impôt (le net), divisé par le cours.</p>
+<p>Si une action cote 2 000 FCFA et que tu reçois 100 FCFA nets, le rendement est de 100 ÷ 2 000 = 5 %.</p>
 <p>Attention : ce chiffre regarde en arrière. Il utilise le dernier dividende connu. Rien ne dit que le prochain sera identique. Et un rendement très élevé peut simplement signaler que le cours a beaucoup baissé.</p>
 
 <h2 id="s3">Les dates qui comptent</h2>
@@ -136,7 +148,7 @@
 <label>Dividende annoncé par action (brut) : <output data-out="v-dividende"></output><input type="range" aria-label="Dividende annoncé par action (brut)" data-in="dividende" min="10" max="1000" step="10" value="100"></label>
 <label>Nombre d’actions détenues : <output data-out="v-actions"></output><input type="range" aria-label="Nombre d’actions détenues" data-in="actions" min="1" max="500" step="1" value="50"></label>
 <div class="res" aria-live="polite">
-<div><span>Rendement du dividende</span><b data-out="rendement"></b></div>
+<div><span>Rendement net (après impôt)</span><b data-out="rendement"></b></div>
 <div><span>Dividende brut</span><b data-out="brut"></b></div>
 <div><span>Dividende net reçu</span><b data-out="net"></b></div>
 <div><span>Cours de référence au détachement</span><b data-out="apres"></b></div>
@@ -176,11 +188,11 @@
 </div>
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Le dividende, c’est quoi ?</a></li><li><a href="#s2">Le rendement : un repère, pas une promesse</a></li><li><a href="#s3">Les dates qui comptent</a></li><li><a href="#s4">Pourquoi le cours baisse au détachement</a></li><li><a href="#s5">Un piège classique : acheter juste avant « pour toucher le dividende »</a></li><li><a href="#s6">Net, brut : de quel montant parle-t-on ?</a></li><li><a href="#s7">À retenir</a></li><li><a href="#s8">Sources</a></li></ol></nav>
-<a class="suite" href="../petit-a-petit-ou-dun-coup/"><small>La suite du parcours</small><b>Investir petit à petit ou d’un coup : comprendre le lissage</b></a>
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<a class="suite" href="../dividende-brut-net/"><small>La suite du parcours</small><b>Le dividende, du brut au net</b></a>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../jai-trois-actions/">J’ai 3 actions, je fais quoi maintenant ?</a></li>
+<li><a href="../revendre-ses-actions/">Peux-tu revendre tes actions quand tu veux ?</a></li>
+<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
+<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -192,8 +204,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

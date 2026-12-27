@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choisir sa SGI : les questions à poser · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="Choisir sa SGI : les questions à poser · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -54,8 +66,8 @@
 <p class="date">26 décembre 2026 · 3 min de lecture</p>
 
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Choisir%20sa%20SGI%C2%A0%3A%20les%20questions%20%C3%A0%20poser%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fchoisir-sa-sgi%2F" rel="noopener" target="_blank" data-partage data-titre="Choisir sa SGI : les questions à poser" data-lien="https://stoneinvest.ci/blog/choisir-sa-sgi/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/choisir-sa-sgi/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Vérifie le nom sur la liste officielle.</li><li>Demande les tarifs par écrit, à deux ou trois SGI.</li><li>Calcule sur ta somme à toi, minimum compris.</li></ul></section>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>Avant d’envoyer de l’argent à une SGI, que fais-tu d’abord ?</p><button type="button" data-bon>Je vérifie son nom sur la liste officielle</button><button type="button">Je choisis celle qui promet le plus</button><p class="reponse" hidden>La liste des SGI est publique. Personne de sérieux ne promet un gain.</p></section>
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Vérifie le nom sur la liste officielle.</li><li>Demande les tarifs par écrit, à deux ou trois SGI.</li><li>Calcule sur ta somme à toi, minimum compris.</li></ul></section>
 
 <div class="corps" data-corps>
 <p>Pour acheter une <a class="mot" href="../../blog/lexique/#action" data-terme="Action" data-def="Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.">action</a> à la Bourse régionale, il te faut une <a class="mot" href="../../blog/lexique/#sgi" data-terme="SGI" data-def="Société de gestion et d’intermédiation : l’entreprise autorisée qui tient ton compte-titres et transmet tes ordres au marché.">SGI</a>, une société <a class="mot" href="../../blog/lexique/#agrement" data-terme="Agrément" data-def="L’autorisation d’exercer, donnée par le régulateur qui surveille la Bourse, l’AMF-UMOA.">agréée</a> qui passe tes <a class="mot" href="../../blog/lexique/#ordre" data-terme="Ordre" data-def="L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.">ordres</a>. Comment choisir ? Pas avec un classement : avec des questions, les mêmes à chacune.</p>
@@ -135,10 +147,10 @@
 </div>
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">D’abord, vérifie qu’elle est autorisée</a></li><li><a href="#s2">Les frais</a></li><li><a href="#s3">L’ouverture</a></li><li><a href="#s4">Au quotidien</a></li><li><a href="#s5">Ce que des SGI écrivent elles-mêmes</a></li><li><a href="#s6">Comment comparer</a></li><li><a href="#s7">Les signes qui doivent t’arrêter</a></li><li><a href="#s8">À retenir</a></li><li><a href="#s9">Sources</a></li></ol></nav>
-
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
+<a class="suite" href="../premier-ordre-brvm/"><small>La suite du parcours</small><b>Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité</b></a>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
+<li><a href="../jai-trois-actions/">J’ai 3 actions, je fais quoi maintenant ?</a></li>
+<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
 <li><a href="../investir-depuis-letranger/">Investir à la BRVM depuis l’étranger</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
@@ -151,8 +163,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

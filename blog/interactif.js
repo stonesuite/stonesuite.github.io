@@ -52,9 +52,8 @@
       sortie(racine, 'v-cours', fcfa(cours));
       sortie(racine, 'v-dividende', fcfa(div));
       sortie(racine, 'v-actions', nf.format(n));
-      var rend = cours > 0 ? (div / cours) * 100 : 0;
+      var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), rend = cours > 0 ? (net / cours) * 100 : 0, ref = Math.max(Math.ceil((cours - net) / 5 - 1e-9) * 5, 0), taux = nf.format(Math.round(impot * 100)) + ' %';
       sortie(racine, 'rendement', nf1.format(rend) + ' %');
-      var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), ref = Math.max(Math.ceil((cours - net) / 5 - 1e-9) * 5, 0), taux = nf.format(Math.round(impot * 100)) + ' %';
       sortie(racine, 'brut', fcfa(div * n));
       sortie(racine, 'net', fcfa(net * n));
       sortie(racine, 'apres', fcfa(ref));

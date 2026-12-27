@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dividendes de la BRVM en 2026 · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="Dividendes de la BRVM en 2026 · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -50,44 +62,47 @@
 <h1>Dividendes de la BRVM en 2026</h1>
 <p class="intro">Les dividendes payés ou annoncés en 2026, d’après le calendrier de paiement du bulletin officiel de la cote du 24/12/2026. Ce n’est ni un classement ni un conseil.</p>
 <p>Côte d’Ivoire : le bulletin donne le brut des montants marqués d’une étoile et précise l’impôt, 12 % pour une personne physique. Le net est calculé avec ce taux.</p>
-<p>Ailleurs, et pour les montants sans étoile : le bulletin donne le net par action. Le brut n’est affiché que s’il est écrit dans un document de la société, avec sa source.</p>
+<p>Ailleurs, et pour les montants sans étoile : le bulletin donne le net par action. Le brut vient d’un document de la société, avec sa source. Sinon, il est calculé à partir du net et marqué « calculé ».</p>
+<div class="recherche"><label for="rech-div" class="sr">Chercher une société</label><input id="rech-div" type="search" placeholder="Chercher une société" autocomplete="off" enterkeyhint="search"></div>
+<p class="vide" data-vide hidden role="status">Aucune société avec ce nom.</p>
 <ul class="div-liste">
-<li class="carte-div"><h2>BOA Burkina Faso</h2><p class="pays">Burkina</p><p><b>Net 397 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 21/04/2026 · Payé le 23/04/2026</p></li>
-<li class="carte-div"><h2>BOA Côte d’Ivoire</h2><p class="pays">Côte d’Ivoire</p><p><b>Net 594,53 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 04/05/2026 · Payé le 06/05/2026</p></li>
-<li class="carte-div"><h2>BOA Bénin</h2><p class="pays">Bénin</p><p><b>Net 585 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
-<li class="carte-div"><h2>Ecobank CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 888 F · impôt 12 % · <b>net calculé 781,44 F</b></p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
-<li class="carte-div"><h2>Sonatel</h2><p class="pays">Sénégal</p><p><b>Net 174 F</b> · brut 193,3 F <small>par action d’aujourd’hui</small></p><p class="avant">1 740 F par action avant la division par 10 du 26/10/2026</p><p class="avant"><small>Brut écrit dans la résolution de Sonatel, sur sonatel.sn.</small></p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
-<li class="carte-div"><h2>BOA Sénégal</h2><p class="pays">Sénégal</p><p><b>Net 450 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 28/05/2026 · Payé le 01/06/2026</p></li>
-<li class="carte-div"><h2>Sicable</h2><p class="pays">Côte d’Ivoire</p><p><b>Net 152,02 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 28/05/2026 · Payé le 01/06/2026</p></li>
-<li class="carte-div"><h2>BOA Mali</h2><p class="pays">Mali</p><p><b>Net 305,04 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 01/06/2026 · Payé le 03/06/2026</p></li>
-<li class="carte-div"><h2>Orange CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 800 F · impôt 12 % · <b>net calculé 704 F</b></p><p>Acheter au plus tard le 04/06/2026 · Payé le 08/06/2026</p></li>
-<li class="carte-div"><h2>Onatel</h2><p class="pays">Burkina</p><p><b>Net 145,32 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 11/06/2026 · Payé le 15/06/2026</p></li>
-<li class="carte-div"><h2>Coris Bank International</h2><p class="pays">Burkina</p><p><b>Net 900 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 17/06/2026 · Payé le 19/06/2026</p></li>
-<li class="carte-div"><h2>Palm CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 501,6 F · impôt 12 % · <b>net calculé 441,4 F</b></p><p>Acheter au plus tard le 25/06/2026 · Payé le 29/06/2026</p></li>
-<li class="carte-div"><h2>ETI (Ecobank)</h2><p class="pays">Togo</p><p><b>Net 0,92 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 26/06/2026 · Payé le 30/06/2026</p></li>
-<li class="carte-div"><h2>BICI CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 1 315 F · impôt 12 % · <b>net calculé 1 157,2 F</b></p><p>Acheter au plus tard le 02/07/2026 · Payé le 06/07/2026</p></li>
-<li class="carte-div"><h2>TotalEnergies Sénégal</h2><p class="pays">Sénégal</p><p><b>Net 176,65 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 15/07/2026 · Payé le 17/07/2026</p></li>
-<li class="carte-div"><h2>CIE</h2><p class="pays">Côte d’Ivoire</p><p>Brut 234 F · impôt 12 % · <b>net calculé 205,92 F</b></p><p>Acheter au plus tard le 24/07/2026 · Payé le 28/07/2026</p></li>
-<li class="carte-div"><h2>Solibra</h2><p class="pays">Côte d’Ivoire</p><p>Brut 2 127 F · impôt 12 % · <b>net calculé 1 871,76 F</b></p><p>Acheter au plus tard le 28/07/2026 · Payé le 30/07/2026</p></li>
-<li class="carte-div"><h2>BIIC</h2><p class="pays">Bénin</p><p><b>Net 254,6 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 29/07/2026 · Payé le 31/07/2026</p></li>
-<li class="carte-div"><h2>SIB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 425 F · impôt 12 % · <b>net calculé 374 F</b></p><p>Acheter au plus tard le 29/07/2026 · Payé le 31/07/2026</p></li>
-<li class="carte-div"><h2>Loterie du Bénin</h2><p class="pays">Bénin</p><p><b>Net 164,17 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 30/07/2026 · Payé le 03/08/2026</p></li>
-<li class="carte-div"><h2>NSIA Banque</h2><p class="pays">Côte d’Ivoire</p><p>Brut 768,16 F · impôt 12 % · <b>net calculé 675,98 F</b></p><p>Acheter au plus tard le 31/07/2026 · Payé le 04/08/2026</p></li>
-<li class="carte-div"><h2>SOGB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 570 F · impôt 12 % · <b>net calculé 501,6 F</b></p><p>Acheter au plus tard le 04/08/2026 · Payé le 06/08/2026</p></li>
-<li class="carte-div"><h2>SITAB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 1 940 F · impôt 12 % · <b>net calculé 1 707,2 F</b></p><p>Acheter au plus tard le 11/08/2026 · Payé le 13/08/2026</p></li>
-<li class="carte-div"><h2>CFAO Mobility CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 63 F · impôt 12 % · <b>net calculé 55,44 F</b></p><p>Acheter au plus tard le 12/08/2026 · Payé le 14/08/2026</p></li>
-<li class="carte-div"><h2>Société Générale CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 2 606 F · impôt 12 % · <b>net calculé 2 293,28 F</b></p><p>Acheter au plus tard le 20/08/2026 · Payé le 24/08/2026</p></li>
-<li class="carte-div"><h2>SAPH</h2><p class="pays">Côte d’Ivoire</p><p>Brut 489 F · impôt 12 % · <b>net calculé 430,32 F</b></p><p>Acheter au plus tard le 26/08/2026 · Payé le 28/08/2026</p></li>
-<li class="carte-div"><h2>TotalEnergies CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 158,83 F · impôt 12 % · <b>net calculé 139,77 F</b></p><p>Acheter au plus tard le 27/08/2026 · Payé le 31/08/2026</p></li>
-<li class="carte-div"><h2>Nestlé CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 420 F · impôt 12 % · <b>net calculé 369,6 F</b></p><p>Acheter au plus tard le 03/09/2026 · Payé le 07/09/2026</p></li>
-<li class="carte-div"><h2>NEI-CEDA</h2><p class="pays">Côte d’Ivoire</p><p>Brut 159,54 F · impôt 12 % · <b>net calculé 140,4 F</b></p><p>Acheter au plus tard le 08/09/2026 · Payé le 10/09/2026</p></li>
-<li class="carte-div"><h2>SODECI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 525 F · impôt 12 % · <b>net calculé 462 F</b></p><p>Acheter au plus tard le 14/09/2026 · Payé le 16/09/2026</p></li>
-<li class="carte-div"><h2>SMB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 800 F · impôt 12 % · <b>net calculé 704 F</b></p><p>Acheter au plus tard le 16/09/2026 · Payé le 18/09/2026</p></li>
-<li class="carte-div"><h2>Vivo Energy CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 96,67 F · impôt 12 % · <b>net calculé 85,07 F</b></p><p>Acheter au plus tard le 23/09/2026 · Payé le 25/09/2026</p></li>
-<li class="carte-div"><h2>Servair Abidjan</h2><p class="pays">Côte d’Ivoire</p><p>Brut 229 F · impôt 12 % · <b>net calculé 201,52 F</b></p><p>Acheter au plus tard le 28/09/2026 · Payé le 30/09/2026</p></li>
-<li class="carte-div"><h2>Tractafric Motors CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 209 F · impôt 12 % · <b>net calculé 183,92 F</b></p><p>Acheter au plus tard le 21/10/2026 · Payé le 23/10/2026</p></li>
-<li class="carte-div"><h2>AGL Côte d’Ivoire</h2><p class="pays">Côte d’Ivoire</p><p><b>Net 92 F</b> · brut non précisé par le bulletin</p><p>Acheter au plus tard le 23/10/2026 · Payé le 27/10/2026</p></li>
+<li class="carte-div"><h2>BOA Burkina Faso</h2><p class="pays">Burkina</p><p><b>Net 397 F</b> · brut 454 F · impôt 12,5 %</p><p class="avant"><small>Brut écrit dans le projet de résolutions de BOA Burkina Faso (brvm.org).</small></p><p>Acheter au plus tard le 21/04/2026 · Payé le 23/04/2026</p></li>
+<li class="carte-div"><h2>BOA Côte d’Ivoire</h2><p class="pays">Côte d’Ivoire</p><p><b>Net 594,53 F</b> · brut calculé 675,6 F · impôt 12 %</p><p>Acheter au plus tard le 04/05/2026 · Payé le 06/05/2026</p></li>
+<li class="carte-div"><h2>BOA Bénin</h2><p class="pays">Bénin</p><p><b>Net 585 F</b> · brut 616 F · impôt 5 %</p><p class="avant"><small>Brut écrit dans le projet de résolutions de BOA Bénin (brvm.org).</small></p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
+<li class="carte-div"><h2>Ecobank CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 888 F · impôt 12 % · <b>net calculé 781,44 F</b></p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
+<li class="carte-div"><h2>Sonatel</h2><p class="pays">Sénégal</p><p><b>Net 174 F</b> · brut 193,3 F · impôt 10 % <small>par action d’aujourd’hui</small></p><p class="avant">1 740 F par action avant la division par 10 du 26/10/2026</p><p class="avant"><small>Brut écrit dans la résolution de Sonatel, sur sonatel.sn.</small></p><p>Acheter au plus tard le 21/05/2026 · Payé le 26/05/2026</p></li>
+<li class="carte-div"><h2>BOA Sénégal</h2><p class="pays">Sénégal</p><p><b>Net 450 F</b> · brut calculé 500 F · impôt 10 %</p><p>Acheter au plus tard le 28/05/2026 · Payé le 01/06/2026</p></li>
+<li class="carte-div"><h2>Sicable</h2><p class="pays">Côte d’Ivoire</p><p><b>Net 152,02 F</b> · brut 172,75 F · impôt 12 %</p><p class="avant"><small>Brut écrit dans le projet de résolutions de Sicable (brvm.org).</small></p><p>Acheter au plus tard le 28/05/2026 · Payé le 01/06/2026</p></li>
+<li class="carte-div"><h2>BOA Mali</h2><p class="pays">Mali</p><p><b>Net 305,04 F</b> · brut 328 F · impôt 7 %</p><p class="avant"><small>Brut écrit dans le projet de résolutions de BOA Mali (brvm.org).</small></p><p>Acheter au plus tard le 01/06/2026 · Payé le 03/06/2026</p></li>
+<li class="carte-div"><h2>Orange CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 800 F · impôt 12 % · <b>net calculé 704 F</b></p><p>Acheter au plus tard le 04/06/2026 · Payé le 08/06/2026</p></li>
+<li class="carte-div"><h2>Onatel</h2><p class="pays">Burkina</p><p><b>Net 145,32 F</b> · brut 166,08 F · impôt 12,5 %</p><p class="avant"><small>Brut écrit dans le rapport de gestion 2025 d’Onatel (brvm.org).</small></p><p>Acheter au plus tard le 11/06/2026 · Payé le 15/06/2026</p></li>
+<li class="carte-div"><h2>Coris Bank International</h2><p class="pays">Burkina</p><p><b>Net 900 F</b> · brut non trouvé</p><p>Acheter au plus tard le 17/06/2026 · Payé le 19/06/2026</p></li>
+<li class="carte-div"><h2>Palm CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 501,6 F · impôt 12 % · <b>net calculé 441,4 F</b></p><p>Acheter au plus tard le 25/06/2026 · Payé le 29/06/2026</p></li>
+<li class="carte-div"><h2>ETI (Ecobank)</h2><p class="pays">Togo</p><p>0,92 F, avant ou après impôt : les documents ne disent pas la même chose.</p><p>Acheter au plus tard le 26/06/2026 · Payé le 30/06/2026</p></li>
+<li class="carte-div"><h2>BICI CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 1 315 F · impôt 12 % · <b>net calculé 1 157,2 F</b></p><p>Acheter au plus tard le 02/07/2026 · Payé le 06/07/2026</p></li>
+<li class="carte-div"><h2>TotalEnergies Sénégal</h2><p class="pays">Sénégal</p><p><b>Net 176,65 F</b> · brut 188,67 F</p><p class="avant"><small>Brut écrit dans le rapport annuel 2025 de TotalEnergies Sénégal (brvm.org).</small></p><p>Acheter au plus tard le 15/07/2026 · Payé le 17/07/2026</p></li>
+<li class="carte-div"><h2>CIE</h2><p class="pays">Côte d’Ivoire</p><p>Brut 234 F · impôt 12 % · <b>net calculé 205,92 F</b></p><p>Acheter au plus tard le 24/07/2026 · Payé le 28/07/2026</p></li>
+<li class="carte-div"><h2>Solibra</h2><p class="pays">Côte d’Ivoire</p><p>Brut 2 127 F · impôt 12 % · <b>net calculé 1 871,76 F</b></p><p>Acheter au plus tard le 28/07/2026 · Payé le 30/07/2026</p></li>
+<li class="carte-div"><h2>BIIC</h2><p class="pays">Bénin</p><p><b>Net 254,6 F</b> · brut calculé 268 F · impôt 5 %</p><p>Acheter au plus tard le 29/07/2026 · Payé le 31/07/2026</p></li>
+<li class="carte-div"><h2>SIB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 425 F · impôt 12 % · <b>net calculé 374 F</b></p><p>Acheter au plus tard le 29/07/2026 · Payé le 31/07/2026</p></li>
+<li class="carte-div"><h2>Loterie du Bénin</h2><p class="pays">Bénin</p><p><b>Net 164,17 F</b> · brut 173 F · impôt 5 %</p><p class="avant"><small>Brut écrit dans l’avis de convocation de l’assemblée de la Loterie du Bénin (brvm.org).</small></p><p>Acheter au plus tard le 30/07/2026 · Payé le 03/08/2026</p></li>
+<li class="carte-div"><h2>NSIA Banque</h2><p class="pays">Côte d’Ivoire</p><p>Brut 768,16 F · impôt 12 % · <b>net calculé 675,98 F</b></p><p>Acheter au plus tard le 31/07/2026 · Payé le 04/08/2026</p></li>
+<li class="carte-div"><h2>SOGB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 570 F · impôt 12 % · <b>net calculé 501,6 F</b></p><p>Acheter au plus tard le 04/08/2026 · Payé le 06/08/2026</p></li>
+<li class="carte-div"><h2>SITAB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 1 940 F · impôt 12 % · <b>net calculé 1 707,2 F</b></p><p>Acheter au plus tard le 11/08/2026 · Payé le 13/08/2026</p></li>
+<li class="carte-div"><h2>CFAO Mobility CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 63 F · impôt 12 % · <b>net calculé 55,44 F</b></p><p>Acheter au plus tard le 12/08/2026 · Payé le 14/08/2026</p></li>
+<li class="carte-div"><h2>Société Générale CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 2 606 F · impôt 12 % · <b>net calculé 2 293,28 F</b></p><p>Acheter au plus tard le 20/08/2026 · Payé le 24/08/2026</p></li>
+<li class="carte-div"><h2>SAPH</h2><p class="pays">Côte d’Ivoire</p><p>Brut 489 F · impôt 12 % · <b>net calculé 430,32 F</b></p><p>Acheter au plus tard le 26/08/2026 · Payé le 28/08/2026</p></li>
+<li class="carte-div"><h2>TotalEnergies CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 158,83 F · impôt 12 % · <b>net calculé 139,77 F</b></p><p>Acheter au plus tard le 27/08/2026 · Payé le 31/08/2026</p></li>
+<li class="carte-div"><h2>Nestlé CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 420 F · impôt 12 % · <b>net calculé 369,6 F</b></p><p>Acheter au plus tard le 03/09/2026 · Payé le 07/09/2026</p></li>
+<li class="carte-div"><h2>NEI-CEDA</h2><p class="pays">Côte d’Ivoire</p><p>Brut 159,54 F · impôt 12 % · <b>net calculé 140,4 F</b></p><p>Acheter au plus tard le 08/09/2026 · Payé le 10/09/2026</p></li>
+<li class="carte-div"><h2>SODECI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 525 F · impôt 12 % · <b>net calculé 462 F</b></p><p>Acheter au plus tard le 14/09/2026 · Payé le 16/09/2026</p></li>
+<li class="carte-div"><h2>SMB</h2><p class="pays">Côte d’Ivoire</p><p>Brut 800 F · impôt 12 % · <b>net calculé 704 F</b></p><p>Acheter au plus tard le 16/09/2026 · Payé le 18/09/2026</p></li>
+<li class="carte-div"><h2>Vivo Energy CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 96,67 F · impôt 12 % · <b>net calculé 85,07 F</b></p><p>Acheter au plus tard le 23/09/2026 · Payé le 25/09/2026</p></li>
+<li class="carte-div"><h2>Servair Abidjan</h2><p class="pays">Côte d’Ivoire</p><p>Brut 229 F · impôt 12 % · <b>net calculé 201,52 F</b></p><p>Acheter au plus tard le 28/09/2026 · Payé le 30/09/2026</p></li>
+<li class="carte-div"><h2>Tractafric Motors CI</h2><p class="pays">Côte d’Ivoire</p><p>Brut 209 F · impôt 12 % · <b>net calculé 183,92 F</b></p><p>Acheter au plus tard le 21/10/2026 · Payé le 23/10/2026</p></li>
+<li class="carte-div"><h2>AGL Côte d’Ivoire</h2><p class="pays">Côte d’Ivoire</p><p>Brut 92 F · impôt 12 % · <b>net calculé 80,96 F</b></p><p class="avant">L’avis de la BRVM écrit 92 F net ; la société écrit 92 F avant impôt.</p><p class="avant"><small>Projet de résolutions d’AGL Côte d’Ivoire (brvm.org).</small></p><p>Acheter au plus tard le 23/10/2026 · Payé le 27/10/2026</p></li>
 </ul>
+<script>(function(){var c=document.getElementById('rech-div'),l=[].slice.call(document.querySelectorAll('.carte-div')),v=document.querySelector('[data-vide]');if(!c)return;c.addEventListener('input',function(){function n(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}var m=n(c.value).split(/\s+/).filter(Boolean),k=0;l.forEach(function(e){var h=n(e.querySelector('h2').textContent),ok=m.every(function(w){return h.indexOf(w)>-1});e.hidden=!ok;if(ok)k++});v.hidden=k>0})})();</script>
 <p><a href="https://www.brvm.org/fr/bulletins-officiels-de-la-cote" rel="noopener">Bulletins officiels de la cote</a></p>
 </main>
 <footer class="ep-pied">

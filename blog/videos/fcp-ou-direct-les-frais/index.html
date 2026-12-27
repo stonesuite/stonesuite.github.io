@@ -1,19 +1,32 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
+<meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FCP ou achat en direct · Vidéo · Stone</title>
-<meta name="description" content="Frais d'entrée, de gestion, minimums de garde : ce que chaque voie coûte.">
+<title>FCP ou achat en direct · Stone</title>
+<meta name="description" content="FCP ou achat en direct : les chiffres de cet article sont en cours de mise à jour.">
 <link rel="canonical" href="https://stoneinvest.ci/blog/videos/fcp-ou-direct-les-frais/">
 <link rel="alternate" type="application/rss+xml" title="Le blog Stone" href="../../../blog/feed.xml">
 <link rel="icon" href="../../../icons/favicon.ico" sizes="32x32"><link rel="icon" href="../../../icons/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)">
-<meta property="og:type" content="article">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="Stone">
 <meta property="og:title" content="FCP ou achat en direct : ce que coûtent vraiment les frais · Stone">
-<meta property="og:description" content="Frais d'entrée, de gestion, minimums de garde : ce que chaque voie coûte.">
+<meta property="og:description" content="FCP ou achat en direct : les chiffres de cet article sont en cours de mise à jour.">
 <meta property="og:url" content="https://stoneinvest.ci/blog/videos/fcp-ou-direct-les-frais/">
 <meta property="og:image" content="https://stoneinvest.ci/apercus/be74e7495f54.png">
 <meta property="og:image:width" content="1200">
@@ -21,23 +34,23 @@
 <meta property="og:image:alt" content="FCP ou achat en direct : ce que coûtent vraiment les frais · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../../univers/nouveautes.css?v=299a3423">
-<script src="../../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../../univers/installer.css?v=e69b1590">
 <script src="../../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../../manifest.webmanifest">
+<script src="../../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../../manifest.webmanifest">
 <script src="../../../hors-ligne.js?v=75fe0edd" defer data-sw="../../../blog/sw.js" data-portee="../../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -47,13 +60,9 @@
 <div class="rub-zone"><nav class="portes" aria-label="Les trois portes du blog"><a href="../../../blog/">Articles</a><a href="../../../blog/podcasts/">Podcasts</a><a href="../../../blog/videos/" aria-current="page">Vidéos</a></nav></div>
 <main id="contenu" class="fiche">
 <p class="fil"><a href="../">‹ Vidéos</a></p>
-<div class="lecteur-video"><div class="video" data-video="8ZRfYKlN7Uc" data-titre="FCP ou achat en direct : ce que coûtent vraiment les frais"><span class="affiche"><svg class="vig" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--carte2)"/><path d="M32 12v34M18 22h28M18 22l-7 14h14zM46 22l-7 14h14z" fill="none" stroke="var(--or)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button type="button" class="principal jouer-grand" data-video-lancer aria-label="Lancer la vidéo"><span aria-hidden="true">▶</span></button><p class="discret">Lancer la vidéo · 3:04</p></div></div>
-<div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=FCP%20ou%20achat%20en%20direct%20%3A%20ce%20que%20co%C3%BBtent%20vraiment%20les%20frais%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fvideos%2Ffcp-ou-direct-les-frais%2F" rel="noopener" target="_blank" data-partage data-titre="FCP ou achat en direct : ce que coûtent vraiment les frais" data-lien="https://stoneinvest.ci/blog/videos/fcp-ou-direct-les-frais/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/videos/fcp-ou-direct-les-frais/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span><button type="button" class="st-garder" data-garder="b:fcp-ou-direct-les-frais" data-titre="FCP ou achat en direct : ce que coûtent vraiment les frais" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8l8-5 8 5v9l-8 5-8-5z"/><path d="M4 8l8 5 8-5M12 13v9"/></svg><span>Garder pour plus tard</span></button></div>
 <h1>FCP ou achat en direct : ce que coûtent vraiment les frais</h1>
-<nav class="versions" aria-label="Les versions de ce sujet"><a class="version" href="../../fcp-ou-direct-les-frais/"><b>Lire</b><i>5 min</i></a><a class="version" href="../../podcasts/fcp-ou-direct-les-frais/"><b>Écouter</b><i>3:00</i></a><span class="version" aria-current="page"><b>Regarder</b><i>3:04</i></span></nav>
-<p class="intro">Frais d'entrée, de gestion, minimums de garde : ce que chaque voie coûte.</p>
+<p class="intro">Chiffres en cours de mise à jour.</p>
 <p class="actions"><a class="btn second" href="../../fcp-ou-direct-les-frais/">Lire l’article</a></p>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>En FCP, le coût vient surtout des frais de gestion de chaque année.</li><li>En direct, les minimums (garde, tenue de compte) écrasent les petites sommes.</li><li>Sur 5 ans, le direct devient moins cher au-dessus d’environ 600 000 à 1,2 million de FCFA, selon la SGI.</li></ul></section>
 </main>
 <footer class="ep-pied">
 <p class="ep-liens"><a href="../../../formation/">Le Parcours</a><a href="../../../blog/">Blog</a><a href="../../../invest/">Application</a><a href="../../../blog/lexique/">Lexique</a><a href="../../../blog/a-propos/">Qui écrit ce blog</a><a href="../../../blog/feed.xml">Flux RSS</a><a href="../../../invest/guides/confidentialite.html">Confidentialité</a></p>

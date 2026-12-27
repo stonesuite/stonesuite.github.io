@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le mois à la BRVM : juin 2026 · Stone</title>
@@ -21,23 +33,23 @@
 <meta property="og:image:alt" content="Le mois à la BRVM : juin 2026 · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -54,8 +66,8 @@
 <p class="date">19 décembre 2026 · 5 min de lecture</p>
 <nav class="versions" aria-label="Les versions de ce sujet"><span class="version" aria-current="page"><b>Lire</b><i>5 min</i></span><a class="version" href="../podcasts/mois-brvm-2026-06/"><b>Écouter</b><i>2:52</i></a><a class="version" href="../videos/mois-brvm-2026-06/"><b>Regarder</b><i>2:53</i></a></nav>
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Le%20mois%20%C3%A0%20la%20BRVM%C2%A0%3A%20juin%202026%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fmois-brvm-2026-06%2F" rel="noopener" target="_blank" data-partage data-titre="Le mois à la BRVM : juin 2026" data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-06/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/mois-brvm-2026-06/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le BRVM Composite progresse de 6,5 % en juin et finit à 453,21 points.</li><li>4 titres baissent, 37 montent.</li><li>Plus forte hausse : AFRICA GLOBAL LOGISTICS (+35,08 %). Plus forte baisse : FILTISAC (-14,53 %).</li><li>42 milliards de FCFA échangés, contre 25 le mois d’avant.</li></ul></section>
 
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Le BRVM Composite progresse de 6,5 % en juin et finit à 453,21 points.</li><li>4 titres baissent, 37 montent.</li><li>Plus forte hausse : AGL Côte d’Ivoire (+35,08 %). Plus forte baisse : Filtisac (-14,53 %).</li><li>42 milliards de FCFA échangés, contre 25 le mois d’avant.</li></ul></section>
 <section class="bloc" aria-label="La vidéo du mois"><h2>Le mois en vidéo</h2><div class="lecteur-video"><div class="video" data-vertical data-video="y-6LauCEDso" data-titre="Le mois à la BRVM : juin 2026"><span class="affiche"><svg class="vig" viewBox="0 0 64 64" width="120" height="120" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="14" fill="var(--carte2)"/><path d="M10 44l12-10 10 6 12-18 10 8" fill="none" stroke="var(--or)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="30" r="4" fill="var(--or)"/></svg></span><button type="button" class="principal jouer-grand" data-video-lancer aria-label="Lancer la vidéo"><span aria-hidden="true">▶</span></button><p class="discret">Lancer la vidéo · 2:53</p></div></div><p><a href="https://www.youtube.com/playlist?list=PLJFzPtwSkAIQ" rel="noopener" target="_blank">Tous les récaps mensuels</a></p></section>
 <div class="corps" data-corps>
 <aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-2 46 244 190" width="244" height="190"><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="82" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="118" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="84.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="120.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q14 146 12 176" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="12" cy="178" r="10" fill="#a8843f"/><path d="M160 132Q198 128 196 88" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="196" cy="80" r="10" fill="#a8843f"/><path d="M212 66Q221 80 214 95M220 59Q234 80 222 101" stroke-width="3.2" fill="none" stroke-linecap="round" stroke="#c9a567"/></svg><p><b>Stone</b> Bonjour. Une fois par mois, je prends du recul avec toi : un mois de Bourse régionale, chiffres en main, sans rien te vendre.</p></aside>
@@ -103,52 +115,52 @@
 <h2 id="s2">Ce qui a le plus monté</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 178" role="img" aria-labelledby="ha-t ha-d">
-<title id="ha-t">Les plus fortes hausses du mois</title><desc id="ha-d">AFRICA GLOBAL LOGISTICS +35,08 %, SMB +32,85 %, SAFCA +30,74 %, SICABLE +28,57 %, CIE +28,07 %.</desc>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">AFRICA GLOBAL LOGI…</text><rect fill="#4cc38a" class="f-hausse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="280" y="26">+35,08 %</text>
+<title id="ha-t">Les plus fortes hausses du mois</title><desc id="ha-d">AGL Côte d’Ivoire +35,08 %, SMB +32,85 %, Safca +30,74 %, Sicable +28,57 %, CIE +28,07 %.</desc>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">AGL Côte d’Ivoire</text><rect fill="#4cc38a" class="f-hausse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="280" y="26">+35,08 %</text>
 <text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">SMB</text><rect fill="#4cc38a" class="f-hausse" x="176" y="46" width="89.9" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="273.9" y="60">+32,85 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">SAFCA</text><rect fill="#4cc38a" class="f-hausse" x="176" y="80" width="84.1" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="268.1" y="94">+30,74 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">SICABLE</text><rect fill="#4cc38a" class="f-hausse" x="176" y="114" width="78.2" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="262.2" y="128">+28,57 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">Safca</text><rect fill="#4cc38a" class="f-hausse" x="176" y="80" width="84.1" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="268.1" y="94">+30,74 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">Sicable</text><rect fill="#4cc38a" class="f-hausse" x="176" y="114" width="78.2" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="262.2" y="128">+28,57 %</text>
 <text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="161">CIE</text><rect fill="#4cc38a" class="f-hausse" x="176" y="148" width="76.8" height="18" rx="5"/><text fill="#4cc38a" font-size="14" class="tx-hausse" x="260.8" y="162">+28,07 %</text>
 </svg>
 </figure>
 <details class="chiffres"><summary>Voir les chiffres</summary>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>AFRICA GLOBAL LOGISTICS</td><td>1 810</td><td>2 445</td><td>+35,08 %</td></tr>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>AGL Côte d’Ivoire</td><td>1 810</td><td>2 445</td><td>+35,08 %</td></tr>
 <tr><td>SMB</td><td>13 350</td><td>17 735</td><td>+32,85 %</td></tr>
-<tr><td>SAFCA</td><td>3 595</td><td>4 700</td><td>+30,74 %</td></tr>
-<tr><td>SICABLE</td><td>3 500</td><td>4 500</td><td>+28,57 %</td></tr>
+<tr><td>Safca</td><td>3 595</td><td>4 700</td><td>+30,74 %</td></tr>
+<tr><td>Sicable</td><td>3 500</td><td>4 500</td><td>+28,57 %</td></tr>
 <tr><td>CIE</td><td>4 150</td><td>5 315</td><td>+28,07 %</td></tr>
-</tbody></table></details>
+</tbody></table></div></details>
 
 <h2 id="s3">Ce qui a le plus baissé</h2>
 <figure class="fig">
 <svg viewBox="0 0 360 144" role="img" aria-labelledby="ba-t ba-d">
-<title id="ba-t">Les plus fortes baisses du mois</title><desc id="ba-d">FILTISAC -14,53 %, ERIUM CI (Ex AIR LIQUIDE CI) -13,04 %, UNILEVER -6,95 %, BANK OF AFRICA Sénégal -1,39 %.</desc>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">FILTISAC</text><rect fill="#f08a7c" class="f-baisse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="280" y="26">-14,53 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">ERIUM CI (Ex AIR L…</text><rect fill="#f08a7c" class="f-baisse" x="176" y="46" width="86.2" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="270.2" y="60">-13,04 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">UNILEVER</text><rect fill="#f08a7c" class="f-baisse" x="176" y="80" width="45.9" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="229.9" y="94">-6,95 %</text>
-<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">BANK OF AFRICA Sén…</text><rect fill="#f08a7c" class="f-baisse" x="176" y="114" width="9.2" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="193.2" y="128">-1,39 %</text>
+<title id="ba-t">Les plus fortes baisses du mois</title><desc id="ba-d">Filtisac -14,53 %, Erium -13,04 %, Unilever CI -6,95 %, BOA Sénégal -1,39 %.</desc>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="25">Filtisac</text><rect fill="#f08a7c" class="f-baisse" x="176" y="12" width="96" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="280" y="26">-14,53 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="59">Erium</text><rect fill="#f08a7c" class="f-baisse" x="176" y="46" width="86.2" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="270.2" y="60">-13,04 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="93">Unilever CI</text><rect fill="#f08a7c" class="f-baisse" x="176" y="80" width="45.9" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="229.9" y="94">-6,95 %</text>
+<text fill="#eef1f7" font-size="12" class="tx-nom" x="0" y="127">BOA Sénégal</text><rect fill="#f08a7c" class="f-baisse" x="176" y="114" width="9.2" height="18" rx="5"/><text fill="#f08a7c" font-size="14" class="tx-baisse" x="193.2" y="128">-1,39 %</text>
 </svg>
 </figure>
 <details class="chiffres"><summary>Voir les chiffres</summary>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>FILTISAC</td><td>2 340</td><td>2 000</td><td>-14,53 %</td></tr>
-<tr><td>ERIUM CI (Ex AIR LIQUIDE CI)</td><td>2 875</td><td>2 500</td><td>-13,04 %</td></tr>
-<tr><td>UNILEVER</td><td>59 750</td><td>55 600</td><td>-6,95 %</td></tr>
-<tr><td>BANK OF AFRICA Sénégal</td><td>7 545</td><td>7 440</td><td>-1,39 %</td></tr>
-</tbody></table></details>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin du mois</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>Filtisac</td><td>2 340</td><td>2 000</td><td>-14,53 %</td></tr>
+<tr><td>Erium</td><td>2 875</td><td>2 500</td><td>-13,04 %</td></tr>
+<tr><td>Unilever CI</td><td>59 750</td><td>55 600</td><td>-6,95 %</td></tr>
+<tr><td>BOA Sénégal</td><td>7 545</td><td>7 440</td><td>-1,39 %</td></tr>
+</tbody></table></div></details>
 <p>Une forte baisse n’est pas toujours une mauvaise nouvelle, et ce point ne dit pas pourquoi un titre bouge. Avant d’en tirer une idée, cherche l’information de la société elle-même, et regarde si le titre s’est beaucoup échangé : un petit titre peu échangé peut bouger fortement avec très peu d’argent.</p>
 
 <h2 id="s4">Là où l’argent a circulé</h2>
 <p>Les titres les plus échangés du mois, en valeur :</p>
-<table><thead><tr><th scope="col">Titre</th><th scope="col">Échangé (millions de FCFA)</th><th scope="col">Variation</th></tr></thead><tbody>
-<tr><td>SONATEL</td><td>4 675</td><td>+0,18 %</td></tr>
-<tr><td>SOCIETE GENERALE COTE D'IVOIRE</td><td>4 422</td><td>+5,31 %</td></tr>
-<tr><td>BIIC BN</td><td>2 806</td><td>+11,71 %</td></tr>
-<tr><td>BANK OF AFRICA Côte d’Ivoire</td><td>2 782</td><td>+6,84 %</td></tr>
+<div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Échangé (millions de FCFA)</th><th scope="col">Variation</th></tr></thead><tbody>
+<tr><td>Sonatel</td><td>4 675</td><td>+0,18 %</td></tr>
+<tr><td>Société Générale CI</td><td>4 422</td><td>+5,31 %</td></tr>
+<tr><td>BIIC</td><td>2 806</td><td>+11,71 %</td></tr>
+<tr><td>BOA Côte d’Ivoire</td><td>2 782</td><td>+6,84 %</td></tr>
 <tr><td>SITAB</td><td>2 506</td><td>+19,05 %</td></tr>
-</tbody></table>
-<p>SONATEL concentre à lui seul 11 % des échanges du mois.</p>
+</tbody></table></div>
+<p>Sonatel concentre à lui seul 11 % des échanges du mois.</p>
 
 <h2 id="s5">Les dividendes</h2>
 <p>Dividendes détachés en juin :</p>
@@ -176,21 +188,20 @@
 <ul>
 <li>La variation compare la dernière <a class="mot" href="../../blog/lexique/#cloture" data-terme="Clôture" data-def="Le dernier cours de la journée de Bourse.">clôture</a> du mois à la dernière clôture du mois précédent (29 mai).</li>
 <li>Un titre dont la référence a été ajustée en cours de mois (dividende détaché, opération sur le capital) n’est pas classé : sa variation brute serait trompeuse.</li>
-<li>Les échanges d’un titre sont comparés à sa moyenne des six mois d’avant, en valeur, pour ne pas être trompé par un <a class="mot" href="../../blog/lexique/#fractionnement" data-terme="Fractionnement" data-def="Une action coupée en plusieurs. Tu en as davantage, chacune vaut moins, et le total ne change pas ce jour-là.">fractionnement</a>.</li>
 </ul>
 
 <h2 id="s8">À retenir</h2>
 <ul>
 <li>Le BRVM Composite progresse de 6,5 % en juin et finit à 453,21 points.</li>
 <li>4 titres baissent, 37 montent.</li>
-<li>Plus forte hausse : AFRICA GLOBAL LOGISTICS (+35,08 %). Plus forte baisse : FILTISAC (-14,53 %).</li>
+<li>Plus forte hausse : AGL Côte d’Ivoire (+35,08 %). Plus forte baisse : Filtisac (-14,53 %).</li>
 <li>42 milliards de FCFA échangés, contre 25 le mois d’avant.</li>
 </ul>
 
 <h2 id="s9">Sources</h2>
 <ul>
-<li>BRVM, <a class="mot" href="../../blog/lexique/#bulletin-officiel" data-terme="Bulletin officiel de la cote" data-def="Le document que la BRVM publie chaque jour de séance, avec les cours, les volumes et les annonces des sociétés.">bulletins officiels de la cote</a> des séances du mois : <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260601.pdf" rel="noopener">1er juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260602.pdf" rel="noopener">2 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260603.pdf" rel="noopener">3 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260604.pdf" rel="noopener">4 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260605.pdf" rel="noopener">5 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260608.pdf" rel="noopener">8 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260609.pdf" rel="noopener">9 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260610.pdf" rel="noopener">10 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260611.pdf" rel="noopener">11 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260612.pdf" rel="noopener">12 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260615.pdf" rel="noopener">15 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260616.pdf" rel="noopener">16 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260617.pdf" rel="noopener">17 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260618.pdf" rel="noopener">18 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260619.pdf" rel="noopener">19 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260622.pdf" rel="noopener">22 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260623.pdf" rel="noopener">23 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260624.pdf" rel="noopener">24 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260625.pdf" rel="noopener">25 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260626.pdf" rel="noopener">26 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260629.pdf" rel="noopener">29 juin</a>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260630.pdf" rel="noopener">30 juin</a>.</li>
-<li>Clôtures de départ : bulletin officiel du <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260529.pdf" rel="noopener">29 mai</a>.</li>
+<li>BRVM, <a class="mot" href="../../blog/lexique/#bulletin-officiel" data-terme="Bulletin officiel de la cote" data-def="Le document que la BRVM publie chaque jour de séance, avec les cours, les volumes et les annonces des sociétés.">bulletins officiels de la cote</a> des séances du mois : <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260601.pdf" rel="noopener">1er juin</a> <small class="poids">(4,1 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260602.pdf" rel="noopener">2 juin</a> <small class="poids">(3,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260603.pdf" rel="noopener">3 juin</a> <small class="poids">(2,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260604.pdf" rel="noopener">4 juin</a> <small class="poids">(1,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260605.pdf" rel="noopener">5 juin</a> <small class="poids">(4,3 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260608.pdf" rel="noopener">8 juin</a> <small class="poids">(7,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260609.pdf" rel="noopener">9 juin</a> <small class="poids">(4,2 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260610.pdf" rel="noopener">10 juin</a> <small class="poids">(3,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260611.pdf" rel="noopener">11 juin</a> <small class="poids">(10,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260612.pdf" rel="noopener">12 juin</a> <small class="poids">(14,5 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260615.pdf" rel="noopener">15 juin</a> <small class="poids">(13,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260616.pdf" rel="noopener">16 juin</a> <small class="poids">(2,4 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260617.pdf" rel="noopener">17 juin</a> <small class="poids">(4,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260618.pdf" rel="noopener">18 juin</a> <small class="poids">(1,2 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260619.pdf" rel="noopener">19 juin</a> <small class="poids">(2,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260622.pdf" rel="noopener">22 juin</a> <small class="poids">(3,3 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260623.pdf" rel="noopener">23 juin</a> <small class="poids">(3,6 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260624.pdf" rel="noopener">24 juin</a> <small class="poids">(15,8 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260625.pdf" rel="noopener">25 juin</a> <small class="poids">(4,9 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260626.pdf" rel="noopener">26 juin</a> <small class="poids">(15,7 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260629.pdf" rel="noopener">29 juin</a> <small class="poids">(3,6 Mo)</small>, <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260630.pdf" rel="noopener">30 juin</a> <small class="poids">(2,7 Mo)</small>.</li>
+<li>Clôtures de départ : bulletin officiel du <a href="https://bfin.brvm.org/boc/BOC_JOUR/BOC_20260529.pdf" rel="noopener">29 mai</a> <small class="poids">(11,9 Mo)</small>.</li>
 <li>Tableau des dividendes : bulletin officiel du 30 juin.</li>
 <li>Chaque clôture, chaque <a class="mot" href="../../blog/lexique/#volume" data-terme="Volume" data-def="Le nombre de titres échangés sur une période. La valeur échangée est ce volume compté en FCFA.">volume</a> et chaque indice de ce numéro a été comparé au bulletin officiel de sa séance (1126 contrôles, aucun écart). Les variations du mois sont calculées par Stone.</li>
 </ul>
@@ -207,10 +218,10 @@
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">L’indice du mois</a></li><li><a href="#s2">Ce qui a le plus monté</a></li><li><a href="#s3">Ce qui a le plus baissé</a></li><li><a href="#s4">Là où l’argent a circulé</a></li><li><a href="#s5">Les dividendes</a></li><li><a href="#s6">Et le mois d’avant ?</a></li><li><a href="#s7">Comment lire ces chiffres</a></li><li><a href="#s8">À retenir</a></li><li><a href="#s9">Sources</a></li></ol></nav>
 
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
+<li><a href="../mois-brvm-2026-10/">Le mois à la BRVM : octobre 2026</a></li>
+<li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
+<li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -222,8 +233,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

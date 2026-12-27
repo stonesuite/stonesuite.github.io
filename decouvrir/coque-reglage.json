@@ -1,16 +1,20 @@
 {
-  "_lisez_moi": "Reglage unique de la coque (21/12/2026, lot I). Change ici : durees et textes de l'attente a l'ouverture, theme (cles, couleurs de la barre), portes de l'accueil, sorties autorisees. Le fichier est copie dans chaque variante par site-build.mjs, la coque le lit au demarrage ; rien n'est ecrit en dur dans index.html. Les durees sont en millisecondes. Jamais le mot « erreur » avant la vraie panne.",
   "attente": {
     "animationMs": 1000,
     "reveilMs": 8000,
     "etapesMs": 10000,
     "reessayerMs": 30000,
     "aideMs": 90000,
-    "_donnees": "Un seul ecran d'attente (25/12/2026) : sur un appareil qui a deja vu son portefeuille (cleVu), le panneau reste jusqu'aux donnees, donneesMs au plus apres la reponse du moteur (0 : le moteur se montre tout de suite, comme avant). directs : adresses qui ouvrent l'application sans rien demander ; le panneau y est affiche avec la page. place : marges (haut, droite, bas, gauche) de l'en-tete et de la barre du site, pour que le panneau ne saute pas quand ils arrivent.",
     "donneesMs": 9000,
     "cleVu": "stone_situation_v1",
-    "directs": ["/invest/"],
-    "place": { "seuilPx": 1000, "telephone": "60px 0 calc(73px + env(safe-area-inset-bottom,0px)) 0", "ordinateur": "68px 0 0 96px" },
+    "directs": [
+      "/invest/"
+    ],
+    "place": {
+      "seuilPx": 1000,
+      "telephone": "60px 0 calc(73px + env(safe-area-inset-bottom,0px)) 0",
+      "ordinateur": "68px 0 0 96px"
+    },
     "textes": {
       "reveilTitre": "On réveille ton espace…",
       "reveilTexte": "La 1re ouverture peut prendre jusqu’à 2 min. Ensuite, c’est beaucoup plus rapide.",
@@ -54,6 +58,16 @@
     "garde": "Tes portefeuilles restent dans ton Google Drive. Tu peux retirer l’accès quand tu veux.",
     "gardeLien": "Ce que Stone garde",
     "gardeAdresse": "guides/confidentialite.html#garde",
+    "pages": [
+      {
+        "mot": "Confidentialité",
+        "adresse": "guides/confidentialite.html"
+      },
+      {
+        "mot": "Conditions",
+        "adresse": "guides/conditions-{univers}.html"
+      }
+    ],
     "etapesTitre": "Les trois gestes",
     "etapes": [
       "Touche « Paramètres avancés ».",
@@ -64,32 +78,72 @@
   },
   "theme": {
     "cleSite": "STONE_THEME_SITE",
-    "clesMiroir": ["STONE_GUIDE_THEME"],
-    "clesAnciennes": ["STONE_VIT_THEME"],
-    "valeurs": { "clair": "clair", "nuit": "nuit" },
-    "barre": { "clair": "#f5f2ea", "nuit": "#0b1220" },
-    "libelles": { "versClair": "Passer au thème clair", "versNuit": "Passer au thème sombre" },
-    "messages": { "recu": "_THEME_SET", "envoi": "_THEME" }
+    "clesMiroir": [
+      "STONE_GUIDE_THEME"
+    ],
+    "clesAnciennes": [
+      "STONE_VIT_THEME"
+    ],
+    "valeurs": {
+      "clair": "clair",
+      "nuit": "nuit"
+    },
+    "barre": {
+      "clair": "#f5f2ea",
+      "nuit": "#0b1220"
+    },
+    "libelles": {
+      "versClair": "Passer au thème clair",
+      "versNuit": "Passer au thème sombre"
+    },
+    "messages": {
+      "recu": "_THEME_SET",
+      "envoi": "_THEME"
+    }
   },
-  "titres": { "modele": "{ecran} · {marque}", "accueil": "Accueil" },
-  "sorties": ["/", "/formation/", "/blog/", "/moi/"],
+  "titres": {
+    "modele": "{ecran} · {marque}",
+    "accueil": "Accueil"
+  },
+  "sorties": [
+    "/",
+    "/formation/",
+    "/blog/",
+    "/moi/"
+  ],
   "accueil": {
     "titre": "Les trois univers de Stone",
     "univers": [
-      { "id": "invest", "nom": "L’application", "phrase": "Ton portefeuille et la Bourse", "chemin": "/invest/" },
-      { "id": "parcours", "nom": "Le Parcours", "phrase": "Apprendre pas à pas", "chemin": "/formation/" },
-      { "id": "blog", "nom": "Le Blog", "phrase": "Comprendre la Bourse", "chemin": "/blog/" }
+      {
+        "id": "invest",
+        "nom": "L’application",
+        "phrase": "Ton portefeuille et la Bourse",
+        "chemin": "/invest/"
+      },
+      {
+        "id": "parcours",
+        "nom": "Le Parcours",
+        "phrase": "Apprendre pas à pas",
+        "chemin": "/formation/"
+      },
+      {
+        "id": "blog",
+        "nom": "Le Blog",
+        "phrase": "Comprendre la Bourse",
+        "chemin": "/blog/"
+      }
     ]
   },
   "retour": {
-    "_lisez_moi": "Retour instantane vers l'application (25/12/2026) : depuis Moi, Apprendre ou le Blog, toucher Portefeuille ou Marche revient sur la page de l'application encore ouverte dans l'historique, au lieu de la rouvrir. actif=false : comme avant. pas : jusqu'a combien de pages en arriere.",
     "actif": true,
     "chemin": "/invest/",
     "pas": 4
   },
-  "reveil": { "parametre": "ping", "valeur": "1" },
+  "reveil": {
+    "parametre": "ping",
+    "valeur": "1"
+  },
   "demo": {
-    "_lisez_moi": "L'exemple sans compte. public : false = ni montre ni servi (le code reste dans le depot, la fabrication le retire) ; true = il revient partout (retire le 26/12/2026). largeurMaxPx : largeur de l'exemple sur ordinateur (a partir de seuilPx de large) ; porte : la porte de la barre allumee pendant l'exemple.",
     "seuilPx": 1000,
     "largeurMaxPx": 1100,
     "public": false,
@@ -100,14 +154,28 @@
     "regles": "Règles"
   },
   "barreCoque": {
-    "_lisez_moi": "Une seule appli (23/12/2026) : la barre du site (Apprendre, Marche, Stone, Portefeuille, Moi) dessinee HORS du cadre d'Invest. actif=false : la coque reste comme avant. A mettre a true le jour ou le moteur en production connait barre=coque (sinon deux barres). univers : le moteur concerne. ecrans : ce que le moteur annonce (ECRAN) vers la porte a allumer. departs : ecran demande par la barre vers le parametre go du moteur quand il n'est pas encore ouvert (operation vaut go=ajouter). delaiMs : attente maximale de la barre a l'ouverture (plus de 0) ; au-dela, le bandeau de la coque redevient visible et Invest s'ouvre sans elle.",
     "actif": true,
     "delaiMs": 5000,
     "univers": "invest",
     "fragment": "/univers/barre_coque.txt",
-    "feuilles": ["/univers/jetons.css", "/univers/entete_pied.css", "/univers/stone_centre.css", "/univers/nouveautes.css"],
-    "scripts": ["/univers/stone_centre.js", "/univers/nouveautes.js"],
-    "ecrans": { "portfolio": "portefeuille", "market": "marche" },
-    "departs": { "portfolio": "portfolio", "market": "market", "operation": "ajouter" }
+    "feuilles": [
+      "/univers/jetons.css",
+      "/univers/entete_pied.css",
+      "/univers/stone_centre.css",
+      "/univers/nouveautes.css"
+    ],
+    "scripts": [
+      "/univers/stone_centre.js",
+      "/univers/nouveautes.js"
+    ],
+    "ecrans": {
+      "portfolio": "portefeuille",
+      "market": "marche"
+    },
+    "departs": {
+      "portfolio": "portfolio",
+      "market": "market",
+      "operation": "ajouter"
+    }
   }
 }

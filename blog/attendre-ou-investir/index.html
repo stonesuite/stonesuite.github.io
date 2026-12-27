@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investir tout de suite ou attendre une baisse ? · Stone</title>
@@ -21,24 +33,24 @@
 <meta property="og:image:alt" content="Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
 <script src="../../formation/article-lu.js?v=4c8abd34" defer data-modules="attendre" data-minutes="6"></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -55,8 +67,8 @@
 <p class="date">18 décembre 2026 · 6 min de lecture</p>
 <nav class="versions" aria-label="Les versions de ce sujet"><span class="version" aria-current="page"><b>Lire</b><i>6 min</i></span><a class="version" href="../podcasts/attendre-ou-investir/"><b>Écouter</b><i>2:18</i></a><a class="version" href="../videos/attendre-ou-investir/"><b>Regarder</b><i>2:22</i></a></nav>
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Investir%20tout%20de%20suite%20ou%20attendre%20une%20baisse%20%3F%20Ce%20que%20dit%20le%20pass%C3%A9%20de%20la%20BRVM%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fattendre-ou-investir%2F" rel="noopener" target="_blank" data-partage data-titre="Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM" data-lien="https://stoneinvest.ci/blog/attendre-ou-investir/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/attendre-ou-investir/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Attendre -10 % a fini devant dans 59 départs sur 100, le plus souvent de quelques points.</li><li>Dans 37 départs sur 100, la baisse n’est jamais venue et l’argent resté de côté a fini très loin derrière.</li><li>Tout dépend de l’année : marché en baisse, attendre paie ; marché en hausse, attendre coûte cher.</li></ul></section>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>Quand le marché monte pendant que tu attends une baisse, que se passe-t-il ?</p><button type="button">Tu gagnes plus que si tu avais acheté</button><button type="button" data-bon>Tu rates la hausse</button><button type="button">Rien ne change</button><p class="reponse" hidden>Quand le marché monte pendant que tu attends, tu rates la hausse : en 2021 et en 2023, attendre n’a jamais fait mieux qu’acheter tout de suite. Sur l’ensemble des départs, attendre a gagné un peu dans 59 cas sur 100, mais pas quand le marché monte.</p></section>
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>Attendre -10 % a fini devant dans 59 départs sur 100, le plus souvent de quelques points.</li><li>Dans 37 départs sur 100, la baisse n’est jamais venue et l’argent resté de côté a fini très loin derrière.</li><li>Tout dépend de l’année : marché en baisse, attendre paie ; marché en hausse, attendre coûte cher.</li></ul></section>
 
 <div class="corps" data-corps>
 <p>« Les prix ont déjà monté, je vais attendre une petite baisse pour acheter. » Presque tout le monde y pense. Notre étude a regardé ce que cette idée aurait donné dans le passé de la <a class="mot" href="../../blog/lexique/#brvm" data-terme="BRVM" data-def="Bourse Régionale des Valeurs Mobilières : la Bourse commune aux huit pays de l’UEMOA, dont le siège est à Abidjan.">BRVM</a>, au lieu d’en discuter dans le vide.</p>
@@ -110,7 +122,7 @@
 <li>Le résultat dépend surtout de la période : marché en baisse, attendre paie ; marché en hausse, attendre coûte cher.</li>
 <li>Personne ne peut savoir à l’avance dans quel cas on se trouve. Cette étude décrit le passé, elle ne dit pas quoi faire.</li>
 </ul>
-<aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 235" width="310" height="235"><rect x="176" y="188" width="26" height="24" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="179" y="191" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="206" y="168" width="26" height="44" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="209" y="171" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="236" y="146" width="26" height="66" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="239" y="149" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="266" y="122" width="26" height="90" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="269" y="125" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><path d="M172 218H300" stroke-width="3" stroke-linecap="round" stroke="#a8843f"/><path d="M182 160L214 134L236 148L290 96" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none" stroke="#a8843f"/><path d="M276 94L292 94L292 110" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9" stroke="#a8843f"/><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="85" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="121" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="87.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="123.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q16 150 22 178" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="22" cy="180" r="10" fill="#a8843f"/><path d="M160 132Q184 130 190 150" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="192" cy="150" r="10" fill="#a8843f"/><path d="M200 148L222 138" stroke-width="7" stroke-linecap="round" stroke="#a8843f"/></svg><p><b>Stone : à retenir</b> Le temps passé sur le marché compte souvent plus que le moment exact où l’on y entre.</p></aside>
+<aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 235" width="310" height="235"><rect x="176" y="188" width="26" height="24" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="179" y="191" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="206" y="168" width="26" height="44" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="209" y="171" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="236" y="146" width="26" height="66" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="239" y="149" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="266" y="122" width="26" height="90" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="269" y="125" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><path d="M172 218H300" stroke-width="3" stroke-linecap="round" stroke="#a8843f"/><path d="M182 160L214 134L236 148L290 96" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none" stroke="#a8843f"/><path d="M276 94L292 94L292 110" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9" stroke="#a8843f"/><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="85" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="121" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="87.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="123.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q16 150 22 178" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="22" cy="180" r="10" fill="#a8843f"/><path d="M160 132Q184 130 190 150" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="192" cy="150" r="10" fill="#a8843f"/><path d="M200 148L222 138" stroke-width="7" stroke-linecap="round" stroke="#a8843f"/></svg><p><b>Stone : à retenir</b> Personne ne connaît la bonne date à l’avance. Ce qui a compté, c’est ce que le marché a fait ensuite.</p></aside>
 
 <h2 id="s6">Sur quoi cela repose</h2>
 <p>Étude Stone « Investir tout de suite ou attendre une baisse ? », données au 04/12/2026, 2 220 départs qui se chevauchent (il n’y a qu’environ trois périodes de 3 ans qui ne se recouvrent pas). Relue, avec des réserves. Limites : une seule histoire de marché, dividendes partiels avant 2018, sociétés radiées peu présentes, exécution à la <a class="mot" href="../../blog/lexique/#cloture" data-terme="Clôture" data-def="Le dernier cours de la journée de Bourse.">clôture</a> supposée. Information sur le passé, jamais un conseil.</p>
@@ -134,10 +146,10 @@
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Le test</a></li><li><a href="#s2">Ce que l’on trouve</a></li><li><a href="#s3">Tout dépend de l’année de départ</a></li><li><a href="#s4">Et si on achète en plusieurs fois ?</a></li><li><a href="#s5">À retenir</a></li><li><a href="#s6">Sur quoi cela repose</a></li><li><a href="#s7">Sources</a></li></ol></nav>
 
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../huit-pour-cent-par-an/">Le 8 % par an tient-il à la BRVM ? Intérêts composés et petits versements</a></li>
+<li><a href="../mois-extremes-vrai-ou-faux/">Un titre à +200 % en un mois : vrai ou erreur ?</a></li>
+<li><a href="../fcp-ou-direct-les-frais/">FCP ou achat en direct : ce que coûtent vraiment les frais</a></li>
+<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -149,8 +161,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>

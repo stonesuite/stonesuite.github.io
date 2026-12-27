@@ -1,6 +1,18 @@
 <!doctype html>
 <html lang="fr">
 <head>
+<script data-garde-cadre>(function () {
+    var encadree = window.top !== window.self;
+    if (!encadree) return;
+    var ok = false;
+    try { void window.top.location.href; ok = true; } catch (e) {} 
+    if (!ok) {
+      var parent = "";
+      try { if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) parent = window.location.ancestorOrigins[window.location.ancestorOrigins.length - 1]; } catch (e) {}
+      ok = /^https:\/\/(www\.)?(stoneinvest\.ci|stonesuite\.github\.io)$/.test(parent) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(parent);
+    }
+    if (!ok) { document.documentElement.style.display = "none"; try { window.top.location = window.location.href; } catch (e) {} }
+  })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ton premier ordre à la BRVM : SGI, compte-titres · Stone</title>
@@ -21,24 +33,24 @@
 <meta property="og:image:alt" content="Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=822a7858">
+<link rel="stylesheet" href="../../blog/style.css?v=f3ec6555">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=23ef93ec">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=23ef93ec">
+<link rel="stylesheet" href="../../univers/jetons.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=20c4589b">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=20c4589b">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=23ef93ec" defer></script>
-<script src="../../univers/stone_centre.js?v=23ef93ec" defer></script>
+<script src="../../univers/entete_pied.js?v=20c4589b" defer></script>
+<script src="../../univers/stone_centre.js?v=20c4589b" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=e69b1590">
 <script src="../../univers/installer.js?v=e69b1590" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/favoris.js?v=8d0ac1a3" defer></script>
-<script src="../../blog/interactif.js?v=8d0ac1a3" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=cfae8293" defer></script>
+<script src="../../blog/favoris.js?v=cfae8293" defer></script>
+<script src="../../blog/interactif.js?v=cfae8293" defer></script>
 <script src="../../formation/article-lu.js?v=4c8abd34" defer data-modules="premier-ordre" data-minutes="5"></script>
-<link rel="manifest" href="../../manifest.webmanifest">
+<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
-<style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
+</head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
 <header class="ep-haut">
 <a class="ep-marque ep-marque-mot" href="../../" aria-label="Stone"><img class="ep-mot ep-mot-clair" src="../../icons/logo-mot-clair.svg" height="30" alt=""><img class="ep-mot ep-mot-sombre" src="../../icons/logo-mot-sombre.svg" height="30" alt=""></a>
@@ -55,8 +67,8 @@
 <p class="date">18 décembre 2026 · 5 min de lecture</p>
 
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Ton%20premier%20ordre%20%C3%A0%20la%20BRVM%20%3A%20SGI%2C%20compte-titres%20et%20ordre%20%C3%A0%20cours%20limit%C3%A9%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fpremier-ordre-brvm%2F" rel="noopener" target="_blank" data-partage data-titre="Ton premier ordre à la BRVM : SGI, compte-titres et ordre à cours limité" data-lien="https://stoneinvest.ci/blog/premier-ordre-brvm/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/premier-ordre-brvm/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
-<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>On n’achète pas seul à la BRVM : tout passe par une SGI, qui tient ton compte-titres.</li><li>Avant d’ouvrir un compte, demande les frais par ordre et le dépôt minimum.</li><li>L’ordre à cours limité fixe ton prix maximum à l’achat.</li></ul></section>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>Peux-tu acheter une action de la BRVM sans intermédiaire ?</p><button type="button">Oui, directement sur le site de la Bourse</button><button type="button" data-bon>Non, il faut passer par une SGI</button><p class="reponse" hidden>Sur la BRVM, tout achat ou vente de titres cotés passe par une SGI, une société agréée qui tient ton compte-titres.</p></section>
+<section class="trente" aria-labelledby="trente"><h2 id="trente">En 30 secondes</h2><ul><li>On n’achète pas seul à la BRVM : tout passe par une SGI, qui tient ton compte-titres.</li><li>Avant d’ouvrir un compte, demande les frais par ordre et le dépôt minimum.</li><li>L’ordre à cours limité fixe ton prix maximum à l’achat.</li></ul></section>
 
 <div class="corps" data-corps>
 <p>Tu as compris à peu près ce qu’est une <a class="mot" href="../../blog/lexique/#action" data-terme="Action" data-def="Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.">action</a>. Il reste la partie pratique : comment, concrètement, on achète ? Qui t’ouvre la porte de la Bourse ? Et que veut dire « passer un <a class="mot" href="../../blog/lexique/#ordre" data-terme="Ordre" data-def="L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.">ordre</a> » ? Voici le chemin, étape par étape.</p>
@@ -156,7 +168,7 @@
 <li>Fixe-toi un montant que tu peux laisser investi plusieurs années, sans en avoir besoin.</li>
 <li>Écris pourquoi tu achètes ce titre, en une phrase.</li>
 <li>Vérifie la <a class="mot" href="../../blog/lexique/#liquidite" data-terme="Liquidité" data-def="La facilité avec laquelle un titre s’achète et se revend. Un titre échangé chaque jour est plus liquide.">liquidité</a> : un titre échangé chaque jour se revend plus facilement qu’un titre qui bouge rarement.</li>
-<li>Fais un premier achat modeste. Voir un ordre s’exécuter et un titre apparaître sur ton compte vaut toutes les explications.</li>
+<li>Un petit achat sert à apprendre, mais les frais fixes y pèsent plus : fais le calcul avant.</li>
 </ul>
 
 <h2 id="s8">À retenir</h2>
@@ -164,7 +176,7 @@
 <li>On n’achète pas seul à la BRVM : tout passe par une SGI.</li>
 <li>Compare les SGI sur les frais et les minimums avant d’ouvrir.</li>
 <li>L’ordre à cours limité fixe ton prix maximum à l’achat, minimum à la vente.</li>
-<li>Commence petit, et garde une trace de chaque ordre.</li>
+<li>Garde une trace de chaque ordre.</li>
 </ul>
 <aside class="pierre"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 235" width="310" height="235"><rect x="176" y="188" width="26" height="24" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="179" y="191" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="206" y="168" width="26" height="44" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="209" y="171" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="236" y="146" width="26" height="66" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="239" y="149" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><rect x="266" y="122" width="26" height="90" rx="6" stroke-width="2" fill="#c9a567" stroke="#a8843f"/><rect x="269" y="125" width="20" height="6" rx="3" fill="#fff" opacity=".3"/><path d="M172 218H300" stroke-width="3" stroke-linecap="round" stroke="#a8843f"/><path d="M182 160L214 134L236 148L290 96" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none" stroke="#a8843f"/><path d="M276 94L292 94L292 110" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9" stroke="#a8843f"/><path d="M84 188V208M120 188V208" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><ellipse cx="76" cy="217" rx="16" ry="8" fill="#a8843f"/><ellipse cx="128" cy="217" rx="16" ry="8" fill="#a8843f"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L164 166Q164 190 140 190L64 192Q42 192 42 168Z" fill="#c9a567"/><path d="M44 82Q42 62 64 60L136 57Q160 57 160 80L161 98Q102 110 43 100Z" fill="#fff" opacity=".24"/><path d="M146 60Q160 62 160 80L164 166Q164 190 140 190L128 191Q150 178 148 150Z" fill="#000" opacity=".12"/><path d="M56 152l12-5M62 166l16-6M138 132l9-3M52 134l7-2" stroke-width="2.8" stroke-linecap="round" opacity=".6" stroke="#a8843f"/><path d="M44 100Q102 112 161 98" stroke-width="2" fill="none" opacity=".45" stroke="#a8843f"/><ellipse cx="85" cy="124" rx="7" ry="9" fill="#1a1008"/><ellipse cx="121" cy="124" rx="7" ry="9" fill="#1a1008"/><circle cx="87.5" cy="120.5" r="2.6" fill="#fff"/><circle cx="123.5" cy="120.5" r="2.6" fill="#fff"/><path class="pierre-trait" d="M70 106Q82 100 94 105M106 105Q118 100 130 106" stroke="#1a1008" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="66" cy="146" r="7" opacity=".4" fill="#a8843f"/><circle cx="134" cy="146" r="7" opacity=".4" fill="#a8843f"/><path class="pierre-trait" d="M89 145Q100 158 111 145" stroke="#1a1008" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M44 132Q16 150 22 178" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="22" cy="180" r="10" fill="#a8843f"/><path d="M160 132Q184 130 190 150" fill="none" stroke-width="11" stroke-linecap="round" stroke="#a8843f"/><circle cx="192" cy="150" r="10" fill="#a8843f"/><path d="M200 148L222 138" stroke-width="7" stroke-linecap="round" stroke="#a8843f"/></svg><p><b>Stone : à retenir</b> Garde une trace de chaque achat : la date, le prix, la quantité, les frais. Dans un an, tu pourras tout relire d’un coup d’œil.</p></aside>
 
@@ -191,11 +203,11 @@
 </div>
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">La Bourse régionale en deux mots</a></li><li><a href="#s2">Tu ne peux pas acheter seul : il faut une SGI</a></li><li><a href="#s3">Ouvrir un compte-titres</a></li><li><a href="#s4">Les frais, à demander avant de signer</a></li><li><a href="#s5">Passer ton premier ordre</a></li><li><a href="#s6">Vendre et récupérer ton argent</a></li><li><a href="#s7">Ce que tu peux faire avant le premier achat</a></li><li><a href="#s8">À retenir</a></li><li><a href="#s9">Sources</a></li></ol></nav>
-<a class="suite" href="../dividende-detachement/"><small>La suite du parcours</small><b>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</b></a>
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
-<li><a href="../la-bourse-baisse/">La Bourse baisse : les questions à te poser avant de vendre</a></li>
-<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li>
-<li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li></ul></section>
+<a class="suite" href="../jai-trois-actions/"><small>La suite du parcours</small><b>J’ai 3 actions, je fais quoi maintenant ?</b></a>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../choisir-sa-sgi/">Choisir sa SGI : les questions à poser</a></li>
+<li><a href="../dividende-detachement/">Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</a></li>
+<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li>
+<li><a href="../combien-pour-commencer/">Combien faut-il vraiment pour commencer en Bourse ?</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
@@ -207,8 +219,8 @@
 </section>
 <section class="bloc" aria-labelledby="suivre">
 <h2 id="suivre">Suivre le blog</h2>
-<p>De nouveaux articles arrivent régulièrement. Choisis ta façon de ne pas les rater.</p>
-<div class="actions"><a class="btn second" href="../../blog/feed.xml">Flux RSS</a></div>
+<p>De nouveaux articles arrivent régulièrement.</p>
+<p class="petit flux"><a href="../../blog/feed.xml">Flux RSS</a></p>
 </section>
 </div>
 </main>
