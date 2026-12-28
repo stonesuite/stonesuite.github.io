@@ -423,7 +423,7 @@
   function carteQuestion(k, rel, fini, rate) {
     var x = questionDe(k), box = h('div', 'fo-qj-q'); if (!x) return box;
     box.appendChild(h('p', 'fo-qj-texte', [x.q.question]));
-    box.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(x.niv)]));
+    if (x.niv !== D.niveau) box.appendChild(h('p', 'fo-note', ['Niveau ' + nomNiveau(x.niv)]));
     var l = h('div', 'fo-choix-liste'), ex = h('p', 'fo-expl'); ex.hidden = true;
     melange(x.q.choix.length, k).forEach(function (j) {
       var c = x.q.choix[j], b = h('button', 'fo-choix', [c]); b.type = 'button'; b.setAttribute('data-j', j);

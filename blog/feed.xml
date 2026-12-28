@@ -6,7 +6,14 @@
 <atom:link href="https://stoneinvest.ci/blog/feed.xml" rel="self" type="application/rss+xml"/>
 <description>La Bourse régionale expliquée simplement, à lire, écouter, regarder.</description>
 <language>fr</language>
-<lastBuildDate>Sun, 27 Dec 2026 08:00:00 +0000</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 08:00:00 +0000</lastBuildDate>
+<item>
+<title>Dividende Sonatel : 174 F pour une action d’aujourd’hui</title>
+<link>https://stoneinvest.ci/blog/dividende-sonatel/</link>
+<guid isPermaLink="true">https://stoneinvest.ci/blog/dividende-sonatel/</guid>
+<pubDate>Mon, 28 Dec 2026 08:00:00 +0000</pubDate>
+<description>Tu lis 1 740 F de dividende Sonatel à côté d’un cours de quelques milliers ? C’était avant la division par dix : depuis, c’est 174 F net par action.</description>
+</item>
 <item>
 <title>Horaires, retrait, compte d’un enfant : tes questions pratiques</title>
 <link>https://stoneinvest.ci/blog/questions-pratiques-brvm/</link>
@@ -50,11 +57,11 @@
 <description>Acheter des actions à la Bourse régionale quand on vit hors de l’UEMOA : ce que dit le texte régional, et les questions à poser à la SGI.</description>
 </item>
 <item>
-<title>Le dividende, du brut au net</title>
+<title>Pourquoi je reçois moins que le dividende annoncé ?</title>
 <link>https://stoneinvest.ci/blog/dividende-brut-net/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/dividende-brut-net/</guid>
 <pubDate>Sat, 26 Dec 2026 08:00:00 +0000</pubDate>
-<description>Pourquoi le dividende qui arrive sur ton compte est plus petit que celui annoncé, avec un exemple par action et les bons mots.</description>
+<description>Le dividende annoncé peut être avant impôt. Un exemple simple, par action, pour comprendre ce qui arrive sur ton compte.</description>
 </item>
 <item>
 <title>Lire le bulletin de la BRVM : trois endroits suffisent</title>
@@ -92,18 +99,18 @@
 <description>La semaine à la Bourse régionale du 21 au 24 décembre 2026 : le BRVM Composite recule de 0,19 %, 19 titres en hausse, 26 en baisse, et les titres les plus échangés.</description>
 </item>
 <item>
-<title>Erreur n° 2 : calculer le PER avec le prix d’une action et le bénéfice de toute la société</title>
+<title>PER d’une action : comment le calculer sans te tromper ?</title>
 <link>https://stoneinvest.ci/blog/per-bonne-et-mauvaise-division/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/per-bonne-et-mauvaise-division/</guid>
 <pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate>
-<description>Le PER dit combien d’années de bénéfices le marché paie pour une société. Pour qu’il ait un sens, on divise une part par une part, ou le tout par le tout.</description>
+<description>Le PER, c’est-à-dire le prix payé pour 1 F de bénéfice : divise le prix d’une action par le bénéfice d’une action, jamais par celui de toute la société.</description>
 </item>
 <item>
-<title>Lire les comptes d’une société : cinq lignes, avec la SGBC</title>
+<title>Comment lire les comptes d’une société en cinq lignes ?</title>
 <link>https://stoneinvest.ci/blog/lire-les-comptes-dune-societe/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/lire-les-comptes-dune-societe/</guid>
 <pubDate>Sun, 20 Dec 2026 08:00:00 +0000</pubDate>
-<description>Où regarder dans les comptes d’une société cotée, et dans quel ordre, avec les chiffres publics de la SGBC pour 2025.</description>
+<description>Où regarder, et dans quel ordre, avec les chiffres publics de la banque Société Générale Côte d’Ivoire.</description>
 </item>
 <item>
 <title>Le mois à la BRVM : novembre 2026</title>
@@ -183,7 +190,7 @@
 <description>Choisir une SGI, ouvrir ton compte-titres, passer ton premier ordre : les étapes pour acheter une action à la Bourse d’Abidjan, et les frais à demander.</description>
 </item>
 <item>
-<title>Erreur n° 1 : croire qu’une action à 500 FCFA est moins chère qu’une action à 5 000</title>
+<title>Une action à 500 FCFA est-elle moins chère qu’une action à 5 000 ?</title>
 <link>https://stoneinvest.ci/blog/prix-bas-nest-pas-bon-marche/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/prix-bas-nest-pas-bon-marche/</guid>
 <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
@@ -197,11 +204,11 @@
 <description>Attendre une baisse de 10 % avant d’acheter : sur le passé de la BRVM, ça a parfois gagné un peu et parfois beaucoup coûté.</description>
 </item>
 <item>
-<title>Le 8 % par an tient-il à la BRVM ? Intérêts composés et petits versements</title>
+<title>Peut-on compter sur 8 % par an à la BRVM ?</title>
 <link>https://stoneinvest.ci/blog/huit-pour-cent-par-an/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/huit-pour-cent-par-an/</guid>
 <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
-<description>Un panier de titres de la BRVM, dividendes réinvestis et frais compris, sur toutes les périodes de 5 et 10 ans possibles.</description>
+<description>8 % par an, c’est 8 F de plus pour 100 F placés. Ce que le passé montre sur 5 et 10 ans, dividendes et frais compris. Le passé ne promet rien.</description>
 </item>
 <item>
 <title>Un titre à +200 % en un mois : vrai ou erreur ?</title>
@@ -211,11 +218,11 @@
 <description>Nous avons vérifié un par un les 88 mois les plus extrêmes de la BRVM : la plupart sont vrais, quelques-uns sont des erreurs ou des dividendes.</description>
 </item>
 <item>
-<title>FCP ou achat en direct : ce que coûtent les frais</title>
+<title>Fonds de placement (FCP) ou actions en direct : quels frais ?</title>
 <link>https://stoneinvest.ci/blog/fcp-ou-direct-les-frais/</link>
 <guid isPermaLink="true">https://stoneinvest.ci/blog/fcp-ou-direct-les-frais/</guid>
 <pubDate>Fri, 18 Dec 2026 08:00:00 +0000</pubDate>
-<description>Frais d’entrée, de gestion, frais fixes : ce que chaque voie coûte selon la somme et la durée.</description>
+<description>Un FCP est un fonds de placement : des professionnels placent l’argent de beaucoup de personnes. Ce que chaque voie coûte selon ta somme et la durée.</description>
 </item>
 </channel>
 </rss>

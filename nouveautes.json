@@ -1,46 +1,30 @@
 {
  "version": 1,
- "empreinte": "8286c046",
+ "empreinte": "9b57c20a",
  "genere": "2026-12-28",
  "entrees": [
   {
-   "id": "maj:avance:mois-extremes:02c33113",
-   "type": "maj",
-   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
+   "id": "article:dividende-sonatel",
+   "type": "article",
+   "titre": "Dividende Sonatel : 174 F pour une action d’aujourd’hui",
    "date": "2026-12-28",
-   "lien": "/formation/batisseur/#c-mois-extremes",
+   "lien": "/blog/dividende-sonatel/",
    "symbole": "bloc_ciseau"
   },
   {
-   "id": "maj:debutant:premier-ordre:8ec01875",
+   "id": "maj:avance:comptes:93482ead",
    "type": "maj",
-   "titre": "Ton premier ordre",
+   "titre": "Lire les comptes d'une société",
    "date": "2026-12-28",
-   "lien": "/formation/apprenti/#c-premier-ordre",
+   "lien": "/formation/batisseur/#c-comptes",
    "symbole": "bloc_ciseau"
   },
   {
-   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
+   "id": "maj:intermediaire:ratio-bpa-per:3e272a56",
    "type": "maj",
-   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "titre": "Le PER : une part divisée par une part",
    "date": "2026-12-28",
-   "lien": "/formation/apprenti/#c-qui-fait-quoi",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:attendre:e162b278",
-   "type": "maj",
-   "titre": "Investir tout de suite ou attendre une baisse ?",
-   "date": "2026-12-28",
-   "lien": "/formation/sculpteur/#c-attendre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:lissage:b4d290b0",
-   "type": "maj",
-   "titre": "Acheter en plusieurs fois : ce que ça change",
-   "date": "2026-12-28",
-   "lien": "/formation/sculpteur/#c-lissage",
+   "lien": "/formation/sculpteur/#c-ratio-bpa-per",
    "symbole": "bloc_ciseau"
   },
   {
@@ -68,35 +52,51 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "maj:avance:mois-extremes:02c33113",
+   "type": "maj",
+   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
+   "date": "2026-12-27",
+   "lien": "/formation/batisseur/#c-mois-extremes",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premier-ordre:8ec01875",
+   "type": "maj",
+   "titre": "Ton premier ordre",
+   "date": "2026-12-27",
+   "lien": "/formation/apprenti/#c-premier-ordre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
+   "type": "maj",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2026-12-27",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:attendre:e162b278",
+   "type": "maj",
+   "titre": "Investir tout de suite ou attendre une baisse ?",
+   "date": "2026-12-27",
+   "lien": "/formation/sculpteur/#c-attendre",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:lissage:b4d290b0",
+   "type": "maj",
+   "titre": "Acheter en plusieurs fois : ce que ça change",
+   "date": "2026-12-27",
+   "lien": "/formation/sculpteur/#c-lissage",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "article:choisir-sa-sgi",
    "type": "article",
    "titre": "Choisir une SGI à Abidjan : les questions à poser",
    "date": "2026-12-26",
    "lien": "/blog/choisir-sa-sgi/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:combien-pour-commencer",
-   "type": "article",
-   "titre": "Combien faut-il vraiment pour commencer en Bourse ?",
-   "date": "2026-12-26",
-   "lien": "/blog/combien-pour-commencer/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:dividende-brut-net",
-   "type": "article",
-   "titre": "Le dividende, du brut au net",
-   "date": "2026-12-26",
-   "lien": "/blog/dividende-brut-net/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:entree-en-bourse",
-   "type": "article",
-   "titre": "Une société entre en Bourse : comment faire, et quoi lire",
-   "date": "2026-12-26",
-   "lien": "/blog/entree-en-bourse/",
    "symbole": "bloc_ciseau"
   }
  ]

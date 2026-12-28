@@ -2420,7 +2420,10 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     deferredPrompt = event;
     if (!isStandalone() && !isInAppBrowser()) installButton.hidden = false;
   });
+  var retenirInstallation = function () { try { var o = JSON.parse(localStorage.getItem("STONE_INSTALLER") || "{}"); o.i = 1; localStorage.setItem("STONE_INSTALLER", JSON.stringify(o)); } catch (e) {  } };
+  if (isStandalone()) retenirInstallation();
   window.addEventListener("appinstalled", function () {
+    retenirInstallation();
     deferredPrompt = null;
     installButton.hidden = true;
     appleNotice.hidden = true;

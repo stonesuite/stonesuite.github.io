@@ -756,8 +756,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
 <script src="../univers/entete_pied.js?v=292d72c6" defer></script>
 <script src="../univers/stone_centre.js?v=292d72c6" defer></script>
 <script src="../univers/nouveautes.js?v=299a3423" defer></script>
-<link rel="stylesheet" href="../univers/installer.css?v=e69b1590">
-<script src="../univers/installer.js?v=e69b1590" defer></script>
+<link rel="stylesheet" href="../univers/installer.css?v=b4094aed">
+<script src="../univers/installer.js?v=b4094aed" defer></script>
 <style>.shell-bar{display:none}.ep-haut{width:100%}body{box-sizing:border-box;height:var(--app-h,100dvh);display:flex;flex-direction:column}.shell{flex:1;min-height:0;height:auto}</style>
 </head>
 <body class="ep-rail"><a class="st-evite" href="#contenu">Aller au contenu</a>
@@ -2434,7 +2434,10 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     deferredPrompt = event;
     if (!isStandalone() && !isInAppBrowser()) installButton.hidden = false;
   });
+  var retenirInstallation = function () { try { var o = JSON.parse(localStorage.getItem("STONE_INSTALLER") || "{}"); o.i = 1; localStorage.setItem("STONE_INSTALLER", JSON.stringify(o)); } catch (e) {  } };
+  if (isStandalone()) retenirInstallation();
   window.addEventListener("appinstalled", function () {
+    retenirInstallation();
     deferredPrompt = null;
     installButton.hidden = true;
     appleNotice.hidden = true;

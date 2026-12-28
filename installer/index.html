@@ -181,6 +181,12 @@ main>*:nth-child(7){animation-delay:.50s}
     </ol>
   </div>
 
+  <div class="pas" id="pasAndroid">
+    <h2></h2>
+    <ol></ol>
+    <p></p>
+  </div>
+
   <div class="etages">
     <div class="etage" style="--u:var(--invest)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 18 L9 12 L13 15 L20 6"/><path d="M15 6 H20 V11"/></svg>
@@ -205,6 +211,7 @@ main>*:nth-child(7){animation-delay:.50s}
   var note = document.getElementById("ctaNote");
   var pas = document.getElementById("pasIphone");
   var invite = null;
+  var T = {"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","titreBureau":"Installer Stone sur cet ordinateur","bureau":"Ouvre ta Bourse et ton Parcours dans leur propre fenêtre, sans passer par le navigateur.","installer":"Installer","plusTard":"Plus tard","gestesTitre":"Sur Android, en trois gestes","gestes":["Ouvre cette page dans Chrome.","Touche les trois points, en haut.","Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil »."],"iphoneSafari":"Ouvre cette page dans Safari.","dejaInstallee":"Déjà installée ? Cherche l’icône Stone sur ton écran d’accueil.","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"};
 
   var PARCOURS = { noel: {
     titre: "Apprends la Bourse, pas à pas.",
@@ -231,7 +238,9 @@ main>*:nth-child(7){animation-delay:.50s}
   var dejaInstallee = window.matchMedia("(display-mode: standalone)").matches
     || window.navigator.standalone === true;
 
+  var retenir = function () { try { var o = JSON.parse(localStorage.getItem("STONE_INSTALLER") || "{}"); o.i = 1; localStorage.setItem("STONE_INSTALLER", JSON.stringify(o)); } catch (e) {  } };
   if (dejaInstallee) {
+    retenir();
     texte.textContent = "Ouvrir Stone";
     note.textContent = "Stone est déjà installée sur cet appareil.";
     bouton.addEventListener("click", function () { location.href = suite; });
@@ -245,6 +254,7 @@ main>*:nth-child(7){animation-delay:.50s}
   });
 
   window.addEventListener("appinstalled", function () {
+    retenir();
     texte.textContent = "Ouvrir Stone";
     note.textContent = "Installée. Tu la retrouveras sur ton écran d’accueil.";
     invite = null;
@@ -268,6 +278,14 @@ main>*:nth-child(7){animation-delay:.50s}
       return;
     }
     if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (T && /Android/i.test(navigator.userAgent)) {
+      var pa = document.getElementById("pasAndroid");
+      pa.querySelector("h2").textContent = T.gestesTitre;
+      var ol = pa.querySelector("ol"); ol.textContent = "";
+      T.gestes.forEach(function (g) { var li = document.createElement("li"); li.textContent = g; ol.appendChild(li); });
+      pa.querySelector("p").textContent = T.dejaInstallee;
+      pa.classList.add("is-on"); pa.scrollIntoView({ block: "center", behavior: "smooth" }); return;
+    }
     location.href = suite;
   });
 })();
