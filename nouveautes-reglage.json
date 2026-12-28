@@ -6,7 +6,8 @@
   "module": "Nouveau module",
   "niveau": "Nouveau niveau",
   "parcours": "Nouveau parcours",
-  "maj": "Module mis à jour"
+  "maj": "Module mis à jour",
+  "appli": "Dans l’appli"
  },
  "cloche": {
   "titre": "Nouveautés",

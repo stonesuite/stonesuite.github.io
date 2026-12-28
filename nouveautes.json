@@ -1,29 +1,29 @@
 {
  "version": 1,
- "empreinte": "72fc91c3",
- "genere": "2026-12-27",
+ "empreinte": "8286c046",
+ "genere": "2026-12-28",
  "entrees": [
-  {
-   "id": "article:questions-pratiques-brvm",
-   "type": "article",
-   "titre": "Horaires, retrait, compte d’un enfant : tes questions pratiques",
-   "date": "2026-12-27",
-   "lien": "/blog/questions-pratiques-brvm/",
-   "symbole": "bloc_ciseau"
-  },
   {
    "id": "maj:avance:mois-extremes:02c33113",
    "type": "maj",
    "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "lien": "/formation/batisseur/#c-mois-extremes",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:premier-ordre:8ec01875",
+   "type": "maj",
+   "titre": "Ton premier ordre",
+   "date": "2026-12-28",
+   "lien": "/formation/apprenti/#c-premier-ordre",
    "symbole": "bloc_ciseau"
   },
   {
    "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
    "type": "maj",
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   },
@@ -31,7 +31,7 @@
    "id": "maj:intermediaire:attendre:e162b278",
    "type": "maj",
    "titre": "Investir tout de suite ou attendre une baisse ?",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "lien": "/formation/sculpteur/#c-attendre",
    "symbole": "bloc_ciseau"
   },
@@ -39,8 +39,32 @@
    "id": "maj:intermediaire:lissage:b4d290b0",
    "type": "maj",
    "titre": "Acheter en plusieurs fois : ce que ça change",
-   "date": "2026-12-27",
+   "date": "2026-12-28",
    "lien": "/formation/sculpteur/#c-lissage",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "annonce:attente-affichage",
+   "type": "appli",
+   "titre": "L’écran d’attente reste jusqu’à ce que l’appli s’affiche",
+   "date": "2026-12-27",
+   "lien": "/invest/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "annonce:cours-sans-echange",
+   "type": "appli",
+   "titre": "Une action sans échange récent compte à son dernier cours, avec sa date",
+   "date": "2026-12-27",
+   "lien": "/invest/",
+   "symbole": "pierre"
+  },
+  {
+   "id": "article:questions-pratiques-brvm",
+   "type": "article",
+   "titre": "Horaires, retrait, compte d’un enfant : tes questions pratiques",
+   "date": "2026-12-27",
+   "lien": "/blog/questions-pratiques-brvm/",
    "symbole": "bloc_ciseau"
   },
   {
@@ -73,30 +97,6 @@
    "titre": "Une société entre en Bourse : comment faire, et quoi lire",
    "date": "2026-12-26",
    "lien": "/blog/entree-en-bourse/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:investir-depuis-letranger",
-   "type": "article",
-   "titre": "Investir à la BRVM depuis l’étranger",
-   "date": "2026-12-26",
-   "lien": "/blog/investir-depuis-letranger/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:jai-trois-actions",
-   "type": "article",
-   "titre": "J’ai 3 actions, je fais quoi maintenant ?",
-   "date": "2026-12-26",
-   "lien": "/blog/jai-trois-actions/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:la-bourse-baisse",
-   "type": "article",
-   "titre": "La Bourse baisse : les questions à te poser avant de vendre",
-   "date": "2026-12-26",
-   "lien": "/blog/la-bourse-baisse/",
    "symbole": "bloc_ciseau"
   }
  ]

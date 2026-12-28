@@ -83,3 +83,4 @@ html.sc-ouvert .sc-panneau{opacity:1;transform:none;transition:transform .2s,opa
 .fo-lc input[type=checkbox]:focus-visible,.fo-mb input[type=checkbox]:focus-visible{outline:2px solid var(--or);outline-offset:2px}
 /* la bulle ne couvre jamais le bouton de l’ecran d’avant connexion */
 body:has(.stage-panel.is-visible[data-kind="intro"]) .sc-bulle,body:has(.vit[data-vue="demo"]) .sc-bulle{display:none}
+body:has(.usl-avec-fermer) .sc-bulle{display:none} /* une video ouverte : la bulle du guide ne la recouvre pas */

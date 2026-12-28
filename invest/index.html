@@ -1073,6 +1073,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     state.trustedOrigin = "";
     state.startedAt = performance.now();
     state.challenged = false;
+    state.affichage = false;
     armerAttente(state);
 
     var iframe = document.createElement("iframe");
@@ -1110,12 +1111,28 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     try { return JSON.parse(localStorage.getItem(A.cleVu) || "{}").portefeuille === true; } catch (e) { return false; }
   }
   function couvrir(state) {
+    if (state.affichage && state.loadingPanel) {
+      if (state.couvertId) clearTimeout(state.couvertId);
+      state.couvert = true;
+      var A0 = REGLAGE && REGLAGE.attente, p0 = state.loadingPanel, l0 = p0.querySelector("h1 + p");
+      p0.dataset.donnees = "1"; if (l0 && A0) l0.textContent = A0.textes.etapes.affichage;
+      if (/^(debut|etapes|reessayer)$/.test(p0.dataset.phase || "")) phaseAttente(state, p0.dataset.phase === "debut" ? "anim" : p0.dataset.phase);
+      state.couvertId = setTimeout(function () { attenteLongue(state); }, (A0 && (A0.affichageMs || A0.reessayerMs)) || FRAME_READY_TIMEOUT_MS);
+      return;
+    }
     if (!BARRE_COQUE || state.universe.key !== REGLAGE.barreCoque.univers || !state.loadingPanel || !dejaVu()) return;
     state.couvert = true;
     var p = state.loadingPanel, p1 = p.querySelector("h1 + p");
     p.dataset.donnees = "1"; if (p1) p1.textContent = REGLAGE.attente.textes.etapes.affichage;
     if (/^(debut|etapes|reessayer)$/.test(p.dataset.phase || "")) phaseAttente(state, p.dataset.phase === "debut" ? "anim" : p.dataset.phase);
     state.couvertId = setTimeout(function () { decouvrir(state); }, REGLAGE.attente.donneesMs);
+  }
+  function attenteLongue(state) {
+    if (!state.couvert) return;
+    phaseAttente(state, "reessayer");
+    var T = REGLAGE && REGLAGE.attente && REGLAGE.attente.textes, ligne = state.loadingPanel.querySelector("h1 + p");
+    if (T && T.affichageLong && ligne) ligne.textContent = T.affichageLong;
+    var b = state.loadingPanel.querySelector("[data-att=reessayer]"); if (b) b.hidden = false;
   }
   function finCouvert(state) {
     if (state.couvertId) clearTimeout(state.couvertId);
@@ -1368,6 +1385,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         state.trustedSource = event.source;
         state.trustedOrigin = event.origin;
         state.challenged = true;
+        state.affichage = data.affichage === true;
         if (state.loadingPanel && /^(etapes|reessayer)$/.test(state.loadingPanel.dataset.phase || "")) phaseAttente(state, state.loadingPanel.dataset.phase);
         state.trustedSource.postMessage({ type: prefix + "_ACK", nonce: state.nonce }, event.origin);
         return;
@@ -1387,6 +1405,12 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         clocheSite();
         if (clocheDemandee && key === REGLAGE_CLOCHE) { clocheDemandee = false; ouvrirCloche(); }
         if (allerEnAttente && BARRE_COQUE && key === REGLAGE.barreCoque.univers) { var e0 = allerEnAttente; allerEnAttente = ""; allerMoteur(e0); }
+        return;
+      }
+      if (data.type === prefix + "_AFFICHE") {
+        if (event.source !== state.trustedSource || event.origin !== state.trustedOrigin || !state.loaded) return;
+        document.documentElement.dataset.shellAffiche = "true";
+        decouvrir(state);
         return;
       }
       if (data.type === prefix + "_THEME_SET") {
@@ -2246,7 +2270,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
       return;
     }
     var reess = event.target.closest && event.target.closest("[data-att-reessayer]");
-    if (reess) { var sr = frames[reess.dataset.attReessayer]; relancer(sr); return; }
+    if (reess) { var sr = frames[reess.dataset.attReessayer]; if (sr && sr.couvert) startFrame(sr); else relancer(sr); return; }
     if (event.target.closest && event.target.closest("[data-att-exemple]")) { showHome(); var bd = homeEl && homeEl.querySelector("[data-demo-open]"); if (bd) bd.click(); return; }
     var introGoogle = event.target.closest && event.target.closest("[data-intro-google]");
     if (introGoogle) { var sec = introGoogle.closest("section"); sec.querySelector("[data-intro-choix]").hidden = true; sec.querySelector("[data-intro-suite]").hidden = false; sec.querySelector("[data-intro-suite] button").focus(); return; }

@@ -6,6 +6,7 @@
     "reessayerMs": 30000,
     "aideMs": 90000,
     "donneesMs": 9000,
+    "affichageMs": 20000,
     "cleVu": "stone_situation_v1",
     "directs": [
       "/invest/"
@@ -26,6 +27,7 @@
         "affichage": "Tes données arrivent"
       },
       "titreOuverture": "Ouverture de Stone",
+      "affichageLong": "C’est plus long que d’habitude. Ton espace peut encore s’ouvrir : attends un peu, ou réessaie.",
       "texteOuverture": "Connexion à ton espace…",
       "astucesTitre": "Le mot de Stone",
       "astuces": [

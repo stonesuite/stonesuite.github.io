@@ -133,7 +133,9 @@
 .fo-sceau svg{width:88px;height:88px;filter:saturate(.7) brightness(.85);opacity:.5}
 .fo-sceau.gagne svg{filter:drop-shadow(0 0 12px var(--fo-metal,#d8b273));opacity:1}
 .fo-sceau small{color:var(--doux);font-size:var(--t1)}
-.fo-sceau.gagne small{color:var(--fo-metal,var(--or));font-weight:800}
+.usl-titre{position:absolute;left:0;bottom:100%;margin:0 0 8px;max-width:calc(100% - 180px);min-height:44px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:center;overflow:hidden;font-size:var(--t1);font-weight:800;line-height:1.25}
+.fo-clef{color:var(--doux);font-size:var(--t1);margin:0 0 8px}
+.fo-sceau.gagne small{color:var(--or);font-weight:800}
 .fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
 .fo-celebre{text-align:center;padding:6px 0 10px}
 .fo-celebre .fo-sceau{width:auto}
@@ -197,8 +199,10 @@
 @media(min-width:1440px){.fo-p h1{font-size:var(--t6)}}
 /* Rapport du testeur Chrome sur Mon espace (20/12/2026) */
 .fo-regle{display:block;max-width:150px;color:var(--doux);font-size:var(--t1);line-height:1.35;margin-top:2px}
-.fo-medailles-regle .fo-sceau{width:150px;vertical-align:top}
-.fo-sceau.gagne .fo-regle{color:var(--fo-metal,var(--or))}
+.fo-medailles-regle{display:flex;gap:8px;align-items:flex-start}
+.fo-medailles-regle .fo-sceau{flex:1;min-width:0;max-width:150px;margin:6px 0}
+.fo-medailles-regle .fo-sceau svg{max-width:100%}
+.fo-sceau.gagne .fo-regle{color:var(--or)}
 .fo-effacer-zone{margin:48px 0 0;padding-top:16px;border-top:1px solid var(--ligne)}
 .fo-effacer{background:none;border:0;padding:0;min-height:44px;font:inherit;font-size:var(--t1);color:#c97a6e;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .fo-effacer:hover{color:var(--baisse)}
