@@ -14,3 +14,18 @@
 .in-carte.in-ligne{position:static;display:flex;align-items:center;gap:14px;max-width:none;margin:0 16px 0 auto;padding:4px 6px 4px 14px;border-radius:999px;box-shadow:none;flex:0 1 auto;min-width:0}
 .in-ligne .in-titre{display:none}.in-ligne .in-corps p{margin:0;font-size:var(--t1,13px);line-height:1.3}.in-ligne .in-actions{margin:0;flex:none}.in-ligne .in-bouton{min-height:36px;padding:0 14px;font-size:var(--t1,13px)}
 .in-ligne + .ep-outils{margin-left:0}
+/* Le guide en images : une carte claire et lisible partout, une image a la fois. */
+.in-voile{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.72);display:grid;place-items:center;padding:12px;overflow:auto}
+.in-guide{position:relative;width:100%;max-width:22rem;background:#fffdf7;color:#13161d;border-radius:20px;padding:44px 16px 16px;display:grid;gap:10px;justify-items:center;text-align:center}
+.in-pas{margin:-30px 0 0;font-size:14px;font-weight:700;color:#525a68}
+.in-image svg{display:block;height:min(38vh,320px);width:auto}
+.in-exemple{margin:0;padding:6px 10px;border-radius:10px;background:#f3ead6;font-size:15px;font-weight:700;color:#5c4210}
+.in-aussi{margin:-6px 0 0;font-size:15px;color:#525a68}
+.in-icone{width:104px;height:104px;border-radius:24px}
+body.in-deja #installer svg,body.in-deja .quiet{display:none}
+.in-phrase{margin:0;font-size:19px;line-height:1.35;font-weight:800;text-wrap:balance}
+.in-guide .in-suivant{width:100%;min-height:48px;font-size:16px;border-radius:12px;border:2px solid #c9a567;background:transparent;color:#5c4210;font-weight:800;cursor:pointer}
+.in-exemple.in-alerte{background:#7a1f1f;color:#fff}
+.in-guide .in-pri{width:100%;min-height:52px;font-size:17px;background:#c9a567;color:#0b1220}
+.in-fermer{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;color:#525a68;font-size:26px;cursor:pointer}
+.in-lien{min-height:44px;border:0;background:transparent;color:inherit;text-decoration:underline;font:600 14px/1.2 inherit;cursor:pointer}

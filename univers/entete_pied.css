@@ -39,11 +39,11 @@ html.appli .ep-haut .ep-espace{display:none}
 .ep-liens a{display:inline-flex;align-items:center;min-height:44px;margin-right:16px;color:var(--doux)}
 @media (min-width:1000px){.ep-pied{padding-left:32px;padding-right:32px}}
 .ep-barre{display:none}
-@media (max-width:999px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
-@media (display-mode:standalone){body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}.ep-barre{display:grid}}
-html.appli body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+@media (max-width:999px){body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}.ep-barre{display:grid}}
+@media (display-mode:standalone){body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}.ep-barre{display:grid}}
+html.appli body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
 html.appli .ep-barre{display:grid}
-.ep-barre{position:fixed;left:0;right:0;bottom:0;z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 env(safe-area-inset-bottom,0px)}
+.ep-barre{position:fixed;left:0;right:0;bottom:calc(100% - var(--app-h,100%));z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 var(--safe-b,env(safe-area-inset-bottom,0px))}
 .ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:13px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
@@ -62,7 +62,7 @@ body.ep-rail .ep-tab:hover{background:var(--carte2);color:var(--encre)}
 body.ep-rail .ep-tab[aria-current=page]{background:var(--carte2)}
 }
 @media (min-width:1000px) and (display-mode:standalone){body.ep-rail{padding-bottom:0}}
-html.appli body.ep-rail{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+html.appli body.ep-rail{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
 
 /* Guides : ligne sous l'en-tete (retour a l'application et selecteur d'apparence propre aux guides). */
 .ep-apparence{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;max-width:76rem;margin:0 auto;padding:10px 24px;font-size:12.5px}.ep-apparence a{color:inherit;text-decoration:none;font-weight:800}.ep-appar-mot{margin-left:auto;opacity:.7}

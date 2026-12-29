@@ -28,6 +28,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../univers/installer.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap"
@@ -104,17 +105,7 @@ h1{font-family:Sora,system-ui,sans-serif;font-size:clamp(27px,7.4vw,38px);font-w
 .quiet:hover{color:var(--ink);border-bottom-color:var(--line)}
 .note{color:var(--ink2);font-size:12.5px;max-width:32ch}
 
-.pas{width:100%;max-width:400px;display:none;gap:12px;padding:20px 22px;text-align:left;
-  border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.pas.is-on{display:grid}
-.pas h2{font-family:Sora,system-ui,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em}
-.pas ol{list-style:none;display:grid;gap:11px;counter-reset:p}
-.pas li{position:relative;padding-left:32px;color:var(--ink2);font-size:14px;line-height:1.5}
-.pas li::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:1px;
-  display:grid;place-items:center;width:22px;height:22px;border-radius:50%;
-  background:color-mix(in srgb, var(--accent) 18%, transparent);color:var(--accent);
-  font-family:Sora,system-ui,sans-serif;font-size:11px;font-weight:800}
-.pas b{color:var(--ink)}
+body.vient .etages,body.vient .socle,body.vient footer,body.vient .quiet,body.vient .pyr{display:none}
 
 .etages{width:100%;display:grid;gap:2px;border:1px solid var(--line);border-radius:18px;
   background:var(--line);overflow:hidden;text-align:left}
@@ -168,23 +159,8 @@ main>*:nth-child(7){animation-delay:.50s}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
       <span id="ctaTexte">Installer Stone</span>
     </button>
-    <p class="note" id="ctaNote">Aucun store à ouvrir : ça s’ajoute depuis ton navigateur.</p>
+    <p class="note" id="ctaNote" hidden></p>
     <a class="quiet" href="https://stoneinvest.ci/invest/">Ouvrir sans installer</a>
-  </div>
-
-  <div class="pas" id="pasIphone">
-    <h2>Sur iPhone, en trois gestes</h2>
-    <ol>
-      <li>Ouvre cette page dans <b>Safari</b>.</li>
-      <li>Touche le bouton <b>Partager</b>, en bas de l’écran.</li>
-      <li>Choisis <b>Sur l’écran d’accueil</b>, puis <b>Ajouter</b>.</li>
-    </ol>
-  </div>
-
-  <div class="pas" id="pasAndroid">
-    <h2></h2>
-    <ol></ol>
-    <p></p>
   </div>
 
   <div class="etages">
@@ -203,15 +179,12 @@ main>*:nth-child(7){animation-delay:.50s}
 
 </main>
 
+<script src="../univers/installer.js"></script>
 <script>
 (function () {
   "use strict";
   var bouton = document.getElementById("installer");
-  var texte = document.getElementById("ctaTexte");
   var note = document.getElementById("ctaNote");
-  var pas = document.getElementById("pasIphone");
-  var invite = null;
-  var T = {"titre":"Installer Stone sur ton téléphone","android":"Ouvre ta Bourse et ton Parcours comme une application, en un geste.","titreBureau":"Installer Stone sur cet ordinateur","bureau":"Ouvre ta Bourse et ton Parcours dans leur propre fenêtre, sans passer par le navigateur.","installer":"Installer","plusTard":"Plus tard","gestesTitre":"Sur Android, en trois gestes","gestes":["Ouvre cette page dans Chrome.","Touche les trois points, en haut.","Choisis « Installer l’application » ou « Ajouter à l’écran d’accueil »."],"iphoneSafari":"Ouvre cette page dans Safari.","dejaInstallee":"Déjà installée ? Cherche l’icône Stone sur ton écran d’accueil.","iphone1":"Touche Partager, en bas de l'écran.","iphone2":"Puis choisis « Sur l'écran d'accueil ».","compris":"Compris"};
 
   var PARCOURS = { noel: {
     titre: "Apprends la Bourse, pas à pas.",
@@ -230,64 +203,11 @@ main>*:nth-child(7){animation-delay:.50s}
     var n = document.querySelector(".etage .n"); if (n) { n.textContent = cas.etage; var sous = document.createElement("span"); sous.className = "s"; sous.textContent = cas.etageSous; n.appendChild(sous); }
     var socle = document.querySelector(".socle"); if (socle) socle.hidden = true;
     var sans = document.querySelector(".quiet"); if (sans) sans.href = cas.sansInstaller;
-    texte.textContent = cas.bouton;
   }
 
-  var estIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var dejaInstallee = window.matchMedia("(display-mode: standalone)").matches
-    || window.navigator.standalone === true;
-
-  var retenir = function () { try { var o = JSON.parse(localStorage.getItem("STONE_INSTALLER") || "{}"); o.i = 1; localStorage.setItem("STONE_INSTALLER", JSON.stringify(o)); } catch (e) {  } };
-  if (dejaInstallee) {
-    retenir();
-    texte.textContent = "Ouvrir Stone";
-    note.textContent = "Stone est déjà installée sur cet appareil.";
-    bouton.addEventListener("click", function () { location.href = suite; });
-    return;
-  }
-
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault();
-    invite = e;
-    note.textContent = "Aucun store à ouvrir : ça s’ajoute depuis ton navigateur.";
-  });
-
-  window.addEventListener("appinstalled", function () {
-    retenir();
-    texte.textContent = "Ouvrir Stone";
-    note.textContent = "Installée. Tu la retrouveras sur ton écran d’accueil.";
-    invite = null;
-  });
-
-  if (estIOS) {
-    pas.classList.add("is-on");
-    texte.textContent = "Ajouter à l’écran d’accueil";
-    note.textContent = "Sur iPhone, l’ajout se fait depuis le bouton Partager de Safari.";
-  }
-
-  bouton.addEventListener("click", function () {
-    if (invite) {
-      invite.prompt();
-      invite.userChoice.then(function (choix) {
-        if (choix && choix.outcome === "dismissed") {
-          note.textContent = "Tu pourras installer plus tard depuis le menu de ton navigateur.";
-        }
-      });
-      invite = null;
-      return;
-    }
-    if (estIOS) { pas.classList.add("is-on"); pas.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
-    if (T && /Android/i.test(navigator.userAgent)) {
-      var pa = document.getElementById("pasAndroid");
-      pa.querySelector("h2").textContent = T.gestesTitre;
-      var ol = pa.querySelector("ol"); ol.textContent = "";
-      T.gestes.forEach(function (g) { var li = document.createElement("li"); li.textContent = g; ol.appendChild(li); });
-      pa.querySelector("p").textContent = T.dejaInstallee;
-      pa.classList.add("is-on"); pa.scrollIntoView({ block: "center", behavior: "smooth" }); return;
-    }
-    location.href = suite;
-  });
+  if ((new URLSearchParams(location.search)).get("go") === "1") document.body.classList.add("vient");
+  if (window.StoneInstaller) window.StoneInstaller.page({ bouton: bouton, note: note, ouvrir: suite, mot: cas ? cas.bouton : "" });
+  else bouton.addEventListener("click", function () { location.href = suite; });
 })();
 </script>
 </body>
