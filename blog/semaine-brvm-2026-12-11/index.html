@@ -35,18 +35,18 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=19cd8e23">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=3b6dca42">
+<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=3b6dca42" defer></script>
-<script src="../../univers/stone_centre.js?v=3b6dca42" defer></script>
+<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
+<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=c4c2b156" defer></script>
-<script src="../../blog/favoris.js?v=c4c2b156" defer></script>
-<script src="../../blog/interactif.js?v=c4c2b156" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/favoris.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/interactif.js?v=f5fe5bb6" defer></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>
@@ -89,7 +89,7 @@
 <circle fill="#d8b273" class="point" cx="298" cy="103.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="298" y="134" text-anchor="middle">ven.</text>
 <text fill="#eef1f7" font-size="14" class="tx" x="52" y="37.6" text-anchor="end">488,53</text>
 <text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="108.4">483,06</text>
-<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="91.4">-1,12 %</text>
+<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="87.4">-1,12 %</text>
 </svg>
 <figcaption>BRVM Composite : de 488,53 points (clôture du 4 décembre) à 483,06 points (clôture du 11 décembre), soit -1,12 %.</figcaption>
 </figure>
@@ -110,7 +110,7 @@
 <div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin de semaine</th><th scope="col">Variation</th></tr></thead><tbody>
 <tr><td>Oragroup</td><td>2 480</td><td>2 760</td><td class="v-h">+11,29 %</td></tr>
 <tr><td>Filtisac</td><td>1 430</td><td>1 580</td><td class="v-h">+10,49 %</td></tr>
-<tr><td>Unilever CI</td><td>40 000</td><td>43 000</td><td class="v-h">+7,5 %</td></tr>
+<tr><td>Unilever CI</td><td>40 000</td><td>43 000</td><td class="v-h">+7,5 %</td></tr>
 <tr><td>Solibra</td><td>37 600</td><td>40 000</td><td class="v-h">+6,38 %</td></tr>
 <tr><td>SOGB</td><td>7 350</td><td>7 795</td><td class="v-h">+6,05 %</td></tr>
 </tbody></table></div></details>
@@ -129,7 +129,7 @@
 <details class="chiffres"><summary>Voir les chiffres</summary>
 <div class="tableau"><table><thead><tr><th scope="col">Titre</th><th scope="col">Avant</th><th scope="col">Fin de semaine</th><th scope="col">Variation</th></tr></thead><tbody>
 <tr><td>Safca</td><td>3 550</td><td>3 105</td><td class="v-b">-12,54 %</td></tr>
-<tr><td>Bridge Bank CI</td><td>8 400</td><td>7 990</td><td class="v-b">-4,88 %</td></tr>
+<tr><td>Bridge Bank CI</td><td>8 400</td><td>7 990</td><td class="v-b">-4,88 %</td></tr>
 <tr><td>Sonatel</td><td>4 100</td><td>3 900</td><td class="v-b">-4,88 %</td></tr>
 <tr><td>SAPH</td><td>7 770</td><td>7 400</td><td class="v-b">-4,76 %</td></tr>
 <tr><td>BIIC</td><td>7 700</td><td>7 350</td><td class="v-b">-4,55 %</td></tr>
@@ -143,7 +143,7 @@
 <tr><td>Sonatel</td><td>1 512</td><td class="v-b">-4,88 %</td></tr>
 <tr><td>TotalEnergies Sénégal</td><td>1 091</td><td class="v-b">-1,41 %</td></tr>
 <tr><td>BOA Sénégal</td><td>1 031</td><td class="v-h">+1,14 %</td></tr>
-<tr><td>Société Générale CI</td><td>365</td><td>0 %</td></tr>
+<tr><td>Société Générale CI</td><td>365</td><td>0 %</td></tr>
 </tbody></table></div>
 <p>Coris Bank Burkina concentre à lui seul 24 % des échanges. Un titre très échangé s’achète et se revend plus facilement : c’est ce qu’on appelle la <a class="mot" href="../../blog/lexique/#liquidite" data-terme="Liquidité" data-def="La facilité avec laquelle un titre s’achète et se revend. Un titre échangé chaque jour est plus liquide.">liquidité</a>.</p>
 
@@ -184,8 +184,8 @@
 
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../semaine-brvm-2026-12-24/">Pierre par pierre : la BRVM du 21 au 24 décembre 2026</a></li>
 <li><a href="../semaine-brvm-2026-12-18/">Pierre par pierre : la BRVM du 14 au 18 décembre 2026</a></li>
-<li><a href="../dividende-sonatel/">Dividende Sonatel : 174 F pour une action d’aujourd’hui</a></li>
-<li><a href="../questions-pratiques-brvm/">Horaires, retrait, compte d’un enfant : tes questions pratiques</a></li></ul></section>
+<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li>
+<li><a href="../brvm-et-ses-indices/">« La Bourse a pris 1 % » : ce que cette phrase veut dire</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

@@ -273,7 +273,7 @@
         for (var k = 0; k < b.length; k++) { b[k].disabled = true; if (b[k].hasAttribute('data-bon')) b[k].className = 'bon'; }
         if (!this.hasAttribute('data-bon')) this.className = 'faux';
         rep.textContent = (this.hasAttribute('data-bon') ? 'Bien vu. ' : 'Pas tout à fait. ') + rep.textContent;
-        rep.hidden = false;
+        rep.hidden = false; rep.tabIndex = -1; rep.focus({ preventScroll: true });
       });
       bloc.hidden = false;
     })(q[i]);

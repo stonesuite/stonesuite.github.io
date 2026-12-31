@@ -2,6 +2,27 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:banque-ou-sgi",
+   "type": "article",
+   "titre": "Banque ou SGI : à qui t’adresser pour acheter des actions ?",
+   "date": "2026-12-31",
+   "url": "https://stoneinvest.ci/blog/banque-ou-sgi/"
+  },
+  {
+   "id": "art:brvm-et-ses-indices",
+   "type": "article",
+   "titre": "« La Bourse a pris 1 % » : ce que cette phrase veut dire",
+   "date": "2026-12-31",
+   "url": "https://stoneinvest.ci/blog/brvm-et-ses-indices/"
+  },
+  {
+   "id": "art:actions-en-cas-de-deces",
+   "type": "article",
+   "titre": "Que deviennent mes actions si je meurs ? La page à laisser à ta famille",
+   "date": "2026-12-31",
+   "url": "https://stoneinvest.ci/blog/actions-en-cas-de-deces/"
+  },
+  {
    "id": "art:dividende-sonatel",
    "type": "article",
    "titre": "Dividende Sonatel : 174 F pour une action d’aujourd’hui",

@@ -35,18 +35,18 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=19cd8e23">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=3b6dca42">
+<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=3b6dca42" defer></script>
-<script src="../../univers/stone_centre.js?v=3b6dca42" defer></script>
+<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
+<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=c4c2b156" defer></script>
-<script src="../../blog/favoris.js?v=c4c2b156" defer></script>
-<script src="../../blog/interactif.js?v=c4c2b156" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/favoris.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/interactif.js?v=f5fe5bb6" defer></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>
@@ -128,9 +128,9 @@
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">Les trois chiffres</a></li><li><a href="#s2">Ce que la société verse : on le lit en brut</a></li><li><a href="#s3">Ce que tu reçois : on le compte en net</a></li><li><a href="#s4">Le taux dépend de la société et de qui reçoit</a></li><li><a href="#s5">À retenir</a></li><li><a href="#s6">Sources</a></li></ol></nav>
 <a class="suite" href="../revendre-ses-actions/"><small>La suite du parcours</small><b>Peux-tu revendre tes actions quand tu veux ?</b></a>
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../dividende-detachement/">Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</a></li>
-<li><a href="../dividende-sonatel/">Dividende Sonatel : 174 F pour une action d’aujourd’hui</a></li>
-<li><a href="../questions-pratiques-brvm/">Horaires, retrait, compte d’un enfant : tes questions pratiques</a></li>
-<li><a href="../entree-en-bourse/">Une société entre en Bourse : comment faire, et quoi lire</a></li></ul></section>
+<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li>
+<li><a href="../brvm-et-ses-indices/">« La Bourse a pris 1 % » : ce que cette phrase veut dire</a></li>
+<li><a href="../actions-en-cas-de-deces/">Que deviennent mes actions si je meurs ? La page à laisser à ta famille</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

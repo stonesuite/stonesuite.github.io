@@ -1,8 +1,32 @@
 {
  "version": 1,
- "empreinte": "9b57c20a",
+ "empreinte": "ff4080b5",
  "genere": "2026-12-31",
  "entrees": [
+  {
+   "id": "article:actions-en-cas-de-deces",
+   "type": "article",
+   "titre": "Que deviennent mes actions si je meurs ? La page à laisser à ta famille",
+   "date": "2026-12-31",
+   "lien": "/blog/actions-en-cas-de-deces/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:banque-ou-sgi",
+   "type": "article",
+   "titre": "Banque ou SGI : à qui t’adresser pour acheter des actions ?",
+   "date": "2026-12-31",
+   "lien": "/blog/banque-ou-sgi/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:brvm-et-ses-indices",
+   "type": "article",
+   "titre": "« La Bourse a pris 1 % » : ce que cette phrase veut dire",
+   "date": "2026-12-31",
+   "lien": "/blog/brvm-et-ses-indices/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "article:dividende-sonatel",
    "type": "article",
@@ -73,30 +97,6 @@
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
    "date": "2026-12-27",
    "lien": "/formation/apprenti/#c-qui-fait-quoi",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:attendre:e162b278",
-   "type": "maj",
-   "titre": "Investir tout de suite ou attendre une baisse ?",
-   "date": "2026-12-27",
-   "lien": "/formation/sculpteur/#c-attendre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:lissage:b4d290b0",
-   "type": "maj",
-   "titre": "Acheter en plusieurs fois : ce que ça change",
-   "date": "2026-12-27",
-   "lien": "/formation/sculpteur/#c-lissage",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:choisir-sa-sgi",
-   "type": "article",
-   "titre": "Choisir une SGI à Abidjan : les questions à poser",
-   "date": "2026-12-26",
-   "lien": "/blog/choisir-sa-sgi/",
    "symbole": "bloc_ciseau"
   }
  ]

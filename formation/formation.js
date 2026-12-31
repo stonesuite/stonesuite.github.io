@@ -420,6 +420,7 @@
     return o;
   }
   function pourquoiPas(q, j) { var p = q.pourquoi && q.pourquoi[j]; return p ? p.charAt(0).toUpperCase() + p.slice(1) + ' ' : ''; }
+  function lireSuite(el) { if (!document.contains(el) || !el.getClientRects().length) return; el.tabIndex = -1; el.focus({ preventScroll: true }); }
   function carteQuestion(k, rel, fini, rate) {
     var x = questionDe(k), box = h('div', 'fo-qj-q'); if (!x) return box;
     box.appendChild(h('p', 'fo-qj-texte', [x.q.question]));
@@ -433,7 +434,7 @@
         if (!ok) b.classList.add('faux');
         ex.textContent = insec((ok ? 'Juste. ' : rate ? rate(x.q) + ' ' : 'Pas tout à fait. ' + pourquoiPas(x.q, j)) + x.q.explication);
         if (x.q.article) { ex.appendChild(txt(' ')); ex.appendChild(lien(rel + 'blog/' + x.q.article + '/', '', 'Relire l’article')); }
-        ex.hidden = false; fini(ok);
+        ex.hidden = false; fini(ok); lireSuite(ex);
       });
       l.appendChild(b);
     });
@@ -1261,6 +1262,7 @@
         sc.hidden = false;
         progression();
         if (gagne && sceau(s, N)) { scelleAvant = true; celebrer(); }
+        lireSuite(sc);
         sc.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
       });
     }

@@ -35,18 +35,18 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=19cd8e23">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=3b6dca42">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=3b6dca42">
+<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=3b6dca42" defer></script>
-<script src="../../univers/stone_centre.js?v=3b6dca42" defer></script>
+<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
+<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=c4c2b156" defer></script>
-<script src="../../blog/favoris.js?v=c4c2b156" defer></script>
-<script src="../../blog/interactif.js?v=c4c2b156" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/favoris.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/interactif.js?v=f5fe5bb6" defer></script>
 <script src="../../formation/article-lu.js?v=be481f21" defer data-modules="detachement" data-minutes="5"></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
@@ -64,7 +64,7 @@
 <article data-article="dividende-detachement">
 <p class="fil"><a href="../">Blog</a> · Les bases</p>
 <h1>Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement</h1>
-<p class="date">18 décembre 2026 · 5 min de lecture</p>
+<p class="date">18 décembre 2026 · mis à jour le 31 décembre 2026 · 5 min de lecture</p>
 <nav class="versions" aria-label="Les versions de ce sujet"><span class="version" aria-current="page"><b>Lire</b><i>5 min</i></span><a class="version" href="../podcasts/dividende-detachement/"><b>Écouter</b><i>1:51</i></a><a class="version" href="../videos/dividende-detachement/"><b>Regarder</b><i>1:51</i></a></nav>
 <div class="actions partage-zone partage-haut" data-partage-zone><a class="btn partage second" href="https://wa.me/?text=Le%20dividende%20%3A%20ce%20que%20tu%20touches%2C%20et%20pourquoi%20le%20cours%20baisse%20au%20d%C3%A9tachement%0Ahttps%3A%2F%2Fstoneinvest.ci%2Fblog%2Fdividende-detachement%2F" rel="noopener" target="_blank" data-partage data-titre="Le dividende : ce que tu touches, et pourquoi le cours baisse au détachement" data-lien="https://stoneinvest.ci/blog/dividende-detachement/">Partager</a><button type="button" class="btn second" data-copier data-lien="https://stoneinvest.ci/blog/dividende-detachement/" hidden>Copier le lien</button><span class="partage-info" role="status" data-partage-info></span></div>
 <section class="quiz" data-quiz hidden aria-label="Question avant de lire"><h3>Avant de lire</h3><p>À partir du détachement du dividende, que doit faire le cours de l’action ?</p><button type="button">Il monte du montant du dividende</button><button type="button" data-bon>Il est ajusté à la baisse, d’environ le dividende net</button><button type="button">Il ne bouge pas</button><p class="reponse" hidden>Le dividende sort de l’action pour aller vers les actionnaires : en principe, le cours est ajusté à la baisse d’environ le dividende net, celui que tu reçois. À la BRVM, depuis 2020, la baisse du jour n’a souvent été que d’environ la moitié, le reste venant dans les semaines suivantes.</p></section>
@@ -154,7 +154,7 @@
 <div><span>Dividende net reçu</span><b data-out="net"></b></div>
 <div><span>Cours de référence au détachement</span><b data-out="apres"></b></div>
 <div><span>Le prix de l’action</span><b data-out="prix-evo"></b></div>
-<div><span>Ta valeur (action et dividende net)</span><b data-out="valeur-evo"></b></div>
+<div><span>Ta valeur (action et dividende&nbsp;net)</span><b data-out="valeur-evo"></b></div>
 </div>
 <p class="phrase" data-out="phrase"></p>
 </section>
@@ -194,8 +194,8 @@
 <a class="suite" href="../dividende-brut-net/"><small>La suite du parcours</small><b>Pourquoi je reçois moins que le dividende annoncé ?</b></a>
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../jai-trois-actions/">J’ai 3 actions, je fais quoi maintenant ?</a></li>
 <li><a href="../revendre-ses-actions/">Peux-tu revendre tes actions quand tu veux ?</a></li>
-<li><a href="../dividende-sonatel/">Dividende Sonatel : 174 F pour une action d’aujourd’hui</a></li>
-<li><a href="../questions-pratiques-brvm/">Horaires, retrait, compte d’un enfant : tes questions pratiques</a></li></ul></section>
+<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li>
+<li><a href="../brvm-et-ses-indices/">« La Bourse a pris 1 % » : ce que cette phrase veut dire</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
