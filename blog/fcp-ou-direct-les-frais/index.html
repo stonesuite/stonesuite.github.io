@@ -33,7 +33,7 @@
 <meta property="og:image:alt" content="Fonds de placement (FCP) ou actions en direct : quels frais ? · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=19ed0509">
+<link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
 <link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
@@ -44,9 +44,9 @@
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=f5fe5bb6" defer></script>
-<script src="../../blog/favoris.js?v=f5fe5bb6" defer></script>
-<script src="../../blog/interactif.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=28dd6391" defer></script>
+<script src="../../blog/favoris.js?v=28dd6391" defer></script>
+<script src="../../blog/interactif.js?v=28dd6391" defer></script>
 <script src="../../formation/article-lu.js?v=be481f21" defer data-modules="frais" data-minutes="5"></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
@@ -121,7 +121,7 @@
 <p>Tu verses plutôt chaque mois pendant 5 ans ? À 100 000 FCFA par mois, le direct coûte 3,7 % à 4,7 % de la valeur finale. Le FCP coûte 6,6 %.</p>
 <p>À 25 000 FCFA par mois, cela dépend de la SGI. Le direct coûte 3,7 % à 9 %. Le FCP coûte 6,6 %.</p>
 
-<section class="calc" data-calc="chaque-mois" data-part="5000" data-note="La calculette ne découpe pas ta somme en ordres plus petits que ça." hidden aria-labelledby="c-cm" data-config="{&quot;bourse&quot;:0.003,&quot;baremes&quot;:[{&quot;id&quot;:&quot;sans_minimum&quot;,&quot;libelle&quot;:&quot;Courtage au plus 1 %&quot;,&quot;courtage&quot;:0.01,&quot;minimum&quot;:0},{&quot;id&quot;:&quot;avec_minimum&quot;,&quot;libelle&quot;:&quot;Exemple de barème avec minimum&quot;,&quot;courtage&quot;:0.008,&quot;minimum&quot;:1000}],&quot;texte&quot;:{&quot;mois&quot;:&quot;{frais} par mois, soit {part} de ta somme&quot;,&quot;phrase&quot;:&quot;Avec {montant} par mois en {lignes}, chaque ordre est de {ordre}. Avant taxe éventuelle, les frais d'un ordre pèsent au plus {part_sans_minimum} de son montant si ta SGI n'a pas de minimum, et au plus {part_avec_minimum} avec un minimum de {minimum_avec_minimum} par ordre.&quot;,&quot;lignes_une&quot;:&quot;une seule société&quot;,&quot;lignes_plusieurs&quot;:&quot;{n} sociétés&quot;,&quot;ligne_libelle&quot;:&quot;{libelle} : {mois}&quot;}}">
+<section class="calc" data-calc="chaque-mois" data-part="5000" data-note="La calculette ne découpe pas ta somme en ordres plus petits que ça." hidden aria-labelledby="c-cm" data-config="{&quot;bourse&quot;:0.003,&quot;baremes&quot;:[{&quot;id&quot;:&quot;sans_minimum&quot;,&quot;libelle&quot;:&quot;Courtage au plus 1 %&quot;,&quot;courtage&quot;:0.01,&quot;minimum&quot;:0},{&quot;id&quot;:&quot;avec_minimum&quot;,&quot;libelle&quot;:&quot;Exemple de barème avec minimum&quot;,&quot;courtage&quot;:0.008,&quot;minimum&quot;:1000}],&quot;texte&quot;:{&quot;ajout&quot;:&quot; + {bourse} (Bourse et dépositaire)&quot;,&quot;mois&quot;:&quot;{frais} par mois, soit {part} de ta somme&quot;,&quot;phrase&quot;:&quot;Avec {montant} par mois en {lignes}, chaque ordre est de {ordre}. Avant taxe éventuelle, les frais d'un ordre pèsent au plus {part_sans_minimum} de son montant si ta SGI n'a pas de minimum, et au plus {part_avec_minimum} avec un minimum de {minimum_avec_minimum} par ordre.&quot;,&quot;lignes_une&quot;:&quot;une seule société&quot;,&quot;lignes_plusieurs&quot;:&quot;{n} sociétés&quot;,&quot;ligne_libelle&quot;:&quot;{libelle} : {mois}&quot;}}">
 <h3 id="c-cm">Et si tu investis chaque mois ?</h3>
 <p class="petit">Fourchette publiée, pas un devis : les taxes éventuelles sur le courtage figurent sur ton avis d'opéré, et ta SGI doit te remettre sa grille à l'ouverture du compte. Les valeurs de départ sont de simples exemples.</p>
 <label>Somme investie chaque mois : <output data-out="v-montant"></output><input type="range" aria-label="Somme investie chaque mois" data-in="montant" min="10000" max="200000" step="10000" value="50000"></label>
@@ -176,7 +176,7 @@
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../attendre-ou-investir/">Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM</a></li>
 <li><a href="../huit-pour-cent-par-an/">Peut-on compter sur 8 % par an à la BRVM ?</a></li>
 <li><a href="../mois-extremes-vrai-ou-faux/">Un titre à +200 % en un mois : vrai ou erreur ?</a></li>
-<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li></ul></section>
+<li><a href="../investir-selon-ton-pays/">Investir à la BRVM selon ton pays</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

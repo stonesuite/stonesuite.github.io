@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:investir-selon-ton-pays",
+   "type": "article",
+   "titre": "Investir à la BRVM selon ton pays",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/investir-selon-ton-pays/"
+  },
+  {
    "id": "art:banque-ou-sgi",
    "type": "article",
    "titre": "Banque ou SGI : à qui t’adresser pour acheter des actions ?",

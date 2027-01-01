@@ -33,7 +33,7 @@
 <meta property="og:image:alt" content="« La Bourse a pris 1 % » : ce que cette phrase veut dire · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=19ed0509">
+<link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
 <link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
@@ -44,9 +44,9 @@
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=f5fe5bb6" defer></script>
-<script src="../../blog/favoris.js?v=f5fe5bb6" defer></script>
-<script src="../../blog/interactif.js?v=f5fe5bb6" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=28dd6391" defer></script>
+<script src="../../blog/favoris.js?v=28dd6391" defer></script>
+<script src="../../blog/interactif.js?v=28dd6391" defer></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>
@@ -94,7 +94,7 @@
 <p>Tu débutes ? Passe directement à « À retenir ».</p>
 <p>Tu as payé 100 000 F, elles valent 110 000 F aujourd’hui ? Tu as gagné 10 000 F, soit 10 %. Compare ces 10 % à l’indice, sur les mêmes dates. Le <a class="mot" href="../../blog/lexique/#bulletin-officiel" data-terme="Bulletin officiel de la cote" data-def="Le document que la BRVM publie chaque jour de séance, avec les cours, les volumes et les annonces des sociétés.">bulletin</a> du jour de ton achat et celui d’aujourd’hui donnent les deux nombres.</p>
 <p>Exemple : l’indice passe de 400 à 440. Il a gagné 40, et 40 sur 400, c’est 10 %. Tu as fait comme la Bourse.</p>
-<p>Un détail compte. Certaines sociétés partagent chaque année une part de ce qu’elles ont gagné : le dividende. Le BRVM Composite ne le compte pas. Si tu ajoutes tes <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividendes</a> à ton gain, prends l’indice qui les compte aussi. Son nom est en anglais, BRVM Composite Total Return, et il est dans le même bulletin : il a gagné 51,7 % en 2026.</p>
+<p>Un détail compte. Certaines sociétés partagent chaque année une part de ce qu’elles ont gagné : le dividende. Le BRVM Composite ne le compte pas. Si tu ajoutes tes <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividendes</a> à ton gain, prends l’indice qui les compte aussi. Son nom est en anglais, BRVM Composite Total Return (le gain, dividendes compris), et il est dans le même bulletin : il a gagné 51,7 % en 2026.</p>
 
 <h2 id="s6">À retenir</h2>
 <ul>
@@ -107,7 +107,7 @@
 
 <h2 id="s7">Sources</h2>
 <ul>
-<li>BRVM, <a href="https://www.brvm.org/fr/indices" rel="noopener">page des indices</a>, dernière <a class="mot" href="../../blog/lexique/#seance" data-terme="Séance" data-def="Une journée de cotation à la Bourse. La BRVM cote du lundi au vendredi, hors jours fériés.">séance</a> de l’année, le 31/12/2026 : BRVM Composite à 501,11, contre 345,75 fin 2025. Variation de l’année calculée par Stone. Nombre de sociétés : <a href="https://www.brvm.org/sites/default/files/boc_20261230_2.pdf" rel="noopener">bulletin officiel de la cote du 30/12/2026</a>.</li>
+<li>BRVM, <a href="https://www.brvm.org/fr/indices" rel="noopener">page des indices</a>, dernière <a class="mot" href="../../blog/lexique/#seance" data-terme="Séance" data-def="Une journée de cotation à la Bourse. La BRVM cote du lundi au vendredi, hors jours fériés.">séance</a> de l’année, le 31/12/2026 : BRVM Composite à 501,11, contre 345,75 fin 2025. Variation de l’année calculée par Stone. Nombre de sociétés : <a href="https://www.brvm.org/sites/default/files/boc_20261230_2.pdf" rel="noopener">bulletin officiel de la cote du 30/12/2026</a> <small class="poids">(fichier lourd)</small>.</li>
 <li>Le poids des sociétés : calcul de Stone, comparé chaque jour de 2026 à l’indice officiel.</li>
 </ul>
 
@@ -124,10 +124,10 @@
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">De quelle Bourse parle-t-on ?</a></li><li><a href="#s2">D’où vient le « 1 % » ?</a></li><li><a href="#s3">À quoi ça te sert</a></li><li><a href="#s4">Un seul nom à retenir : BRVM Composite</a></li><li><a href="#s5">Seulement si tu as déjà des actions</a></li><li><a href="#s6">À retenir</a></li><li><a href="#s7">Sources</a></li></ol></nav>
 
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../investir-selon-ton-pays/">Investir à la BRVM selon ton pays</a></li>
+<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li>
 <li><a href="../actions-en-cas-de-deces/">Que deviennent mes actions si je meurs ? La page à laisser à ta famille</a></li>
-<li><a href="../dividende-sonatel/">Dividende Sonatel : 174 F pour une action d’aujourd’hui</a></li>
-<li><a href="../questions-pratiques-brvm/">Horaires, retrait, compte d’un enfant : tes questions pratiques</a></li></ul></section>
+<li><a href="../dividende-sonatel/">Dividende Sonatel : 174 F pour une action d’aujourd’hui</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

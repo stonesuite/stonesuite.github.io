@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "ff4080b5",
+ "empreinte": "fa3b732e",
  "genere": "2027-01-01",
  "entrees": [
+  {
+   "id": "article:investir-selon-ton-pays",
+   "type": "article",
+   "titre": "Investir à la BRVM selon ton pays",
+   "date": "2027-01-01",
+   "lien": "/blog/investir-selon-ton-pays/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "article:actions-en-cas-de-deces",
    "type": "article",
@@ -89,14 +97,6 @@
    "titre": "Ton premier ordre",
    "date": "2026-12-27",
    "lien": "/formation/apprenti/#c-premier-ordre",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:qui-fait-quoi:0c7acd8f",
-   "type": "maj",
-   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
-   "date": "2026-12-27",
-   "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   }
  ]

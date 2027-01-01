@@ -152,7 +152,7 @@ body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:v
 .pc-barre{grid-column:1/-1;display:grid;gap:4px}
 .pc-barre input{width:100%;height:32px;margin:0;accent-color:var(--or);touch-action:pan-y}
 .pc-temps{display:flex;justify-content:space-between;font-size:var(--t1);color:var(--doux);font-variant-numeric:tabular-nums}
-.pc-mini{position:fixed;left:8px;right:8px;bottom:8px;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.pc-mini{position:fixed;left:8px;right:8px;bottom:calc(var(--ep-barre,48px) + 8px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ligne);border-radius:999px;background:var(--carte);box-shadow:0 4px 16px rgba(0,0,0,.18)}
 .pc-mini[hidden]{display:none}
 .pc-mini span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--t1);font-weight:800}
 .pc-mini button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--bouton);background:var(--bouton);color:var(--surbouton);font-size:var(--t3);cursor:pointer}
@@ -177,7 +177,7 @@ body:not(:has(main:not([class]):not([id]))):not(:has(main.fiche)) h1{font-size:v
 .quiz button.faux{border-color:#f08a7c;background:#3a1b17}
 .quiz .reponse{margin:10px 0 0;font-size:var(--t2);font-weight:400;color:#c9cfdb}
 a.mot{color:inherit;text-decoration:underline dotted var(--or);text-underline-offset:4px;cursor:help}
-.bulle{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;max-width:560px;margin:0 auto;padding:16px 18px;border-radius:var(--rayon);background:#13161d;color:#f4f1e9;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:var(--t2);line-height:1.5}
+.bulle{position:fixed;left:12px;right:12px;bottom:calc(var(--ep-barre,48px) + 12px + env(safe-area-inset-bottom,0px));z-index:38;max-width:560px;margin:0 auto;padding:16px 18px;border-radius:var(--rayon);background:#13161d;color:#f4f1e9;box-shadow:0 10px 40px rgba(0,0,0,.35);font-size:var(--t2);line-height:1.5}
 .bulle b{display:block;color:#d8b273;margin-bottom:4px}
 .bulle a{color:#d8b273}
 .bulle button{float:right;margin:-6px -8px 0 8px;width:36px;height:36px;border:0;border-radius:50%;background:#1d2330;color:#f4f1e9;font-size:var(--t3);cursor:pointer}
@@ -190,6 +190,9 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .div-liste{list-style:none;padding:0}.carte-div{border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin:10px 0}.carte-div h2{font-size:var(--t3);margin:0}.statut{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:var(--t1);border:1px solid currentColor}.statut.paye{color:var(--hausse)}.statut.avenir{color:var(--or)}.carte-div p{margin:4px 0 0}.carte-div .pays,.carte-div .avant,.carte-div small{color:var(--doux)}
 .lex dd{text-wrap:pretty}
 .lex dd{margin:4px 0 0;color:var(--doux)}
+.ligne-div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--ligne)}
+.avant-div{display:block;padding:0 0 6px}
+.ligne-div b{color:var(--encre);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:700px){.series{grid-template-columns:1fr 1fr}.une{padding:14px 20px}}
 .parcours b{color:var(--encre)}
 .parcours a>span{margin:0;color:inherit}

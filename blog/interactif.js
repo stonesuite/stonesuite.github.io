@@ -52,12 +52,12 @@
       sortie(racine, 'v-cours', fcfa(cours));
       sortie(racine, 'v-dividende', fcfa(div));
       sortie(racine, 'v-actions', nf.format(n));
-      var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), rend = cours > 0 ? (net / cours) * 100 : 0, ref = Math.max(Math.ceil((cours - net) / 5 - 1e-9) * 5, 0), taux = nf.format(Math.round(impot * 100)) + ' %';
+      var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), rend = cours > 0 ? (net / cours) * 100 : 0, ref = Math.max(Math.ceil((cours - net) / 5 - 1e-9) * 5, 0), taux = nf.format(Math.round(impot * 100)) + '\u00a0%';
       sortie(racine, 'rendement', nf1.format(rend) + ' %');
       sortie(racine, 'brut', fcfa(div * n));
       sortie(racine, 'net', fcfa(net * n));
       sortie(racine, 'apres', fcfa(ref));
-      sortie(racine, 'prix-evo', cours > 0 && ref < cours ? '−' + nf1.format((1 - ref / cours) * 100) + ' %' : '0 %');
+      sortie(racine, 'prix-evo', cours > 0 && ref < cours ? '−' + nf1.format((1 - ref / cours) * 100) + '\u00a0%' : '0 %');
       sortie(racine, 'valeur-evo', '0 %');
       sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. La Bourse repart d’un cours de référence d’environ ' + fcfa(ref) + ', et tu recevrais ' + fcfa(net) + ' net par action, après un impôt de ' + taux + '. Ce taux dépend de la société : lis l’avis de paiement.');
     });
@@ -118,7 +118,7 @@
       var ep = etiquettesPoints[i];
       svg.appendChild(el('text', { x: ep.x, y: ep.y, 'text-anchor': ep.ancre, class: 'tx' }, ep.t));
       svg.appendChild(el('text', { x: pts[i][0], y: H - b + 22, 'text-anchor': 'middle', class: 'tx-doux' }, 'Mois ' + (i + 1)));
-      if (i > 0) { var ev = Math.round((prix[i] / prix[i - 1] - 1) * 100); svg.appendChild(el('text', { x: pts[i][0], y: H - b + 40, 'text-anchor': 'middle', class: ev < 0 ? 'tx-baisse' : ev > 0 ? 'tx-hausse' : 'tx-doux' }, (ev > 0 ? '+' : ev < 0 ? '−' : '') + Math.abs(ev) + ' %')); }
+      if (i > 0) { var ev = Math.round((prix[i] / prix[i - 1] - 1) * 100); svg.appendChild(el('text', { x: pts[i][0], y: H - b + 40, 'text-anchor': 'middle', class: ev < 0 ? 'tx-baisse' : ev > 0 ? 'tx-hausse' : 'tx-doux' }, (ev > 0 ? '+' : ev < 0 ? '−' : '') + Math.abs(ev) + '\u00a0%')); }
     });
   }
   function lissage(racine) {
@@ -150,13 +150,13 @@
       var pc = montant > 0 ? (f / montant) * 100 : 0;
       sortie(racine, 'un', nf1.format(pc) + ' % du montant');
       sortie(racine, 'trois', nf1.format(montant > 0 ? ((3 * f) / (montant * 3)) * 100 : 0) + ' % (' + fcfa(3 * f) + ' en tout)');
-      sortie(racine, 'phrase', 'Si ta SGI prend ' + fcfa(f) + ' par ordre, un achat de ' + fcfa(montant) + ' te coûte ' + nf1.format(pc) + ' % en frais. Trois achats de ce montant te coûteraient trois fois ces frais.');
+      sortie(racine, 'phrase', 'Si ta SGI prend ' + fcfa(f) + ' par ordre, un achat de ' + fcfa(montant) + ' te coûte ' + nf1.format(pc) + '\u00a0% en frais. Trois achats de ce montant te coûteraient trois fois ces frais.');
     });
   }
 
   function chaqueMois(racine) {
     var cfg; try { cfg = JSON.parse(racine.getAttribute('data-config')); } catch (e) { return; }
-    var pc1 = function (x) { return nf1.format(x * 100) + ' %'; };
+    var pc1 = function (x) { return nf1.format(x * 100) + '\u00a0%'; };
     var rep = function (t, v) { return String(t).replace(/\{([a-z_]+)\}/g, function (m, k) { return v[k] != null ? v[k] : m; }); };
     var zone = racine.querySelector('[data-out="resultats"]');
     brancher(racine, function () {
@@ -167,7 +167,7 @@
       cfg.baremes.forEach(function (b) {
         var parOrdre = Math.max(b.courtage * ordre, b.minimum) + ordre * cfg.bourse, mois = parOrdre * n, part = montant > 0 ? mois / montant : 0;
         v['part_' + b.id] = pc1(part); v['minimum_' + b.id] = fcfa(b.minimum);
-        html += '<div><span>' + b.libelle + '</span><b>' + rep(cfg.texte.mois, { frais: fcfa(mois), part: pc1(part) }) + '</b></div>';
+        html += '<div><span>' + b.libelle + rep(cfg.texte.ajout || '', { bourse: pc1(cfg.bourse) }) + '</span><b>' + rep(cfg.texte.mois, { frais: fcfa(mois), part: pc1(part) }) + '</b></div>';
       });
       zone.innerHTML = html;
       v.montant = fcfa(montant); v.ordre = fcfa(ordre);
@@ -293,6 +293,7 @@
       var l = document.createElement('a'); l.href = a.href; l.textContent = 'Tout le lexique';
       bulle.appendChild(x); bulle.appendChild(t); bulle.appendChild(d); bulle.appendChild(l);
       document.body.appendChild(bulle); x.focus();
+      var guide = document.querySelector('[data-stone-bulle]'); if (guide) guide.hidden = true;
     });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') fermer(); });
   }
