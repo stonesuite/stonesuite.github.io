@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "b9854062",
+ "empreinte": "c767a0fa",
  "genere": "2027-01-01",
  "entrees": [
+  {
+   "id": "episode:semaine-brvm-2026-12-31",
+   "type": "episode",
+   "titre": "Pierre par pierre : la BRVM du 28 au 31 décembre 2026",
+   "date": "2027-01-02",
+   "lien": "/blog/podcasts/semaine-brvm-2026-12-31/",
+   "symbole": "pierre"
+  },
   {
    "id": "article:annee-2026-brvm",
    "type": "article",
@@ -89,14 +97,6 @@
    "titre": "Lire les comptes d'une société",
    "date": "2026-12-28",
    "lien": "/formation/batisseur/#c-comptes",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:intermediaire:ratio-bpa-per:3e272a56",
-   "type": "maj",
-   "titre": "Le PER : une part divisée par une part",
-   "date": "2026-12-28",
-   "lien": "/formation/sculpteur/#c-ratio-bpa-per",
    "symbole": "bloc_ciseau"
   }
  ]

@@ -2,6 +2,13 @@
  "v": 1,
  "parutions": [
   {
+   "id": "pod:semaine-brvm-2026-12-31",
+   "type": "podcast",
+   "titre": "Pierre par pierre : la BRVM du 28 au 31 décembre 2026",
+   "date": "2027-01-02",
+   "url": "https://stoneinvest.ci/blog/podcasts/semaine-brvm-2026-12-31/"
+  },
+  {
    "id": "art:annee-2026-brvm",
    "type": "article",
    "titre": "La Bourse a pris 45 % en 2026 : et toi ?",
