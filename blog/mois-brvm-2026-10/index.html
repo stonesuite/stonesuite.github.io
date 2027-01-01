@@ -35,12 +35,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/jetons.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=4392e2be">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
-<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
+<script src="../../univers/entete_pied.js?v=4392e2be" defer></script>
+<script src="../../univers/stone_centre.js?v=4392e2be" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
@@ -79,34 +79,34 @@
 <figure class="fig">
 <svg viewBox="0 0 360 150" role="img" aria-labelledby="ind-t ind-d">
 <title id="ind-t">BRVM Composite sur le mois</title><desc id="ind-d">30 septembre : 548,38, 1er octobre : 549,02, 2 octobre : 546,78, 5 octobre : 539,17, 6 octobre : 544,87, 7 octobre : 547,91, 8 octobre : 548,41, 9 octobre : 546,86, 12 octobre : 545,46, 13 octobre : 543,91, 14 octobre : 536,65, 15 octobre : 537,67, 16 octobre : 532,61, 19 octobre : 529,51, 20 octobre : 524,52, 21 octobre : 520,27, 22 octobre : 521,99, 23 octobre : 529,14, 26 octobre : 534,74, 27 octobre : 532,09, 28 octobre : 528,34, 29 octobre : 528,25, 30 octobre : 534,71.</desc>
-<line stroke="#2a3a58" stroke-width="2" class="trait-doux" x1="48" y1="114" x2="312" y2="114"/>
-<polyline fill="none" stroke="#eef1f7" stroke-width="3" class="courbe" points="62,34.2 72.7,32.6 83.5,38.1 94.2,56.9 104.9,42.8 115.6,35.3 126.4,34.1 137.1,37.9 147.8,41.4 158.5,45.2 169.3,63.1 180,60.6 190.7,73 201.5,80.6 212.2,92.9 222.9,103.4 233.6,99.2 244.4,81.6 255.1,67.8 265.8,74.3 276.5,83.5 287.3,83.7 298,67.8"/>
+<line stroke="#2a3a58" stroke-width="2" class="trait-doux" x1="48" y1="114" x2="296" y2="114"/>
+<polyline fill="none" stroke="#eef1f7" stroke-width="3" class="courbe" points="62,34.2 72,32.6 82,38.1 92,56.9 102,42.8 112,35.3 122,34.1 132,37.9 142,41.4 152,45.2 162,63.1 172,60.6 182,73 192,80.6 202,92.9 212,103.4 222,99.2 232,81.6 242,67.8 252,74.3 262,83.5 272,83.7 282,67.8"/>
 <circle fill="#d8b273" class="point" cx="62" cy="34.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="62" y="134" text-anchor="middle">30</text>
-<circle fill="#d8b273" class="point" cx="72.7" cy="32.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="72.7" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="83.5" cy="38.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="83.5" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="94.2" cy="56.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="94.2" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="104.9" cy="42.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="104.9" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="115.6" cy="35.3" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="115.6" y="134" text-anchor="middle">7</text>
-<circle fill="#d8b273" class="point" cx="126.4" cy="34.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="126.4" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="137.1" cy="37.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="137.1" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="147.8" cy="41.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="147.8" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="158.5" cy="45.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="158.5" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="169.3" cy="63.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="169.3" y="134" text-anchor="middle">14</text>
-<circle fill="#d8b273" class="point" cx="180" cy="60.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="180" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="190.7" cy="73" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="190.7" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="201.5" cy="80.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="201.5" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="212.2" cy="92.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="212.2" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="222.9" cy="103.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="222.9" y="134" text-anchor="middle">21</text>
-<circle fill="#d8b273" class="point" cx="233.6" cy="99.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="233.6" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="244.4" cy="81.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="244.4" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="255.1" cy="67.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="255.1" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="265.8" cy="74.3" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="265.8" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="276.5" cy="83.5" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="276.5" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="287.3" cy="83.7" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="287.3" y="134" text-anchor="middle"></text>
-<circle fill="#d8b273" class="point" cx="298" cy="67.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="298" y="134" text-anchor="middle">30</text>
+<circle fill="#d8b273" class="point" cx="72" cy="32.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="72" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="82" cy="38.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="82" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="92" cy="56.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="92" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="102" cy="42.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="102" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="112" cy="35.3" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="112" y="134" text-anchor="middle">7</text>
+<circle fill="#d8b273" class="point" cx="122" cy="34.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="122" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="132" cy="37.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="132" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="142" cy="41.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="142" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="152" cy="45.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="152" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="162" cy="63.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="162" y="134" text-anchor="middle">14</text>
+<circle fill="#d8b273" class="point" cx="172" cy="60.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="172" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="182" cy="73" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="182" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="192" cy="80.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="192" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="202" cy="92.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="202" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="212" cy="103.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="212" y="134" text-anchor="middle">21</text>
+<circle fill="#d8b273" class="point" cx="222" cy="99.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="222" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="232" cy="81.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="232" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="242" cy="67.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="242" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="252" cy="74.3" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="252" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="262" cy="83.5" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="262" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="272" cy="83.7" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="272" y="134" text-anchor="middle"></text>
+<circle fill="#d8b273" class="point" cx="282" cy="67.8" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="282" y="134" text-anchor="middle">30</text>
 <text fill="#eef1f7" font-size="14" class="tx" x="52" y="39.2" text-anchor="end">548,38</text>
-<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="72.8">534,71</text>
-<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="51.8">-2,49 %</text>
+<text fill="#f08a7c" font-size="14" class="tx-baisse" x="292" y="72.8">534,71</text>
+<text fill="#f08a7c" font-size="14" class="tx-baisse" x="292" y="51.8">-2,49 %</text>
 </svg>
 <figcaption>BRVM Composite : de 548,38 points (clôture du 30 septembre) à 534,71 points (clôture du 30 octobre), soit -2,49 %.</figcaption>
 </figure>
@@ -214,10 +214,10 @@
 <aside class="cote" aria-label="Autour de l’article">
 <nav class="sommaire" aria-label="Sommaire de l’article"><h2>Dans cet article</h2><ol><li><a href="#s1">L’indice du mois</a></li><li><a href="#s2">Le fait du mois</a></li><li><a href="#s3">Ce qui a le plus monté</a></li><li><a href="#s4">Ce qui a le plus baissé</a></li><li><a href="#s5">Là où l’argent a circulé</a></li><li><a href="#s6">Les dividendes</a></li><li><a href="#s7">Et le mois d’avant ?</a></li><li><a href="#s8">Comment lire ces chiffres</a></li><li><a href="#s9">À retenir</a></li><li><a href="#s10">Sources</a></li></ol></nav>
 
-<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
+<section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../mois-brvm-2026-12/">Le mois à la BRVM : décembre 2026</a></li>
+<li><a href="../mois-brvm-2026-11/">Le mois à la BRVM : novembre 2026</a></li>
 <li><a href="../mois-brvm-2026-09/">Le mois à la BRVM : septembre 2026</a></li>
-<li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li>
-<li><a href="../mois-brvm-2026-07/">Le mois à la BRVM : juillet 2026</a></li></ul></section>
+<li><a href="../mois-brvm-2026-08/">Le mois à la BRVM : août 2026</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

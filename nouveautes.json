@@ -1,14 +1,54 @@
 {
  "version": 1,
- "empreinte": "fa3b732e",
+ "empreinte": "b9854062",
  "genere": "2027-01-01",
  "entrees": [
+  {
+   "id": "article:annee-2026-brvm",
+   "type": "article",
+   "titre": "La Bourse a pris 45 % en 2026 : et toi ?",
+   "date": "2027-01-01",
+   "lien": "/blog/annee-2026-brvm/",
+   "symbole": "bloc_ciseau"
+  },
   {
    "id": "article:investir-selon-ton-pays",
    "type": "article",
    "titre": "Investir à la BRVM selon ton pays",
    "date": "2027-01-01",
    "lien": "/blog/investir-selon-ton-pays/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:ma-sgi-ferme",
+   "type": "article",
+   "titre": "Et si ma SGI ferme, que deviennent mes actions ?",
+   "date": "2027-01-01",
+   "lien": "/blog/ma-sgi-ferme/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:mois-brvm-2026-12",
+   "type": "article",
+   "titre": "Le mois à la BRVM : décembre 2026",
+   "date": "2027-01-01",
+   "lien": "/blog/mois-brvm-2026-12/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:nombres-a-suivre-2027",
+   "type": "article",
+   "titre": "Bourse en 2027 : quel nombre suivre pour chaque métier ?",
+   "date": "2027-01-01",
+   "lien": "/blog/nombres-a-suivre-2027/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:debutant:qui-fait-quoi:6d5a141a",
+   "type": "maj",
+   "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
+   "date": "2027-01-01",
+   "lien": "/formation/apprenti/#c-qui-fait-quoi",
    "symbole": "bloc_ciseau"
   },
   {
@@ -57,46 +97,6 @@
    "titre": "Le PER : une part divisée par une part",
    "date": "2026-12-28",
    "lien": "/formation/sculpteur/#c-ratio-bpa-per",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "annonce:attente-affichage",
-   "type": "appli",
-   "titre": "L’écran d’attente reste jusqu’à ce que l’appli s’affiche",
-   "date": "2026-12-27",
-   "lien": "/invest/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "annonce:cours-sans-echange",
-   "type": "appli",
-   "titre": "Une action sans échange récent compte à son dernier cours, avec sa date",
-   "date": "2026-12-27",
-   "lien": "/invest/",
-   "symbole": "pierre"
-  },
-  {
-   "id": "article:questions-pratiques-brvm",
-   "type": "article",
-   "titre": "Horaires, retrait, compte d’un enfant : tes questions pratiques",
-   "date": "2026-12-27",
-   "lien": "/blog/questions-pratiques-brvm/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:avance:mois-extremes:02c33113",
-   "type": "maj",
-   "titre": "Un titre à +200 % en un mois : vrai ou erreur ?",
-   "date": "2026-12-27",
-   "lien": "/formation/batisseur/#c-mois-extremes",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:debutant:premier-ordre:8ec01875",
-   "type": "maj",
-   "titre": "Ton premier ordre",
-   "date": "2026-12-27",
-   "lien": "/formation/apprenti/#c-premier-ordre",
    "symbole": "bloc_ciseau"
   }
  ]

@@ -35,12 +35,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/jetons.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=4392e2be">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
-<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
+<script src="../../univers/entete_pied.js?v=4392e2be" defer></script>
+<script src="../../univers/stone_centre.js?v=4392e2be" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
@@ -60,7 +60,7 @@
 <main id="contenu" class="texte">
 <p class="fil"><a href="../">Blog</a></p>
 <h1>Dividendes BRVM 2027 : ce qu’on sait déjà</h1>
-<p class="intro">Un <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividende</a>, c’est la part de son gain qu’une société te verse. Au 30/12/2026, la Bourse n’a publié aucun dividende à recevoir en 2027. Dès le premier, le montant et les dates seront ici. En attendant, voici qui a payé en 2026, quand et combien.</p>
+<p class="intro">Un <a class="mot" href="../../blog/lexique/#dividende" data-terme="Dividende" data-def="La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.">dividende</a>, c’est la part de son gain qu’une société te verse. Au 31/12/2026, la Bourse n’a publié aucun dividende à recevoir en 2027. Rien à faire pour le moment : dès le premier, le montant et les dates seront ici. En attendant, voici qui a payé en 2026, quand et combien.</p>
 <p>En 2026, 35 sociétés ont payé un dividende, entre avril et octobre. C’est un repère, pas une promesse : une société peut payer plus tôt, plus tard, ou ne rien payer.</p>
 <h2>Qui a payé quel mois en 2026</h2>
 <p>À droite, ce que tu recevais pour une action, après impôt. Un gros montant n’est pas forcément un meilleur placement : regarde aussi le prix de l’action. Exemple : 50 F pour une action à 1 000 F, c’est 5 F pour 100 F placés.</p>
@@ -103,7 +103,7 @@
 </dl>
 <div class="actions"><a class="btn second" href="../dividendes-2026/">Voir le détail 2026</a></div>
 <h2>Les questions qu’on se pose</h2>
-<p><b>Jusqu’à quand acheter pour toucher ce dividende ?</b> Il y a une date limite. Exemple : elle tombe un mercredi, tu achètes le mercredi au plus tard. Dès le jeudi, l’action se vend sans son dividende : ce jeudi s’appelle le détachement. Les dates seront ici dès l’annonce. <a href="../dividende-detachement/">Le détachement du dividende</a></p>
+<p><b>Jusqu’à quand acheter pour toucher ce dividende ?</b> Il y a une date limite. Exemple : si c’est un mercredi, achète au plus tard ce mercredi. Dès le jeudi, l’action se vend sans son dividende : ce jeudi s’appelle le détachement. Les dates seront ici dès l’annonce. <a href="../dividende-detachement/">Le détachement du dividende</a></p>
 <p><b>Pourquoi je reçois moins que le montant annoncé ?</b> Un impôt est retiré avant le versement. Regarde si le montant annoncé est brut (avant impôt) ou net (après impôt). <a href="../dividende-brut-net/">Du brut au net</a></p>
 <p><b>Où ces dates sont-elles écrites ?</b> Dans le bulletin officiel de la Bourse. <a href="../lire-le-bulletin/">Lire le bulletin</a></p>
 <p><a href="https://www.brvm.org/fr/esv/paiement-de-dividendes" rel="noopener">La liste officielle</a> · <a href="https://www.brvm.org/fr/bulletins-officiels-de-la-cote" rel="noopener">Tous les bulletins de la Bourse</a></p>

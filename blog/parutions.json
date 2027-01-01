@@ -2,11 +2,39 @@
  "v": 1,
  "parutions": [
   {
+   "id": "art:annee-2026-brvm",
+   "type": "article",
+   "titre": "La Bourse a pris 45 % en 2026 : et toi ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/annee-2026-brvm/"
+  },
+  {
+   "id": "art:mois-brvm-2026-12",
+   "type": "article",
+   "titre": "Le mois à la BRVM : décembre 2026",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/mois-brvm-2026-12/"
+  },
+  {
    "id": "art:investir-selon-ton-pays",
    "type": "article",
    "titre": "Investir à la BRVM selon ton pays",
    "date": "2027-01-01",
    "url": "https://stoneinvest.ci/blog/investir-selon-ton-pays/"
+  },
+  {
+   "id": "art:nombres-a-suivre-2027",
+   "type": "article",
+   "titre": "Bourse en 2027 : quel nombre suivre pour chaque métier ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/nombres-a-suivre-2027/"
+  },
+  {
+   "id": "art:ma-sgi-ferme",
+   "type": "article",
+   "titre": "Et si ma SGI ferme, que deviennent mes actions ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/ma-sgi-ferme/"
   },
   {
    "id": "art:banque-ou-sgi",

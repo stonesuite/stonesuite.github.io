@@ -47,6 +47,8 @@ html.appli .ep-barre{display:grid}
 .ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:13px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
+/* Ecran tres etroit, ou page tres agrandie (E1342) : les cinq dessins restent, seul le nom de la page ouverte s'ecrit. Les autres noms restent lus a voix haute. */
+@media (max-width:299px){.ep-barre{grid-template-columns:repeat(5,auto)}.ep-tab{min-width:0;justify-content:center;padding:4px 0}.ep-tab>span:last-child{white-space:nowrap}.ep-tab:not([aria-current=page])>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ep-tab[aria-current=page]{font-size:11px}}
 
 /* Rail (Parcours facon appli) : sur ordinateur, les pages marquees ep-rail portent la barre du bas a gauche, en colonne, a la place des portes de l'en-tete. */
 @media (min-width:1000px){

@@ -655,7 +655,7 @@
         if (ok) return;
         suiteRate = h('div', 'fo-rate');
         var b = h('button', 'btn second fo-reessayer', [L('reessayer')]); b.type = 'button';
-        b.addEventListener('click', function () { var neuve = carteQuestion(k, '../../', repond, rate); z.replaceChild(neuve, z.querySelector('.fo-qj-q')); z.removeChild(suiteRate); var p = neuve.querySelector('button'); if (p) p.focus({ preventScroll: true }); });
+        b.addEventListener('click', function () { var neuve = carteQuestion(k, '../../', repond, rate), ap = z.querySelector('.fo-apres'); z.replaceChild(neuve, z.querySelector('.fo-qj-q')); if (ap) neuve.insertBefore(ap, neuve.querySelector('.fo-expl')); z.removeChild(suiteRate); var p = neuve.querySelector('button'); if (p) p.focus({ preventScroll: true }); });
         suiteRate.appendChild(b); suiteRate.appendChild(h('p', 'fo-note', [Lf('eclairRevient', { n: rg().premierRetour })]));
         z.appendChild(suiteRate);
       };
@@ -891,7 +891,7 @@
     var N = D.niveau, PO = (D.reglages && D.reglages.pose) || { videoVue: 0.8, eclair: true, cartes: true };
     var poserVue = function (el, calme) {
       var li = el && el.closest && el.closest('.fo-contenu'), id = li && li.getAttribute('data-id'), s = etat(); if (!id || (s.faits[N] && s.faits[N][id])) return;
-      marquer(id, true); var b = li.querySelector('[data-fait]'); if (b && !calme) eclats(N, b, 26); proposerSuite(li);
+      marquer(id, true); var b = li.querySelector('[data-fait]'); if (b && !calme) eclats(N, b, 26); proposerSuite(li, ancreSuivant(el, li));
     };
     lecteursCartes(PO.cartes ? poserVue : null); questionsEclair(PO.eclair ? poserVue : null); vitesseLecture();
     var scelleAvant = sceau(etat(), N);
@@ -956,7 +956,17 @@
       return b;
     };
     var unSeulSuivant = function () { [].forEach.call(document.querySelectorAll('.fo-apres'), function (x) { x.remove(); }); };
-    var proposerSuite = function (lb) { if (lb) { unSeulSuivant(); var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lienAussi(ap, bsv.__aussi); lb.appendChild(ap); } if (barreBas) barreBas(etat()); } };
+    var proposerSuite = function (lb, ancre) { if (lb) { unSeulSuivant(); var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lienAussi(ap, bsv.__aussi); if (ancre && ancre.parentNode) ancre.parentNode.insertBefore(ap, ancre.nextSibling); else lb.appendChild(ap); if (actif) actif.bouton = bsv; montrerSuivant(bsv); } if (barreBas) barreBas(etat()); } };
+    var ancreSuivant = function (el, li) {
+      if (el.classList.contains('fo-eclair')) return el.querySelector('.fo-choix-liste');
+      if (el.hasAttribute('data-video')) return li.querySelector('.fo-parties') || li.querySelector('.fo-lecteur');
+      return el.closest('details.fo-lire') || el;
+    };
+    var montrerSuivant = function (b) {
+      var barre = document.querySelector('.ep-barre'), r = barre && barre.getBoundingClientRect(), bas = r && r.width >= window.innerWidth - 1 ? r.top : window.innerHeight;
+      var depasse = b.getBoundingClientRect().bottom + (PO.margeSuivantPx || 0) - bas;
+      if (depasse > 0 && depasse < window.innerHeight / 2) window.scrollBy({ top: depasse, behavior: calme ? 'auto' : 'smooth' });
+    };
     var lienAussi = function (ap, et) {
       if (!et) return;
       var a = h('button', 'fo-aussi', [L('reprendre').replace('{titre}', et.titre)]); a.type = 'button';
@@ -1127,7 +1137,7 @@
         bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
         var mot2 = bs[i].querySelector('.fo-fait-mot'); if (mot2) mot2.textContent = on ? L('posee') : L('poser');
         if (on) bs[i].setAttribute('aria-disabled', 'true'); else bs[i].removeAttribute('aria-disabled');
-        var lr0 = bs[i].nextElementSibling; if (!lr0 || !lr0.hasAttribute('data-retirer-pierre')) { lr0 = h('button', 'fo-retirer', [bs[i].getAttribute('data-retirer') || '']); lr0.type = 'button'; lr0.setAttribute('data-retirer-pierre', bs[i].getAttribute('data-fait')); bs[i].parentNode.insertBefore(lr0, bs[i].nextSibling); }
+        var lr0 = bs[i].parentNode.querySelector('[data-retirer-pierre]'); if (!lr0) { lr0 = h('button', 'fo-retirer', [bs[i].getAttribute('data-retirer') || '']); lr0.type = 'button'; lr0.setAttribute('data-retirer-pierre', bs[i].getAttribute('data-fait')); bs[i].parentNode.insertBefore(lr0, bs[i].nextSibling); }
         lr0.hidden = !on;
         var li = bs[i].closest ? bs[i].closest('.fo-contenu') : null; if (li) li.classList.toggle('fait', on);
       }
@@ -1163,7 +1173,7 @@
         if (b.getAttribute('aria-disabled') === 'true') return;
         var on = marquer(b.getAttribute('data-fait'));
         if (on) eclats(N, b, 26);
-        if (on) proposerSuite(b.closest('.fo-contenu'));
+        if (on) proposerSuite(b.closest('.fo-contenu'), b);
         return;
       }
       var vb = cible.closest('[data-video]');

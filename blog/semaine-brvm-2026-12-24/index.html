@@ -35,12 +35,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/jetons.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=4392e2be">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
-<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
+<script src="../../univers/entete_pied.js?v=4392e2be" defer></script>
+<script src="../../univers/stone_centre.js?v=4392e2be" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
@@ -79,16 +79,16 @@
 <figure class="fig">
 <svg viewBox="0 0 360 150" role="img" aria-labelledby="ind-t ind-d">
 <title id="ind-t">BRVM Composite sur la semaine</title><desc id="ind-d">18 décembre : 476,88, 21 décembre : 476,55, 22 décembre : 479,35, 23 décembre : 479,29, 24 décembre : 475,96.</desc>
-<line stroke="#2a3a58" stroke-width="2" class="trait-doux" x1="48" y1="114" x2="312" y2="114"/>
-<polyline fill="none" stroke="#eef1f7" stroke-width="3" class="courbe" points="62,84.2 121,91.1 180,32.6 239,33.9 298,103.4"/>
+<line stroke="#2a3a58" stroke-width="2" class="trait-doux" x1="48" y1="114" x2="296" y2="114"/>
+<polyline fill="none" stroke="#eef1f7" stroke-width="3" class="courbe" points="62,84.2 117,91.1 172,32.6 227,33.9 282,103.4"/>
 <circle fill="#d8b273" class="point" cx="62" cy="84.2" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="62" y="134" text-anchor="middle">ven.</text>
-<circle fill="#d8b273" class="point" cx="121" cy="91.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="121" y="134" text-anchor="middle">lun.</text>
-<circle fill="#d8b273" class="point" cx="180" cy="32.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="180" y="134" text-anchor="middle">mar.</text>
-<circle fill="#d8b273" class="point" cx="239" cy="33.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="239" y="134" text-anchor="middle">mer.</text>
-<circle fill="#d8b273" class="point" cx="298" cy="103.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="298" y="134" text-anchor="middle">jeu.</text>
+<circle fill="#d8b273" class="point" cx="117" cy="91.1" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="117" y="134" text-anchor="middle">lun.</text>
+<circle fill="#d8b273" class="point" cx="172" cy="32.6" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="172" y="134" text-anchor="middle">mar.</text>
+<circle fill="#d8b273" class="point" cx="227" cy="33.9" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="227" y="134" text-anchor="middle">mer.</text>
+<circle fill="#d8b273" class="point" cx="282" cy="103.4" r="5"/><text fill="#b3bdd0" font-size="14" class="tx-doux" x="282" y="134" text-anchor="middle">jeu.</text>
 <text fill="#eef1f7" font-size="14" class="tx" x="52" y="89.2" text-anchor="end">476,88</text>
-<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="108.4">475,96</text>
-<text fill="#f08a7c" font-size="14" class="tx-baisse" x="308" y="87.4">-0,19 %</text>
+<text fill="#f08a7c" font-size="14" class="tx-baisse" x="292" y="108.4">475,96</text>
+<text fill="#f08a7c" font-size="14" class="tx-baisse" x="292" y="87.4">-0,19 %</text>
 </svg>
 <figcaption>BRVM Composite : de 476,88 points (clôture du 18 décembre) à 475,96 points (clôture du 24 décembre), soit -0,19 %.</figcaption>
 </figure>
@@ -183,8 +183,8 @@
 
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../semaine-brvm-2026-12-18/">Pierre par pierre : la BRVM du 14 au 18 décembre 2026</a></li>
 <li><a href="../semaine-brvm-2026-12-11/">Pierre par pierre : la BRVM du 7 au 11 décembre 2026</a></li>
-<li><a href="../investir-selon-ton-pays/">Investir à la BRVM selon ton pays</a></li>
-<li><a href="../banque-ou-sgi/">Banque ou SGI : à qui t’adresser pour acheter des actions ?</a></li></ul></section>
+<li><a href="../annee-2026-brvm/">La Bourse a pris 45 % en 2026 : et toi ?</a></li>
+<li><a href="../mois-brvm-2026-12/">Le mois à la BRVM : décembre 2026</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>

@@ -319,6 +319,8 @@
 .fo-segment button{flex:1;min-height:44px;border:0;border-radius:11px;background:none;color:var(--doux);font:inherit;font-size:var(--t2);font-weight:600;cursor:pointer}
 .fo-segment button[aria-selected=true]{background:var(--fond);color:var(--encre);font-weight:800;box-shadow:0 1px 3px #0003}
 .fo-segment button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+/* Ecran tres etroit, ou page tres agrandie (E1342) : rien ne sort de l'ecran, les boutons passent a la ligne. */
+@media(max-width:299px){.fo-segment{flex-wrap:wrap}.fo-segment button{flex:1 1 90px;min-width:0}.fo-porte .fo-porte-btn{white-space:normal;text-align:left}.fo-bas{flex-wrap:wrap}.fo-bas .fo-bas-suite{flex:1 1 130px}textarea{min-width:0;max-width:100%}}
 .fo-pas-liste{list-style:none;margin:8px 0 0;padding:0;position:relative}
 .fo-pas-liste:before{content:"";position:absolute;left:50%;top:28px;bottom:28px;border-left:3px dashed var(--ligne);transform:translateX(-1.5px)}
 .fo-pas{position:relative;min-height:84px}
@@ -563,3 +565,19 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-pas-titres{list-style:none;margin:10px 0 0;padding:0}.fo-pas-titres a{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:44px;padding:4px 0;color:inherit;text-decoration:none;font-size:15px;line-height:1.3;border-bottom:1px solid var(--ligne,rgba(127,127,127,.2))}.fo-pas-titres span{font-weight:800;font-size:13px;color:var(--or)}
 .fo-fait[aria-disabled=true]{cursor:default}
 .fo-retirer{display:block;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:inherit;font-size:var(--t1);text-decoration:underline;cursor:pointer}.fo-retirer[hidden],.fo-ferme .fo-retirer{display:none}
+/* Dessin d'une lecon ecrite (une entreprise decoupee en parts) : couleurs du theme, clair et sombre ; textes a 17 unites sur 260. */
+.fo-dessin{margin:10px 0 6px}
+.fo-dessin svg{display:block;width:100%;max-width:272px;height:auto;margin:0 auto;font-family:var(--police-texte,Manrope,system-ui,sans-serif);overflow:visible}
+.fo-dessin text{font-size:17px;font-weight:800;fill:var(--encre)}
+.fo-dessin .fo-d-bas{fill:var(--or)}
+.fo-d-part{fill:var(--carte);stroke:var(--encre);stroke-width:1.6;stroke-linejoin:round}
+.fo-d-fenetre{fill:var(--ligne)}
+.fo-d-action .fo-d-part{fill:var(--or);stroke:var(--or)}
+.fo-d-action .fo-d-fenetre{fill:var(--carte)}
+.fo-d-coupe{fill:none;stroke:var(--doux);stroke-width:1.4;stroke-dasharray:4 4;stroke-linecap:round}
+.fo-d-sol{fill:none;stroke:var(--encre);stroke-width:1.6;stroke-linecap:round}
+.fo-d-trait{fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fo-contenu .fo-dessin figcaption{margin-top:6px;font-size:var(--t3);line-height:1.45;color:var(--encre);text-align:center;text-wrap:balance}
+/* « Suivant » juste sous la reponse, avant l'explication */
+.fo-eclair .fo-apres{margin:0 0 12px}
+.fo-eclair .fo-suivant-gros{border-radius:var(--rayon);text-align:center}

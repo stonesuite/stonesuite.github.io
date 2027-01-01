@@ -35,12 +35,12 @@
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
 <link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=2f2b19bd">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=2f2b19bd">
+<link rel="stylesheet" href="../../univers/jetons.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=4392e2be">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=2f2b19bd" defer></script>
-<script src="../../univers/stone_centre.js?v=2f2b19bd" defer></script>
+<script src="../../univers/entete_pied.js?v=4392e2be" defer></script>
+<script src="../../univers/stone_centre.js?v=4392e2be" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
@@ -80,7 +80,7 @@
 <li><b>Le FCP</b> : l’argent de beaucoup de personnes est mis ensemble, et une société le place pour elles sur plusieurs <a class="mot" href="../../blog/lexique/#titre" data-terme="Titre" data-def="Un produit financier que tu peux détenir sur un compte-titres, par exemple une action ou une obligation.">titres</a>. Tu paies à l’entrée, à la sortie, et chaque année des frais de gestion, déjà retirés de la valeur de ta part. Dans l’étude : 1 % à l’entrée, 1 % à la sortie et 1,75 % de gestion par an.</li>
 <li><b>Le direct</b> : tu choisis toi-même tes actions. Tu paies à chaque ordre, c’est-à-dire à chaque achat ou vente : le <a class="mot" href="../../blog/lexique/#courtage" data-terme="Courtage" data-def="La commission que ta SGI prend quand elle achète ou vend pour toi.">courtage</a> (la part de la SGI), la part de la Bourse, celle du dépositaire (qui enregistre les titres), plus la taxe. Tu paies aussi les <a class="mot" href="../../blog/lexique/#frais-conservation" data-terme="Frais de conservation" data-def="Ce que la SGI prend, souvent chaque année, pour garder tes titres.">frais de conservation</a> (<a class="mot" href="../../blog/lexique/#droits-de-garde" data-terme="Droits de garde" data-def="Les frais payés pour que tes titres soient conservés sur ton compte.">droits de garde</a>), ce que la SGI prend par trimestre pour garder tes titres, et la <a class="mot" href="../../blog/lexique/#tenue-de-compte" data-terme="Tenue de compte" data-def="Ce que la SGI prend, souvent chaque année, pour gérer ton compte.">tenue de compte</a>. Certains ont un montant minimum, quelle que soit ta somme.</li>
 </ul>
-<p>Exemple d’un ordre complet, avec des chiffres inventés pour le calcul : tu achètes pour 100 000 F. Courtage de la SGI, 1 % : 1 000 F. Bourse et dépositaire, 0,3 % : 300 F. Une taxe s’ajoute au courtage : dans cet exemple, 10 % du courtage, soit 100 F. Total : 1 400 F. Le taux de la taxe dépend de ta SGI : demande-le.</p>
+<p>Exemple d’un ordre complet, avec une somme et un courtage inventés : tu achètes pour 100 000 F. Courtage de la SGI, 1 % : 1 000 F. Bourse, 0,2 %, et dépositaire, 0,1 % : 300 F. Une taxe s’ajoute au courtage : dans cet exemple, 10 % du courtage, soit 100 F. Total : 1 400 F. Le taux de la taxe dépend de ta SGI : demande-le. Les parts de la Bourse et du dépositaire, elles, sont publiées, et tu les paies à l’achat comme à la vente (<a href="https://www.brvm.org/fr/node/312" rel="noopener">site de la BRVM</a>, lu le 1er janvier 2027).</p>
 <p>Pour comparer, on suppose que les deux rapportent pareil avant frais : 10 % par an. C’est une supposition pour comparer, pas une promesse. Ensuite on regarde quelle part de ce que tu aurais à la fin est « mangée » par les frais.</p>
 <p>On a étudié quatre SGI. Trois prennent des montants fixes, la quatrième n’en prend pas.</p>
 
@@ -176,7 +176,7 @@
 <section aria-labelledby="suite"><h2 id="suite">À lire aussi</h2><ul><li><a href="../attendre-ou-investir/">Investir tout de suite ou attendre une baisse ? Ce que dit le passé de la BRVM</a></li>
 <li><a href="../huit-pour-cent-par-an/">Peut-on compter sur 8 % par an à la BRVM ?</a></li>
 <li><a href="../mois-extremes-vrai-ou-faux/">Un titre à +200 % en un mois : vrai ou erreur ?</a></li>
-<li><a href="../investir-selon-ton-pays/">Investir à la BRVM selon ton pays</a></li></ul></section>
+<li><a href="../annee-2026-brvm/">La Bourse a pris 45 % en 2026 : et toi ?</a></li></ul></section>
 <p class="a-propos-lien"><a href="../a-propos/">À propos de Stone</a></p>
 </aside>
 </div>
