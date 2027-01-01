@@ -3,6 +3,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   var nf1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+  var nf2 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
   var fcfa = function (n) { return nf.format(Math.round(n)) + ' FCFA'; };
   var PRES = { 'trait-doux': { stroke: '#dad2c0', 'stroke-width': 2 }, 'trait-moyen': { stroke: '#8a6526', 'stroke-width': 2, 'stroke-dasharray': '6 5' },
     courbe: { fill: 'none', stroke: '#13161d', 'stroke-width': 3 }, point: { fill: '#8a6526' }, tx: { fill: '#13161d', 'font-size': 14 },
@@ -53,15 +54,17 @@
       sortie(racine, 'v-dividende', fcfa(div));
       sortie(racine, 'v-actions', nf.format(n));
       var impot = Number(racine.getAttribute('data-impot')) || 0, net = div * (1 - impot), rend = cours > 0 ? (net / cours) * 100 : 0, ref = Math.max(Math.ceil((cours - net) / 5 - 1e-9) * 5, 0), taux = nf.format(Math.round(impot * 100)) + '\u00a0%';
-      sortie(racine, 'rendement', nf1.format(rend) + ' %');
+      sortie(racine, 'rendement', part(rend));
       sortie(racine, 'brut', fcfa(div * n));
       sortie(racine, 'net', fcfa(net * n));
       sortie(racine, 'apres', fcfa(ref));
-      sortie(racine, 'prix-evo', cours > 0 && ref < cours ? '−' + nf1.format((1 - ref / cours) * 100) + '\u00a0%' : '0 %');
-      sortie(racine, 'valeur-evo', '0 %');
+      sortie(racine, 'prix-evo', cours > 0 && ref < cours ? '−' + part((1 - ref / cours) * 100) : '0\u00a0%');
+      sortie(racine, 'valeur-evo', '0\u00a0%');
       sortie(racine, 'phrase', 'La veille du détachement, l’action cote ' + fcfa(cours) + '. La Bourse repart d’un cours de référence d’environ ' + fcfa(ref) + ', et tu recevrais ' + fcfa(net) + ' net par action, après un impôt de ' + taux + '. Ce taux dépend de la société : lis l’avis de paiement.');
     });
   }
+
+  function part(x) { return (x > 0 && x < 0.005 ? 'moins de 0,01' : (x > 0 && x < 0.1 ? nf2 : nf1).format(x)) + '\u00a0%'; }
 
   var SCENARIOS = { baisse_hausse: [1000, 750, 1200], hausse: [1000, 1100, 1200], baisse: [1000, 900, 800] };
   function courbe(svg, prix, moyen) {
@@ -136,7 +139,7 @@
       sortie(racine, 'petit', titres(tit));
       sortie(racine, 'moyen', tit > 0 ? fcfa(moyen) : 'aucun titre');
       sortie(racine, 'coup', titres(coup));
-      sortie(racine, 'phrase', 'Avec ' + fcfa(m) + ' par mois pendant trois mois, achetés au prix du mois, tu obtiens ' + titres(tit) + '. En investissant ' + fcfa(3 * m) + ' d’un coup au mois 1, tu en obtiens ' + coup + '. Seuls des titres entiers s’achètent : un peu d’argent peut rester.');
+      sortie(racine, 'phrase', 'Avec ' + fcfa(m) + ' par mois pendant trois mois, achetés au prix du mois, tu obtiens ' + titres(tit) + '. En investissant ' + fcfa(3 * m) + ' d’un coup au mois 1, tu en obtiens ' + coup + '. Seuls des titres entiers s’achètent. ' + (3 * m - depense || 3 * m - coup * prix[0] ? 'Il te reste ' + fcfa(3 * m - depense) + ' dans le premier cas, ' + fcfa(3 * m - coup * prix[0]) + ' dans le second.' : 'Ici, il ne reste rien.'));
       courbe(svg, prix, moyen);
     });
   }
@@ -148,9 +151,9 @@
       sortie(racine, 'v-montant', fcfa(montant));
       sortie(racine, 'v-frais', fcfa(f));
       var pc = montant > 0 ? (f / montant) * 100 : 0;
-      sortie(racine, 'un', nf1.format(pc) + ' % du montant');
-      sortie(racine, 'trois', nf1.format(montant > 0 ? ((3 * f) / (montant * 3)) * 100 : 0) + ' % (' + fcfa(3 * f) + ' en tout)');
-      sortie(racine, 'phrase', 'Si ta SGI prend ' + fcfa(f) + ' par ordre, un achat de ' + fcfa(montant) + ' te coûte ' + nf1.format(pc) + '\u00a0% en frais. Trois achats de ce montant te coûteraient trois fois ces frais.');
+      sortie(racine, 'un', part(pc) + ' du montant');
+      sortie(racine, 'trois', part(pc) + ' (' + fcfa(3 * f) + ' en tout)');
+      sortie(racine, 'phrase', 'Si ta SGI prend ' + fcfa(f) + ' par ordre, un achat de ' + fcfa(montant) + ' te coûte ' + part(pc) + ' en frais. Trois achats de ce montant te coûteraient trois fois ces frais.');
     });
   }
 
@@ -265,6 +268,21 @@
     maj();
   }
 
+  function chercheMot() {
+    var zone = document.querySelector('[data-lex-rech]'), champ = zone && zone.querySelector('input'); if (!champ) return;
+    var plat = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
+    var mots = [].slice.call(document.querySelectorAll('.lex dt')).map(function (dt) { return { dt: dt, dd: dt.nextElementSibling, t: plat(dt.textContent), d: plat(dt.nextElementSibling.textContent) }; });
+    var lettres = document.querySelector('.lex-lettres'), rien = document.querySelector('[data-lex-rien]');
+    champ.addEventListener('input', function () {
+      var q = plat(champ.value).split(/\s+/).filter(Boolean);
+      var dans = function (x) { return q.every(function (m) { return x.indexOf(m) >= 0; }); };
+      var titre = mots.some(function (m) { return dans(m.t); }), n = 0;
+      mots.forEach(function (m) { var oui = !q.length || dans(titre ? m.t : m.d); m.dt.hidden = m.dd.hidden = !oui; if (oui) n++; });
+      lettres.hidden = q.length > 0; rien.hidden = n > 0;
+    });
+    zone.hidden = false;
+  }
+
   function quiz() {
     var q = document.querySelectorAll('[data-quiz]');
     for (var i = 0; i < q.length; i++) (function (bloc) {
@@ -359,7 +377,7 @@
       });
     })(zones[i]);
   }
-  var modules = [formats, video, podcast, quiz, lexique, progression, retour, partage];
+  var modules = [formats, video, podcast, quiz, lexique, chercheMot, progression, retour, partage];
   for (var m = 0; m < modules.length; m++) {
     try { modules[m](); } catch (e) {  }
   }

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "c767a0fa",
+ "empreinte": "9c5d124e",
  "genere": "2027-01-01",
  "entrees": [
   {
@@ -52,11 +52,27 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "maj:avance:lire-un-mois:727bd436",
+   "type": "maj",
+   "titre": "Lire un mois de Bourse",
+   "date": "2027-01-01",
+   "lien": "/formation/batisseur/#c-lire-un-mois",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:debutant:qui-fait-quoi:6d5a141a",
    "type": "maj",
    "titre": "Qui fait quoi : la BRVM, les SGI, ton compte-titres",
    "date": "2027-01-01",
    "lien": "/formation/apprenti/#c-qui-fait-quoi",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "maj:intermediaire:lissage:98646a74",
+   "type": "maj",
+   "titre": "Acheter en plusieurs fois : ce que ça change",
+   "date": "2027-01-01",
+   "lien": "/formation/sculpteur/#c-lissage",
    "symbole": "bloc_ciseau"
   },
   {
@@ -81,22 +97,6 @@
    "titre": "« La Bourse a pris 1 % » : ce que cette phrase veut dire",
    "date": "2026-12-31",
    "lien": "/blog/brvm-et-ses-indices/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:dividende-sonatel",
-   "type": "article",
-   "titre": "Dividende Sonatel : 174 F pour une action d’aujourd’hui",
-   "date": "2026-12-28",
-   "lien": "/blog/dividende-sonatel/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "maj:avance:comptes:93482ead",
-   "type": "maj",
-   "titre": "Lire les comptes d'une société",
-   "date": "2026-12-28",
-   "lien": "/formation/batisseur/#c-comptes",
    "symbole": "bloc_ciseau"
   }
  ]

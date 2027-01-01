@@ -651,6 +651,7 @@
       var rate = function (q) { return Lf('eclairRate', { bonne: q.choix[q.bonne] }); };
       var repond = function (ok) {
         var s = etat(); revue(s, k, ok); ecrire(s); parler(['question_jour'], z, { qjJuste: ok });
+        var dja = z.querySelector('.fo-apres'), exp = z.querySelector('.fo-expl'); if (dja && exp) z.querySelector('.fo-qj-q').insertBefore(dja, ok ? exp : exp.nextSibling);
         if (repondue && !comptee) { comptee = true; repondue(z, !ok);  }
         if (ok) return;
         suiteRate = h('div', 'fo-rate');
@@ -936,14 +937,20 @@
       zq.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' });
       var lg = zq.querySelector('.fo-q:not([hidden]) legend'); if (lg) { lg.tabIndex = -1; lg.focus({ preventScroll: true }); }
     };
-    var aller = function (et) {
+    var aller = function (et, lancer) {
       if (!et) return;
+      var joue = lancer === true || PO.suivantLance === 'toujours' || (PO.suivantLance !== 'jamais' && !!actif);
       if (et.video) { jouer(et.video, undefined, true); return; }
       if (et.quiz) { ouvrirQuiz(); return; }
       if (et.niveau) { var pn = prochainDe(etat(), et.niveau); location.href = pn ? hrefContenu('../', et.niveau, pn.id) : '../' + adresseNiveau(et.niveau) + '/'; return; }
       var li = document.getElementById('c-' + et.contenu.id); if (!li) return;
       ouvrirCarte(li);
-      var v = li.querySelector('[data-video]'); if (v) { jouer(v, undefined, true); return; }
+      var v = li.querySelector('[data-video]'); if (v && joue) { jouer(v, undefined, true); return; }
+      if (v) {
+        var ti = li.querySelector('summary'), ms = ((window.UnSeulLecteur && window.UnSeulLecteur.reglage) || {}).suite || {};
+        window.scrollTo({ top: Math.max(0, window.scrollY + ti.getBoundingClientRect().top - (ms.margeHautPx || 72)), behavior: calme ? 'auto' : 'smooth' });
+        ti.focus({ preventScroll: true }); return;
+      }
       var lr = li.querySelector('details.fo-lire'); if (lr) { lr.open = true; tracer(et.contenu.id); li.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'start' }); return; }
       var a = li.querySelector('.fo-liens a[href]'); if (a) { tracer(et.contenu.id); location.href = a.href; return; }
       li.scrollIntoView({ behavior: calme ? 'auto' : 'smooth', block: 'center' });
@@ -958,7 +965,7 @@
     var unSeulSuivant = function () { [].forEach.call(document.querySelectorAll('.fo-apres'), function (x) { x.remove(); }); };
     var proposerSuite = function (lb, ancre) { if (lb) { unSeulSuivant(); var ap = h('p', 'fo-actions fo-apres'), bsv = boutonSuivant(etapeApres(lb)); if (bsv) { bsv.__vb = lb; ap.appendChild(bsv); lienAussi(ap, bsv.__aussi); if (ancre && ancre.parentNode) ancre.parentNode.insertBefore(ap, ancre.nextSibling); else lb.appendChild(ap); if (actif) actif.bouton = bsv; montrerSuivant(bsv); } if (barreBas) barreBas(etat()); } };
     var ancreSuivant = function (el, li) {
-      if (el.classList.contains('fo-eclair')) return el.querySelector('.fo-choix-liste');
+      if (el.classList.contains('fo-eclair')) return el.querySelector(el.querySelector('.fo-choix.faux') ? '.fo-expl' : '.fo-choix-liste');
       if (el.hasAttribute('data-video')) return li.querySelector('.fo-parties') || li.querySelector('.fo-lecteur');
       return el.closest('details.fo-lire') || el;
     };
@@ -1061,7 +1068,7 @@
       if (pose && !actif.posee && toutVu(actif.parties)) { actif.posee = true; poserVue(actif.vb); }
       if (actif.partie < actif.parties.length - 1) { actif.choisir(actif.partie + 1); return; }
       var et = etapeApres(actif.vb), a0 = actif; actif = null;
-      if (enchaine() && et && (et.video || (et.contenu && document.querySelector('#c-' + et.contenu.id + ' [data-video]')))) aller(et);
+      if (enchaine() && et && (et.video || (et.contenu && document.querySelector('#c-' + et.contenu.id + ' [data-video]')))) aller(et, true);
       else if (a0.bouton) a0.bouton.focus();
     });
     var barreBas = function (s) {
@@ -1116,7 +1123,7 @@
       z.appendChild(h('small', '', [L('aToi') + (num ? ' · ' + num.textContent : '')]));
       z.appendChild(h('b', '', [et.titre]));
       var b = h('button', 'btn', [pb ? pb.textContent.trim() : L('commencer')]); b.type = 'button';
-      b.addEventListener('click', function () { aller(etapeApres(null)); }); z.appendChild(b);
+      b.addEventListener('click', function () { aller(etapeApres(null), true); }); z.appendChild(b);
     };
     var jauges = function () {
       [].forEach.call(document.querySelectorAll('.fo-chap-d'), function (c) {

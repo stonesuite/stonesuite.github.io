@@ -184,11 +184,38 @@ a.mot{color:inherit;text-decoration:underline dotted var(--or);text-underline-of
 .suite{display:block;margin:26px 0;padding:16px 18px;border:1px solid var(--or);border-radius:var(--rayon);background:var(--carte);color:var(--encre);text-decoration:none}
 .suite small{display:block;color:var(--or);font-weight:800;margin-bottom:2px}
 .suite b{font-size:var(--t3)}
+.classement{margin:22px 0}
+.classement details{border:1px solid var(--ligne);border-radius:var(--rayon);background:var(--carte);margin:0 0 10px}
+.classement summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:8px 16px;font-weight:700}
+.classement summary::-webkit-details-marker{display:none}
+.classement summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--or);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.classement details[open] summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+.classement ol{list-style:none;margin:0;padding:0 16px 8px}
+.classement li{display:grid;grid-template-columns:22px 92px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;margin:0;padding:5px 0;border-top:1px solid var(--ligne);line-height:1.3}
+.classement.sans-logos li{grid-template-columns:22px minmax(0,1fr) auto}
+.cl-rang{color:var(--doux);font-size:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+.cl-logo{display:flex;align-items:center;justify-content:center;width:92px;height:42px;border-radius:8px;background:#fff}
+.cl-logo.sombre{background:#222228}.cl-logo.sans{color:#222228;font-size:14px;font-weight:700;line-height:1.1;text-align:center}
+.cl-logo img{display:block;max-width:84px;max-height:36px;width:auto;height:auto;margin:0;border-radius:0}
+.cl-nom{font-size:var(--t2);font-weight:600;overflow-wrap:anywhere}
+.cl-nom small{display:block;font-weight:400}
+.cl-rang,.cl-logo{grid-row:1 / span 3}
+.cl-div{grid-column:3 / -1;margin-top:-8px}.sans-logos .cl-div{grid-column:2 / -1}
+.cl-barre{grid-column:3 / -1;position:relative;height:8px;margin:0 0 6px;border-radius:4px;background:var(--ligne)}
+.sans-logos .cl-barre{grid-column:2 / -1}
+.cl-barre i{position:absolute;top:0;bottom:0;border-radius:3px}
+.cl-barre .cl-mieux{background:var(--hausse)}.cl-barre .cl-moins{background:#7d8ca8}.cl-barre .cl-perte{background:var(--baisse)}
+.cl-barre .cl-repere{top:-4px;bottom:-4px;width:3px;margin-left:-1px;border-radius:0;background:var(--encre)}
+.classement li b{font-size:var(--t2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.classement b.hausse{color:var(--hausse)}.classement b.baisse{color:var(--baisse)}
+@media(max-width:350px){.classement ol{padding:0 10px 8px}.classement li{grid-template-columns:20px 60px minmax(0,1fr) auto;gap:7px}.cl-logo{width:60px;height:34px}.cl-logo img{max-width:54px;max-height:28px}}
+@media(max-width:290px){.classement li,.classement.sans-logos li{grid-template-columns:20px minmax(0,1fr) auto}.cl-rang{grid-row:auto}.cl-logo{grid-column:2;grid-row:2;justify-self:start}.cl-div,.cl-barre,.sans-logos .cl-div,.sans-logos .cl-barre{grid-column:2 / -1}.cl-logo.sans{display:none}}
 details.chiffres{margin:0 0 16px}
 details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-height:40px;display:flex;align-items:center}
 .lex dt{font-weight:800;margin-top:18px;scroll-margin-top:16px}
 .div-liste{list-style:none;padding:0}.carte-div{border:1px solid var(--ligne);border-radius:12px;padding:12px 14px;margin:10px 0}.carte-div h2{font-size:var(--t3);margin:0}.statut{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:800;font-size:var(--t1);border:1px solid currentColor}.statut.paye{color:var(--hausse)}.statut.avenir{color:var(--or)}.carte-div p{margin:4px 0 0}.carte-div .pays,.carte-div .avant,.carte-div small{color:var(--doux)}
 .lex dd{text-wrap:pretty}
+.lex-lettres{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 4px}.lex-lettres a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ligne);border-radius:10px;background:var(--carte);color:var(--encre);font-weight:700;text-decoration:none}.lex-rech{margin:16px 0 0}.lex-rien{color:var(--doux)}
 .lex dd{margin:4px 0 0;color:var(--doux)}
 .ligne-div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--ligne)}
 .avant-div{display:block;padding:0 0 6px}
@@ -253,6 +280,8 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 /* Telephones etroits (320 px) : onglets, tableaux et noms des graphiques tiennent dans la largeur (controle du 27/12/2026). */
 .colonne,.corps,details.chiffres{min-width:0}
 @media(max-width:400px){.portes a{flex:1 1 0;min-width:0;padding:0 4px}table{font-size:13px}th,td{padding:7px 4px}th{font-size:12px}td+td{white-space:nowrap}.tx-nom{font-size:14.5px}}
+/* Tres petits ecrans ou texte tres agrandi (240 px) : la deuxieme colonne passe a la ligne au lieu de sortir (v542). */
+@media(max-width:270px){td+td{white-space:normal}}
 @media(max-width:430px){.haut{padding:12px 16px 4px}.haut nav a{margin-left:9px;font-size:var(--t2)}.marque{gap:8px}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
@@ -297,11 +326,11 @@ h2{font-size:var(--t5)}
 .page-article{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:56px;align-items:start}
 .page-article>.colonne{min-width:0}
 .corps p,.corps ul,.corps ol,.corps h2,.corps h3,.corps .trente,.date,.partage-haut{max-width:70ch}
-.corps .fig,.corps .calc,.corps table,.corps .pierre,.corps figure{max-width:none}
 .corps{font-size:var(--t3)}
 /* 70 caracteres au plus par ligne (1ch Manrope = 1,17 lettre moyenne) */
 .corps p,.corps li,.chapo{max-width:60ch}
-.quiz{max-width:760px}
+/* E1361 : texte, encadres, tableaux et quiz partagent la meme largeur de colonne. */
+.corps>*,.quiz,.trente,.chapo,.partage-haut{max-width:39rem}
 .cote{position:sticky;top:20px;padding-top:12px}
 .cote>section,.cote>nav,.cote>a{margin:0 0 28px}
 .cote h2{margin:0 0 10px;font-size:var(--t1);letter-spacing:.07em;text-transform:uppercase;color:var(--or);font-family:var(--police-texte)}
@@ -313,6 +342,7 @@ h2{font-size:var(--t5)}
 .sommaire ol{counter-reset:som}
 .sommaire li{counter-increment:som;display:grid;grid-template-columns:22px 1fr}
 .sommaire li::before{content:counter(som);color:var(--or);font-weight:800;font-size:var(--t1)}
+.sommaire.deja-numerote li{display:block}.sommaire.deja-numerote li::before{content:none}
 .cote .suite{margin:0 0 28px}
 main.fiche{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);column-gap:56px;align-items:start;align-content:start}
 main.fiche>*{grid-column:2}
@@ -324,6 +354,7 @@ main.fiche:has(.video[data-vertical]){grid-template-columns:auto minmax(0,1fr)}
 main.fiche .video-fichier video{max-height:min(78vh,720px)}
 .bloc{max-width:none}
 }
+@media(min-width:1200px){main.accueil .lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1400px){.lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 html.appli{--fond:#FAF8F4;--carte:#FFFFFF;--carte2:#F4F1EA;--encre:#1F2933;--doux:#4A5560;--ligne:#E6E1D6;--or:#7A5714;--bouton:#C9A567;--surbouton:#0B1220;--hausse:#17703F;--baisse:#A8321F;--accent-soft:#EFEBE3;--nav-bg:#FFFFFF;--nav-line:#E6E1D6;--police-titre:var(--police-texte);color-scheme:light}

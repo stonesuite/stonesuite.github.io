@@ -19,7 +19,7 @@
       + '.usl-repli p{margin:0 0 8px}.usl-repli span{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}'
       + '.usl-repli a,.usl-repli button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}'
       + '.usl-repli a{background:#fff;color:#000}.usl-repli a:focus-visible,.usl-repli button:focus-visible{outline:2px solid #fff;outline-offset:2px}'
-      + '.usl-zone>iframe{position:relative;z-index:1}'
+      + '.usl-zone>iframe{display:block;position:relative;z-index:1}'
       + '.usl-avec-fermer{margin-top:60px!important;overflow:visible!important}.usl-avec-fermer>iframe{border-radius:inherit}.usl-fermer{position:absolute;bottom:100%;right:0;margin-bottom:8px;z-index:4;min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1px solid #fff;background:rgba(0,0,0,.78);color:#fff;font:inherit;font-size:var(--t2,15px);font-weight:800;cursor:pointer}.usl-fermer:focus-visible{outline:3px solid #fff;outline-offset:2px}'
       + '.usl-conteneur{container-type:inline-size}'
       + '@media (min-width:' + O.seuilPx + 'px){@container (min-width:' + Math.ceil(O.hauteurMinPx * 9 / 16 + O.ecartPx + O.texteMinPx) + 'px){[data-usl-carte].usl-deux{display:grid;grid-template-columns:minmax(0,calc(' + H + ' * 9 / 16)) minmax(' + O.texteMinPx + 'px,1fr);grid-template-rows:repeat(12,auto) 1fr;column-gap:' + O.ecartPx + 'px;align-items:start}'
@@ -94,6 +94,7 @@
     try { o.replier(); } catch (e) {}
     window.scrollTo(0, o.y);
     var d = o.de && o.de.isConnected ? o.de : o.zone.querySelector('button'); if (d && d.focus) d.focus({ preventScroll: true });
+    if (document.activeElement === document.body && o.zone.isConnected) { var c = (o.zone.closest && o.zone.closest('li,article,section')) || o.zone; if (!c.hasAttribute('tabindex')) c.setAttribute('tabindex', '-1'); c.style.outline = 'none'; c.focus({ preventScroll: true }); }
     if (!parRetour && entree()) { sauter = true; history.back(); }
   };
   window.addEventListener('popstate', function () {

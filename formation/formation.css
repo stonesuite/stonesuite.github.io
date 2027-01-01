@@ -145,12 +145,10 @@
 .fo-celebre .fo-actions{justify-content:center}
 .fo-score-titre{font-size:var(--t4);font-weight:800;color:var(--encre)}
 .fo-test .fo-sceau{width:auto}
-/* Barre du bas, collante : retour au Parcours et suite */
-.fo-bas{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--fond) 94%,transparent);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
+/* La navigation de leçon reste en fin de flux pour laisser les contrôles visibles au clavier. */
+.fo-bas{position:static;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:18px -16px 0;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--fond) 94%,transparent);border-top:1px solid var(--ligne);backdrop-filter:blur(6px)}
 .fo-bas a,.fo-bas button{display:inline-flex;align-items:center;min-height:44px;color:var(--doux);text-decoration:none;font-size:var(--t2)}
 .fo-bas .fo-bas-retour{flex:0 0 auto;white-space:nowrap}
-/* Sous la barre du bas du site (jusqu'a 999 px, entete_pied : rail.seuilPx), une bande collante serait cachee derriere elle (E722) : elle reste a sa place, en fin de page. */
-@media(max-width:999px){.fo-bas{position:static}}
 .fo-bas .fo-bas-suite{flex:0 1 auto;min-width:0;color:var(--or);font-weight:800;text-align:right;justify-content:flex-end}
 .fo-bas-suite span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .fo-bas button{background:none;border:0;padding:0;font:inherit;font-size:var(--t2);cursor:pointer;line-height:1.3}
@@ -565,11 +563,12 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-pas-titres{list-style:none;margin:10px 0 0;padding:0}.fo-pas-titres a{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:44px;padding:4px 0;color:inherit;text-decoration:none;font-size:15px;line-height:1.3;border-bottom:1px solid var(--ligne,rgba(127,127,127,.2))}.fo-pas-titres span{font-weight:800;font-size:13px;color:var(--or)}
 .fo-fait[aria-disabled=true]{cursor:default}
 .fo-retirer{display:block;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:inherit;font-size:var(--t1);text-decoration:underline;cursor:pointer}.fo-retirer[hidden],.fo-ferme .fo-retirer{display:none}
-/* Dessin d'une lecon ecrite (une entreprise decoupee en parts) : couleurs du theme, clair et sombre ; textes a 17 unites sur 260. */
+/* Dessin d'une lecon ecrite (cinq sortes, tools/formation-build.mjs) : couleurs du theme, clair et sombre ; textes a 17 unites sur 260. */
 .fo-dessin{margin:10px 0 6px}
 .fo-dessin svg{display:block;width:100%;max-width:272px;height:auto;margin:0 auto;font-family:var(--police-texte,Manrope,system-ui,sans-serif);overflow:visible}
 .fo-dessin text{font-size:17px;font-weight:800;fill:var(--encre)}
 .fo-dessin .fo-d-bas{fill:var(--or)}
+.fo-dessin .fo-d-sur{fill:var(--carte)}
 .fo-d-part{fill:var(--carte);stroke:var(--encre);stroke-width:1.6;stroke-linejoin:round}
 .fo-d-fenetre{fill:var(--ligne)}
 .fo-d-action .fo-d-part{fill:var(--or);stroke:var(--or)}

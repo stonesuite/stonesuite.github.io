@@ -41,6 +41,10 @@ html.appli .ep-haut .ep-espace{display:none}
 .ep-barre{display:none}
 @media (max-width:999px){body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}.ep-barre{display:grid}}
 @media (display-mode:standalone){body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}.ep-barre{display:grid}}
+/* Au clavier, ce qui recoit le curseur ne passe jamais sous la barre du bas (testeur v554). */
+@media (max-width:999px){html{scroll-padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)) + 12px)}}
+@media (display-mode:standalone){html{scroll-padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)) + 12px)}}
+html.appli{scroll-padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)) + 12px)}
 html.appli body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
 html.appli .ep-barre{display:grid}
 .ep-barre{position:fixed;left:0;right:0;bottom:calc(100% - var(--app-h,100%));z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 var(--safe-b,env(safe-area-inset-bottom,0px))}

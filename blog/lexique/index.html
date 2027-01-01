@@ -33,20 +33,20 @@
 <meta property="og:image:alt" content="Lexique de la Bourse · Stone">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../../blog/style.css?v=a684fe56">
+<link rel="stylesheet" href="../../blog/style.css?v=7261f923">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="../../univers/jetons.css?v=4392e2be">
-<link rel="stylesheet" href="../../univers/entete_pied.css?v=4392e2be">
-<link rel="stylesheet" href="../../univers/stone_centre.css?v=4392e2be">
+<link rel="stylesheet" href="../../univers/jetons.css?v=57b626a9">
+<link rel="stylesheet" href="../../univers/entete_pied.css?v=57b626a9">
+<link rel="stylesheet" href="../../univers/stone_centre.css?v=57b626a9">
 <link rel="stylesheet" href="../../univers/nouveautes.css?v=299a3423">
-<script src="../../univers/entete_pied.js?v=4392e2be" defer></script>
-<script src="../../univers/stone_centre.js?v=4392e2be" defer></script>
+<script src="../../univers/entete_pied.js?v=57b626a9" defer></script>
+<script src="../../univers/stone_centre.js?v=57b626a9" defer></script>
 <script src="../../univers/nouveautes.js?v=299a3423" defer></script>
 <link rel="stylesheet" href="../../univers/installer.css?v=988e9c5f">
 <script src="../../univers/installer.js?v=988e9c5f" defer></script>
-<script src="../../blog/un-seul-lecteur.js?v=28dd6391" defer></script>
-<script src="../../blog/favoris.js?v=28dd6391" defer></script>
-<script src="../../blog/interactif.js?v=28dd6391" defer></script>
+<script src="../../blog/un-seul-lecteur.js?v=14b1b4db" defer></script>
+<script src="../../blog/favoris.js?v=14b1b4db" defer></script>
+<script src="../../blog/interactif.js?v=14b1b4db" defer></script>
 <style>.st-evite{position:absolute;left:12px;top:-80px;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style><link rel="manifest" href="../../manifest.webmanifest">
 <script src="../../hors-ligne.js?v=75fe0edd" defer data-sw="../../blog/sw.js" data-portee="../../blog/" data-face="blog" data-face-cle="STONE_DERNIERE_FACE"></script>
 </head>
@@ -61,6 +61,9 @@
 <p class="fil"><a href="../">Blog</a></p>
 <h1>Le lexique</h1>
 <p class="intro">Les mots de la Bourse, expliqués en une phrase. Dans les articles, touche un mot souligné pour voir sa définition.</p>
+<div class="recherche lex-rech" data-lex-rech hidden><label for="lex-q" class="sr">Chercher un mot</label><input id="lex-q" type="search" placeholder="Exemple : dividende" autocomplete="off" enterkeyhint="search"></div>
+<nav class="lex-lettres" aria-label="Aller à une lettre"><a href="#action">A</a><a href="#benefice-par-action">B</a><a href="#capitalisation">C</a><a href="#depositaire-central">D</a><a href="#fcp">F</a><a href="#indice">I</a><a href="#jours-ouvres">J</a><a href="#liquidite">L</a><a href="#minimum-de-garde">M</a><a href="#nantissement">N</a><a href="#obligation">O</a><a href="#per">P</a><a href="#reglement-livraison">R</a><a href="#saisonnalite">S</a><a href="#tenue-de-compte">T</a><a href="#volume">V</a></nav>
+<p class="lex-rien" role="status" data-lex-rien hidden>Aucun mot trouvé. Essaie un mot plus court.</p>
 <dl class="lex">
 <dt id="action">Action</dt><dd>Une part d’une entreprise. En l’achetant, tu deviens propriétaire d’une petite partie de la société.</dd>
 <dt id="agrement">Agrément</dt><dd>L’autorisation d’exercer, donnée par le régulateur qui surveille la Bourse, l’AMF-UMOA.</dd>
@@ -90,11 +93,11 @@
 <dt id="dividende">Dividende</dt><dd>La part des bénéfices qu’une société verse à ses actionnaires. Il n’est jamais garanti.</dd>
 <dt id="droit-d-entree">Droit d’entrée</dt><dd>Les frais pris quand tu achètes des parts d’un fonds (FCP). Avec 1 %, sur 100 000 F versés, 1 000 F partent en frais.</dd>
 <dt id="droit-preferentiel-de-souscription">Droit préférentiel de souscription</dt><dd>Le droit d’un actionnaire d’acheter avant les autres les nouvelles actions que la société vend, selon le nombre d’actions qu’il a déjà.</dd>
-<dt id="droits-de-garde">Droits de garde</dt><dd>Les frais payés pour que tes titres soient conservés sur ton compte.</dd>
+<dt id="droits-de-garde">Droits de garde</dt><dd>Les frais payés pour que tes titres soient conservés sur ton compte. On dit aussi frais de conservation.</dd>
 <dt id="fcp">FCP</dt><dd>Fonds commun de placement : une épargne mise en commun et placée par des professionnels. Tu détiens des parts, avec des frais.</dd>
 <dt id="fractionnement">Fractionnement</dt><dd>Une action coupée en plusieurs. Tu en as davantage, chacune vaut moins, et le total ne change pas ce jour-là. <a class="lex-video" href="https://youtube.com/shorts/dDhiZVEt4i0" target="_blank" rel="noopener">Voir la vidéo · 0:53 : Ton action vaut dix fois moins : as-tu perdu ?</a></dd>
-<dt id="frais-conservation">Frais de conservation</dt><dd>Ce que la SGI prend, souvent chaque année, pour garder tes titres.</dd>
-<dt id="indice">Indice</dt><dd>Un chiffre qui résume l’évolution d’un groupe d’actions. Le BRVM Composite suit toutes les actions cotées, le BRVM-30 les trente plus actives.</dd>
+<dt id="frais-conservation">Frais de conservation</dt><dd>Ce que la SGI prend, souvent par trimestre ou par an, pour garder tes titres. On dit aussi droits de garde.</dd>
+<dt id="indice">Indice</dt><dd>Un chiffre qui résume l’évolution d’un groupe d’actions. Le BRVM Composite suit toutes les actions cotées, le BRVM-30 trente actions choisies parmi les plus échangées.</dd>
 <dt id="introduction-en-bourse">Introduction en Bourse</dt><dd>Le moment où les actions d’une société commencent à s’échanger à la Bourse.</dd>
 <dt id="irvm">IRVM</dt><dd>L’impôt sur les revenus des valeurs mobilières, retenu sur le dividende avant qu’il arrive sur ton compte. En clair, l’impôt sur ton dividende.</dd>
 <dt id="jours-ouvres">Jours ouvrés</dt><dd>Les jours de travail : ni le samedi, ni le dimanche, ni les jours fériés.</dd>
@@ -107,13 +110,13 @@
 <dt id="opv">Offre publique de vente</dt><dd>Le moment où des actions sont proposées au public à un prix annoncé, avant ou hors des échanges habituels en Bourse.</dd>
 <dt id="ordre">Ordre</dt><dd>L’instruction d’achat ou de vente que tu donnes à ta SGI : quel titre, quelle quantité, à quel prix.</dd>
 <dt id="cours-limite">Ordre à cours limité</dt><dd>Un ordre où tu fixes ton prix : le maximum à l’achat, le minimum à la vente. Il peut ne pas être exécuté.</dd>
-<dt id="ordre-au-mieux">Ordre au mieux</dt><dd>Un ordre qui achète ou vend tout de suite, au prix disponible. Tu ne choisis pas le prix.</dd>
+<dt id="ordre-au-mieux">Ordre au mieux</dt><dd>Un ordre sans prix fixé. Il passe au prix du marché pendant la séance, s’il y a quelqu’un en face. Tu ne connais pas ce prix à l’avance.</dd>
 <dt id="per">PER</dt><dd>Le PER compare le prix de l’entreprise à ce qu’elle gagne en un an : capitalisation divisée par le bénéfice annuel. Exemple : un PER de 10, il faudrait dix ans de ce bénéfice pour égaler le prix payé, si le bénéfice restait le même.</dd>
 <dt id="plus-value">Plus-value</dt><dd>Le gain quand tu revends un titre plus cher que tu ne l’as payé, frais compris. Il n’est jamais garanti.</dd>
-<dt id="produit-net-bancaire">Produit net bancaire</dt><dd>Ce qu’une banque gagne avec ses crédits et ses services, après les intérêts qu’elle paie, et avant les salaires, les loyers et les impayés.</dd>
+<dt id="produit-net-bancaire">Produit net bancaire</dt><dd>Ce qu’une banque gagne avec ses crédits et ses services, après les intérêts qu’elle paie, et avant les salaires, les loyers et les crédits non remboursés.</dd>
 <dt id="projet-de-resolutions">Projet de résolutions</dt><dd>Le texte proposé au vote des actionnaires à l’assemblée. Il annonce souvent le dividende.</dd>
 <dt id="provisions-reglementees">Provisions réglementées</dt><dd>Une somme comptée dans les capitaux propres parce que la loi, surtout fiscale, le permet : par exemple pour amortir un bien, c’est-à-dire étaler son coût sur plusieurs années, plus vite que son usure.</dd>
-<dt id="reglement-livraison">Règlement-livraison</dt><dd>Le moment, quelques jours ouvrés après un ordre exécuté, où l’argent et les titres changent vraiment de mains.</dd>
+<dt id="reglement-livraison">Règlement-livraison</dt><dd>Le moment, deux jours ouvrés après un ordre exécuté, où l’argent et les titres changent vraiment de mains.</dd>
 <dt id="rendement">Rendement du dividende</dt><dd>Le dividende net par action (après impôt, ce que tu reçois) divisé par le cours. Un repère qui regarde en arrière, pas une promesse.</dd>
 <dt id="resultat-net">Résultat net</dt><dd>Ce que la société a gagné ou perdu sur l’année, toutes charges et impôts comptés.</dd>
 <dt id="saisonnalite">Saisonnalité</dt><dd>L’idée que certains mois seraient souvent meilleurs ou moins bons que d’autres. Le passé ne promet rien.</dd>
