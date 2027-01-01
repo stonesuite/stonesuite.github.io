@@ -259,6 +259,7 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .puces{display:flex;gap:8px;margin:12px 0 4px;padding:2px 0 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .puce{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ligne);background:transparent;color:var(--encre);font:inherit;font-weight:800;font-size:var(--t2);cursor:pointer;white-space:nowrap}
 .puce:hover{border-color:var(--or)}
+.calcs{margin:14px 0 0}.calcs h2{margin:0 0 6px;font-size:var(--t2)}.calcs ul{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}.calcs li{margin:0}.calcs .puce{display:inline-flex;align-items:center;text-decoration:none;padding:0 13px}
 .puce[aria-pressed="true"]{background:var(--bouton);color:var(--surbouton);border-color:transparent}
 .puce small{margin-left:4px;font-weight:600;color:inherit;opacity:.85}
 .nb{margin:2px 0 6px;font-size:var(--t1);color:var(--doux)}

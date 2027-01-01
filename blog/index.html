@@ -33,7 +33,7 @@
 <meta property="og:image:alt" content="Le blog Stone : la Bourse régionale à lire, écouter, regarder">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){var h=document.documentElement,q=new URLSearchParams(location.search),s=null,ap=false,mb=false,th='';try{s=window.sessionStorage}catch(e){}function lire(k){try{return s&&s.getItem(k)}catch(e){return null}}function ecrire(k,v){try{s&&s.setItem(k,v)}catch(e){}}if(q.get('depuis')==='appli')ecrire('stone_blog_appli','1');var t=(q.get('theme')||'').toLowerCase();if(/^(nuit|dark|sombre)$/.test(t))ecrire('stone_blog_theme','nuit');else if(/^(clair|light)$/.test(t))ecrire('stone_blog_theme','clair');var sa=false;try{sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}catch(e){}ap=lire('stone_blog_appli')==='1'||sa;try{mb=localStorage.getItem('STONE_PWA_MEMBRE')==='1'}catch(e){}if(ap){th=lire('stone_blog_theme')||'clair';h.classList.add('appli');h.setAttribute('data-theme',th);var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',th==='nuit'?'#0B1220':'#FAF8F4')}else if(!mb)h.classList.add('visiteur')})();</script>
-<link rel="stylesheet" href="../blog/style.css?v=19cd8e23">
+<link rel="stylesheet" href="../blog/style.css?v=19ed0509">
 <script>(function(){var t='clair';try{var u=localStorage.getItem('STONE_THEME_SITE');if(u==='clair'||u==='nuit')t=u}catch(e){}document.documentElement.setAttribute('data-theme',t);try{sessionStorage.setItem('stone_blog_theme',t)}catch(e){}})();</script>
 <link rel="stylesheet" href="../univers/jetons.css?v=2f2b19bd">
 <link rel="stylesheet" href="../univers/entete_pied.css?v=2f2b19bd">
@@ -61,14 +61,13 @@
 <h1>Blog</h1>
 <p class="intro">La Bourse régionale expliquée simplement, à lire, écouter, regarder.</p>
 <a class="acn-depart" data-ac="depart" href="../blog/combien-pour-commencer/" style="display:flex;flex-direction:column;gap:2px;margin:12px 0 20px;padding:14px 16px;border:2px solid var(--or);border-radius:16px;color:inherit;text-decoration:none"><small style="font-weight:800">À lire avant de te lancer</small><strong style="font-size:17px;line-height:1.3">Combien faut-il vraiment pour commencer en Bourse ?</strong><span style="font-size:13px">3 min de lecture</span></a>
-<h2 class="titre-section">Les calculettes</h2>
-<p class="sous">Essaie avec tes propres chiffres.</p>
+<section class="calcs" aria-labelledby="calcs-t"><h2 id="calcs-t">Les calculettes</h2>
 <ul>
-<li><a href="dividende-detachement/#c1">Calcule ton dividende</a></li>
-<li><a href="petit-a-petit-ou-dun-coup/#c2">Compare d’un coup et petit à petit</a></li>
-<li><a href="premier-ordre-brvm/#c3">Pèse les frais d’un ordre</a></li>
-<li><a href="prix-bas-nest-pas-bon-marche/#c4">Calcule la taille d’une société</a></li>
-</ul>
+<li><a class="puce" href="dividende-detachement/#c1">Ton dividende</a></li>
+<li><a class="puce" href="petit-a-petit-ou-dun-coup/#c2">Petit à petit</a></li>
+<li><a class="puce" href="premier-ordre-brvm/#c3">Les frais</a></li>
+<li><a class="puce" href="prix-bas-nest-pas-bon-marche/#c4">Taille d’une société</a></li>
+</ul></section>
 <div class="filtres" data-filtres data-unite="article" hidden>
 <div class="recherche"><label for="rech" class="sr">Chercher parmi les articles</label><input id="rech" type="search" placeholder="Chercher : dividende, frais, SGI…" autocomplete="off" enterkeyhint="search"></div>
 <div class="puces" role="group" aria-label="Filtrer par thème" data-defile><button type="button" class="puce loupe" data-loupe aria-expanded="false" aria-controls="rech">Chercher</button><button type="button" class="puce filtrer" data-filtrer aria-expanded="false">Filtrer</button><button type="button" class="puce" data-puce="" aria-pressed="true">Tout <small>34</small></button><button type="button" class="puce" data-puce="samedi" aria-pressed="false">Pierre par pierre <small>3</small></button><button type="button" class="puce" data-puce="mois" aria-pressed="false">Le mois à la BRVM <small>6</small></button><button type="button" class="puce" data-puce="bases" aria-pressed="false">Les bases <small>16</small></button><button type="button" class="puce" data-puce="erreurs" aria-pressed="false">Erreurs à éviter <small>4</small></button><button type="button" class="puce" data-puce="societes" aria-pressed="false">Une société <small>1</small></button><button type="button" class="puce" data-puce="etudes" aria-pressed="false">Nos études <small>4</small></button></div>
