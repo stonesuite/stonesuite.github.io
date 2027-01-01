@@ -16,37 +16,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <script> (function(){var d=document.documentElement,s=d.style,p;function h(){s.setProperty("--app-h",window.innerHeight+"px");try{if(!document.body)return;if(!p){p=document.createElement("div");p.setAttribute("aria-hidden","true");p.style.cssText="position:fixed;left:0;top:0;width:0;height:100lvh;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";document.body.appendChild(p)}var c=getComputedStyle(p),e=parseFloat(c.paddingBottom)||0,L=parseFloat(c.height)||0;if(e>0&&L>0&&window.innerHeight<=L-e+1)s.setProperty("--safe-b","0px");else s.removeProperty("--safe-b")}catch(x){}}h();window.addEventListener("resize",h);window.addEventListener("orientationchange",h);document.addEventListener("DOMContentLoaded",h);if(window.visualViewport)window.visualViewport.addEventListener("resize",h)})()</script>
-  <meta name="theme-color" content="#0b1220">
-  <meta name="color-scheme" content="dark">
-  <title>Stone · Hors connexion</title>
-  <link rel="icon" href="icons/favicon.ico" sizes="32x32"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap"></noscript>
+  <script>try{if(localStorage.getItem("STONE_THEME_SITE")==="nuit")document.documentElement.className="nuit"}catch(e){}</script>
+  <meta name="theme-color" content="#faf8f4">
+  <meta name="color-scheme" content="light dark">
+  <title>Stone · Pas de réseau</title>
   <style>
-    body{margin:0;min-height:100vh;min-height:100dvh;min-height:var(--app-h,100dvh);display:grid;place-items:center;padding:24px;background:#0b1220;color:#eef0f4;font-family:'Inter',-apple-system,'Segoe UI',system-ui,sans-serif;text-align:center}
-    .mark{display:flex;justify-content:center;color:#c9a567;font-size:42px;line-height:1}
-    h1{margin:14px 0 0;font-size:22px;letter-spacing:-.02em;line-height:1.2}
-    p{max-width:420px;margin:10px auto 0;color:#888d9a;font-size:14px;line-height:1.6}
-    .retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:20px;border:1px solid #c9a567;border-radius:10px;padding:0 22px;background:#c9a567;color:#171109;font-size:14px;font-weight:800;text-decoration:none}
-    .retry:focus-visible{outline:2px solid #eef0f4;outline-offset:3px}
-    #back{min-height:1.6em;color:#eef0f4}
+    :root{--fond:#faf8f4;--encre:#1b2027;--doux:#555e6b;--bouton:#c9a567;--surbouton:#0b1220;color-scheme:light}
+    .nuit{--fond:#0b1220;--encre:#eef0f4;--doux:#b3b9c6;--bouton:#c9a567;--surbouton:#171109;color-scheme:dark}
+    body{margin:0;min-height:100vh;min-height:100dvh;min-height:var(--app-h,100dvh);display:grid;place-items:center;box-sizing:border-box;padding:24px;background:var(--fond);color:var(--encre);font-family:-apple-system,'Segoe UI',system-ui,sans-serif;font-size:1.0625rem;line-height:1.55;text-align:center}
+    main{max-width:26em}
+    .mark{display:flex;justify-content:center;color:var(--bouton);font-size:3rem;line-height:1}
+    h1{margin:16px 0 0;font-size:1.625rem;line-height:1.2}
+    p{margin:12px 0 0;color:var(--doux)}
+    .retry{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:22px;border-radius:999px;padding:4px 26px;background:var(--bouton);color:var(--surbouton);font-weight:800;text-decoration:none}
+    .retry:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+    #back{min-height:1.6em;color:var(--encre)}
   </style>
 <style>.st-evite{position:absolute;left:12px;top:-12rem;z-index:1000;padding:10px 16px;border-radius:999px;background:#c8a35f;color:#14110a;font:800 15px/1.2 system-ui,sans-serif;text-decoration:none}.st-evite:focus{top:12px}</style></head>
 <body><a class="st-evite" href="#contenu">Aller au contenu</a>
   <main id="contenu">
-    <div class="mark" aria-hidden="true"><svg viewBox="0 0 553 544" width="1em" height="1em" aria-hidden="true"><path class="p2" d="M133 544L420 544C508.67 544 553 499.67 553 411L553 133C553 44.33 508.67 0 420 0L133 0C44.33 0 0 44.33 0 133L0 411C0 499.67 44.33 544 133 544ZM403.5 282.88C403.5 366.83 346.64 434.88 276.5 434.88C206.36 434.88 149.5 366.83 149.5 282.88C149.5 198.93 206.36 130.88 276.5 130.88C346.64 130.88 403.5 198.93 403.5 282.88Z" fill="currentColor"/></svg></div>
-    <h1>Connexion indisponible</h1>
-    <p>Stone a besoin d’une connexion pour afficher tes univers. Aucune donnée financière n’est conservée dans le cache de la coque.</p>
+    <div class="mark" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 553 544" aria-hidden="true"><path class="p2" d="M133 544L420 544C508.67 544 553 499.67 553 411L553 133C553 44.33 508.67 0 420 0L133 0C44.33 0 0 44.33 0 133L0 411C0 499.67 44.33 544 133 544ZM403.5 282.88C403.5 366.83 346.64 434.88 276.5 434.88C206.36 434.88 149.5 366.83 149.5 282.88C149.5 198.93 206.36 130.88 276.5 130.88C346.64 130.88 403.5 198.93 403.5 282.88Z" fill="currentColor"/></svg></div>
+    <h1>Pas de réseau</h1>
+    <p>Cette page a besoin d’internet. Vérifie ta connexion : dès qu’elle revient, la page s’ouvre toute seule.</p>
     <a class="retry" href="./">Réessayer</a>
     <p id="back" role="status" aria-live="polite"></p>
   </main>
   <script>
+    document.querySelector(".retry").addEventListener("click", function (e) { e.preventDefault(); window.location.reload(); });
     window.addEventListener("online", function () {
-      document.getElementById("back").textContent = "Ta connexion est de retour : Stone se rouvre.";
-      setTimeout(function () { window.location.replace("./"); }, 700);
+      document.getElementById("back").textContent = "Ta connexion est revenue : la page s’ouvre.";
+      setTimeout(function () { window.location.reload(); }, 700);
     });
   </script>
 </body>

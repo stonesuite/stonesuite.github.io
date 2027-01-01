@@ -84,14 +84,38 @@
     if (!etat.panneau) {
       var P = noeud('div', 'sn-panneau'); P.setAttribute('role', 'dialog'); P.setAttribute('aria-label', etat.reglage.cloche.titre); P.hidden = true; d.body.appendChild(P); etat.panneau = P;
       d.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && etat.ouvert) fermer(); });
-      d.addEventListener('click', function (ev) { if (etat.ouvert && !etat.panneau.contains(ev.target) && !etat.ouvert.contains(ev.target)) fermer(false); });
+      d.addEventListener('click', function (ev) {
+        if (!etat.ouvert) return;
+        if (!etat.panneau.contains(ev.target) && !etat.ouvert.contains(ev.target)) fermer(false);
+      });
+      d.addEventListener('click', function (ev) {
+        var a = etat.ouvert && etat.poussee && ev.target.closest && ev.target.closest('a[href]');
+        if (a && simple(ev, a)) { ev.preventDefault(); partir(a.href); }
+      }, true);
       w.addEventListener('resize', function () { if (etat.ouvert) placer(etat.ouvert); });
     }
     etat.ouvert = b; b.setAttribute('aria-expanded', 'true'); dessiner(); etat.panneau.hidden = false; placer(b);
+    try { w.history.pushState({ stoneCloche: 1 }, '', w.location.href); etat.poussee = true; } catch (e) { etat.poussee = false; }
     var premier = etat.panneau.querySelector('a, button'); if (premier) premier.focus();
   }
+  var attendPop = null;
+  function notre() { try { return !!(w.history.state && w.history.state.stoneCloche); } catch (e) { return false; } }
+  function retirerEntree(suite) {
+    var la = etat.poussee && notre(); etat.poussee = false;
+    if (!la) { if (suite) suite(); return; }
+    var fait = false, f = function () { if (fait) return; fait = true; if (attendPop === f) attendPop = null; if (suite) suite(); };
+    attendPop = f; try { w.history.back(); } catch (e) { f(); } setTimeout(f, 400);
+  }
+  function simple(ev, a) { return !ev.defaultPrevented && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey && !ev.altKey && ev.button === 0 && !a.target && !a.hasAttribute('download') && /^https?:/.test(a.href); }
+  function partir(vers) { var b = etat.ouvert; etat.panneau.hidden = true; b.setAttribute('aria-expanded', 'false'); etat.ouvert = null; retirerEntree(function () { if (typeof w.STONE_EP_ALLER === 'function') w.STONE_EP_ALLER(vers); else w.location.assign(vers); }); }
+  w.addEventListener('popstate', function () {
+    if (attendPop) { attendPop(); return; }
+    if (etat.ouvert) { if (!notre()) { etat.poussee = false; fermer(); } return; }
+    if (notre()) w.history.back();
+  });
   function fermer(rendreFocus) {
     var b = etat.ouvert; if (!b) return;
+    retirerEntree();
     etat.panneau.hidden = true; b.setAttribute('aria-expanded', 'false'); etat.ouvert = null;
     if (rendreFocus !== false) b.focus();
   }

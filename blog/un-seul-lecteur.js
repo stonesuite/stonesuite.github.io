@@ -103,6 +103,7 @@
       window.requestAnimationFrame(function () { window.scrollTo({ top: r.y, behavior: 'instant' }); if (r.cible && r.cible !== document.body && r.cible.isConnected) r.cible.focus({ preventScroll: true }); });
       return;
     }
+    if (entree()) return;
     fermer(visible(), true);
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(visible()); });

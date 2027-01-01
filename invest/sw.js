@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v137';
-const SHELL_BUILD = 'hgbmclghkkbl';
+const SHELL_VERSION = 'v138';
+const SHELL_BUILD = 'boahoiabaloa';
 
 function scopeTag(scope) {
   let chemin = '/';
@@ -121,13 +121,14 @@ self.addEventListener('fetch', (event) => {
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  const scopePath = new URL('./', self.location.href).pathname;
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(() => caches.match('./index.html')
-      .then((coque) => coque || caches.match('./offline.html'))));
+    const porte = url.pathname === scopePath || url.pathname === scopePath + 'index.html';
+    const replis = porte ? ['./index.html', './offline.html'] : ['./offline.html', './index.html'];
+    event.respondWith(fetch(request).catch(() => caches.match(replis[0]).then((page) => page || caches.match(replis[1]))));
     return;
   }
 
-  const scopePath = new URL('./', self.location.href).pathname;
   const relative = './' + url.pathname.slice(scopePath.length);
   if (!SHELL_FILES.includes(relative) && !SHELL_FILES.includes(relative + '/')) {
     if (HABILLAGE.test(url.pathname) && (url.searchParams.has('v') || url.pathname.endsWith('.woff2'))) event.respondWith(habiller(event, request));
