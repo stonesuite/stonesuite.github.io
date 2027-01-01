@@ -47,7 +47,7 @@ html.appli .ep-haut .ep-espace{display:none}
 html.appli{scroll-padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)) + 12px)}
 html.appli body{padding-bottom:calc(72px + var(--safe-b,env(safe-area-inset-bottom,0px)))}
 html.appli .ep-barre{display:grid}
-.ep-barre{position:fixed;left:0;right:0;bottom:calc(100% - var(--app-h,100%));z-index:30;grid-template-columns:repeat(5,1fr);background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 var(--safe-b,env(safe-area-inset-bottom,0px))}
+.ep-barre{position:fixed;left:0;right:0;bottom:calc(100% - var(--app-h,100%));z-index:30;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--carte);border-top:1px solid var(--ligne);padding:0 0 var(--safe-b,env(safe-area-inset-bottom,0px))}
 .ep-tab{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-height:72px;padding:4px 0 12px;color:var(--doux);font-size:13px;font-weight:600;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ep-tab svg{width:22px;height:22px}
 .ep-tab[aria-current=page]{color:var(--or)}
@@ -88,6 +88,18 @@ html.appli [class~="ep-pied"],html.appli [class~="in-carte"]{display:none}
 .ep-sous{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 14px}
 .ep-sous-lien{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;color:var(--doux);font-size:var(--t2,15px);font-weight:600;text-decoration:none}
 .ep-sous-lien[aria-current=page]{background:var(--bouton);border-color:var(--bouton);color:var(--surbouton)}
+
+/* Taille de texte du navigateur, sans modifier le zoom de la page. */
+@property --stone-taille-texte {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 16px;
+}
+html { container-name: stone-texte; --stone-taille-texte: 1rem; }
+
+@container stone-texte not style(--stone-taille-texte: 16px) {
+body :is(.ep-tab, .ep-tab>span) { min-inline-size:0; max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+}
 
 /* Pied de page retire partout (entete_pied.json, pied.visible) : ses liens sont dans Moi, « A propos ». */
 [class~="ep-pied"]{display:none}

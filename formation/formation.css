@@ -133,7 +133,7 @@
 .fo-sceau svg{width:88px;height:88px;filter:saturate(.7) brightness(.85);opacity:.5}
 .fo-sceau.gagne svg{filter:drop-shadow(0 0 12px var(--fo-metal,#d8b273));opacity:1}
 .fo-sceau small{color:var(--doux);font-size:var(--t1)}
-.usl-titre{position:absolute;left:0;bottom:100%;margin:0 0 8px;max-width:calc(100% - 180px);min-height:44px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:center;overflow:hidden;font-size:var(--t1);font-weight:800;line-height:1.25}
+.fo-lecteur .usl-titre{position:absolute;left:0;bottom:100%;margin:0 0 8px;max-width:calc(100% - 116px);min-height:44px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;align-content:center;overflow:hidden;font-size:var(--t1);font-weight:800;line-height:1.25}
 .fo-clef{color:var(--doux);font-size:var(--t1);margin:0 0 8px}
 .fo-sceau.gagne small{color:var(--or);font-weight:800}
 .fo-medailles{display:flex;flex-wrap:wrap;margin:6px 0}
@@ -207,7 +207,7 @@
 /* Zones a toucher de 44 px : fil d'Ariane et logo de l'en-tete */
 .fo-p .fil a{display:inline-flex;align-items:center;min-height:44px;padding-right:6px}
 /* Lien d'evitement et focus visible partout */
-.fo-evite{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}
+.fo-evite{position:absolute;left:12px;top:-12rem;z-index:60;padding:10px 16px;border-radius:999px;background:var(--or);color:#14110a;font-weight:800;text-decoration:none}
 .fo-evite:focus{top:12px}
 #contenu:focus{outline:none}
 .fo-p a:focus-visible,.fo-p button:focus-visible,.fo-p input:focus-visible,.fo-p summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
@@ -560,7 +560,7 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 .fo-prochain .fo-guide{color:var(--fond,#fff)}
 .fo-mots-lecon{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 14px}.fo-mots-lecon a{display:inline-block;min-height:44px;line-height:44px}
 /* titres des lecons sous la pyramide (chemin.titres = tous) */
-.fo-pas-titres{list-style:none;margin:10px 0 0;padding:0}.fo-pas-titres a{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:44px;padding:4px 0;color:inherit;text-decoration:none;font-size:15px;line-height:1.3;border-bottom:1px solid var(--ligne,rgba(127,127,127,.2))}.fo-pas-titres span{font-weight:800;font-size:13px;color:var(--or)}
+.fo-pas-titres{list-style:none;margin:10px 0 0;padding:0}.fo-pas-titres a{display:grid;grid-template-columns:44px 1fr;align-items:center;min-height:44px;padding:4px 0;color:inherit;text-decoration:none;font-size:var(--t2);line-height:1.3;border-bottom:1px solid var(--ligne,rgba(127,127,127,.2))}.fo-pas-titres span{font-weight:800;font-size:var(--t1);color:var(--or)}
 .fo-fait[aria-disabled=true]{cursor:default}
 .fo-retirer{display:block;min-height:44px;padding:0 4px;border:0;background:none;color:var(--doux);font:inherit;font-size:var(--t1);text-decoration:underline;cursor:pointer}.fo-retirer[hidden],.fo-ferme .fo-retirer{display:none}
 /* Dessin d'une lecon ecrite (cinq sortes, tools/formation-build.mjs) : couleurs du theme, clair et sombre ; textes a 17 unites sur 260. */
@@ -580,3 +580,21 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
 /* « Suivant » juste sous la reponse, avant l'explication */
 .fo-eclair .fo-apres{margin:0 0 12px}
 .fo-eclair .fo-suivant-gros{border-radius:var(--rayon);text-align:center}
+
+@container stone-texte not style(--stone-taille-texte: 16px) {
+.fo-p :is(main,section,fieldset,.fo-portes>*,.fo-hero>*,.fo-segment>*,.fo-niveaux>*,.fo-q) {
+    min-inline-size:0;
+    max-inline-size:100%;
+    overflow-wrap:anywhere;
+  }
+  .fo-p .fo-q { box-sizing:border-box; }
+  .fo-hero,.fo-portes { grid-template-columns:minmax(0,1fr); }
+  .fo-hero-cote,.fo-hero>.fo-jour { grid-column:auto; grid-row:auto; }
+  .fo-p :is(.fo-quiz-nav,.fo-bas,.fo-lc,.fo-segment) { flex-wrap:wrap; }
+  .fo-p :is(.fo-bas>*,.fo-quiz-nav>*,.fo-lc small) { min-inline-size:0; max-inline-size:100%; }
+  .fo-p :is(.fo-segment button,.fo-porte .fo-porte-btn,.fo-quiz-nav .btn,.fo-lien-bouton,.fo-bas a,.fo-afaire,.fo-lecture-profil label) {
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .fo-p .fo-bas-suite span { display:block; overflow:visible; -webkit-line-clamp:unset; }
+}

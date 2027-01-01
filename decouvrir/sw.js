@@ -1,6 +1,6 @@
 const SHELL_PREFIX = 'stone-pwa-shell-';
-const SHELL_VERSION = 'v135';
-const SHELL_BUILD = 'lfegbmgdcpcd';
+const SHELL_VERSION = 'v136';
+const SHELL_BUILD = 'jkknjokkmkem';
 
 function scopeTag(scope) {
   let chemin = '/';
@@ -35,8 +35,38 @@ function releaseLegacy(key) {
   )).then(() => cache.keys())).then((left) => (left.length ? null : caches.delete(key)));
 }
 
+const HABILLAGE = /\.(?:css|js|woff2)$/i;
+const HABILLAGE_ATTENTE_MS = 4000;
+function habillageDeLAccueil(cache) {
+  return cache.match('./index.html').then((page) => page.text()).then((html) => Promise.all(
+    [...new Set([...html.matchAll(/(?:href|src)="([^":?]+\.(?:css|js)\?v=[^"]+)"/g)].map((m) => m[1]))]
+      .map((lien) => cache.add(new URL(lien, self.location.href).href).catch(() => null)),
+  )).catch(() => null);
+}
+function garderHabillage(request, response) {
+  const chemin = new URL(request.url).pathname;
+  return caches.open(SHELL_CACHE).then((cache) => cache.put(request, response).then(() => cache.keys()).then((cles) => Promise.all(
+    cles.filter((cle) => cle.url !== request.url && new URL(cle.url).pathname === chemin).map((cle) => cache.delete(cle)),
+  ))).catch(() => null);
+}
+function habiller(event, request) {
+  return caches.match(request).then((exact) => {
+    if (exact) return exact;
+    const reseau = fetch(request).then((response) => {
+      if (!response.ok) throw new Error('habillage ' + response.status);
+      const garde = garderHabillage(request, response.clone());
+      try { event.waitUntil(garde); } catch (e) {  }
+      return response;
+    });
+    return caches.match(request, { ignoreSearch: true }).then((avant) => {
+      if (!avant) return reseau.catch(() => fetch(request));
+      return Promise.race([reseau.catch(() => avant), new Promise((rendre) => { setTimeout(() => rendre(avant), HABILLAGE_ATTENTE_MS); })]);
+    });
+  });
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)));
+  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES).then(() => habillageDeLAccueil(cache))));
 });
 
 self.addEventListener('activate', (event) => {
@@ -99,7 +129,10 @@ self.addEventListener('fetch', (event) => {
 
   const scopePath = new URL('./', self.location.href).pathname;
   const relative = './' + url.pathname.slice(scopePath.length);
-  if (!SHELL_FILES.includes(relative) && !SHELL_FILES.includes(relative + '/')) return;
+  if (!SHELL_FILES.includes(relative) && !SHELL_FILES.includes(relative + '/')) {
+    if (HABILLAGE.test(url.pathname) && (url.searchParams.has('v') || url.pathname.endsWith('.woff2'))) event.respondWith(habiller(event, request));
+    return;
+  }
 
   if (relative === './config.js') {
     event.respondWith(

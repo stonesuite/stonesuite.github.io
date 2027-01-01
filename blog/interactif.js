@@ -271,10 +271,10 @@
   function chercheMot() {
     var zone = document.querySelector('[data-lex-rech]'), champ = zone && zone.querySelector('input'); if (!champ) return;
     var plat = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
-    var mots = [].slice.call(document.querySelectorAll('.lex dt')).map(function (dt) { return { dt: dt, dd: dt.nextElementSibling, t: plat(dt.textContent), d: plat(dt.nextElementSibling.textContent) }; });
+    var mots = [].slice.call(document.querySelectorAll('.lex dt')).map(function (dt) { return { dt: dt, dd: dt.nextElementSibling, t: plat(dt.textContent + ' ' + (dt.getAttribute('data-cherche') || '')), d: plat(dt.nextElementSibling.textContent) }; });
     var lettres = document.querySelector('.lex-lettres'), rien = document.querySelector('[data-lex-rien]');
     champ.addEventListener('input', function () {
-      var q = plat(champ.value).split(/\s+/).filter(Boolean);
+      var q = plat(champ.value).split(/\s+/).filter(Boolean).map(function (m) { return m.length > 3 ? m.replace(/[sx]$/, '') : m; });
       var dans = function (x) { return q.every(function (m) { return x.indexOf(m) >= 0; }); };
       var titre = mots.some(function (m) { return dans(m.t); }), n = 0;
       mots.forEach(function (m) { var oui = !q.length || dans(titre ? m.t : m.d); m.dt.hidden = m.dd.hidden = !oui; if (oui) n++; });

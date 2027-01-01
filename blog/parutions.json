@@ -30,6 +30,27 @@
    "url": "https://stoneinvest.ci/blog/investir-selon-ton-pays/"
   },
   {
+   "id": "art:voter-assemblee-generale",
+   "type": "article",
+   "titre": "Actionnaire : comment voter à l’assemblée générale ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/voter-assemblee-generale/"
+  },
+  {
+   "id": "art:lire-un-rendement",
+   "type": "article",
+   "titre": "Comment lire un rendement affiché ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/lire-un-rendement/"
+  },
+  {
+   "id": "art:ou-lire-comptes-et-volume",
+   "type": "article",
+   "titre": "Où lire les comptes d’une société et le volume d’une action ?",
+   "date": "2027-01-01",
+   "url": "https://stoneinvest.ci/blog/ou-lire-comptes-et-volume/"
+  },
+  {
    "id": "art:nombres-a-suivre-2027",
    "type": "article",
    "titre": "Bourse en 2027 : quel nombre suivre pour chaque métier ?",

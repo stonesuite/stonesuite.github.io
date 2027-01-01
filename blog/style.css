@@ -1,6 +1,6 @@
 @font-face{font-family:Manrope;src:url(manrope-latin.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-:root{--fond:#0b1220;--carte:#111c2e;--carte2:#1b2a47;--encre:#eef1f7;--doux:#b3bdd0;--ligne:#2a3a58;--or:#d8b273;--bouton:#c9a567;--surbouton:#0b1220;--hausse:#4cc38a;--baisse:#f08a7c;--police-titre:Georgia,"Times New Roman",serif;--police-texte:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--t1:13px;--t2:15px;--t3:17px;--t4:20px;--t5:26px;--t6:36px;--rayon:16px;--largeur:720px;color-scheme:dark}
-@media (max-width:599px){:root{--t5:22px;--t6:30px}}
+:root{--fond:#0b1220;--carte:#111c2e;--carte2:#1b2a47;--encre:#eef1f7;--doux:#b3bdd0;--ligne:#2a3a58;--or:#d8b273;--bouton:#c9a567;--surbouton:#0b1220;--hausse:#4cc38a;--baisse:#f08a7c;--police-titre:Georgia,"Times New Roman",serif;--police-texte:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--t1:0.8125rem;--t2:0.9375rem;--t3:1.0625rem;--t4:1.25rem;--t5:1.625rem;--t6:2.25rem;--rayon:16px;--largeur:720px;color-scheme:dark}
+@media (max-width:599px){:root{--t5:1.375rem;--t6:1.875rem}}
 *{box-sizing:border-box}
 button,input,select,textarea{font:inherit}
 /* Manrope est plus large que la police systeme : on evite le mot seul en fin de paragraphe */
@@ -356,7 +356,24 @@ main.fiche .video-fichier video{max-height:min(78vh,720px)}
 }
 @media(min-width:1200px){main.accueil .lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1400px){.lignes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ins{white-space:nowrap}
+:root:has(main.accueil){--t1:0.8125rem;--t2:0.9375rem;--t3:1.0625rem;--t4:1.25rem;--t5:1.625rem;--t6:2.25rem}
+@media(max-width:599px){:root:has(main.accueil){--t5:1.375rem;--t6:1.875rem}}
+body:has(main.accueil) :is(.haut nav,.puce,.pc-mini span){white-space:normal;overflow-wrap:anywhere}
+.portes{flex-wrap:wrap}@media(max-width:400px){.portes a{min-width:min-content;overflow-wrap:break-word}}
+body:has(main.accueil) :is(.portes,.filtres,.puces,.puce){min-inline-size:0;max-inline-size:100%}
+
 
 html.appli{--fond:#FAF8F4;--carte:#FFFFFF;--carte2:#F4F1EA;--encre:#1F2933;--doux:#4A5560;--ligne:#E6E1D6;--or:#7A5714;--bouton:#C9A567;--surbouton:#0B1220;--hausse:#17703F;--baisse:#A8321F;--accent-soft:#EFEBE3;--nav-bg:#FFFFFF;--nav-line:#E6E1D6;--police-titre:var(--police-texte);color-scheme:light}
 html.appli[data-theme=nuit]{--fond:#0B1220;--carte:#111C2E;--carte2:#111C2E;--encre:#E8ECEF;--doux:#AAB5BE;--ligne:#2A3A58;--or:#D8B273;--bouton:#C9A567;--surbouton:#0B1220;--hausse:#4CC38A;--baisse:#F08A7C;--accent-soft:#393A3C;--nav-bg:#111C2E;--nav-line:#3E4A56;color-scheme:dark}
 html.appli .portes{order:2}
+
+@container stone-texte not style(--stone-taille-texte: 16px) {
+.page-article>:is(.colonne,aside), .page-article article { min-inline-size:0; }
+  .page-article :is(h1,h2,h3,.date,.corps,.quiz,.trente,.versions) { overflow-wrap:anywhere; }
+  .page-article h1 { text-wrap:wrap; }
+  .corps :is(img,svg,iframe,video,table) { max-inline-size:100%; }
+  .corps :is(th,td) { white-space:normal; overflow-wrap:anywhere; }
+  .calc :is(fieldset, input[type=range],.res div>*) { min-inline-size:0; max-inline-size:100%; }
+  .calc .res div { flex-wrap:wrap; }
+}

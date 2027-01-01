@@ -55,3 +55,38 @@
   function tout() { monte(); avatar(); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', tout); else tout();
 })(window, document);
+(function (w, d) {
+  'use strict';
+  var controles = 'button, a[href], input:not([type=hidden]), select, textarea, summary';
+
+  function degager(cible) {
+    if (!cible || !cible.matches(controles) || cible.closest('.ep-barre')) return;
+    w.requestAnimationFrame(function () {
+      var barre = d.querySelector('.ep-barre');
+      if (!barre) return;
+      var nav = barre.getBoundingClientRect();
+      var bouton = cible.getBoundingClientRect();
+      if (!nav.height || nav.width < w.innerWidth / 2 || !bouton.height) return;
+      if (bouton.top >= w.innerHeight || bouton.bottom <= nav.top) return;
+      w.scrollBy({top: Math.ceil(bouton.bottom - nav.top + 12), behavior: 'instant'});
+    });
+  }
+
+  function repere() {
+    var id = w.location.hash.slice(1);
+    var cible;
+    try { cible = id && d.getElementById(decodeURIComponent(id)); }
+    catch (_) { return; }
+    if (cible) degager(cible.matches(controles) ? cible : cible.querySelector(controles));
+  }
+
+  var appui = 0;
+  d.addEventListener('pointerdown', function () { appui = Date.now(); }, true);
+  d.addEventListener('focusin', function (e) { if (Date.now() - appui > 700) degager(e.target); });
+  w.addEventListener('hashchange', repere);
+  w.addEventListener('pageshow', function () {
+    var actif = d.activeElement;
+    if (actif && actif.matches(controles) && !actif.closest('.ep-barre')) degager(actif);
+    else repere();
+  });
+})(window, document);

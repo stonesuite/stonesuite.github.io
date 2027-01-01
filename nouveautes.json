@@ -1,6 +1,6 @@
 {
  "version": 1,
- "empreinte": "9c5d124e",
+ "empreinte": "09944bec",
  "genere": "2027-01-01",
  "entrees": [
   {
@@ -28,6 +28,14 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:lire-un-rendement",
+   "type": "article",
+   "titre": "Comment lire un rendement affiché ?",
+   "date": "2027-01-01",
+   "lien": "/blog/lire-un-rendement/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "article:ma-sgi-ferme",
    "type": "article",
    "titre": "Et si ma SGI ferme, que deviennent mes actions ?",
@@ -52,6 +60,22 @@
    "symbole": "bloc_ciseau"
   },
   {
+   "id": "article:ou-lire-comptes-et-volume",
+   "type": "article",
+   "titre": "Où lire les comptes d’une société et le volume d’une action ?",
+   "date": "2027-01-01",
+   "lien": "/blog/ou-lire-comptes-et-volume/",
+   "symbole": "bloc_ciseau"
+  },
+  {
+   "id": "article:voter-assemblee-generale",
+   "type": "article",
+   "titre": "Actionnaire : comment voter à l’assemblée générale ?",
+   "date": "2027-01-01",
+   "lien": "/blog/voter-assemblee-generale/",
+   "symbole": "bloc_ciseau"
+  },
+  {
    "id": "maj:avance:lire-un-mois:727bd436",
    "type": "maj",
    "titre": "Lire un mois de Bourse",
@@ -73,30 +97,6 @@
    "titre": "Acheter en plusieurs fois : ce que ça change",
    "date": "2027-01-01",
    "lien": "/formation/sculpteur/#c-lissage",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:actions-en-cas-de-deces",
-   "type": "article",
-   "titre": "Que deviennent mes actions si je meurs ? La page à laisser à ta famille",
-   "date": "2026-12-31",
-   "lien": "/blog/actions-en-cas-de-deces/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:banque-ou-sgi",
-   "type": "article",
-   "titre": "Banque ou SGI : à qui t’adresser pour acheter des actions ?",
-   "date": "2026-12-31",
-   "lien": "/blog/banque-ou-sgi/",
-   "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "article:brvm-et-ses-indices",
-   "type": "article",
-   "titre": "« La Bourse a pris 1 % » : ce que cette phrase veut dire",
-   "date": "2026-12-31",
-   "lien": "/blog/brvm-et-ses-indices/",
    "symbole": "bloc_ciseau"
   }
  ]
