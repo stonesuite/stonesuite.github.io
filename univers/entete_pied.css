@@ -54,6 +54,13 @@ html.appli .ep-barre{display:grid}
 /* Ecran tres etroit, ou page tres agrandie (E1342) : les cinq dessins restent, seul le nom de la page ouverte s'ecrit. Les autres noms restent lus a voix haute. */
 @media (max-width:299px){.ep-barre{grid-template-columns:repeat(5,auto)}.ep-tab{min-width:0;justify-content:center;padding:4px 0}.ep-tab>span:last-child{white-space:nowrap}.ep-tab:not([aria-current=page])>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ep-tab[aria-current=page]{font-size:11px}}
 
+@media (max-width:249px){
+  .ep-haut{flex-wrap:wrap}
+  .ep-barre{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .ep-barre .ep-tab{justify-content:flex-end;gap:2px;min-height:56px;padding:4px 0;font-size:.625rem;text-align:center}
+  .ep-barre .ep-tab>span:last-child{white-space:normal;overflow-wrap:anywhere;max-inline-size:100%;line-height:1.05}
+  .ep-barre .ep-tab:not([aria-current=page])>span:last-child{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
 /* Rail (Parcours facon appli) : sur ordinateur, les pages marquees ep-rail portent la barre du bas a gauche, en colonne, a la place des portes de l'en-tete. */
 @media (min-width:1000px){
 body.ep-rail{padding-left:96px;padding-bottom:0}

@@ -273,13 +273,23 @@
     var plat = function (t) { return t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
     var mots = [].slice.call(document.querySelectorAll('.lex dt')).map(function (dt) { return { dt: dt, dd: dt.nextElementSibling, t: plat(dt.textContent + ' ' + (dt.getAttribute('data-cherche') || '')), d: plat(dt.nextElementSibling.textContent) }; });
     var lettres = document.querySelector('.lex-lettres'), rien = document.querySelector('[data-lex-rien]');
-    champ.addEventListener('input', function () {
+    var R = window.STONE_RECHERCHE, renvoi = rien.querySelector('[data-renvoi]');
+    var alias = JSON.parse(rien.getAttribute('data-alias') || '{}');
+    function actualiser(enregistrer) {
       var q = plat(champ.value).split(/\s+/).filter(Boolean).map(function (m) { return m.length > 3 ? m.replace(/[sx]$/, '') : m; });
       var dans = function (x) { return q.every(function (m) { return x.indexOf(m) >= 0; }); };
-      var titre = mots.some(function (m) { return dans(m.t); }), n = 0;
-      mots.forEach(function (m) { var oui = !q.length || dans(titre ? m.t : m.d); m.dt.hidden = m.dd.hidden = !oui; if (oui) n++; });
-      lettres.hidden = q.length > 0; rien.hidden = n > 0;
-    });
+      var titre = mots.some(function (m) { return dans(m.t); });
+      var résultats = mots.filter(function (m) { return dans(titre ? m.t : m.d); });
+      if (!résultats.length && q.length && R) résultats = mots.filter(function (m) { return R.corrige(m.t, q, alias); });
+      if (!résultats.length && q.length && R) résultats = mots.filter(function (m) { return R.corrige(m.d, q, alias); });
+      mots.forEach(function (m) { m.dt.hidden = m.dd.hidden = résultats.indexOf(m) < 0; });
+      lettres.hidden = q.length > 0; rien.hidden = résultats.length > 0;
+      if (renvoi) renvoi.href = '../#q=' + encodeURIComponent(champ.value);
+      if (enregistrer) history.replaceState(null, '', location.pathname + location.search + (champ.value ? '#q=' + encodeURIComponent(champ.value) : ''));
+    }
+    if (location.hash.indexOf('#q=') === 0) champ.value = new URLSearchParams(location.hash.slice(1)).get('q') || '';
+    champ.addEventListener('input', function () { actualiser(true); });
+    actualiser(false);
     zone.hidden = false;
   }
 

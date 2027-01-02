@@ -84,3 +84,7 @@ html.sc-ouvert .sc-panneau{opacity:1;transform:none;transition:transform .2s,opa
 /* la bulle ne couvre jamais le bouton de l’ecran d’avant connexion */
 body:has(.stage-panel.is-visible[data-kind="intro"]) .sc-bulle,body:has(.vit[data-vue="demo"]) .sc-bulle{display:none}
 body:has(.usl-avec-fermer) .sc-bulle{display:none} /* une video ouverte : la bulle du guide ne la recouvre pas */
+@media (max-width:249px){
+  .ep-barre .ep-stone .sc-pierre{bottom:35px}
+  .ep-barre .ep-stone .sc-point{bottom:calc(35px + var(--sc-stone) * 1.07 - 9px)}
+}

@@ -46,10 +46,18 @@
     }
     return false;
   }
-  w.STONE_EP_ALLER = function (adresse) { if (!revenir(adresse)) w.location.assign(adresse); };
+  var OUVERT = {"porte":"/invest/?u=invest&go=market","vers":"/marche/"};
+  function ouverte(adresse) {
+    if (!OUVERT) return '';
+    try { if (w.localStorage.getItem('STONE_PWA_MEMBRE') === '1') return ''; } catch (e) {  }
+    var u, p; try { u = new URL(adresse, w.location.href); p = new URL(OUVERT.porte, 'https://x/'); } catch (e) { return ''; }
+    return u.origin === w.location.origin && u.pathname === racine + p.pathname.slice(1) && u.searchParams.get('go') === p.searchParams.get('go') ? racine + OUVERT.vers.slice(1) : '';
+  }
+  w.STONE_EP_ALLER = function (adresse) { var o = ouverte(adresse); if (o) w.location.assign(o); else if (!revenir(adresse)) w.location.assign(adresse); };
   d.addEventListener('click', function (ev) {
     var a = ev.target.closest && ev.target.closest('a[href]');
     if (!a || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    var o = ouverte(a.href); if (o) { ev.preventDefault(); w.location.assign(o); return; }
     if (revenir(a.href)) ev.preventDefault();
   });
   function tout() { monte(); avatar(); }

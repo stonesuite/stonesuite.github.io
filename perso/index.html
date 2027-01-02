@@ -474,6 +474,7 @@
 .home-panel .vb2 .alerte-regle,.home-panel .vb2 .alerte-regle{color:var(--warn)}
 .home-panel .vb2 .choix>span.on{border-color:var(--gold)}
 .home-panel .vb2 .vc-hero{background:radial-gradient(ellipse at 78% 20%,color-mix(in srgb,var(--gold) 13%,transparent),transparent 62%)}
+.home-panel .vb2 figure .vc-exemple{max-width:none;margin:0 0 8px;text-align:center;color:var(--ink2);font-size:var(--t2);font-weight:600;line-height:1.3}
 .home-panel .vb2 .vc-sous-cta{margin-top:12px;color:var(--ink2);font-size:var(--t2)}
 .home-panel .vb2 .vc-hero figure .tag{z-index:2}
 .home-panel .vb2 .vc-preuve{display:grid;gap:10px;max-width:1120px;margin:22px auto 0;padding:0 22px}
@@ -719,6 +720,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     .stage-panel .warn-hint p{margin:8px 0 0}
     .stage-panel .warn-hint a{display:block;min-height:44px;line-height:44px;color:var(--u-accent,var(--gold));text-decoration:underline}
     .stage-panel .grand{display:block;width:100%;max-width:340px;min-height:48px;margin:14px auto 0;font-size:15px}
+    .stage-panel a.grand{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}
     .loading-line{width:180px;height:2px;margin:20px auto 0;border-radius:2px;background:var(--line);overflow:hidden}
     .loading-line span{display:block;width:40%;height:100%;background:var(--u-accent,var(--gold));animation:slide 1.4s ease-in-out infinite}
     @keyframes slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
@@ -920,6 +922,9 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     var marche = (departCoque || bootGo(window.location.href)) === "market";
     Array.prototype.forEach.call((racine || document).querySelectorAll("[data-intro-exemple]"), function (b) { if (b.getAttribute("data-mot")) b.textContent = b.getAttribute(marche ? "data-mot-marche" : "data-mot"); });
     Array.prototype.forEach.call((racine || document).querySelectorAll("[data-intro-marche]"), function (p) { p.hidden = !marche; });
+    Array.prototype.forEach.call((racine || document).querySelectorAll("[data-intro-ouvert]"), function (p) { p.hidden = !marche; });
+    Array.prototype.forEach.call((racine || document).querySelectorAll("[data-intro-choix][data-ouvert] [data-intro-google]"), function (b) { b.classList.toggle("quiet-button", marche); b.classList.toggle("primary-button", !marche); });
+    Array.prototype.forEach.call((racine || document).querySelectorAll("[data-intro-mots]"), function (t) { var M = JSON.parse(t.getAttribute("data-intro-mots")); t.textContent = M[departCoque || bootGo(window.location.href)] || M[""]; });
   }
   function panel(u, kind) {
     var el = document.createElement("div");
@@ -962,12 +967,15 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
         var T = R.avantGoogle, corps = el.querySelector("[data-intro-corps]"); if (!T || !corps) return;
         var mot = function (t) { return String(t).split("{univers}").join(u.label); };
         var liste = function (balise, l) { return "<" + balise + ">" + l.map(function (t) { return "<li>" + mot(t) + "</li>"; }).join("") + "</" + balise + ">"; };
+        var O = marcheOuvert();
         var exemple = DEMO_PUBLIQUE && window.STONE_PWA_VITRINE === true ? R.attente.textes.exemple : "";
+        var parPorte = function (cle) { var M = { "": mot(T[cle]) }, P = T.portes || {}; for (var g in P) { var v = (O && P[g][cle + "Ouvert"]) || P[g][cle]; if (v) M[g] = mot(v); } return ' data-intro-mots="' + JSON.stringify(M).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;") + '">' + M[""]; };
         corps.innerHTML = '<p class="eyebrow">' + mot(T.surtitre) + "</p>" +
-          '<div data-intro-choix><h1>' + mot(T.titre) + "</h1><p>" + mot(exemple ? T.phrase : T.phraseSansExemple) + "</p>" +
+          '<div data-intro-choix' + (O && !exemple ? " data-ouvert" : "") + '><h1' + parPorte("titre") + "</h1><p" + parPorte(exemple ? "phrase" : "phraseSansExemple") + "</p>" +
           (exemple ? '<button class="primary-button grand" type="button" data-att-exemple data-intro-exemple data-mot="' + exemple + '" data-mot-marche="' + mot(T.exempleMarche) + '">' + exemple + "</button>" +
             '<p data-intro-marche hidden>' + mot(T.ligneMarche) + "</p>" : "") +
-          '<button class="' + (exemple ? "quiet-button" : "primary-button") + ' grand" type="button" data-intro-google>' + mot(T.google) + '</button><p>' + mot(T.googleDetail) + '</p><p><a class="voir" href="' + T.voirAdresse + '">' + mot(T.voir) + "</a></p></div>" +
+          (O ? '<div data-intro-ouvert hidden><a class="primary-button grand" href="' + O.adresse + '">' + mot(O.bouton) + "</a></div>" : "") +
+          '<button class="' + (exemple ? "quiet-button" : "primary-button") + ' grand" type="button" data-intro-google>' + mot(T.google) + '</button><p' + parPorte("googleDetail") + '</p><p><a class="voir" href="' + T.voirAdresse + '">' + mot(T.voir) + "</a></p></div>" +
           '<div data-intro-suite hidden><h1>' + mot(T.suiteTitre) + "</h1><p>" + mot(T.alerte) + "</p>" +
           '<div class="warn-hint"><b>' + mot(T.demandeTitre) + "</b>" + liste("ul", T.demande) + "<p>" + mot(T.garde) + ' <a href="' + T.gardeAdresse + '" target="_blank" rel="noopener">' + mot(T.gardeLien) + "</a></p></div>" +
           '<div class="warn-hint"><b>' + mot(T.etapesTitre) + "</b>" + liste("ol", T.etapes) + "</div>" +
@@ -1374,6 +1382,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     if (window.STONE_PWA_VITRINE !== true || !u || u.key !== "invest") return;
     try { localStorage.setItem("STONE_PWA_MEMBRE", "1"); } catch (e) {}
   }
+  var MARCHE_OUVERT = {"adresse":"../marche/","bouton":"Voir le Marché, sans compte"};
+  function marcheOuvert() { return window.STONE_PWA_VITRINE === true ? MARCHE_OUVERT : null; }
   function membreConnu() { try { return localStorage.getItem("STONE_PWA_MEMBRE") === "1"; } catch (e) { return false; } }
   window.addEventListener("message", function (event) {
     if (!ENGINE_ORIGIN_RE.test(event.origin)) return;
@@ -1507,6 +1517,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     etatBarre[genre] = data; if (genre === "CLOCHE") { clocheSite(); return; } if (genre === "ECRAN") suivreAdresse(data.ecran); appliquerBarre(); }
   function allerMoteur(ecran) {
     var B = REGLAGE && REGLAGE.barreCoque; if (!BARRE_COQUE || !B || !B.departs[ecran]) return false;
+    if (ecran === "market" && marcheOuvert() && !membreConnu() && !introSeen()) { window.location.assign(marcheOuvert().adresse); return true; }
     var key = B.univers, st = frames[key];
     if (ecran !== "operation" && B.ecrans[ecran] && window.StoneCentre) window.StoneCentre.setEcran(B.ecrans[ecran]);
     suivreAdresse(ecran);
@@ -1884,6 +1895,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function vitTexte(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var DEMO_PUBLIQUE = false;
   var VIT_EXEMPLE = [["Société C", "583\u202f000", "+37,3\u00a0%", "29\u202f726"], ["Société A", "747\u202f400", "+21,0\u00a0%", "45\u202f866"], ["Société B", "604\u202f000", "+9,3\u00a0%", "29\u202f920"], ["Société D", "370\u202f000", "−17,4\u00a0%", "0"]];
+  var MOT_DESSINS = "Exemple";
   var VIT_EXEMPLE_COMPTE = { verse: "2\u202f300\u202f000", liquidites: "356\u202f762", frais: "6\u202f000" };
   function vitApprendre(u) {
     var a = u.preview.apprendre || {};
@@ -1926,6 +1938,7 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   function vitDemoEnrichie() { return ""; } function vitDemoBranche() {}
   function soloVitrine(u) {
     var page = vitAccueilC(u);
+    if (MOT_DESSINS) page = page.replace(/<figure>/g, function (f) { return f + '<p class="vc-exemple">' + vitTexte(MOT_DESSINS) + "</p>"; });
     if (!DEMO_PUBLIQUE) page = page.replace(/<button[^>]*data-demo-open[^>]*>[^<]*<\/button>/g, "")
       .replace(/<p class="vc-sous-cta">[^<]*<\/p>/g, "").replace(/<li>L’exemple, sans compte<\/li>/g, "")
       .replace("Oui. L’exemple et le guide montrent tout, pas à pas.", "Oui. Le mode d’emploi montre tout, pas à pas.")
@@ -2260,7 +2273,8 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   applyNavCollapsed(readNavCollapsed());
 
   stage.addEventListener("click", function (event) {
-    if (event.target.closest && event.target.closest("[data-open-settings]")) { openSettings(); return; }
+    var commandeReglages = event.target.closest && event.target.closest("[data-open-settings]");
+    if (commandeReglages) { openSettings(commandeReglages); return; }
     var authorize = event.target.closest && event.target.closest("[data-authorize]");
     if (authorize) {
       var au = universe(authorize.dataset.authorize);
@@ -2288,7 +2302,9 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
   var settingsSheet = document.getElementById("settingsSheet");
   var sheetBackdrop = document.getElementById("sheetBackdrop");
   var settingsFields = document.getElementById("settingsFields");
-  function openSettings() {
+  var retourReglages = null;
+  function openSettings(commande) {
+    retourReglages = commande;
     var overrides = readOverrides();
     settingsFields.innerHTML = "";
     UNIVERSES.forEach(function (u) {
@@ -2349,12 +2365,13 @@ html[data-vit-theme="clair"] .home-v2.home-panel{--muted:#545d6c}
     settingsSheet.classList.remove("is-open");
     sheetBackdrop.classList.remove("is-open");
     settingsButton.setAttribute("aria-expanded", "false");
-    if (avaitFocus) settingsButton.focus({ preventScroll: true });
+    if (avaitFocus && retourReglages && retourReglages.isConnected) retourReglages.focus({ preventScroll: true });
+    retourReglages = null;
   }
   var settingsButton = document.getElementById("settingsButton");
   settingsButton.setAttribute("aria-haspopup", "dialog");
   settingsButton.setAttribute("aria-expanded", "false");
-  settingsButton.addEventListener("click", openSettings);
+  settingsButton.addEventListener("click", function () { openSettings(settingsButton); });
   settingsButton.hidden = !settingsVisible(window.location.search, readOverrides(), UNIVERSES);
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && settingsSheet.classList.contains("is-open")) {

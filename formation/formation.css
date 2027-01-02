@@ -598,3 +598,7 @@ html[data-theme=nuit] [data-chemin=parchemin] .fo-parchemin{--papier:color-mix(i
   }
   .fo-p .fo-bas-suite span { display:block; overflow:visible; -webkit-line-clamp:unset; }
 }
+@media (max-width:249px){
+  .fo-p :is(h1,.fo-carte-t,.fo-contenu){overflow-wrap:anywhere}
+  .fo-p .fo-lc{flex-wrap:wrap}
+}

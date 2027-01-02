@@ -1,8 +1,16 @@
 {
  "version": 1,
- "empreinte": "9644a715",
- "genere": "2027-01-01",
+ "empreinte": "09944bec",
+ "genere": "2027-01-02",
  "entrees": [
+  {
+   "id": "episode:semaine-brvm-2026-12-31",
+   "type": "episode",
+   "titre": "Pierre par pierre : la BRVM du 28 au 31 décembre 2026",
+   "date": "2027-01-02",
+   "lien": "/blog/podcasts/semaine-brvm-2026-12-31/",
+   "symbole": "pierre"
+  },
   {
    "id": "article:annee-2026-brvm",
    "type": "article",
@@ -66,14 +74,6 @@
    "date": "2027-01-01",
    "lien": "/blog/voter-assemblee-generale/",
    "symbole": "bloc_ciseau"
-  },
-  {
-   "id": "episode:semaine-brvm-2026-12-31",
-   "type": "episode",
-   "titre": "Pierre par pierre : la BRVM du 28 au 31 décembre 2026",
-   "date": "2027-01-01",
-   "lien": "/blog/podcasts/semaine-brvm-2026-12-31/",
-   "symbole": "pierre"
   },
   {
    "id": "maj:avance:lire-un-mois:727bd436",

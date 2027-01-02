@@ -193,13 +193,12 @@ a.mot{color:inherit;text-decoration:underline dotted var(--or);text-underline-of
 .classement ol{list-style:none;margin:0;padding:0 16px 8px}
 .classement li{display:grid;grid-template-columns:22px 92px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:52px;margin:0;padding:5px 0;border-top:1px solid var(--ligne);line-height:1.3}
 .classement.sans-logos li{grid-template-columns:22px minmax(0,1fr) auto}
-.cl-rang{color:var(--doux);font-size:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
-.cl-logo{display:flex;align-items:center;justify-content:center;width:92px;height:42px;border-radius:8px;background:#fff}
+.cl-rang{grid-row:1 / span 3;color:var(--doux);font-size:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+.cl-logo{grid-row:1 / span 3;display:flex;align-items:center;justify-content:center;width:92px;height:42px;border-radius:8px;background:#fff}
 .cl-logo.sombre{background:#222228}.cl-logo.sans{color:#222228;font-size:14px;font-weight:700;line-height:1.1;text-align:center}
 .cl-logo img{display:block;max-width:84px;max-height:36px;width:auto;height:auto;margin:0;border-radius:0}
 .cl-nom{font-size:var(--t2);font-weight:600;overflow-wrap:anywhere}
 .cl-nom small{display:block;font-weight:400}
-.cl-rang,.cl-logo{grid-row:1 / span 3}
 .cl-div{grid-column:3 / -1;margin-top:-8px}.sans-logos .cl-div{grid-column:2 / -1}
 .cl-barre{grid-column:3 / -1;position:relative;height:8px;margin:0 0 6px;border-radius:4px;background:var(--ligne)}
 .sans-logos .cl-barre{grid-column:2 / -1}
@@ -224,7 +223,7 @@ details.chiffres summary{cursor:pointer;color:var(--or);font-weight:600;min-heig
 .parcours b{color:var(--encre)}
 .parcours a>span{margin:0;color:inherit}
 .haut nav a{margin-left:12px}
-.portes{display:flex;gap:4px}
+.portes{display:flex;flex-wrap:wrap;gap:4px}
 .rub-zone{max-width:var(--largeur);margin:0 auto;padding:0 20px 6px}
 .portes a{margin:0!important;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ligne);border-radius:999px;background:transparent;color:var(--encre)!important;font-size:var(--t2)!important;font-weight:800!important}
 .portes a{text-decoration:none}
@@ -360,7 +359,7 @@ main.fiche .video-fichier video{max-height:min(78vh,720px)}
 :root:has(main.accueil){--t1:0.8125rem;--t2:0.9375rem;--t3:1.0625rem;--t4:1.25rem;--t5:1.625rem;--t6:2.25rem}
 @media(max-width:599px){:root:has(main.accueil){--t5:1.375rem;--t6:1.875rem}}
 body:has(main.accueil) :is(.haut nav,.puce,.pc-mini span){white-space:normal;overflow-wrap:anywhere}
-.portes{flex-wrap:wrap}@media(max-width:400px){.portes a{min-width:min-content;overflow-wrap:break-word}}
+@media(max-width:400px){.portes a{min-width:min-content;overflow-wrap:break-word}}
 body:has(main.accueil) :is(.portes,.filtres,.puces,.puce){min-inline-size:0;max-inline-size:100%}
 
 
